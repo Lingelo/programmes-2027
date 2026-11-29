@@ -3,7 +3,7 @@
  "licence": "CC BY 4.0",
  "page": "https://www.france-vote.fr/donnees",
  "avertissement": "Lecture éditoriale et indicative des positions connues de chaque mouvement. Les candidatures et les programmes de 2027 ne sont pas arrêtés.",
- "recupereLe": "2026-11-28",
+ "recupereLe": "2026-11-29",
  "echelle": {
   "0": "Position nuancée, non tranchée ou absente",
   "1": "Plutôt favorable",
@@ -752,10 +752,10 @@
      "date": "2026-11-06"
     },
     "imm2": {
-     "url": "https://www.bfmtv.com/politique/la-france-insoumise/il-faut-faciliter-l-acces-a-la-nationalite-francaise-melenchon-veut-inscrire-le-droit-du-sol-dans-la-constitution_AN-202502120629.html",
-     "titre": "« Il faut faciliter l’accès à la nationalité française » : Mélenchon veut inscrire le droit du sol dans la Constitution",
-     "editeur": "BFMTV",
-     "date": "2025-02-12"
+     "url": "https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale/chapitre4/",
+     "titre": "L’Avenir en commun (5e édition, 2026) — Partie 3, chapitre 4 : Faire triompher l’égalité contre le racisme et les discriminations, « Faire France de tout bois »",
+     "editeur": "La France insoumise (site du programme, Mélenchon 2027)",
+     "date": "2026-11-06"
     },
     "imm3": {
      "url": "https://melenchon2027.fr/programme/livre/un-monde-ordonne/chapitre3/",
@@ -1009,7 +1009,12 @@
     },
     "soc4": null,
     "imm1": null,
-    "imm2": null,
+    "imm2": {
+     "url": "https://www.assemblee-nationale.fr/dyn/17/amendements/0864/AN/63.pdf",
+     "titre": "Amendement nº 63 à la proposition de loi visant à renforcer les conditions d’accès à la nationalité française à Mayotte (nº 864)",
+     "editeur": "Assemblée nationale (17e législature)",
+     "date": "2025-02-03"
+    },
     "imm3": null,
     "imm4": null,
     "sec1": null,
@@ -1167,7 +1172,12 @@
     },
     "soc4": null,
     "imm1": null,
-    "imm2": null,
+    "imm2": {
+     "url": "https://www.assemblee-nationale.fr/dyn/15/amendements/1173/AN/252.pdf",
+     "titre": "Amendement nº 252 à l’article 9 quater du projet de loi pour une immigration maîtrisée et un droit d’asile effectif (nº 1173)",
+     "editeur": "Assemblée nationale (15e législature)",
+     "date": "2018-07-20"
+    },
     "imm3": {
      "url": "https://www.publicsenat.fr/actualites/politique/immigration-fabien-roussel-propose-la-regularisation-de-tous-les-travailleurs-sans",
      "titre": "Immigration : Fabien Roussel propose la régularisation de tous les travailleurs sans papiers",
@@ -1656,7 +1666,12 @@
     },
     "soc4": null,
     "imm1": null,
-    "imm2": null,
+    "imm2": {
+     "url": "https://www.assemblee-nationale.fr/dyn/17/amendements/1573/AN/482.pdf",
+     "titre": "Amendement nº 482 à l’article premier (rapport annexé) du projet de loi de programmation pour la refondation de Mayotte (nº 1573)",
+     "editeur": "Assemblée nationale (17e législature)",
+     "date": "2025-06-19"
+    },
     "imm3": null,
     "imm4": null,
     "sec1": null,
@@ -2292,7 +2307,7 @@
     "edu3": -1,
     "edu4": 2,
     "imm1": 1,
-    "imm2": 0,
+    "imm2": 1,
     "imm3": 1,
     "imm4": -1,
     "sec1": 0,
@@ -2356,7 +2371,12 @@
      "editeur": "Europe 1",
      "date": "2026-04-27"
     },
-    "imm2": null,
+    "imm2": {
+     "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/710",
+     "titre": "Scrutin public nº 710 sur l’article unique de la proposition de loi visant à renforcer les conditions d’accès à la nationalité française à Mayotte (première lecture)",
+     "editeur": "Assemblée nationale (analyse du scrutin, 17e législature)",
+     "date": "2025-02-06"
+    },
     "imm3": {
      "url": "https://www.cnews.fr/france/2023-02-01/immigration-quels-sont-les-metiers-en-tension-qui-pourront-valoir-un-titre-de",
      "titre": "Immigration : quels sont les «métiers en tension» qui pourront valoir un titre de séjour ?",
@@ -2455,7 +2475,7 @@
    },
    "boussole": {
     "eco": 79,
-    "soc": -9
+    "soc": -7
    }
   },
   "philippe": {
@@ -2559,7 +2579,12 @@
      "editeur": "Édouard Philippe 2027 (site officiel de campagne)",
      "date": "2026-11-12"
     },
-    "imm2": null,
+    "imm2": {
+     "url": "https://www.edouardphilippe.fr/programme/immigration",
+     "titre": "Le programme — Immigration",
+     "editeur": "Édouard Philippe 2027 (site officiel de campagne)",
+     "date": "2026-11-18"
+    },
     "imm3": {
      "url": "https://www.lemonde.fr/politique/article/2023/12/10/projet-de-loi-immigration-edouard-philippe-se-dit-favorable-a-des-quotas-de-regularisation_6205015_823448.html",
      "titre": "Projet de loi « immigration » : Edouard Philippe se dit favorable à des « quotas » de régularisation",
@@ -2762,7 +2787,12 @@
     "soc3": null,
     "soc4": null,
     "imm1": null,
-    "imm2": null,
+    "imm2": {
+     "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-6.html",
+     "titre": "Réussir à nouveau — Projet France 2027, chapitre 6 : La République courageuse",
+     "editeur": "La France humaniste (site officiel de campagne)",
+     "date": "2026-11-20"
+    },
     "imm3": null,
     "imm4": null,
     "sec1": null,
@@ -3078,7 +3108,12 @@
      "date": "2026-10-16"
     },
     "imm1": null,
-    "imm2": null,
+    "imm2": {
+     "url": "https://www.sudradio.fr/linvite-politique/il-faut-sortir-de-lautomaticite-de-lacquisition-de-la-nationalite-affirme-david-lisnard",
+     "titre": "« Il faut sortir de l’automaticité de l’acquisition de la nationalité » affirme David Lisnard",
+     "editeur": "Sud Radio",
+     "date": "2025-02-12"
+    },
     "imm3": {
      "url": "https://www.unenouvelleenergie.fr/notre-programme/reussir-une-nouvelle-ambition-francaise/",
      "titre": "L’ambition française de David Lisnard",
@@ -3307,10 +3342,10 @@
      "date": "2023-11-06"
     },
     "imm2": {
-     "url": "https://www.senat.fr/leg/exposes-des-motifs/ppl22-677-expose.html",
-     "titre": "Exposé des motifs de la proposition de loi n° 677 rectifié pour reprendre le contrôle de la politique d’immigration, d’intégration et d’asile",
-     "editeur": "Sénat",
-     "date": "2023-06-01"
+     "url": "https://outremers360.com/bassin-atlantique-appli/bruno-retailleau-veut-supprimer-le-droit-du-sol-par-referendum",
+     "titre": "Bruno Retailleau veut supprimer le droit du sol par référendum",
+     "editeur": "Outremers360",
+     "date": "2026-09-08"
     },
     "imm3": null,
     "imm4": {
@@ -4049,10 +4084,10 @@
      "date": "2026-07-21"
     },
     "imm2": {
-     "url": "https://rassemblementnational.fr/22-mesures",
-     "titre": "22 mesures pour 2022",
-     "editeur": "Rassemblement national",
-     "date": "2026-07-21"
+     "url": "https://www.assemblee-nationale.fr/dyn/16/textes/l16b2120_proposition-loi.pdf",
+     "titre": "Proposition de loi constitutionnelle Citoyenneté-Identité-Immigration (nº 2120, 16e législature)",
+     "editeur": "Assemblée nationale",
+     "date": "2024-01-25"
     },
     "imm3": {
      "url": "https://www.franceinfo.fr/societe/immigration/video-projet-de-loi-immigration-creer-un-titre-de-sejour-metiers-en-tension-revient-a-creer-un-appel-d-air-selon-marine-le-pen_5634023.html",
@@ -4301,7 +4336,12 @@
      "date": "2022-03-23"
     },
     "imm1": null,
-    "imm2": null,
+    "imm2": {
+     "url": "https://www.publicsenat.fr/actualites/politique/presidentielle-2022-eric-zemmour-detaille-son-programme-et-assume-le-terme",
+     "titre": "Présidentielle 2022 : Éric Zemmour détaille son programme et assume le terme « remigration »",
+     "editeur": "Public Sénat",
+     "date": "2022-03-23"
+    },
     "imm3": {
      "url": "https://assets.ericzemmour.fr/ressources/hebdo/Hebdo%20n%C2%B036.pdf",
      "titre": "L’hebdo nº 36 — édito du président : « L’arnaque des « métiers en tension » »",

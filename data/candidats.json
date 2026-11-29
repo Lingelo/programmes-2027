@@ -2787,10 +2787,11 @@
       "photoCredit": "https://commons.wikimedia.org/wiki/File:Gabriel_Attal_in_2026.jpg",
       "biographie": {
         "paragraphes": [
-          "Gabriel Attal, né le 16 mars 1989 à Clamart (Hauts-de-Seine), est un homme d'État français, Premier ministre du 9 janvier au 5 septembre 2024. Redevenu député, il est depuis juillet 2024 président du groupe Ensemble pour la République à l'Assemblée nationale et est élu en décembre 2024 secrétaire général du parti Renaissance.",
+          "Gabriel Attal, né le 16 mars 1989 à Clamart (Hauts-de-Seine), est un homme d'État français, Premier ministre du 9 janvier au 5 septembre 2024.",
           "Militant au Parti socialiste de 2006 à 2016, il est membre du cabinet de la ministre de la Santé Marisol Touraine de 2012 à 2017, ainsi que conseiller municipal de Vanves, dans les Hauts-de-Seine, depuis 2014.",
-          "En 2016, il rejoint En marche, le parti fondé par Emmanuel Macron, puis en devient le porte-parole en 2018 et un membre du bureau exécutif en 2021. Il est élu député en 2017 dans la dixième circonscription des Hauts-de-Seine et constamment réélu depuis. À l'Assemblée, il est membre de la commission des Affaires culturelles et de l'Éducation et rapporteur du projet de loi relative à l'orientation et à la réussite des étudiants.",
-          "En 2018, à vingt-neuf ans, il est nommé secrétaire d'État auprès du ministre de l'Éducation nationale et de la Jeunesse dans le second gouvernement Philippe, devenant le plus jeune membre d'un gouvernement sous la V République, puis, en 2020, porte-parole du gouvernement Castex."
+          "En 2016, il rejoint En marche, le parti fondé par Emmanuel Macron, puis en devient le porte-parole en 2018 et membre du bureau exécutif en 2021. Il est élu député en 2017 dans la dixième circonscription des Hauts-de-Seine et réélu en 2022 et 2024. À l'Assemblée nationale, il est siège à la commission des Affaires culturelles et de l'Éducation et endosse le rôle de rapporteur du projet de loi relative à l'orientation et à la réussite des étudiants en 2018.",
+          "En 2018, à vingt-neuf ans, il est nommé secrétaire d'État auprès du ministre de l'Éducation nationale et de la Jeunesse dans le gouvernement Philippe II, devenant le plus jeune membre d'un gouvernement sous la V République, puis, en 2020, porte-parole du gouvernement Castex.",
+          "Après la réélection d'Emmanuel Macron en 2022, il devient ministre délégué chargé des Comptes publics dans le gouvernement Borne puis, en juillet 2023, ministre de l'Éducation nationale et de la Jeunesse."
         ],
         "wikipedia": "https://fr.wikipedia.org/wiki/Gabriel_Attal",
         "wikidata": "Q30339350",
@@ -2825,7 +2826,7 @@
             "fin": null
           }
         ],
-        "majLe": "2026-11-03"
+        "majLe": "2026-11-29"
       }
     },
     {
