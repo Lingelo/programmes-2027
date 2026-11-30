@@ -3,7 +3,7 @@
  "licence": "CC BY 4.0",
  "page": "https://www.france-vote.fr/donnees",
  "avertissement": "Lecture éditoriale et indicative des positions connues de chaque mouvement. Les candidatures et les programmes de 2027 ne sont pas arrêtés.",
- "recupereLe": "2026-11-29",
+ "recupereLe": "2026-11-30",
  "echelle": {
   "0": "Position nuancée, non tranchée ou absente",
   "1": "Plutôt favorable",
@@ -1043,7 +1043,12 @@
     "eur1": null,
     "eur2": null,
     "eur3": null,
-    "eur4": null,
+    "eur4": {
+     "url": "https://questions.assemblee-nationale.fr/dyn/17/questions/QANR5L17QG1171.pdf",
+     "titre": "Question au Gouvernement nº 1171 : traité avec le Mercosur",
+     "editeur": "Assemblée nationale (JO, 17e législature)",
+     "date": "2026-01-14"
+    },
     "int1": null,
     "int2": {
      "url": "https://www.assemblee-nationale.fr/dyn/16/amendements/1234/AN/689.pdf",
@@ -1221,7 +1226,12 @@
     "eur1": null,
     "eur2": null,
     "eur3": null,
-    "eur4": null,
+    "eur4": {
+     "url": "https://assets.nationbuilder.com/pcf/pages/32366/attachments/original/1756132836/FR_PM_FB_Loi_Duplomb_22082025.pdf",
+     "titre": "Lettre de Fabien Roussel au Premier ministre (loi Duplomb, agriculture)",
+     "editeur": "Parti communiste français",
+     "date": "2025-08-22"
+    },
     "int1": null,
     "int2": {
      "url": "https://www.pcf.fr/l_otan_c_est_la_guerre_et_la_corruption",
@@ -1379,7 +1389,12 @@
      "editeur": "Ruches Françaises",
      "date": "2026"
     },
-    "eur4": null,
+    "eur4": {
+     "url": "https://ruches.org/le-projet",
+     "titre": "Le Projet 2027 — Programme en 6 piliers",
+     "editeur": "Ruches Françaises",
+     "date": "2026"
+    },
     "int1": null,
     "int2": {
      "url": "https://ruches.org/le-projet",
@@ -2425,7 +2440,12 @@
      "editeur": "Public Sénat",
      "date": "2026-09-17"
     },
-    "eur4": null,
+    "eur4": {
+     "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/456",
+     "titre": "Scrutin public nº 456 sur la déclaration du Gouvernement portant sur les négociations en cours relatives à l’accord d’association entre l’Union européenne et le Mercosur (article 50-1 de la Constitution)",
+     "editeur": "Assemblée nationale (analyse du scrutin, 17e législature)",
+     "date": "2024-11-26"
+    },
     "int1": null,
     "int2": null,
     "int3": null,
@@ -2821,7 +2841,12 @@
      "editeur": "La France humaniste",
      "date": "2026-11-20"
     },
-    "eur4": null,
+    "eur4": {
+     "url": "https://www.publicsenat.fr/actualites/politique/accords-ceta-et-mercosur-si-le-macronisme-est-le-nouveau-monde-qu-il-donne-l",
+     "titre": "Accords Ceta et Mercosur : « Si le macronisme est le nouveau monde, qu’il donne l’exemple » pour Villepin",
+     "editeur": "Public Sénat (avec AFP)",
+     "date": "2019-07-04"
+    },
     "int1": null,
     "int2": null,
     "int3": null,
@@ -2909,7 +2934,7 @@
     "eur1": 0,
     "eur2": 1,
     "eur3": -2,
-    "eur4": 2,
+    "eur4": 1,
     "int1": 2,
     "int2": -1,
     "int3": 1,
@@ -2984,7 +3009,12 @@
     "eur1": null,
     "eur2": null,
     "eur3": null,
-    "eur4": null,
+    "eur4": {
+     "url": "https://www.banquedesterritoires.fr/alimentation-les-hauts-de-france-sajoutent-la-liste-des-collectivites-qui-entendent-boycotter-les",
+     "titre": "Alimentation : les Hauts-de-France s’ajoutent à la liste des collectivités qui entendent boycotter les produits du Mercosur",
+     "editeur": "Localtis (Banque des Territoires)",
+     "date": "2026-03-02"
+    },
     "int1": null,
     "int2": null,
     "int3": null,
@@ -3618,7 +3648,12 @@
      "editeur": "Debout la France (site officiel du parti)",
      "date": "2026-11-25"
     },
-    "eur4": null,
+    "eur4": {
+     "url": "https://www.debout-la-france.fr/projet/affaires-europeennes/",
+     "titre": "Notre projet — Affaires européennes",
+     "editeur": "Debout la France (site officiel du parti)",
+     "date": "2026-11-25"
+    },
     "int1": {
      "url": "https://www.debout-la-france.fr/projet/defense/",
      "titre": "Notre projet — Défense nationale",
@@ -3781,7 +3816,12 @@
      "editeur": "Union populaire républicaine (site officiel du parti)",
      "date": "2026"
     },
-    "eur4": null,
+    "eur4": {
+     "url": "https://upr.fr/notre-programme/programme-2022",
+     "titre": "Programme 2022",
+     "editeur": "Union populaire républicaine",
+     "date": "2022"
+    },
     "int1": null,
     "int2": {
      "url": "https://upr.fr/le-frexit/",
@@ -3944,7 +3984,12 @@
      "editeur": "Les Patriotes",
      "date": "2026"
     },
-    "eur4": null,
+    "eur4": {
+     "url": "https://les-patriotes.fr/wp-content/uploads/2026/09/Projet-pour-la-France-2026-v2.pdf",
+     "titre": "Grandes orientations pour un projet patriote (édition 2026-2027)",
+     "editeur": "Les Patriotes",
+     "date": "2026"
+    },
     "int1": null,
     "int2": {
      "url": "https://les-patriotes.fr/wp-content/uploads/2026/09/Projet-pour-la-France-2026-v2.pdf",
@@ -4162,7 +4207,12 @@
      "editeur": "Public Sénat",
      "date": "2022-04-14"
     },
-    "eur4": null,
+    "eur4": {
+     "url": "https://questions.assemblee-nationale.fr/dyn/17/questions/QANR5L17QG404.pdf",
+     "titre": "Question au Gouvernement nº 404 : accord entre l’UE et le Mercosur",
+     "editeur": "Assemblée nationale (JO, 17e législature)",
+     "date": "2025-02-19"
+    },
     "int1": {
      "url": "https://www.assemblee-nationale.fr/dyn/16/scrutins/3461",
      "titre": "Analyse du scrutin public n° 3461 sur la déclaration du Gouvernement relative au débat sur l’accord de sécurité franco-ukrainien et la situation en Ukraine",
