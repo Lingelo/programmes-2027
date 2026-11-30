@@ -6,7 +6,7 @@
       "tour2": "2027-05-02",
       "source": "https://www.service-public.gouv.fr/particuliers/actualites/A15053"
     },
-    "contenuMisAJour": "2026-11-24",
+    "contenuMisAJour": "2026-11-30",
     "avertissement": "Les programmes 2027 sont encore en construction : la plupart des candidats publient leurs propositions par étapes. Chaque mesure renvoie vers sa source. Signalez une erreur via GitHub.",
     "regle": "Seules les mesures et positions attribuées au candidat pour la campagne 2027 (sources datées de 2025-2026) figurent sur le site."
   },
@@ -445,6 +445,10 @@
       "positions": {
         "immigration": {
           "valeur": "Régulariser tous les sans-papiers",
+          "source": "https://npa-revolutionnaires.org/articles/intervention-de-selma-labib-a-la-fete-de-lhumanite-2026"
+        },
+        "smic": {
+          "valeur": "Aucun revenu sous 2 000 € net",
           "source": "https://npa-revolutionnaires.org/articles/intervention-de-selma-labib-a-la-fete-de-lhumanite-2026"
         }
       },
@@ -964,6 +968,10 @@
         "nucleaire": {
           "valeur": "Doubler la production",
           "source": "https://www.france24.com/fr/france/20260906-pr%C3%A9sidentielle-2027-fabien-roussel-officialise-sa-candidature-avec-le-pcf"
+        },
+        "fortune": {
+          "valeur": "Rétablir l'ISF",
+          "source": "https://www.franceinfo.fr/elections/presidentielle/presidentielle-fabien-roussel-propose-la-mise-en-place-de-60-000-policiers-gendarmes-et-douaniers-de-proximite_8279156.html"
         }
       },
       "propositions": {
@@ -982,6 +990,16 @@
             "titre": "500 000 fonctionnaires",
             "detail": "Recruter près de 500 000 fonctionnaires en cinq ans ; point d'indice relevé de 10 % immédiatement, puis de 20 à 30 % sur le quinquennat.",
             "source": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-sante-justice-education-cultureque-retenir-du-grand-oral-des-candidats-sur-les-services-publics"
+          },
+          {
+            "titre": "Rétablir l'ISF et supprimer la flat tax",
+            "detail": "Rétablir l'impôt sur la fortune (ISF), supprimer la flat tax et augmenter l'impôt sur les grandes sociétés.",
+            "source": "https://www.franceinfo.fr/elections/presidentielle/presidentielle-fabien-roussel-propose-la-mise-en-place-de-60-000-policiers-gendarmes-et-douaniers-de-proximite_8279156.html"
+          },
+          {
+            "titre": "Pôle public de l'énergie",
+            "detail": "« Nous avons besoin d'un grand pôle public de l'énergie », qui réunirait EDF, Engie et TotalEnergies.",
+            "source": "https://www.franceinfo.fr/elections/presidentielle/presidentielle-fabien-roussel-propose-la-mise-en-place-de-60-000-policiers-gendarmes-et-douaniers-de-proximite_8279156.html"
           }
         ],
         "ecologie": [
@@ -1001,8 +1019,15 @@
         "education": [
           {
             "titre": "Réforme Blanquer",
-            "detail": "Il veut « abroger la réforme Blanquer » et lancer un plan de recrutement.",
-            "source": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-sante-justice-education-cultureque-retenir-du-grand-oral-des-candidats-sur-les-services-publics"
+            "detail": "Abroger Parcoursup et la réforme du baccalauréat de Jean-Michel Blanquer ; engager un plan de recrutement de 90 000 enseignants ; demander plus de mixité sociale aux écoles privées.",
+            "source": "https://www.franceinfo.fr/elections/presidentielle/presidentielle-fabien-roussel-propose-la-mise-en-place-de-60-000-policiers-gendarmes-et-douaniers-de-proximite_8279156.html"
+          }
+        ],
+        "pouvoir-achat": [
+          {
+            "titre": "Service public du logement",
+            "detail": "Il veut un « service public du logement qui garantisse le droit au logement pour tous » et « un choc d'investissement dans les logements privés », avec une priorité mise sur la rénovation.",
+            "source": "https://www.franceinfo.fr/elections/presidentielle/presidentielle-fabien-roussel-propose-la-mise-en-place-de-60-000-policiers-gendarmes-et-douaniers-de-proximite_8279156.html"
           }
         ]
       },
@@ -1010,7 +1035,8 @@
         "https://lcp.fr/actualites/fabien-roussel-officiellement-candidat-du-pcf-a-l-election-presidentielle-de-2027-441389",
         "https://www.france24.com/fr/france/20260906-pr%C3%A9sidentielle-2027-fabien-roussel-officialise-sa-candidature-avec-le-pcf",
         "https://www.journaldunet.com/business/action-publique/1554447-fabien-roussel-officialise-sa-candidature-a-l-election-presidentielle-de-2027-investi-par-72-des-militants-du-pcf/",
-        "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-sante-justice-education-cultureque-retenir-du-grand-oral-des-candidats-sur-les-services-publics"
+        "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-sante-justice-education-cultureque-retenir-du-grand-oral-des-candidats-sur-les-services-publics",
+        "https://www.franceinfo.fr/elections/presidentielle/presidentielle-fabien-roussel-propose-la-mise-en-place-de-60-000-policiers-gendarmes-et-douaniers-de-proximite_8279156.html"
       ],
       "photoCredit": "https://commons.wikimedia.org/wiki/File:Roussel_Fabien_1.jpg",
       "biographie": {
@@ -1839,8 +1865,8 @@
           "source": "https://www.connexionfrance.com/news/france-2027-election-key-points-from-the-first-presidential-debate/811109"
         },
         "nucleaire": {
-          "valeur": "Prolonger le parc existant",
-          "source": "https://glucks2027.fr/revolution-ecologique/"
+          "valeur": "Prolonger et nouveaux réacteurs",
+          "source": "https://www.france24.com/fr/info-en-continu/20261109-rapha%C3%ABl-glucksmann-veut-embarquer-les-verts-dans-sa-r%C3%A9volution-%C3%A9cologique"
         }
       },
       "propositions": {
@@ -1908,6 +1934,11 @@
             "titre": "Leasing social et pompes à chaleur",
             "detail": "1 million de voitures électriques en leasing à 100 € par mois sans apport ; 1 million de pompes à chaleur à 1 € par jour.",
             "source": "https://glucks2027.fr/revolution-ecologique/"
+          },
+          {
+            "titre": "Programme de nouveaux réacteurs",
+            "detail": "Prolonger et sécuriser les réacteurs existants et lancer « un programme de nouveaux réacteurs » ; « avant de décider de l'ampleur du programme, on a besoin de l'expertise de la cour des Comptes ».",
+            "source": "https://www.france24.com/fr/info-en-continu/20261109-rapha%C3%ABl-glucksmann-veut-embarquer-les-verts-dans-sa-r%C3%A9volution-%C3%A9cologique"
           }
         ],
         "education": [
@@ -1985,7 +2016,8 @@
         "https://en.wikipedia.org/wiki/2026_United_Left_primary",
         "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-sante-justice-education-cultureque-retenir-du-grand-oral-des-candidats-sur-les-services-publics",
         "https://www.publicsenat.fr/actualites/politique/fiscalite-ecole-immigration-ce-que-propose-raphael-glucksmann",
-        "https://actu.orange.fr/politique/presidentielle-2027-jean-luc-melenchon-perdra-au-second-tour-affirme-raphael-glucksmann-l-express-via-6medias-CNT000002tNlSa.html"
+        "https://actu.orange.fr/politique/presidentielle-2027-jean-luc-melenchon-perdra-au-second-tour-affirme-raphael-glucksmann-l-express-via-6medias-CNT000002tNlSa.html",
+        "https://www.france24.com/fr/info-en-continu/20261109-rapha%C3%ABl-glucksmann-veut-embarquer-les-verts-dans-sa-r%C3%A9volution-%C3%A9cologique"
       ],
       "photoCredit": "https://commons.wikimedia.org/wiki/File:1720448398743_20240708_GLUCKSMANN_Raphael_FR_006.jpg",
       "biographie": {
@@ -2080,12 +2112,18 @@
             "titre": "Transition juste",
             "detail": "Une transition « qui rénove les logements des familles modestes, qui crée des emplois durables dans nos territoires, et qui protège nos agriculteurs ».",
             "source": "https://karimbouamrane2027.org/manifeste.html"
+          },
+          {
+            "titre": "Loi SRU de la végétalisation",
+            "detail": "« En tant que candidat à la présidence de la République », il propose, « au même titre que la loi SRU », d'« imposer une surface végétalisée au regard de la surface et de l'emprise foncière totale » : « Une loi SRU spéciale végétalisation. »",
+            "source": "https://www.sudradio.fr/linvite-politique/karim-bouamrane-je-nirai-pas-a-la-primaire-du-parti-socialiste"
           }
         ]
       },
       "sources": [
         "https://fr.wikipedia.org/wiki/Candidatures_%C3%A0_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027",
-        "https://karimbouamrane2027.org/manifeste.html"
+        "https://karimbouamrane2027.org/manifeste.html",
+        "https://www.sudradio.fr/linvite-politique/karim-bouamrane-je-nirai-pas-a-la-primaire-du-parti-socialiste"
       ],
       "photoCredit": "https://commons.wikimedia.org/wiki/File:Karim_Bouamrane_en_2026.jpg",
       "biographie": {
@@ -2163,6 +2201,16 @@
             "titre": "Fin des écrans publicitaires",
             "detail": "Publicités dans l'espace public remplacées progressivement par des œuvres d'art, « en commençant par supprimer les écrans publicitaires numériques ».",
             "source": "https://delphinebatho.fr/priorites/la-beaute-pour-vivre-mieux/"
+          },
+          {
+            "titre": "Sécurité sociale climatique",
+            "detail": "« Face aux inégalités liées aux dommages des catastrophes, j'engagerai la création d'une sécurité sociale climatique. »",
+            "source": "https://delphinebatho.fr/priorites/la-securite-climatique-et-la-paix/"
+          },
+          {
+            "titre": "Géothermie et autoconsommation",
+            "detail": "« Je veux développer massivement la géothermie et l'autoconsommation collective pour se chauffer l'hiver autant que se rafraîchir l'été. »",
+            "source": "https://delphinebatho.fr/priorites/la-securite-climatique-et-la-paix/"
           }
         ],
         "sante": [
@@ -2541,6 +2589,11 @@
             "titre": "Remplacement des enseignants",
             "detail": "Garantir le remplacement des enseignants absents ; une année passerelle pour les élèves en difficulté ; un seul ministre de l'Éducation pendant cinq ans.",
             "source": "https://attalpresident.fr/programme"
+          },
+          {
+            "titre": "Réseaux sociaux interdits avant 15 ans",
+            "detail": "« Soumettre directement aux Français, par référendum, l'interdiction des réseaux sociaux avant quinze ans. »",
+            "source": "https://attalpresident.fr/programme/mesures/reseaux-sociaux-moins-de-quinze-ans"
           }
         ],
         "travail": [
@@ -2647,6 +2700,16 @@
             "titre": "Baisse de 50 Md€ des cotisations",
             "detail": "Un « choc » de cotisations sociales à hauteur de 50 milliards d'euros.",
             "source": "https://www.franceinfo.fr/politique/gabriel-attal/primaire-racisme-referendums-ia-ce-qu-il-faut-retenir-de-l-interview-de-gabriel-attal-dans-l-emission-l-heure-de-verite-sur-france-2_8290544.html"
+          },
+          {
+            "titre": "1 000 € pour chaque nouveau-né",
+            "detail": "« Un plan d'épargne retraite de 1 000 euros ouvert par l'État à la naissance de chaque enfant ».",
+            "source": "https://attalpresident.fr/programme/mesures/mille-euros-par-nouveau-ne"
+          },
+          {
+            "titre": "Suppression de la CSG sur les revenus d'activité",
+            "detail": "Suppression de la CSG sur les revenus d'activité, permettant « jusqu'à 270 euros nets supplémentaires par mois ».",
+            "source": "https://attalpresident.fr/actualites/gabriel-attal-federation-francaise-du-batiment-nation-de-proprietaires"
           }
         ],
         "immigration": [
@@ -2769,6 +2832,11 @@
             "titre": "Référendums locaux et nominations",
             "detail": "Faciliter les référendums locaux ; réformer les nominations aux hautes fonctions de l'État.",
             "source": "https://attalpresident.fr/programme"
+          },
+          {
+            "titre": "350 députés, 200 sénateurs",
+            "detail": "« Réduire le nombre de députés de 577 à 350 et celui des sénateurs de 348 à 200, pour un Parlement plus efficace et moins coûteux. »",
+            "source": "https://attalpresident.fr/programme/mesures/trois-cent-cinquante-deputes"
           }
         ]
       },
@@ -2782,7 +2850,11 @@
         "https://attalpresident.fr/programme/mesures/vingt-millions-salaries-ia",
         "https://attalpresident.fr/programme/mesures/regle-d-or-constitution",
         "https://attalpresident.fr/programme/mesures/ministere-de-l-eau",
-        "https://attalpresident.fr/programme/mesures/plan-messmer-2"
+        "https://attalpresident.fr/programme/mesures/plan-messmer-2",
+        "https://attalpresident.fr/programme/mesures/trois-cent-cinquante-deputes",
+        "https://attalpresident.fr/programme/mesures/reseaux-sociaux-moins-de-quinze-ans",
+        "https://attalpresident.fr/programme/mesures/mille-euros-par-nouveau-ne",
+        "https://attalpresident.fr/actualites/gabriel-attal-federation-francaise-du-batiment-nation-de-proprietaires"
       ],
       "photoCredit": "https://commons.wikimedia.org/wiki/File:Gabriel_Attal_in_2026.jpg",
       "biographie": {
@@ -3280,6 +3352,21 @@
             "titre": "Handicap : AAH, MDPH, aidants",
             "detail": "« Le cumul intégral de l'AAH et des revenus du travail pendant un an après la reprise d'un emploi » ; « une première réponse de la MDPH sous deux mois, et une décision définitive sous trois mois » ; « 15 jours de répit par an pour les proches aidants les plus mobilisés » ; « 100 000 places créées en habitat partagé et inclusif ».",
             "source": "https://www.edouardphilippe.fr/programme/handicap"
+          },
+          {
+            "titre": "Une semaine par an en zone sous-dotée",
+            "detail": "« Chaque médecin consacrera au moins une semaine par an à des consultations ou à des gardes dans les zones les plus touchées par le manque de soignants, à proximité de son lieu d'exercice. » ; « Régulation de l'installation des médecins si la concertation échoue. »",
+            "source": "https://www.edouardphilippe.fr/programme/sante"
+          },
+          {
+            "titre": "Dépassements d'honoraires plafonnés",
+            "detail": "« Plafonnement des dépassements d'honoraires et obligation d'une part d'activité sans dépassement. »",
+            "source": "https://www.edouardphilippe.fr/programme/sante"
+          },
+          {
+            "titre": "Vaccinations et santé mentale",
+            "detail": "« De nouvelles vaccinations obligatoires : contre la grippe pour les soignants et les résidents d'Ehpad » ; « Un bilan de santé mentale à l'école pour chaque enfant, à six et à douze ans. »",
+            "source": "https://www.edouardphilippe.fr/programme/sante"
           }
         ],
         "education": [
@@ -3348,7 +3435,8 @@
         "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-sante-justice-education-cultureque-retenir-du-grand-oral-des-candidats-sur-les-services-publics",
         "https://acteurspublics.fr/articles/fonction-publique-edouard-philippe-veut-faire-du-statut-une-exception-plutot-que-la-regle/",
         "https://www.edouardphilippe.fr/programme/logement",
-        "https://www.edouardphilippe.fr/programme/handicap"
+        "https://www.edouardphilippe.fr/programme/handicap",
+        "https://www.edouardphilippe.fr/programme/sante"
       ],
       "photoCredit": "https://commons.wikimedia.org/wiki/File:Edouard_Philippe_3x4_crop.jpg",
       "biographie": {
@@ -3450,6 +3538,10 @@
         "europe": {
           "valeur": "Primauté du droit français",
           "source": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-bruno-retailleau-veut-renverser-la-table-avec-une-profonde-reforme-constitutionnelle"
+        },
+        "nucleaire": {
+          "valeur": "Poursuivre l'EPR2, relancer Astrid",
+          "source": "https://www.sfen.org/rgn/presidentielle-2027-au-colloque-de-lufe-les-grands-partis-listent-leurs-positions-sur-le-nucleaire/"
         }
       },
       "propositions": {
@@ -3573,6 +3665,13 @@
             "detail": "« Je ne serai pas le président qui augmentera les droits de succession mais celui qui les baissera » ; « pendant trois ans, les parents pourront donner chacun à leurs enfants de moins de 30 ans jusqu'à 150 000 euros, sans un seul euro d'impôt à payer ».",
             "source": "https://republicains.fr/actualites/2026/08/26/je-serai-le-president-qui-baissera-les-impots-de-succession/"
           }
+        ],
+        "ecologie": [
+          {
+            "titre": "EPR2 et relance d'Astrid",
+            "detail": "« Je poursuis le programme EPR2, déjà avec la première tranche de 6 réacteurs » ; relancer Astrid pour « faire de l'économie circulaire du nucléaire une réalité » ; « je pousse au maximum la trajectoire de durée de vie des réacteurs ».",
+            "source": "https://www.sfen.org/rgn/presidentielle-2027-au-colloque-de-lufe-les-grands-partis-listent-leurs-positions-sur-le-nucleaire/"
+          }
         ]
       },
       "sources": [
@@ -3585,7 +3684,8 @@
         "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-sante-justice-education-cultureque-retenir-du-grand-oral-des-candidats-sur-les-services-publics",
         "https://www.publicsenat.fr/actualites/economie/presidentielle-2027-bruno-retailleau-sengage-sur-un-plan-deconomies-de-pres-de-200-milliards-deuros-sil-est-elu",
         "https://www.franceinfo.fr/elections/presidentielle/presidentielle-bruno-retailleau-veut-economiser-300-000-postes-dans-la-fonction-publique-grace-a-l-intelligence-artificielle_8279522.html",
-        "https://republicains.fr/actualites/2026/08/26/je-serai-le-president-qui-baissera-les-impots-de-succession/"
+        "https://republicains.fr/actualites/2026/08/26/je-serai-le-president-qui-baissera-les-impots-de-succession/",
+        "https://www.sfen.org/rgn/presidentielle-2027-au-colloque-de-lufe-les-grands-partis-listent-leurs-positions-sur-le-nucleaire/"
       ],
       "photoCredit": "https://commons.wikimedia.org/wiki/File:Bruno_Retailleau_-_Ministre_de_l'Intérieur_français_(3x4_cropped).jpg",
       "biographie": {
@@ -3697,6 +3797,11 @@
             "titre": "Flat tax de 25 %",
             "detail": "Une « flat tax de 25 % sur les revenus du capital », avec la possibilité « d'opter pour le barème progressif lorsque celui-ci est plus avantageux ».",
             "source": "https://www.journaldelagence.com/1414680-presidentielle-2027-quelles-sont-les-propositions-de-david-lisnard-pour-le-logement"
+          },
+          {
+            "titre": "200 à 300 Md€ d'économies",
+            "detail": "Entre 200 et 300 milliards d'euros d'économies dans les dépenses de l'État sur le quinquennat, dont 80 milliards la première année ; ne pas remplacer et supprimer entre 400 000 et 500 000 postes de fonctionnaires.",
+            "source": "https://www.france24.com/fr/france/20261124-france-presidentielle-2027-david-lisnard-candidat-ultraliberal-chamboule-campagne-droite"
           }
         ],
         "travail": [
@@ -3735,6 +3840,16 @@
             "titre": "Politique familiale",
             "detail": "Déplafonnement du quotient familial, investissement dans l'accueil des jeunes enfants.",
             "source": "https://www.unenouvelleenergie.fr/notre-programme/reussir-une-nouvelle-ambition-francaise/"
+          },
+          {
+            "titre": "Supprimer les ARS",
+            "detail": "« Nous voulons supprimer les ARS, transférer les responsabilités aux préfets et aux élus » ; « redonner aux maires la présidence des conseils d'administration des hôpitaux ».",
+            "source": "https://www.unenouvelleenergie.fr/notre-programme/sante/"
+          },
+          {
+            "titre": "Doubler les étudiants en médecine",
+            "detail": "« Nous voulons doubler le nombre d'étudiants en médecine d'ici 2030 » ; « supprimer Parcoursup, simplifier la LAS/PASS, autoriser l'exercice sous supervision dès la 5e année ».",
+            "source": "https://www.unenouvelleenergie.fr/notre-programme/sante/"
           }
         ],
         "education": [
@@ -3742,6 +3857,11 @@
             "titre": "Chèque-éducation",
             "detail": "« Abroger la carte scolaire » ; « l'instauration progressive d'un chèque-éducation » ; « une augmentation de 20 % des rémunérations en cinq ans » pour les enseignants.",
             "source": "https://www.unenouvelleenergie.fr/notre-programme/education/"
+          },
+          {
+            "titre": "Enseignants contractuels",
+            "detail": "Faire passer progressivement l'ensemble des enseignants sous le statut de contractuel.",
+            "source": "https://www.france24.com/fr/france/20261124-france-presidentielle-2027-david-lisnard-candidat-ultraliberal-chamboule-campagne-droite"
           }
         ],
         "pouvoir-achat": [
@@ -3750,6 +3870,13 @@
             "detail": "Supprimer le diagnostic de performance énergétique (DPE) ; faciliter « les procédures d'expulsion des squatteurs ».",
             "source": "https://www.journaldelagence.com/1414680-presidentielle-2027-quelles-sont-les-propositions-de-david-lisnard-pour-le-logement"
           }
+        ],
+        "ecologie": [
+          {
+            "titre": "Fin des surtranspositions agricoles",
+            "detail": "« Nous proposons d'en finir avec les surtranspositions françaises » ; « oui aux bassines, lorsqu'elles sont techniquement justifiées et localement décidées ».",
+            "source": "https://www.unenouvelleenergie.fr/notre-programme/agriculture/"
+          }
         ]
       },
       "sources": [
@@ -3757,7 +3884,10 @@
         "https://www.unenouvelleenergie.fr/notre-programme/immigration/",
         "https://www.unenouvelleenergie.fr/notre-programme/securite/",
         "https://www.unenouvelleenergie.fr/notre-programme/education/",
-        "https://www.journaldelagence.com/1414680-presidentielle-2027-quelles-sont-les-propositions-de-david-lisnard-pour-le-logement"
+        "https://www.journaldelagence.com/1414680-presidentielle-2027-quelles-sont-les-propositions-de-david-lisnard-pour-le-logement",
+        "https://www.france24.com/fr/france/20261124-france-presidentielle-2027-david-lisnard-candidat-ultraliberal-chamboule-campagne-droite",
+        "https://www.unenouvelleenergie.fr/notre-programme/sante/",
+        "https://www.unenouvelleenergie.fr/notre-programme/agriculture/"
       ],
       "photoCredit": "https://commons.wikimedia.org/wiki/File:David_Lisnard_en_2026.jpg",
       "biographie": {
@@ -4356,12 +4486,29 @@
             "titre": "Sortie de l'OTAN",
             "detail": "Sortie de l'OTAN par « notification immédiate au Département d'État américain via l'article 13 ».",
             "source": "https://upr.fr/universites/discours-de-rentree-2026-de-francois-asselineau-la-liberation-nationale"
+          },
+          {
+            "titre": "Arrêt des aides à l'Ukraine",
+            "detail": "« Arrêt immédiat de tout versement d'aides financières et militaires à l'Ukraine dès sa prise de fonction. »",
+            "source": "https://upr.fr/universites/discours-de-rentree-2026-de-francois-asselineau-la-liberation-nationale"
           }
         ],
         "institutions": [
           {
             "titre": "Suppression des régions et RIC",
-            "detail": "« Suppression pure et simple des régions (estimée à 6 milliards d'euros d'économies) » ; « instauration du Référendum d'Initiative Citoyenne (RIC) ».",
+            "detail": "« Suppression pure et simple des régions (estimée à 6 milliards d'euros d'économies) » ; « instauration du Référendum d'Initiative Citoyenne (RIC) » ; « réduction du nombre de députés et de sénateurs, suppression de la moitié des conseillers départementaux » ; « division par deux du budget de la présidence » ; « sanctuarisation de la liberté d'expression dans la Constitution sur le modèle du premier amendement américain ».",
+            "source": "https://upr.fr/universites/discours-de-rentree-2026-de-francois-asselineau-la-liberation-nationale"
+          }
+        ],
+        "economie": [
+          {
+            "titre": "Grand emprunt national",
+            "detail": "« Lancement d'un grand emprunt national réservé aux Français pour racheter la dette publique détenue par des fonds étrangers. »",
+            "source": "https://upr.fr/universites/discours-de-rentree-2026-de-francois-asselineau-la-liberation-nationale"
+          },
+          {
+            "titre": "Contrôles aux frontières et des capitaux",
+            "detail": "« Rétablissement des contrôles frontaliers pour les flux humains, de marchandises et de capitaux », pour lutter contre les délocalisations et l'évasion fiscale des grands groupes.",
             "source": "https://upr.fr/universites/discours-de-rentree-2026-de-francois-asselineau-la-liberation-nationale"
           }
         ]
@@ -4488,13 +4635,28 @@
             "titre": "Baisse de la TVA sur le gaz et l'électricité",
             "detail": "Plan budgétaire présenté le 6 octobre 2026 : baisse de la TVA sur le gaz et l'électricité ; suppression de la TVA sur 100 produits de première nécessité.",
             "source": "https://www.franceinfo.fr/politique/front-national/ce-n-est-pas-du-tout-credible-le-budget-de-marine-le-pen-et-ses-140-milliards-d-economies-sous-le-feu-des-critiques_8227204.html"
+          },
+          {
+            "titre": "Aller-retour annuel vers l'Hexagone",
+            "detail": "Pour les outre-mer, elle a évoqué un « bouclier tarifaire » garantissant à chaque résident un aller-retour annuel vers l'Hexagone, à un prix contraint.",
+            "source": "https://lcp.fr/actualites/pouvoir-d-achat-securite-aller-retour-dans-l-hexagone-ce-que-promet-marine-le-pen-aux"
+          },
+          {
+            "titre": "Permis de conduire gratuit pour les jeunes",
+            "detail": "Rendre le permis de conduire gratuit pour les jeunes « qui n'ont pas de casier judiciaire ».",
+            "source": "https://lcp.fr/actualites/permis-gratuit-apl-climatisation-des-ecoles-marine-le-pen-passe-son-brevet-presidentiel"
+          },
+          {
+            "titre": "Exonération d'impôt pour les moins de 30 ans",
+            "detail": "Exonérer les jeunes de moins de 30 ans d'impôt sur le revenu, jusqu'à quatre fois le Smic.",
+            "source": "https://lcp.fr/actualites/permis-de-conduire-gratuit-exoneration-d-impot-jusqu-a-30-ans-comment-le-rn-veut"
           }
         ],
         "immigration": [
           {
             "titre": "Priorité nationale au logement",
-            "detail": "Priorité nationale dans le logement social ; aides personnelles au logement réservées aux Français ; expulsion des « familles délinquantes » du logement social.",
-            "source": "https://france3-regions.franceinfo.fr/hauts-de-france/pas-calais/lens/marine-le-pen-fait-sa-rentree-politique-a-henin-beaumont-et-met-la-priorite-nationale-au-c-ur-de-son-programme-pour-la-presidentielle-de-2027-3416348.html"
+            "detail": "Priorité nationale dans l'accès aux logements sociaux et étudiants ; APL maintenues mais réservées aux Français et aux étrangers ayant travaillé cinq ans en équivalent temps plein en France.",
+            "source": "https://lcp.fr/actualites/permis-gratuit-apl-climatisation-des-ecoles-marine-le-pen-passe-son-brevet-presidentiel"
           }
         ],
         "europe": [
@@ -4514,6 +4676,18 @@
             "titre": "Arrêt des subventions aux associations « politisées »",
             "detail": "« Il est absolument anormal que des associations se servent de l'argent de l'État » ; « la subvention, ce n'est pas un droit ».",
             "source": "https://www.franceinfo.fr/elections/la-candidate-a-l-election-presidentielle-marine-le-pen-estime-que-couper-les-subventions-aux-associations-politisees-n-est-pas-du-chantage_8294897.html"
+          },
+          {
+            "titre": "Loi-programme pour les outre-mer",
+            "detail": "Pour les outre-mer, « une grande loi-programme » à faire voter dans les premiers mois du mandat et un « conseil interministériel au moins deux fois par an », pour « couvrir rapidement les besoins vitaux », « bâtir l'autonomie économique » et « affirmer clairement notre souveraineté maritime ».",
+            "source": "https://www.franceinfo.fr/france/outremer/marine-le-pen-promet-une-grande-loi-programme-pour-l-outre-mer_8303604.html"
+          }
+        ],
+        "securite": [
+          {
+            "titre": "Expulsion des familles délinquantes",
+            "detail": "« L'expulsion des familles délinquantes » des logements sociaux, dans le cadre de la priorité nationale au logement.",
+            "source": "https://france3-regions.franceinfo.fr/hauts-de-france/pas-calais/lens/marine-le-pen-fait-sa-rentree-politique-a-henin-beaumont-et-met-la-priorite-nationale-au-c-ur-de-son-programme-pour-la-presidentielle-de-2027-3416348.html"
           }
         ]
       },
@@ -4526,7 +4700,11 @@
         "https://fr.euronews.com/2026/10/17/moins-de-fonds-pour-lukraine-et-budget-de-lue-en-baisse-que-changerait-une-victoire-de-le-",
         "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-que-contient-la-reforme-des-retraites-presentee-par-marine-le-pen",
         "https://www.franceinfo.fr/elections/la-candidate-a-l-election-presidentielle-marine-le-pen-estime-que-couper-les-subventions-aux-associations-politisees-n-est-pas-du-chantage_8294897.html",
-        "https://www.franceinfo.fr/politique/front-national/ce-n-est-pas-du-tout-credible-le-budget-de-marine-le-pen-et-ses-140-milliards-d-economies-sous-le-feu-des-critiques_8227204.html"
+        "https://www.franceinfo.fr/politique/front-national/ce-n-est-pas-du-tout-credible-le-budget-de-marine-le-pen-et-ses-140-milliards-d-economies-sous-le-feu-des-critiques_8227204.html",
+        "https://www.franceinfo.fr/france/outremer/marine-le-pen-promet-une-grande-loi-programme-pour-l-outre-mer_8303604.html",
+        "https://lcp.fr/actualites/pouvoir-d-achat-securite-aller-retour-dans-l-hexagone-ce-que-promet-marine-le-pen-aux",
+        "https://lcp.fr/actualites/permis-gratuit-apl-climatisation-des-ecoles-marine-le-pen-passe-son-brevet-presidentiel",
+        "https://lcp.fr/actualites/permis-de-conduire-gratuit-exoneration-d-impot-jusqu-a-30-ans-comment-le-rn-veut"
       ],
       "photoCredit": "https://commons.wikimedia.org/wiki/File:Marine_Le_Pen_2025_(3x4_cropped).jpg",
       "biographie": {
@@ -4686,6 +4864,11 @@
             "titre": "Suppression de l'Arcom",
             "detail": "Supprimer l'Arcom en cas d'élection ; une autorité créée « pour faire respecter la liberté d'expression et qui tend, de plus en plus, à l'empêcher ».",
             "source": "https://france3-regions.franceinfo.fr/provence-alpes-cote-d-azur/var/toulon/candidat-de-la-liberte-attaques-contre-l-arcom-eric-zemmour-en-difficulte-dans-les-sondages-lance-sa-campagne-a-toulon-3453951.html"
+          },
+          {
+            "titre": "Liberté numérique",
+            "detail": "Préserver l'anonymat sur internet : « L'anonymat sur internet, c'est le secret de l'isoloir » ; « Nous défendrons la liberté numérique » ; les chaînes de télévision « doivent être libres de leur programmation ».",
+            "source": "https://www.france24.com/fr/info-en-continu/20261121-zemmour-se-pose-en-candidat-de-la-libert%C3%A9-de-parler-face-au-totalitarisme-d-atmosph%C3%A8re"
           }
         ]
       },
@@ -4697,7 +4880,8 @@
         "https://www.sudradio.fr/societe/eric-zemmour-annonce-sa-candidature-a-la-presidentielle-pour-conserver-une-france-francaise",
         "https://www.franceinfo.fr/elections/presidentielle/direct-eric-zemmour-lance-sa-campagne-pour-l-election-presidentielle-avec-un-meeting-a-toulon_8293517.html",
         "https://fr.finance.yahoo.com/actualites/salaire-augment%C3%A9-10-rien-co%C3%BBter-083001943.html",
-        "https://france3-regions.franceinfo.fr/provence-alpes-cote-d-azur/var/toulon/candidat-de-la-liberte-attaques-contre-l-arcom-eric-zemmour-en-difficulte-dans-les-sondages-lance-sa-campagne-a-toulon-3453951.html"
+        "https://france3-regions.franceinfo.fr/provence-alpes-cote-d-azur/var/toulon/candidat-de-la-liberte-attaques-contre-l-arcom-eric-zemmour-en-difficulte-dans-les-sondages-lance-sa-campagne-a-toulon-3453951.html",
+        "https://www.france24.com/fr/info-en-continu/20261121-zemmour-se-pose-en-candidat-de-la-libert%C3%A9-de-parler-face-au-totalitarisme-d-atmosph%C3%A8re"
       ],
       "photoCredit": "https://commons.wikimedia.org/wiki/File:Portrait_d'Éric_Zemmour,_avril_2022.jpg",
       "biographie": {
@@ -4884,13 +5068,21 @@
             "detail": "Réduire l'écart entre le salaire net et le salaire brut ; alléger les « charges ».",
             "source": "https://lcp.fr/actualites/retraites-salaires-securite-que-propose-teddy-riner-pour-la-presidentielle-444935"
           }
+        ],
+        "europe": [
+          {
+            "titre": "Consulter les Français sur l'aide à l'Ukraine",
+            "detail": "« Moi président, je poserai des questions simples aux Français » : « devons-nous soutenir l'Ukraine, financièrement et militairement ? » Il demande une « transparence financière » sur l'aide.",
+            "source": "https://www.franceinfo.fr/elections/video-presidentielle-2027-je-savais-que-ce-n-etait-pas-le-meme-tatami-teddy-riner-revient-sur-les-debuts-de-sa-campagne_8306133.html"
+          }
         ]
       },
       "sources": [
         "https://www.parlons-politique.fr/elections/travailler-plus-pour-gagner-davantage-les-choix-de-teddy-riner-sur-les-retraites-et-le-salaire-net-restent-a-preciser_30971/",
         "https://www.france24.com/fr/france/20261109-le-champion-olympique-de-judo-teddy-riner-annonce-sa-candidature-%C3%A0-l-%C3%A9lection-pr%C3%A9sidentielle",
         "https://www.epochtimes.fr/presidentielle-2027-teddy-riner-annonce-sa-candidature-et-veut-rassembler-les-francais-3389335.html",
-        "https://lcp.fr/actualites/retraites-salaires-securite-que-propose-teddy-riner-pour-la-presidentielle-444935"
+        "https://lcp.fr/actualites/retraites-salaires-securite-que-propose-teddy-riner-pour-la-presidentielle-444935",
+        "https://www.franceinfo.fr/elections/video-presidentielle-2027-je-savais-que-ce-n-etait-pas-le-meme-tatami-teddy-riner-revient-sur-les-debuts-de-sa-campagne_8306133.html"
       ],
       "photoCredit": "https://commons.wikimedia.org/wiki/File:Teddy_Riner_Cannes_2016.jpg",
       "biographie": {
@@ -5190,6 +5382,16 @@
             "titre": "Hôpital",
             "detail": "« Débureaucratiser l'hôpital et redonner du pouvoir aux équipes médicales et soignantes ».",
             "source": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-13.html"
+          },
+          {
+            "titre": "11 millions d'aidants",
+            "detail": "« Définir un plan de reconnaissance et de soutien aux 11 millions d'aidants », avec « la création d'une reconnaissance de qualité de travailleur aidant (RQTA) ».",
+            "source": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-14.html"
+          },
+          {
+            "titre": "Accessibilité des bâtiments publics",
+            "detail": "« Garantir l'accessibilité des bâtiments des services publics essentiels d'ici 2029 et de tous les bâtiments publics d'ici 2035 ».",
+            "source": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-14.html"
           }
         ],
         "education": [
@@ -5261,7 +5463,8 @@
         "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-20.html",
         "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-10.html",
         "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-11.html",
-        "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-8.html"
+        "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-8.html",
+        "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-14.html"
       ],
       "photoCredit": "https://commons.wikimedia.org/wiki/File:Dominique_de_Villepin_20100330_Salon_du_livre_de_Paris_2_cropped.jpg",
       "biographie": {
@@ -5329,15 +5532,31 @@
       "slogan": null,
       "statut": "désigné",
       "declaration": null,
-      "programme": "non publié",
+      "programme": "partiel",
       "site": "https://les-ecologistes-mei.org",
       "bio": "Ingénieur de formation, responsable de la maintenance du tramway de Luxembourg et membre du bureau national du Mouvement écologiste indépendant, qui l'a désigné candidat fin août 2026.",
-      "phares": [],
+      "phares": [
+        "Pas de nouvelles capacités intermittentes"
+      ],
       "positions": {},
-      "propositions": {},
+      "propositions": {
+        "ecologie": [
+          {
+            "titre": "Pas de nouvelles capacités intermittentes",
+            "detail": "Pour Erwan Rohou, « la France n'a pas besoin d'ajouter encore des capacités intermittentes » : « elle peut attendre sereinement la mise en service des 14 EPR2 ».",
+            "source": "https://les-ecologistes-mei.org/decarboner-sans-denaturer-refonder-la-politique-energetique-francaise/"
+          },
+          {
+            "titre": "Politique énergétique sur bases techniques",
+            "detail": "Repenser le système énergétique implique « de publier les capacités réellement en portefeuille pour chaque filière », « de définir les objectifs sur des bases techniques indiscutables » et « de respecter pleinement la convention d'Aarhus ».",
+            "source": "https://les-ecologistes-mei.org/decarboner-sans-denaturer-refonder-la-politique-energetique-francaise/"
+          }
+        ]
+      },
       "sources": [
         "https://infodujour.fr/politique/elections/presidentielles/86679-le-mouvement-ecologiste-independant-a-designe-son-candidat-a-la-presidentielle",
-        "https://www.lessentiel.lu/fr/story/luxembourgfrance-un-employe-du-luxembourg-candidat-a-la-presidentielle-en-france-103633662"
+        "https://www.lessentiel.lu/fr/story/luxembourgfrance-un-employe-du-luxembourg-candidat-a-la-presidentielle-en-france-103633662",
+        "https://les-ecologistes-mei.org/decarboner-sans-denaturer-refonder-la-politique-energetique-francaise/"
       ],
       "photoCredit": null
     },
@@ -5465,7 +5684,7 @@
       "photo": "img/candidats/lalanne.jpg",
       "slogan": "Pour une France libre, souveraine et solaire",
       "statut": "déclaré",
-      "declaration": "2026-06-17",
+      "declaration": "2026-08-19",
       "programme": "partiel",
       "site": "https://dieudolalanne2027.com",
       "bio": "Chanteur.",
@@ -5486,12 +5705,22 @@
             "titre": "Sortie de l'UE et de l'OTAN",
             "detail": "« Sortie de l'Union Européenne pour retrouver la maîtrise de nos lois et de nos frontières » ; « Sortie de l'OTAN ».",
             "source": "https://dieudolalanne2027.com/programme"
+          },
+          {
+            "titre": "Retrait des troupes à l'étranger",
+            "detail": "« Retrait des troupes françaises intervenant à l'étranger sur des territoires en guerre. »",
+            "source": "https://dieudolalanne2027.com/programme"
           }
         ],
         "economie": [
           {
             "titre": "Retour au franc",
             "detail": "« Retour au Franc et reprise en main de la Banque de France. »",
+            "source": "https://dieudolalanne2027.com/programme"
+          },
+          {
+            "titre": "Nationalisations",
+            "detail": "« Nationalisation des entreprises à vocation sociale et assurant un profit à l'État. »",
             "source": "https://dieudolalanne2027.com/programme"
           }
         ],
@@ -5500,12 +5729,42 @@
             "titre": "RIC en toutes matières",
             "detail": "« Inscription du RIC en toutes matières dans la Constitution. »",
             "source": "https://dieudolalanne2027.com/programme"
+          },
+          {
+            "titre": "Salaire des élus et des hauts fonctionnaires",
+            "detail": "« Chasse au gaspillage : alignement du salaire de tous les élus sur le salaire moyen des Français, et réduction du salaire annuel des hauts fonctionnaires. »",
+            "source": "https://dieudolalanne2027.com/programme"
+          },
+          {
+            "titre": "Caméras au Conseil des ministres",
+            "detail": "« Transparence au niveau des décisions gouvernementales, y compris par la mise en place de caméras filmant les réunions du Conseil des ministres : nous n'avons rien à cacher au peuple. »",
+            "source": "https://dieudolalanne2027.com/programme"
+          }
+        ],
+        "pouvoir-achat": [
+          {
+            "titre": "Impôts et taxes sur les carburants",
+            "detail": "« Baisse radicale des impôts et surtout des taxes sur les carburants. »",
+            "source": "https://dieudolalanne2027.com/programme"
+          },
+          {
+            "titre": "Transports publics gratuits",
+            "detail": "« Mise en place de la gratuité des transports publics. »",
+            "source": "https://dieudolalanne2027.com/programme"
+          }
+        ],
+        "sante": [
+          {
+            "titre": "Fin du pass et des obligations médicales",
+            "detail": "« Fin du pass et des obligations médicales : Interdiction constitutionnelle de toute discrimination basée sur le statut médical. »",
+            "source": "https://dieudolalanne2027.com/programme"
           }
         ]
       },
       "sources": [
         "https://fr.wikipedia.org/wiki/Candidatures_%C3%A0_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027",
-        "https://dieudolalanne2027.com/programme"
+        "https://dieudolalanne2027.com/programme",
+        "https://www.lalibre.be/international/europe/2026/08/19/francis-lalanne-officiellement-candidat-a-la-presidentielle-2027-IYHINYS4IJG43AHUFIS2XZVX54/"
       ],
       "photoCredit": "https://commons.wikimedia.org/wiki/File:Lalanne_2021_(cropped).jpg",
       "biographie": {
@@ -5603,7 +5862,12 @@
         "institutions": [
           {
             "titre": "Constitution rédigée par 500 tirés au sort",
-            "detail": "« Confier à 500 citoyens tirés au sort la rédaction de la nouvelle Constitution » ; « leur donner neuf mois de délibération, dans douze sessions de trois jours » ; « engager la procédure constitutionnelle de référendum prévue par l'article 11 ».",
+            "detail": "« Confier à 500 citoyens tirés au sort la rédaction de la nouvelle Constitution » ; « leur donner neuf mois de délibération, dans douze sessions de trois jours » ; « engager la procédure constitutionnelle de référendum prévue par l'article 11 ». Coût estimé entre 17 et 33 millions d'euros pour la convention et entre 150 et 220 millions d'euros pour le référendum, « soit un ordre de grandeur total de 167 à 253 millions d'euros ».",
+            "source": "https://benoitmathieu2027.fr/programme"
+          },
+          {
+            "titre": "Présidence de transition",
+            "detail": "« Une présidence de transition pour redonner aux Français le pouvoir de décider. » ; « Le rôle du président de transition est d'ouvrir, de garantir et de transmettre. »",
             "source": "https://benoitmathieu2027.fr/programme"
           }
         ]
