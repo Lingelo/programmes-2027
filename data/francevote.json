@@ -3,7 +3,7 @@
  "licence": "CC BY 4.0",
  "page": "https://www.france-vote.fr/donnees",
  "avertissement": "Lecture éditoriale et indicative des positions connues de chaque mouvement. Les candidatures et les programmes de 2027 ne sont pas arrêtés.",
- "recupereLe": "2026-11-30",
+ "recupereLe": "2026-12-01",
  "echelle": {
   "0": "Position nuancée, non tranchée ou absente",
   "1": "Plutôt favorable",
@@ -1040,7 +1040,12 @@
      "editeur": "Assemblée nationale",
      "date": "2025-07-08"
     },
-    "eur1": null,
+    "eur1": {
+     "url": "https://legrandcontinent.eu/fr/2026/02/25/pour-une-declaration-dindependance-la-doctrine-ruffin-sur-leurope/",
+     "titre": "Pour une déclaration d’indépendance",
+     "editeur": "Le Grand Continent (texte signé par François Ruffin, série « Doctrines françaises »)",
+     "date": "2026-02-25"
+    },
     "eur2": null,
     "eur3": null,
     "eur4": {
@@ -1560,10 +1565,10 @@
     },
     "env4": null,
     "eur1": {
-     "url": "https://lesecologistes.fr/pages/358vv7W974UgosGhCBbIPT/notre-projet",
-     "titre": "Notre projet — texte d’orientation du Mouvement",
-     "editeur": "Les Écologistes (site officiel du parti)",
-     "date": "2025-04-19"
+     "url": "https://legrandcontinent.eu/fr/2026/11/09/tondelier-europe-quil-nous-faut/",
+     "titre": "L’Europe qu’il nous faut",
+     "editeur": "Le Grand Continent (texte signé par Marine Tondelier, série « Doctrines françaises »)",
+     "date": "2026-11-09"
     },
     "eur2": null,
     "eur3": {
@@ -2432,7 +2437,12 @@
      "editeur": "Assemblée nationale",
      "date": "2025-07-08"
     },
-    "eur1": null,
+    "eur1": {
+     "url": "https://legrandcontinent.eu/fr/2026/09/17/le-moment-des-etats-unis-deurope-est-venu/",
+     "titre": "Le moment des États-Unis d’Europe est venu",
+     "editeur": "Le Grand Continent (texte signé par Gabriel Attal, série « Doctrines françaises »)",
+     "date": "2026-09-17"
+    },
     "eur2": null,
     "eur3": {
      "url": "https://www.publicsenat.fr/actualites/politique/gabriel-attal-veut-construire-les-etats-unis-deurope-proposition-choc-pour-relancer-lideal-europeen",
@@ -2660,7 +2670,12 @@
      "editeur": "Avec Édouard 2027 (site officiel de campagne)",
      "date": "2026-11-12"
     },
-    "eur1": null,
+    "eur1": {
+     "url": "https://legrandcontinent.eu/fr/2026/06/18/philippe-moment-gaullien/",
+     "titre": "Le moment gaullien de l’Europe",
+     "editeur": "Le Grand Continent (texte signé par Édouard Philippe, série « Doctrines françaises »)",
+     "date": "2026-06-18"
+    },
     "eur2": {
      "url": "https://lcp.fr/actualites/edouard-philippe-veut-diviser-par-deux-l-immigration-legale-et-propose-un-moratoire-sur",
      "titre": "Édouard Philippe veut « diviser par deux » l’immigration légale et propose un moratoire sur le regroupement familial",
@@ -2833,7 +2848,12 @@
      "date": "2026-06-28"
     },
     "env4": null,
-    "eur1": null,
+    "eur1": {
+     "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-10.html",
+     "titre": "Réussir à nouveau — Projet France 2027, chapitre 10 : Retrouvons notre levier d’Archimède européen !",
+     "editeur": "La France humaniste (site officiel de campagne)",
+     "date": "2026-11-20"
+    },
     "eur2": null,
     "eur3": {
      "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-10.html",
@@ -3179,7 +3199,12 @@
      "editeur": "Nouvelle Énergie (parti de David Lisnard)",
      "date": "2026-10-16"
     },
-    "eur1": null,
+    "eur1": {
+     "url": "https://nouvelle-energie-media-prod.s3.fr-par.scw.cloud/media/legacy/2026/06/Discours-de-David-Lisnard-a-Bayeux-17062026.pdf",
+     "titre": "Discours de David Lisnard à Bayeux",
+     "editeur": "Nouvelle Énergie (mouvement de David Lisnard)",
+     "date": "2026-06-17"
+    },
     "eur2": {
      "url": "https://www.unenouvelleenergie.fr/notre-programme/immigration/",
      "titre": "Immigration : le projet de David Lisnard",
@@ -3976,7 +4001,12 @@
      "date": "2026"
     },
     "env4": null,
-    "eur1": null,
+    "eur1": {
+     "url": "https://les-patriotes.fr/wp-content/uploads/2026/09/Projet-pour-la-France-2026-v2.pdf",
+     "titre": "Grandes orientations pour un projet patriote (édition 2026-2027)",
+     "editeur": "Les Patriotes",
+     "date": "2026"
+    },
     "eur2": null,
     "eur3": {
      "url": "https://les-patriotes.fr/wp-content/uploads/2026/09/Projet-pour-la-France-2026-v2.pdf",
@@ -4194,7 +4224,12 @@
      "editeur": "Assemblée nationale",
      "date": "2025-11-20"
     },
-    "eur1": null,
+    "eur1": {
+     "url": "https://www.publicsenat.fr/actualites/politique/sur-l-europe-marine-le-pen-a-t-elle-vraiment-change-202482",
+     "titre": "Sur l’Europe, Marine Le Pen a-t-elle vraiment changé ?",
+     "editeur": "Public Sénat",
+     "date": "2022-04-14"
+    },
     "eur2": {
      "url": "https://www.assemblee-nationale.fr/dyn/16/textes/l16b2120_proposition-loi.pdf",
      "titre": "Proposition de loi constitutionnelle Citoyenneté-Identité-Immigration (nº 2120)",
@@ -4437,7 +4472,12 @@
      "date": "2022-03-29"
     },
     "env4": null,
-    "eur1": null,
+    "eur1": {
+     "url": "https://assets.ericzemmour.fr/document/Programme%20Reconqu%C3%AAte%20Europ%C3%A9ennes%202024.pdf",
+     "titre": "Notre projet pour l’Europe des nations et de la civilisation — les 92 propositions de Reconquête ! (européennes 2024)",
+     "editeur": "Reconquête (site officiel d’Éric Zemmour ; liste « soutenue par Éric Zemmour »)",
+     "date": "2024"
+    },
     "eur2": {
      "url": "https://xn--ambitionsant2022-mqb.fhf.fr/medias/ez-programme-2022-final6-compressed-623218e2a2ef4036050815.pdf",
      "titre": "Pour que la France reste la France — Mon programme",
