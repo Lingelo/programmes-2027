@@ -1041,7 +1041,8 @@ function router() {
     (a.dataset.nav === 'home' && (route === '' || route === 'candidat' || route === 'candidats')) ||
     (a.dataset.nav === 'themes' && (route === 'themes' || route === 'theme')) ||
     (a.dataset.nav === 'compare' && route === 'comparer') ||
-    (a.dataset.nav === 'parrainages' && route === 'signatures')));
+    (a.dataset.nav === 'parrainages' && route === 'signatures') ||
+    (a.dataset.nav === 'methodo' && route === 'methodo')));
   switch (route) {
     case '': vueAccueil(); break;
     case 'candidat': vueCandidat(param); break;
