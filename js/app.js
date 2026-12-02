@@ -989,10 +989,10 @@ function vueMethodo() {
     <section class="hero"><span class="pill">Méthodo</span><h1>Comment c'est <span class="surligne-rose">fabriqué</span>.</h1></section>
     <section class="section carte prose">
       <h2>D'où viennent les données ?</h2>
-      <p>Chaque mesure renvoie à une source : site de campagne, presse nationale ou fiches de synthèse. La liste des candidats suit la page Wikipédia <a href="https://fr.wikipedia.org/wiki/Candidatures_%C3%A0_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027" target="_blank" rel="noopener">Candidatures à l'élection présidentielle française de 2027</a>. Les photos viennent de Wikimedia Commons.</p>
+      <p>Chaque mesure renvoie à une source : site de campagne, presse nationale ou fiches de synthèse. La liste des candidats réunit deux sources : les candidats déclarés de la page Wikipédia <a href="https://fr.wikipedia.org/wiki/Candidatures_%C3%A0_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027" target="_blank" rel="noopener">Candidatures à l'élection présidentielle française de 2027</a> et ceux de <a href="https://www.france-vote.fr/candidats" target="_blank" rel="noopener">France-Vote</a>. Un candidat absent des deux n'a pas de fiche, même s'il a déclaré sa candidature ailleurs : le site ne juge pas lui-même du sérieux d'une candidature. Les photos viennent de Wikimedia Commons.</p>
       <h2>Comment ça se met à jour ?</h2>
       <ul>
-        <li><strong>Tous les jours</strong>, un robot (GitHub Actions) vérifie la liste des candidats sur Wikipédia, signale les nouveaux noms et rafraîchit les photos.</li>
+        <li><strong>Tous les jours</strong>, un robot (GitHub Actions) vérifie la liste des candidats sur Wikipédia et France-Vote, signale les nouveaux noms et rafraîchit les photos.</li>
         <li><strong>Chaque semaine</strong>, un second robot recherche les nouvelles annonces de programme et propose une mise à jour, <strong>relue par un humain</strong> avant publication.</li>
         <li>Tout le monde peut proposer une correction : les données sont un simple fichier <code>data/candidats.json</code>.</li>
       </ul>
@@ -1004,7 +1004,7 @@ function vueMethodo() {
       <p>Les positions de chaque candidat sur 40 propositions (de « opposition nette » à « soutien net ») viennent des <a href="https://www.france-vote.fr/donnees" target="_blank" rel="noopener">données ouvertes de France-Vote</a>, publiées sous licence CC BY 4.0. Il s'agit d'une lecture éditoriale et indicative : une position sans source publiée est signalée comme telle. La boussole (économie et société, de −100 à +100) et les pourcentages de proximité sont calculés par ce site à partir de ces données, avec la méthode de France-Vote pour la boussole. Les données sont mises à jour automatiquement.</p>
       <h2>Uniquement la campagne 2027</h2>
       <p>${esc(d.meta.regle || '')} Une position que le candidat défendait en 2017 ou en 2022 n'est reprise que si une source de la campagne 2027 la confirme. « Non précisé » signifie qu'aucune source 2027 n'a encore été trouvée, pas que le candidat n'a pas d'avis.</p>
-      <p class="mono small">Contenu vérifié le ${esc(dateFr(d.meta.contenuMisAJour))}${state.veille?.checkedAt ? ` · liste vérifiée sur Wikipédia le ${esc(dateFr(state.veille.checkedAt))}` : ''}.</p>
+      <p class="mono small">Contenu vérifié le ${esc(dateFr(d.meta.contenuMisAJour))}${state.veille?.checkedAt ? ` · liste vérifiée sur Wikipédia et France-Vote le ${esc(dateFr(state.veille.checkedAt))}` : ''}.</p>
     </section>`;
 }
 
