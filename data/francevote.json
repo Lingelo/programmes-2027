@@ -3,7 +3,7 @@
  "licence": "CC BY 4.0",
  "page": "https://www.france-vote.fr/donnees",
  "avertissement": "Lecture éditoriale et indicative des positions connues de chaque mouvement. Les candidatures et les programmes de 2027 ne sont pas arrêtés.",
- "recupereLe": "2026-12-01",
+ "recupereLe": "2026-12-02",
  "echelle": {
   "0": "Position nuancée, non tranchée ou absente",
   "1": "Plutôt favorable",
@@ -3069,7 +3069,12 @@
     "san4": null,
     "edu1": null,
     "edu2": null,
-    "edu3": null,
+    "edu3": {
+     "url": "https://questions.assemblee-nationale.fr/dyn/17/comptes-rendus/cion-cedu/l17cion-cedu2425069_compte-rendu.pdf",
+     "titre": "Audition de M. Xavier Bertrand, président du conseil régional des Hauts-de-France (commission des affaires culturelles et de l’éducation, compte rendu nº 69)",
+     "editeur": "Assemblée nationale",
+     "date": "2025-05-06"
+    },
     "edu4": null
    },
    "boussole": {
@@ -3540,7 +3545,12 @@
      "editeur": "LCP",
      "date": "2026-11-04"
     },
-    "edu3": null,
+    "edu3": {
+     "url": "https://www.avecretailleau.fr/projet/mesure/instaurer-une-veritable-gestion-des-ressources-humaines-et",
+     "titre": "Rendre aux familles la liberté de choisir l’école de leurs enfants (mesure 02.01 du projet)",
+     "editeur": "Bruno Retailleau 2027 (site officiel de campagne)",
+     "date": "2026-09-24"
+    },
     "edu4": {
      "url": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-bruno-retailleau-veut-refonder-lecole-autour-de-quatre-axes-principaux",
      "titre": "Présidentielle 2027 : Bruno Retailleau veut « refonder l’école » autour de quatre axes principaux",
@@ -3743,7 +3753,12 @@
      "editeur": "L’Étudiant (entretien, par Cécile Peltier)",
      "date": "2017-04-12"
     },
-    "edu3": null,
+    "edu3": {
+     "url": "https://www.debout-la-france.fr/projet/instruction-publique/",
+     "titre": "Éducation — projet de Debout la France",
+     "editeur": "Debout la France",
+     "date": "2026-10-12"
+    },
     "edu4": null
    },
    "boussole": {
