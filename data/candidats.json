@@ -2130,13 +2130,14 @@
         "paragraphes": [
           "Karim Bouamrane, né le 21 février 1973 à Clichy, est un chef d'entreprise et homme politique français.",
           "Membre du Parti communiste français de 1995 à 2014, il est conseiller municipal de Saint-Ouen-sur-Seine au cours de la même période sous les mandats de Paulette Fost puis de Jacqueline Rouillon-Dambreville. Il rejoint le Parti socialiste à partir de 2014 et en mène sans succès la liste lors des élections municipales de 2014, perdant son mandat de conseiller municipal et n'empêchant pas la victoire de la droite.",
-          "À nouveau candidat en 2020, il remporte cette fois le scrutin et devient maire de la ville et est reconduit en 2026. Il est en parallèle conseiller départemental de la Seine-Saint-Denis depuis 2021."
+          "À nouveau candidat en 2020, il remporte cette fois le scrutin et devient maire de la ville et est reconduit en 2026. Il est en parallèle conseiller départemental de la Seine-Saint-Denis depuis 2021.",
+          "Initialement candidat à l'élection présidentielle de 2027, il renonce à se présenter et apporte son soutien à Raphaël Glucksmann en décembre 2026."
         ],
         "wikipedia": "https://fr.wikipedia.org/wiki/Karim_Bouamrane",
         "wikidata": "Q98251165",
         "genre": "m",
         "naissance": "1973-02-21",
-        "lieuNaissance": null,
+        "lieuNaissance": "Clichy",
         "professions": [],
         "formation": [],
         "fonctions": [
@@ -2161,7 +2162,7 @@
             "fin": null
           }
         ],
-        "majLe": "2026-12-01"
+        "majLe": "2026-12-03"
       }
     },
     {
@@ -4521,6 +4522,7 @@
       "photoCredit": "https://commons.wikimedia.org/wiki/File:François_ASSELINEAU.jpg",
       "biographie": {
         "paragraphes": [
+          "Les contributeurs sont tenus de ne pas participer à une guerre d’édition sous peine de blocage.",
           "François Asselineau ([fʁɑ̃ˈswa asəliˈno]), né le 14 septembre 1957 à Paris, est un haut fonctionnaire et homme politique français.",
           "Énarque, il entre à l'Inspection des finances en 1985 puis mène une carrière de haut fonctionnaire qui le conduit à exercer dans différents cabinets ministériels sous les gouvernements de droite des années 1990 et, entre 2004 et 2006, le poste de délégué général à l'intelligence économique au ministère de l'Économie et des Finances. En parallèle, il est cadre du Rassemblement pour la France et l'indépendance de l'Europe (RPF) puis du Rassemblement pour l'indépendance et la souveraineté de la France (RIF) et siège au Conseil de Paris de 2001 à 2008, élu sur la liste de Jean Tiberi."
         ],
@@ -4551,7 +4553,7 @@
             "fin": null
           }
         ],
-        "majLe": "2026-11-03"
+        "majLe": "2026-12-03"
       }
     },
     {
@@ -4720,8 +4722,7 @@
         "naissance": "1968-08-05",
         "lieuNaissance": "Neuilly-sur-Seine",
         "professions": [
-          "avocate",
-          "juriste"
+          "avocate"
         ],
         "formation": [
           "université Paris-Panthéon-Assas"
@@ -4758,7 +4759,7 @@
             "fin": "2010-03-21"
           }
         ],
-        "majLe": "2026-11-10"
+        "majLe": "2026-12-03"
       }
     },
     {

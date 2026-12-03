@@ -3,7 +3,7 @@
  "licence": "CC BY 4.0",
  "page": "https://www.france-vote.fr/donnees",
  "avertissement": "Lecture éditoriale et indicative des positions connues de chaque mouvement. Les candidatures et les programmes de 2027 ne sont pas arrêtés.",
- "recupereLe": "2026-12-02",
+ "recupereLe": "2026-12-03",
  "echelle": {
   "0": "Position nuancée, non tranchée ou absente",
   "1": "Plutôt favorable",
@@ -2007,7 +2007,12 @@
     "imm4": null,
     "sec1": null,
     "sec2": null,
-    "sec3": null,
+    "sec3": {
+     "url": "https://www.assemblee-nationale.fr/14/pdf/cri/2015-2016/20160229.pdf",
+     "titre": "Compte rendu intégral, 2e séance du mercredi 29 juin 2016 (projet de loi Égalité et citoyenneté)",
+     "editeur": "Assemblée nationale (Journal officiel)",
+     "date": "2016-06-29"
+    },
     "sec4": null,
     "env1": {
      "url": "https://assets.nationbuilder.com/laconvention/pages/2513/attachments/original/1784135398/Synthese_mesuresVfinale.pdf",
@@ -2832,7 +2837,12 @@
     "imm4": null,
     "sec1": null,
     "sec2": null,
-    "sec3": null,
+    "sec3": {
+     "url": "https://lafrancehumaniste.fr/articles/recoudre-la-france.html",
+     "titre": "Banlieues : Recoudre la France",
+     "editeur": "La France humaniste (chronique de Dominique de Villepin)",
+     "date": "2025-11-28"
+    },
     "sec4": null,
     "env1": null,
     "env2": {
@@ -3010,7 +3020,12 @@
      "editeur": "Assemblée nationale (JO, 14e législature)",
      "date": "2012-10-17"
     },
-    "sec3": null,
+    "sec3": {
+     "url": "https://www.nousfrance.fr/2021/09/la-securite-a-nouveau-discours-de-saint-quentin/",
+     "titre": "La sécurité à nouveau – Discours de Saint-Quentin",
+     "editeur": "Nous France (site du mouvement de Xavier Bertrand)",
+     "date": "2021-09-15"
+    },
     "sec4": {
      "url": "https://www.publicsenat.fr/actualites/politique/apres-le-beauvau-de-la-securite-xavier-bertrand-repond-a-emmanuel-macron-en",
      "titre": "Après le Beauvau de la sécurité, Xavier Bertrand répond à Emmanuel Macron en présentant sa « révolution pénale »",
