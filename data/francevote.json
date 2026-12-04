@@ -3,7 +3,7 @@
  "licence": "CC BY 4.0",
  "page": "https://www.france-vote.fr/donnees",
  "avertissement": "Lecture éditoriale et indicative des positions connues de chaque mouvement. Les candidatures et les programmes de 2027 ne sont pas arrêtés.",
- "recupereLe": "2026-12-03",
+ "recupereLe": "2026-12-04",
  "echelle": {
   "0": "Position nuancée, non tranchée ou absente",
   "1": "Plutôt favorable",
@@ -2326,7 +2326,7 @@
     "san1": 0,
     "san2": -1,
     "san3": 2,
-    "san4": -1,
+    "san4": -2,
     "edu1": 2,
     "edu2": 1,
     "edu3": -1,
@@ -2487,7 +2487,12 @@
      "editeur": "Assemblée nationale",
      "date": "2025-05-27"
     },
-    "san4": null,
+    "san4": {
+     "url": "https://attalpresident.fr/actualites/gabriel-attal-dans-politico-europe-ukraine-ia-et-finances-publiques-quatre-priorites-pour-preparer-la-france-de-demain",
+     "titre": "Gabriel Attal dans POLITICO : Europe, Ukraine, IA et finances publiques, quatre priorités pour préparer la France de demain",
+     "editeur": "Attal président (site officiel de campagne)",
+     "date": "2026-09-24"
+    },
     "edu1": {
      "url": "https://lcp.fr/actualites/desmicardiser-debureaucratiser-deverrouiller-les-principales-annonces-de-gabriel-attal-a",
      "titre": "« Désmicardiser », « débureaucratiser », « déverrouiller »... Les principales annonces de Gabriel Attal à l’Assemblée nationale",
@@ -2509,7 +2514,7 @@
     "edu4": null
    },
    "boussole": {
-    "eco": 79,
+    "eco": 83,
     "soc": -7
    }
   },
