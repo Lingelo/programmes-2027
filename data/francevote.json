@@ -3,7 +3,7 @@
  "licence": "CC BY 4.0",
  "page": "https://www.france-vote.fr/donnees",
  "avertissement": "Lecture éditoriale et indicative des positions connues de chaque mouvement. Les candidatures et les programmes de 2027 ne sont pas arrêtés.",
- "recupereLe": "2026-12-04",
+ "recupereLe": "2026-12-05",
  "echelle": {
   "0": "Position nuancée, non tranchée ou absente",
   "1": "Plutôt favorable",
@@ -1489,7 +1489,7 @@
     "eur3": -2,
     "eur4": 2,
     "int1": 2,
-    "int2": -1,
+    "int2": 1,
     "int3": 0,
     "int4": -2
    },
@@ -1589,7 +1589,12 @@
      "editeur": "franceinfo (France Télévisions)",
      "date": "2025-03-12"
     },
-    "int2": null,
+    "int2": {
+     "url": "https://www.franceinfo.fr/elections/sur-l-otan-sur-l-ukraine-et-sur-l-europe-je-souscris-a-chaque-mot-de-l-accord-avec-lfi-pour-la-presidentielle-affirme-marine-tondelier_8310681.html",
+     "titre": "« Sur l’Otan, sur l’Ukraine et sur l’Europe, je souscris à chaque mot de l’accord » avec LFI pour la présidentielle, affirme Marine Tondelier",
+     "editeur": "franceinfo",
+     "date": "2026-12-02"
+    },
     "int3": null,
     "int4": null,
     "ins1": null,
@@ -1617,7 +1622,7 @@
    },
    "boussole": {
     "eco": -96,
-    "soc": -98
+    "soc": -93
    }
   },
   "batho": {
