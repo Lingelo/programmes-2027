@@ -3,7 +3,7 @@
  "licence": "CC BY 4.0",
  "page": "https://www.france-vote.fr/donnees",
  "avertissement": "Lecture éditoriale et indicative des positions connues de chaque mouvement. Les candidatures et les programmes de 2027 ne sont pas arrêtés.",
- "recupereLe": "2026-12-05",
+ "recupereLe": "2026-12-06",
  "echelle": {
   "0": "Position nuancée, non tranchée ou absente",
   "1": "Plutôt favorable",
@@ -1153,7 +1153,12 @@
     "int4": -2
    },
    "sources": {
-    "eco1": null,
+    "eco1": {
+     "url": "https://www.publicsenat.fr/actualites/politique/le-gouvernement-sera-oblige-de-retablir-l-isf-selon-fabien-roussel-136471",
+     "titre": "Le gouvernement « sera obligé de rétablir l’ISF » selon Fabien Roussel",
+     "editeur": "Public Sénat",
+     "date": "2018-12-19"
+    },
     "eco2": {
      "url": "https://www.pcf.fr/introduction_de_fabien_roussel_securite_sociale",
      "titre": "80 ans de la sécurité sociale - Introduction de Fabien Roussel",
@@ -1796,10 +1801,10 @@
    },
    "sources": {
     "eco1": {
-     "url": "https://www.publicsenat.fr/actualites/politique/europeennes-2024-raphael-glucksmann-prone-dans-son-programme-une-revolution-ecologique",
-     "titre": "Européennes 2024 : Raphaël Glucksmann prône dans son programme une « révolution écologique »",
-     "editeur": "Public Sénat",
-     "date": "2024-05-15"
+     "url": "https://glucks2027.fr/wp-content/uploads/2026/11/livret_progr_revolution_ecologique_2027.pdf",
+     "titre": "Révolution écologique : livret programme pour 2027",
+     "editeur": "Raphaël Glucksmann 2027 (site officiel de campagne)",
+     "date": "2026-11-09"
     },
     "eco2": null,
     "eco3": null,
@@ -2362,7 +2367,12 @@
     "int4": 1
    },
    "sources": {
-    "eco1": null,
+    "eco1": {
+     "url": "https://attalpresident.fr/programme/mesures/loi-de-stabilite-fiscale",
+     "titre": "Une loi de programmation économique, fiscale et énergétique sur dix ans",
+     "editeur": "Gabriel Attal (site officiel de campagne)",
+     "date": "2026-08-27"
+    },
     "eco2": {
      "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/199",
      "titre": "Scrutin public nº 199 sur l’amendement de suppression nº 249 de Mme Bonnet et les amendements identiques suivants à l’article 6 du projet de loi de financement de la sécurité sociale pour 2025 (première lecture)",
@@ -3154,7 +3164,12 @@
     "int4": 2
    },
    "sources": {
-    "eco1": null,
+    "eco1": {
+     "url": "https://www.unenouvelleenergie.fr/taxe-zucman-ou-les-habits-neufs-du-vieux-collectivisme/",
+     "titre": "Taxe Zucman ou les habits neufs du vieux collectivisme",
+     "editeur": "Nouvelle Énergie (tribune de David Lisnard parue dans Valeurs actuelles le 24 septembre 2025)",
+     "date": "2025-09-24"
+    },
     "eco2": {
      "url": "https://www.unenouvelleenergie.fr/questions/que-ferait-david-lisnard-des-200-milliards-d-economies/",
      "titre": "Que ferait David Lisnard des 200 milliards d’économies annoncés ?",
@@ -4149,7 +4164,12 @@
     "int4": 2
    },
    "sources": {
-    "eco1": null,
+    "eco1": {
+     "url": "https://www.publicsenat.fr/actualites/economie/limpot-sur-la-fortune-financiere-propose-par-le-rn-une-mesure-pour-faire-plaisir-aux-proprietaires",
+     "titre": "L’impôt sur la fortune financière proposé par le RN, « une mesure pour faire plaisir aux propriétaires »",
+     "editeur": "Public Sénat",
+     "date": "2025-09-16"
+    },
     "eco2": {
      "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/3154",
      "titre": "Scrutin public nº 3154 sur l’amendement de suppression nº 237 de M. Castellani et les amendements identiques suivants à l’article 11 (examen prioritaire) du projet de loi de finances pour 2026 (première lecture)",
@@ -4432,7 +4452,12 @@
     "int4": 2
    },
    "sources": {
-    "eco1": null,
+    "eco1": {
+     "url": "https://www.capital.fr/economie-politique/ni-taxe-zucman-ni-retour-de-l-isf-eric-zemmour-appelle-a-baisser-les-impots-1518939",
+     "titre": "Ni taxe Zucman ni retour de l’ISF : Eric Zemmour appelle à baisser les impôts",
+     "editeur": "Capital",
+     "date": "2025-09-29"
+    },
     "eco2": {
      "url": "https://www.publicsenat.fr/actualites/politique/presidentielle-2022-eric-zemmour-detaille-son-programme-et-assume-le-terme",
      "titre": "Présidentielle 2022 : Éric Zemmour détaille son programme et assume le terme « remigration »",
