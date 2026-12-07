@@ -3,7 +3,7 @@
  "licence": "CC BY 4.0",
  "page": "https://www.france-vote.fr/donnees",
  "avertissement": "Lecture éditoriale et indicative des positions connues de chaque mouvement. Les candidatures et les programmes de 2027 ne sont pas arrêtés.",
- "recupereLe": "2026-12-06",
+ "recupereLe": "2026-12-07",
  "echelle": {
   "0": "Position nuancée, non tranchée ou absente",
   "1": "Plutôt favorable",
@@ -927,10 +927,10 @@
      "date": "2026-11-06"
     },
     "edu4": {
-     "url": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-que-proposent-les-candidats-pour-lecole",
-     "titre": "Présidentielle 2027 : que proposent les candidats pour l’école ?",
-     "editeur": "Public Sénat",
-     "date": "2026-08-31"
+     "url": "https://melenchon2027.fr/programme/livre/le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/chapitre2/",
+     "titre": "L’Avenir en commun (5e édition), « Le goût du futur », chapitre 2 : Élever le niveau d’éducation et de savoirs",
+     "editeur": "Mélenchon 2027 (programme L’Avenir en commun)",
+     "date": "2026-11-06"
     }
    },
    "boussole": {
@@ -2340,7 +2340,7 @@
     "edu1": 2,
     "edu2": 1,
     "edu3": -1,
-    "edu4": 2,
+    "edu4": 1,
     "imm1": 1,
     "imm2": 1,
     "imm3": 1,
@@ -2526,10 +2526,15 @@
      "editeur": "Sénat",
      "date": "2023-10-11"
     },
-    "edu4": null
+    "edu4": {
+     "url": "https://attalpresident.fr/programme/mesures/remplacement-enseignants-absents",
+     "titre": "Garantir le remplacement des enseignants absents",
+     "editeur": "Attal Président (site officiel de campagne)",
+     "date": "2026-09-01"
+    }
    },
    "boussole": {
-    "eco": 83,
+    "eco": 79,
     "soc": -7
    }
   },
@@ -2770,10 +2775,10 @@
     "edu2": null,
     "edu3": null,
     "edu4": {
-     "url": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-que-proposent-les-candidats-pour-lecole",
-     "titre": "Présidentielle 2027 : que proposent les candidats pour l’école ?",
-     "editeur": "Public Sénat",
-     "date": "2026-08-31"
+     "url": "https://www.edouardphilippe.fr/programme/ecole",
+     "titre": "Le programme — École",
+     "editeur": "Édouard Philippe 2027 (site officiel de campagne)",
+     "date": "2026-11-18"
     }
    },
    "boussole": {
@@ -3110,7 +3115,12 @@
      "editeur": "Assemblée nationale",
      "date": "2025-05-06"
     },
-    "edu4": null
+    "edu4": {
+     "url": "https://www.nousfrance.fr/2021/09/la-republique-des-territoires/",
+     "titre": "La République des territoires – discours de Châlons-en-Champagne",
+     "editeur": "Nous France (mouvement de Xavier Bertrand)",
+     "date": "2021-09-07"
+    }
    },
    "boussole": {
     "eco": 71,
@@ -3592,10 +3602,10 @@
      "date": "2026-09-24"
     },
     "edu4": {
-     "url": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-bruno-retailleau-veut-refonder-lecole-autour-de-quatre-axes-principaux",
-     "titre": "Présidentielle 2027 : Bruno Retailleau veut « refonder l’école » autour de quatre axes principaux",
-     "editeur": "Public Sénat",
-     "date": "2026-08-31"
+     "url": "https://www.avecretailleau.fr/projet/mesure/reconstruire-la-formation-et-le-recrutement-des-maitres",
+     "titre": "Créer mille écoles autonomes dans l’école publique",
+     "editeur": "Bruno Retailleau 2027 (site officiel de campagne)",
+     "date": "2026-09-24"
     }
    },
    "boussole": {
