@@ -1,0 +1,593 @@
+{
+  "meta": {
+    "description": "Chiffres de référence affichés à côté des mesures (« Aujourd'hui : … »). Valeurs officielles en données ouvertes, sans commentaire. Voir la Méthodo, section #chiffres-reference.",
+    "regleRattachement": "Une mesure ou un résumé « en un coup d'œil » est rattaché à un indicateur quand il porte sur le même objet, avec le même périmètre (net ou brut, âge légal, administrations publiques…), qu'il soit chiffré ou non. La règle est la même pour tous les candidats. En cas de doute sur le périmètre : pas de rattachement.",
+    "maj": "Indicateurs avec « auto » : scripts/sync-reference.mjs (robot quotidien). Valeurs légales : vérifiées à la main avec leur date d'effet ; « controle » sert seulement à détecter une nouvelle revalorisation."
+  },
+  "indicateurs": [
+    {
+      "id": "smic-net",
+      "libelle": "SMIC mensuel net",
+      "valeur": 1501.94,
+      "decimales": 2,
+      "unite": "€ net par mois",
+      "precision": "Pour 35 heures par semaine (151,67 heures par mois), après cotisations salariales, CSG et CRDS ; métropole et outre-mer hors Mayotte.",
+      "nature": "legal",
+      "periode": "2026-12-01",
+      "dateEffet": "2026-12-01",
+      "source": {
+        "editeur": "Service-public.gouv.fr (DILA)",
+        "titre": "Smic (salaire minimum interprofessionnel de croissance)",
+        "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2300",
+        "licence": "Licence Ouverte 2.0 (Etalab)"
+      },
+      "autresSources": [
+        {
+          "editeur": "Légifrance",
+          "titre": "Décret n° 2026-1082 du 25 novembre 2026 portant relèvement du salaire minimum de croissance",
+          "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055143987"
+        },
+        {
+          "editeur": "INSEE",
+          "titre": "Série 000879878 : montant mensuel net du Smic",
+          "url": "https://www.insee.fr/fr/statistiques/serie/000879878"
+        }
+      ],
+      "controle": {
+        "fournisseur": "insee-bdm",
+        "serie": "000879878"
+      },
+      "verifieLe": "2026-12-08",
+      "recupereLe": "2026-12-08"
+    },
+    {
+      "id": "smic-brut",
+      "libelle": "SMIC mensuel brut",
+      "valeur": 1897.35,
+      "decimales": 2,
+      "unite": "€ brut par mois",
+      "precision": "12,51 € brut de l'heure, pour 35 heures par semaine (151,67 heures par mois) ; métropole et outre-mer hors Mayotte (9,71 € de l'heure à Mayotte).",
+      "nature": "legal",
+      "periode": "2026-12-01",
+      "dateEffet": "2026-12-01",
+      "source": {
+        "editeur": "Service-public.gouv.fr (DILA)",
+        "titre": "Smic (salaire minimum interprofessionnel de croissance)",
+        "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2300",
+        "licence": "Licence Ouverte 2.0 (Etalab)"
+      },
+      "autresSources": [
+        {
+          "editeur": "Légifrance",
+          "titre": "Décret n° 2026-1082 du 25 novembre 2026 portant relèvement du salaire minimum de croissance",
+          "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055143987"
+        },
+        {
+          "editeur": "INSEE",
+          "titre": "Série 000879877 : montant mensuel brut du Smic",
+          "url": "https://www.insee.fr/fr/statistiques/serie/000879877"
+        }
+      ],
+      "controle": {
+        "fournisseur": "insee-bdm",
+        "serie": "000879877"
+      },
+      "verifieLe": "2026-12-08",
+      "recupereLe": "2026-12-08"
+    },
+    {
+      "id": "age-legal",
+      "libelle": "Âge légal de départ à la retraite",
+      "valeur": "62 ans et 9 mois",
+      "complement": "nés de 1963 à mars 1965 ; 64 ans dès 1969",
+      "precision": "L'âge dépend de la date de naissance : 62 ans et 9 mois pour les assurés nés entre le 1er janvier 1963 et le 31 mars 1965, puis 63 ans (avril à décembre 1965), 63 ans et 3 mois (1966), 63 ans et 6 mois (1967), 63 ans et 9 mois (1968), 64 ans à partir de 1969. Hors départs anticipés (carrières longues, handicap, incapacité). Fiche officielle vérifiée le 14 août 2026.",
+      "nature": "legal",
+      "periode": "2026-08-14",
+      "periodeLibelle": "au 14 août 2026",
+      "source": {
+        "editeur": "Service-public.gouv.fr (DILA)",
+        "titre": "À partir de quel âge un salarié peut-il partir en retraite ?",
+        "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F14043",
+        "licence": "Licence Ouverte 2.0 (Etalab)"
+      },
+      "verifieLe": "2026-12-08",
+      "recupereLe": "2026-12-08"
+    },
+    {
+      "id": "duree-assurance",
+      "libelle": "Durée d'assurance pour le taux plein",
+      "valeur": "170 trimestres (42 ans et 6 mois)",
+      "complement": "nés de 1963 à mars 1965 ; 172 dès 1966",
+      "precision": "Nombre de trimestres d'assurance retraite, tous régimes confondus, exigé pour une retraite à taux plein avant 67 ans : 170 pour les assurés nés entre le 1er janvier 1963 et le 31 mars 1965, 171 d'avril à décembre 1965, 172 à partir de 1966. Fiche officielle vérifiée le 1er janvier 2026.",
+      "nature": "legal",
+      "periode": "2026-01-01",
+      "periodeLibelle": "au 1er janvier 2026",
+      "source": {
+        "editeur": "Service-public.gouv.fr (DILA)",
+        "titre": "Combien de trimestres un salarié doit-il avoir pour bénéficier d'une retraite à taux plein ?",
+        "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F35063",
+        "licence": "Licence Ouverte 2.0 (Etalab)"
+      },
+      "verifieLe": "2026-12-08",
+      "recupereLe": "2026-12-08"
+    },
+    {
+      "id": "age-taux-plein",
+      "libelle": "Âge du taux plein automatique",
+      "valeur": "67 ans",
+      "complement": "quel que soit le nombre de trimestres",
+      "precision": "À 67 ans, la retraite est à taux plein (sans décote) quel que soit le nombre de trimestres d'assurance. Fiche officielle vérifiée le 1er janvier 2026.",
+      "nature": "legal",
+      "periode": "2026-01-01",
+      "periodeLibelle": "au 1er janvier 2026",
+      "source": {
+        "editeur": "Service-public.gouv.fr (DILA)",
+        "titre": "Combien de trimestres un salarié doit-il avoir pour bénéficier d'une retraite à taux plein ?",
+        "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F35063",
+        "licence": "Licence Ouverte 2.0 (Etalab)"
+      },
+      "verifieLe": "2026-12-08",
+      "recupereLe": "2026-12-08"
+    },
+    {
+      "id": "aspa",
+      "libelle": "Minimum vieillesse (Aspa), personne seule",
+      "valeur": 1043.59,
+      "decimales": 2,
+      "unite": "€ brut par mois",
+      "precision": "Montant maximum de l'allocation de solidarité aux personnes âgées (Aspa) pour une personne seule, en vigueur depuis le 1er janvier 2026.",
+      "nature": "legal",
+      "periode": "2026-01-01",
+      "dateEffet": "2026-01-01",
+      "source": {
+        "editeur": "Service-public.gouv.fr (DILA)",
+        "titre": "Allocation de solidarité aux personnes âgées (Aspa)",
+        "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F16871",
+        "licence": "Licence Ouverte 2.0 (Etalab)"
+      },
+      "verifieLe": "2026-12-08",
+      "recupereLe": "2026-12-08"
+    },
+    {
+      "id": "deficit-public",
+      "libelle": "Déficit public",
+      "valeur": 5.1,
+      "decimales": 1,
+      "unite": "% du PIB",
+      "precision": "Besoin de financement des administrations publiques au sens de Maastricht (État, collectivités locales, sécurité sociale), en pourcentage du produit intérieur brut.",
+      "nature": "flux",
+      "periode": "2025",
+      "source": {
+        "editeur": "Eurostat",
+        "titre": "Déficit/excédent, dette publics et données associées (gov_10dd_edpt1)",
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/gov_10dd_edpt1/default/table?lang=fr",
+        "licence": "CC BY 4.0"
+      },
+      "auto": {
+        "fournisseur": "eurostat",
+        "jeu": "gov_10dd_edpt1",
+        "filtres": {
+          "geo": "FR",
+          "unit": "PC_GDP",
+          "sector": "S13",
+          "na_item": "B9"
+        },
+        "facteur": -1
+      },
+      "verifieLe": "2026-12-08",
+      "recupereLe": "2026-12-08"
+    },
+    {
+      "id": "dette-publique",
+      "libelle": "Dette publique",
+      "valeur": 119,
+      "decimales": 1,
+      "unite": "% du PIB",
+      "precision": "Dette brute des administrations publiques au sens de Maastricht (État, collectivités locales, sécurité sociale), en pourcentage du produit intérieur brut.",
+      "nature": "stock",
+      "periode": "2026-Q2",
+      "source": {
+        "editeur": "INSEE",
+        "titre": "Dette trimestrielle des administrations publiques au sens de Maastricht, en point de PIB (série 010777608)",
+        "url": "https://www.insee.fr/fr/statistiques/serie/010777608",
+        "licence": "Licence Ouverte 2.0 (Etalab)"
+      },
+      "auto": {
+        "fournisseur": "insee-bdm",
+        "serie": "010777608"
+      },
+      "verifieLe": "2026-12-08",
+      "recupereLe": "2026-12-08"
+    },
+    {
+      "id": "emploi-public",
+      "libelle": "Agents de la fonction publique",
+      "valeur": 5.9,
+      "decimales": 1,
+      "unite": "millions d'agents",
+      "complement": "État 2,59 M, territoriale 2,04 M, hospitalière 1,25 M",
+      "precision": "Postes principaux au 31 décembre 2024, y compris contrats aidés, fonctionnaires et contractuels des trois versants ; France hors Mayotte. Hors contrats aidés : 5,85 millions.",
+      "nature": "stock",
+      "periode": "2024",
+      "source": {
+        "editeur": "INSEE et DGAFP",
+        "titre": "L'emploi dans la fonction publique en 2024 (Insee Première n° 2094, 10 février 2026)",
+        "url": "https://www.insee.fr/fr/statistiques/8732435",
+        "licence": "Licence Ouverte 2.0 (Etalab)"
+      },
+      "verifieLe": "2026-12-08",
+      "recupereLe": "2026-12-08"
+    },
+    {
+      "id": "rsa-foyers",
+      "libelle": "Foyers bénéficiaires du RSA",
+      "valeur": 1.9,
+      "decimales": 2,
+      "unite": "million de foyers",
+      "precision": "Foyers bénéficiaires du revenu de solidarité active (données de la CNAF). Donnée provisoire : les cinq derniers mois publiés peuvent être révisés.",
+      "nature": "stock",
+      "periode": "2026-09",
+      "periodeLibelle": "en septembre 2026",
+      "provisoire": true,
+      "source": {
+        "editeur": "DREES",
+        "titre": "Suivi mensuel des prestations de solidarité, édition de novembre 2026",
+        "url": "https://drees.solidarites-sante.gouv.fr/communique-de-presse-jeux-de-donnees/jeux-de-donnees/261201-suivi-mensuel-des-prestations-de-solidarite-novembre-2026",
+        "licence": "Licence Ouverte 2.0 (Etalab)"
+      },
+      "verifieLe": "2026-12-08",
+      "recupereLe": "2026-12-08"
+    },
+    {
+      "id": "seuil-pauvrete",
+      "libelle": "Seuil de pauvreté (60 % du niveau de vie médian)",
+      "valeur": 1337,
+      "decimales": 0,
+      "unite": "€ par mois",
+      "precision": "Pour une personne seule ; France métropolitaine, personnes vivant dans un logement ordinaire. Le seuil est fixé à 60 % du niveau de vie médian.",
+      "nature": "flux",
+      "periode": "2024",
+      "source": {
+        "editeur": "INSEE",
+        "titre": "Seuils de pauvreté mensuels, données annuelles de 1975 à 2024 (9 juillet 2026)",
+        "url": "https://www.insee.fr/fr/statistiques/2499760",
+        "licence": "Licence Ouverte 2.0 (Etalab)"
+      },
+      "verifieLe": "2026-12-08",
+      "recupereLe": "2026-12-08"
+    },
+    {
+      "id": "enr-electricite",
+      "libelle": "Part des renouvelables dans l'électricité",
+      "valeur": 33.1,
+      "decimales": 1,
+      "unite": "% de la consommation brute d'électricité",
+      "precision": "Part des énergies renouvelables dans la consommation brute d'électricité, selon la méthode de la directive européenne sur les énergies renouvelables.",
+      "nature": "flux",
+      "periode": "2025",
+      "source": {
+        "editeur": "Eurostat",
+        "titre": "Part de l'énergie produite à partir de sources renouvelables (nrg_ind_ren)",
+        "url": "https://ec.europa.eu/eurostat/databrowser/view/nrg_ind_ren/default/table?lang=fr",
+        "licence": "CC BY 4.0"
+      },
+      "auto": {
+        "fournisseur": "eurostat",
+        "jeu": "nrg_ind_ren",
+        "filtres": {
+          "geo": "FR",
+          "nrg_bal": "REN_ELC",
+          "unit": "PC"
+        }
+      },
+      "verifieLe": "2026-12-08",
+      "recupereLe": "2026-12-08",
+      "provisoire": true
+    }
+  ],
+  "enjeux": {
+    "smic": [
+      "smic-net",
+      "smic-brut"
+    ],
+    "retraite": [
+      "age-legal"
+    ]
+  },
+  "rattachements": {
+    "arthaud": {
+      "positions": {
+        "smic": [
+          "smic-net"
+        ]
+      },
+      "mesures": {
+        "SMIC à 2 200 € net": [
+          "smic-net"
+        ]
+      }
+    },
+    "kazib": {
+      "positions": {
+        "smic": [
+          "smic-net"
+        ],
+        "retraite": [
+          "age-legal"
+        ]
+      },
+      "mesures": {
+        "SMIC à 2 000 € net": [
+          "smic-net"
+        ],
+        "Retraite à 60 ans": [
+          "age-legal",
+          "duree-assurance"
+        ]
+      }
+    },
+    "melenchon": {
+      "positions": {
+        "smic": [
+          "smic-net"
+        ],
+        "retraite": [
+          "age-legal",
+          "duree-assurance"
+        ]
+      },
+      "mesures": {
+        "SMIC à 1 700 € net": [
+          "smic-net"
+        ],
+        "Retraite à 60 ans avec 40 annuités": [
+          "age-legal",
+          "duree-assurance"
+        ],
+        "Garantie d'autonomie": [
+          "seuil-pauvrete"
+        ],
+        "Services publics et lycée professionnel": [
+          "seuil-pauvrete"
+        ]
+      }
+    },
+    "roussel": {
+      "positions": {
+        "smic": [
+          "smic-brut"
+        ],
+        "retraite": [
+          "age-legal"
+        ]
+      },
+      "mesures": {
+        "SMIC à 2 200 € brut": [
+          "smic-brut"
+        ],
+        "Retraite à 60 ans": [
+          "age-legal"
+        ],
+        "500 000 fonctionnaires": [
+          "emploi-public"
+        ]
+      }
+    },
+    "branco": {
+      "positions": {
+        "smic": [
+          "smic-net"
+        ]
+      },
+      "mesures": {
+        "SMIC déconcentré": [
+          "smic-net"
+        ]
+      }
+    },
+    "tondelier": {
+      "positions": {
+        "smic": [
+          "smic-brut"
+        ],
+        "retraite": [
+          "age-legal"
+        ]
+      },
+      "mesures": {
+        "SMIC à 2 000 € brut": [
+          "smic-brut"
+        ],
+        "Retraite à 62 ans, puis 60": [
+          "age-legal"
+        ],
+        "Neutralité carbone en 2050": [
+          "enr-electricite"
+        ],
+        "Justice": [
+          "emploi-public"
+        ]
+      }
+    },
+    "cazeneuve": {
+      "positions": {
+        "retraite": [
+          "duree-assurance"
+        ]
+      },
+      "mesures": {
+        "Retraites : durée de cotisation": [
+          "duree-assurance"
+        ]
+      }
+    },
+    "attal": {
+      "positions": {
+        "retraite": [
+          "duree-assurance"
+        ]
+      },
+      "mesures": {
+        "Retraites": [
+          "age-legal",
+          "duree-assurance"
+        ],
+        "Déficit sous 3 % avant 2032": [
+          "deficit-public",
+          "emploi-public"
+        ],
+        "Règle d'or budgétaire dans la Constitution": [
+          "deficit-public"
+        ],
+        "Moins de fonctionnaires": [
+          "emploi-public"
+        ]
+      }
+    },
+    "philippe": {
+      "positions": {
+        "retraite": [
+          "age-legal",
+          "duree-assurance"
+        ]
+      },
+      "mesures": {
+        "Retraite à 65 ans, 45 annuités": [
+          "age-legal",
+          "duree-assurance"
+        ],
+        "Règle d'or par référendum": [
+          "deficit-public"
+        ],
+        "250 000 postes en moins": [
+          "emploi-public"
+        ],
+        "Allocataires du RSA": [
+          "rsa-foyers"
+        ]
+      }
+    },
+    "retailleau": {
+      "positions": {
+        "retraite": [
+          "age-legal",
+          "age-taux-plein"
+        ]
+      },
+      "mesures": {
+        "Âge minimal de départ à 63 ans": [
+          "age-legal",
+          "age-taux-plein"
+        ],
+        "197 milliards d'euros d'économies": [
+          "deficit-public"
+        ],
+        "Fonction publique": [
+          "emploi-public"
+        ]
+      }
+    },
+    "lisnard": {
+      "positions": {
+        "retraite": [
+          "age-legal"
+        ]
+      },
+      "mesures": {
+        "Retraite à 65 ans et capitalisation": [
+          "age-legal",
+          "aspa"
+        ],
+        "200 à 300 Md€ d'économies": [
+          "emploi-public"
+        ]
+      }
+    },
+    "platret": {
+      "mesures": {
+        "Dette sous 100 % du PIB": [
+          "dette-publique"
+        ]
+      }
+    },
+    "dupont-aignan": {
+      "positions": {
+        "smic": [
+          "smic-net"
+        ],
+        "retraite": [
+          "age-legal"
+        ]
+      },
+      "mesures": {
+        "SMIC à 1 600 € net": [
+          "smic-net"
+        ],
+        "Retraite à 62 ans et 9 mois": [
+          "age-legal"
+        ]
+      }
+    },
+    "philippot": {
+      "positions": {
+        "retraite": [
+          "age-legal"
+        ]
+      },
+      "mesures": {
+        "Retraite": [
+          "age-legal"
+        ]
+      }
+    },
+    "le-pen": {
+      "positions": {
+        "retraite": [
+          "age-legal"
+        ]
+      },
+      "mesures": {
+        "Retraite à 62 ans (60 ans pour les carrières longues)": [
+          "age-legal",
+          "duree-assurance"
+        ],
+        "140 Md€ d'économies d'ici 2032": [
+          "deficit-public",
+          "dette-publique"
+        ],
+        "Règle d'or budgétaire": [
+          "deficit-public"
+        ]
+      }
+    },
+    "zemmour": {
+      "mesures": {
+        "800 000 postes publics en moins": [
+          "emploi-public"
+        ]
+      }
+    },
+    "egger": {
+      "mesures": {
+        "Budget soumis à référendum": [
+          "deficit-public"
+        ]
+      }
+    },
+    "villepin": {
+      "positions": {
+        "retraite": [
+          "age-legal"
+        ]
+      },
+      "mesures": {
+        "Déficit sous 3 % en 2031": [
+          "deficit-public"
+        ],
+        "Retraites à trois étages": [
+          "age-legal"
+        ]
+      }
+    }
+  }
+}

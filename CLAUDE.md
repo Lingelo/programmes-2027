@@ -30,6 +30,7 @@ Langue : tout (code, commentaires, commits, PR, textes du site) est en **frança
 |---|---|---|
 | `data/candidats.json` | candidats, programmes, positions « en un coup d'œil », bios | humain / tâche du lundi ; bios et photos par la synchro |
 | `data/positions-complementaires.json` | positions sur les 40 propositions pour les candidats absents de France-Vote | humain / tâche du lundi |
+| `data/reference.json` | chiffres de référence (« Aujourd'hui : … ») et leurs rattachements aux mesures | `sync-reference.mjs` pour les indicateurs `auto` ; valeurs légales, statistiques manuelles et rattachements : humain / tâche du lundi |
 | `data/francevote.json` | données ouvertes France-Vote | **automatique** (`sync-francevote.mjs`), ne pas éditer |
 | `data/parrainages.json`, `data/liste-officielle.json`, `data/veille.json` | Conseil constitutionnel, veille | **automatique**, ne pas éditer |
 | `index.html`, `candidat/`, `candidats/`, `theme/`, `themes/`, `comparer/`, `signatures/`, `statistiques/`, `methodo/`, `404.html`, `sitemap.xml`, `robots.txt`, `manifest.webmanifest` | **pages générées** | **jamais à la main** : `node scripts/build-site.mjs` |

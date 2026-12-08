@@ -30,6 +30,9 @@ jobs:
         run: node scripts/sync-francevote.mjs
       - name: Liste officielle des candidats (Conseil constitutionnel)
         run: node scripts/sync-liste-officielle.mjs
+      - name: Chiffres de référence (INSEE, Eurostat) — un échec ne bloque pas la synchro
+        continue-on-error: true
+        run: node scripts/sync-reference.mjs
       - name: Vérifier les données
         run: node scripts/check-data.mjs
       - name: Régénérer les pages

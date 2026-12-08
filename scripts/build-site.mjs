@@ -278,7 +278,9 @@ for (const dossier of ['candidat', 'candidats', 'theme', 'comparer']) await rm(f
 const ANCRES_METHODO = ['inclusion', 'sources', 'campagne-2027', 'fiche', 'grille', 'mise-a-jour', 'corrections', 'neutralite', 'avertissement',
   // Ajoutées avec la page Statistiques et les liens « ? » du site (fiche, comparateur, boussole) :
   'statistiques', 'phares', 'coup-d-oeil', 'statut-programme', 'echelle', 'boussole', 'proximite',
-  'stat-mesures', 'stat-grille', 'stat-proche', 'stat-desaccords', 'stat-consensus', 'stat-limites'];
+  'stat-mesures', 'stat-grille', 'stat-proche', 'stat-desaccords', 'stat-consensus', 'stat-limites',
+  // Ajoutée avec les chiffres de référence (lignes « Aujourd'hui : … ») :
+  'chiffres-reference'];
 
 for (const p of pages) {
   const html = await rendre(p);

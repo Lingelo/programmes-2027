@@ -134,6 +134,86 @@ try {
   }
 } catch (e) { if (e.code !== 'ENOENT') erreurs.push(`données France-Vote illisibles : ${e.message}`); }
 
+// Chiffres de référence (data/reference.json) : schéma, sources, rattachements, fraîcheur.
+// Les URL officielles contiennent parfois « 2012 », « 2017 » ou « 2022 » (identifiants de séries, de textes) :
+// on n'y applique pas le filtre « élection passée » de sourceValide, seulement le refus des pages d'accueil.
+try {
+  const ref = JSON.parse(await readFile(new URL('../data/reference.json', import.meta.url), 'utf8'));
+  const pageAccueil = (u) => { try { return new URL(u).pathname.length <= 1; } catch { return true; } };
+  const NATURES = ['legal', 'stock', 'flux'];
+  const PERIODE = /^\d{4}(-Q[1-4]|-\d{2}|-\d{2}-\d{2})?$/;
+  const DATE = /^\d{4}-\d{2}-\d{2}$/;
+  const FOURNISSEURS = ['insee-bdm', 'eurostat'];
+  const idsRef = new Set();
+  // Fin de la période couverte par une donnée (« 2026-Q2 » → 30 juin 2026, « 2025 » → 31 décembre 2025)
+  const finPeriode = (p) => {
+    if (/^\d{4}$/.test(p)) return new Date(Date.UTC(+p, 11, 31));
+    const q = p.match(/^(\d{4})-Q([1-4])$/);
+    if (q) return new Date(Date.UTC(+q[1], +q[2] * 3, 0));
+    const m = p.match(/^(\d{4})-(\d{2})$/);
+    if (m) return new Date(Date.UTC(+m[1], +m[2], 0));
+    return new Date(p + 'T00:00:00Z');
+  };
+  const MAX_AGE_MOIS = 18;
+  const moisDepuis = (d) => (Date.now() - d.getTime()) / (30.44 * 86400000);
+  for (const i of ref.indicateurs || []) {
+    const qui = `référence ${i.id || '(sans id)'}`;
+    if (!i.id || idsRef.has(i.id)) erreurs.push(`${qui} : id manquant ou en double`);
+    idsRef.add(i.id);
+    for (const k of ['libelle', 'precision', 'nature', 'periode', 'verifieLe', 'recupereLe']) if (!i[k]) erreurs.push(`${qui} : champ « ${k} » manquant`);
+    if (!NATURES.includes(i.nature)) erreurs.push(`${qui} : nature « ${i.nature} » inconnue (${NATURES.join(' / ')})`);
+    if (typeof i.valeur === 'number') {
+      if (!Number.isFinite(i.valeur) || !i.unite) erreurs.push(`${qui} : valeur numérique sans unité`);
+      if (!Number.isInteger(i.decimales ?? 0) || (i.decimales ?? 0) < 0 || i.decimales > 3) erreurs.push(`${qui} : « decimales » invalide`);
+    } else if (typeof i.valeur !== 'string' || !i.valeur.trim()) erreurs.push(`${qui} : valeur manquante`);
+    if (i.periode && !PERIODE.test(i.periode)) erreurs.push(`${qui} : période « ${i.periode} » invalide (AAAA, AAAA-Qn, AAAA-MM ou AAAA-MM-JJ)`);
+    for (const k of ['verifieLe', 'recupereLe', 'dateEffet']) if (i[k] && !DATE.test(i[k])) erreurs.push(`${qui} : date « ${k} » invalide`);
+    if (i.nature === 'legal' && !i.dateEffet && !i.periodeLibelle) erreurs.push(`${qui} : valeur légale sans date d'effet ni libellé de période`);
+    const s = i.source || {};
+    for (const k of ['editeur', 'titre', 'url', 'licence']) if (!s[k]) erreurs.push(`${qui} : source sans « ${k} »`);
+    if (s.url && pageAccueil(s.url)) erreurs.push(`${qui} : la source doit être une page précise, pas une page d'accueil`);
+    for (const a of i.autresSources || []) if (!a.url || pageAccueil(a.url) || !a.titre) erreurs.push(`${qui} : source complémentaire incomplète ou trop vague`);
+    for (const cle of ['auto', 'controle']) {
+      const cfg = i[cle];
+      if (!cfg) continue;
+      if (!FOURNISSEURS.includes(cfg.fournisseur)) erreurs.push(`${qui} : « ${cle} » : fournisseur inconnu « ${cfg.fournisseur} »`);
+      if (cfg.fournisseur === 'insee-bdm' && !/^\d{9}$/.test(cfg.serie || '')) erreurs.push(`${qui} : « ${cle} » : identifiant de série INSEE invalide`);
+      if (cfg.fournisseur === 'eurostat' && (!cfg.jeu || !cfg.filtres)) erreurs.push(`${qui} : « ${cle} » : jeu ou filtres Eurostat manquants`);
+    }
+    if (i.auto && i.nature === 'legal') erreurs.push(`${qui} : une valeur légale n'est jamais mise à jour automatiquement (utiliser « controle »)`);
+    if (i.auto && typeof i.valeur !== 'number') erreurs.push(`${qui} : « auto » exige une valeur numérique`);
+    // Fraîcheur : fin de la période pour une statistique, date de vérification pour une valeur légale (toujours en vigueur)
+    const date = i.nature === 'legal' ? (i.verifieLe && new Date(i.verifieLe + 'T00:00:00Z')) : (PERIODE.test(i.periode || '') && finPeriode(i.periode));
+    if (date && !isNaN(date) && moisDepuis(date) > MAX_AGE_MOIS) avertissements.push(`${qui} : donnée de plus de ${MAX_AGE_MOIS} mois (${i.nature === 'legal' ? `vérifiée le ${i.verifieLe}` : `période ${i.periode}`}) : chercher une publication plus récente`);
+  }
+  for (const [e, liste] of Object.entries(ref.enjeux || {})) {
+    if (!enjeux.has(e)) erreurs.push(`référence : enjeu inconnu « ${e} »`);
+    for (const id of liste) if (!idsRef.has(id)) erreurs.push(`référence : enjeu « ${e} » → indicateur inconnu « ${id} »`);
+  }
+  // Rattachements : candidat, enjeu et indicateurs doivent exister. Une mesure dont le titre a changé
+  // (tâche du lundi) n'est plus reconnue : avertissement, la ligne « Aujourd'hui » disparaît simplement.
+  for (const [cid, r] of Object.entries(ref.rattachements || {})) {
+    const c = d.candidats.find((x) => x.id === cid);
+    if (!c) { erreurs.push(`référence : rattachement à un candidat inconnu « ${cid} »`); continue; }
+    const titres = Object.values(c.propositions || {}).flat().map((p) => p.titre);
+    const verifierIds = (ou, liste) => {
+      if (!Array.isArray(liste) || !liste.length) erreurs.push(`référence ${cid} : ${ou} sans indicateur`);
+      for (const id of liste || []) if (!idsRef.has(id)) erreurs.push(`référence ${cid} : ${ou} → indicateur inconnu « ${id} »`);
+    };
+    for (const [e, liste] of Object.entries(r.positions || {})) {
+      if (!enjeux.has(e)) erreurs.push(`référence ${cid} : enjeu inconnu « ${e} »`);
+      else if (!c.positions?.[e]) avertissements.push(`référence ${cid} : rattachement de l'enjeu « ${e} », mais le candidat n'a plus de résumé pour cet enjeu`);
+      verifierIds(`enjeu « ${e} »`, liste);
+    }
+    for (const [titre, liste] of Object.entries(r.mesures || {})) {
+      const n = titres.filter((t) => t === titre).length;
+      if (!n) avertissements.push(`référence ${cid} : la mesure « ${titre} » n'existe plus (titre modifié ?) : mettre à jour data/reference.json`);
+      if (n > 1) avertissements.push(`référence ${cid} : plusieurs mesures s'appellent « ${titre} » : le rattachement s'applique à toutes`);
+      verifierIds(`mesure « ${titre} »`, liste);
+    }
+  }
+} catch (e) { if (e.code !== 'ENOENT') erreurs.push(`data/reference.json illisible : ${e.message}`); }
+
 if (avertissements.length) console.log(`Avertissements (non bloquants) :\n- ${avertissements.join('\n- ')}\n`);
 if (erreurs.length) { console.error(erreurs.join('\n')); process.exit(1); }
 console.log(`OK — ${d.candidats.length} candidats, ${d.candidats.reduce((n, c) => n + Object.values(c.propositions || {}).flat().length, 0)} propositions.`);
