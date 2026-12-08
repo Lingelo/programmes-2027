@@ -184,23 +184,15 @@ function vueAccueil() {
   const totalProps = cands.reduce((n, c) => n + nbProps(c), 0);
   const j = joursAvant(d.meta.election.tour1);
 
-  const bq = blocBoussole('accueil', { etiquettes: true, table: false });
+  const bq = blocBoussole('accueil', { etiquettes: true, table: false, large: true });
   const nonPlaces = sansBoussole();
   app.innerHTML = `
-    <div class="accueil-tete${bq ? ' accueil-tete--bq' : ''}">
-      <section class="hero">
-        <span class="pill"><span class="dot-live"></span><span>1er tour · ${esc(dateFr(d.meta.election.tour1, { day: 'numeric', month: 'long' }))}</span></span>
-        <h1>Alors comme ça, vous savez <span class="surligne-rose">pour qui voter</span>&nbsp;? <span class="surligne-noir">Comparons.</span></h1>
-        <p class="chapo">Les programmes des candidats à l'élection présidentielle 2027, mesure par mesure, <strong>avec les sources</strong>. Choisissez <span class="chip-inline">2 à 4 candidats</span> et mettez-les face à face.</p>
-        ${bq ? '<p class="hero__raccourcis"><a href="#boussole-accueil">La boussole des candidats ↓</a> <a href="#candidats">Les candidats ↓</a></p>' : ''}
-      </section>
-      ${bq ? `
-      <section class="carte accueil-bq" id="boussole-accueil" aria-labelledby="titre-bq-accueil">
-        <h2 class="section-titre" id="titre-bq-accueil">La boussole des candidats ${aide('grille', 'Comment est calculée la boussole ?')}</h2>
-        ${bq}
-        <p class="mono small credit">${nonPlaces.length ? `${plur(nonPlaces.length, 'candidat')} sans boussole (pas couvert${nonPlaces.length > 1 ? 's' : ''} par France-Vote). ` : ''}<a href="${URLS.statistiques()}">Coordonnées et statistiques →</a></p>
-      </section>` : ''}
-    </div>
+    <section class="hero">
+      <span class="pill"><span class="dot-live"></span><span>1er tour · ${esc(dateFr(d.meta.election.tour1, { day: 'numeric', month: 'long' }))}</span></span>
+      <h1>Alors comme ça, vous savez <span class="surligne-rose">pour qui voter</span>&nbsp;? <span class="surligne-noir">Comparons.</span></h1>
+      <p class="chapo">Les programmes des candidats à l'élection présidentielle 2027, mesure par mesure, <strong>avec les sources</strong>. Choisissez <span class="chip-inline">2 à 4 candidats</span> et mettez-les face à face.</p>
+      ${bq ? '<p class="hero__raccourcis"><a href="#candidats">Les candidats ↓</a> <a href="#boussole-accueil">La boussole des candidats ↓</a></p>' : ''}
+    </section>
 
     <section class="section">
       <div class="panneau" aria-label="Compteurs">
@@ -247,6 +239,12 @@ function vueAccueil() {
       </div>
       <div class="grille" id="grille"></div>
     </section>
+    ${bq ? `
+    <section class="section carte" id="boussole-accueil" aria-labelledby="titre-bq-accueil">
+      <h2 class="section-titre" id="titre-bq-accueil">La boussole des candidats ${aide('grille', 'Comment est calculée la boussole ?')}</h2>
+      ${bq}
+      <p class="mono small credit">${nonPlaces.length ? `${plur(nonPlaces.length, 'candidat')} sans boussole (pas couvert${nonPlaces.length > 1 ? 's' : ''} par France-Vote). ` : ''}<a href="${URLS.statistiques()}">Coordonnées et statistiques →</a> · ${aideTexte('grille')}</p>
+    </section>` : ''}
     ${blocDuelsPopulaires()}
     ${blocRetires()}`;
 
@@ -600,8 +598,6 @@ const lesPlusDivisees = (rep, n = 5) => [...rep].sort((a, b) => b.partage - a.pa
 // trait vers la vraie position. Tout ce qui se lit (infobulle, panneau, liste, tableau) donne la vraie coordonnée.
 const BQ = { W: 300, H: 336, M: 26, HAUT: 30, P: 13 };
 BQ.L = BQ.W - 2 * BQ.M;
-const bqX = (v) => BQ.M + BQ.P + ((v + 100) / 200) * (BQ.L - 2 * BQ.P);
-const bqY = (v) => BQ.HAUT + BQ.P + ((100 - v) / 200) * (BQ.L - 2 * BQ.P);
 const avecBoussole = () => candidatsTries().filter((c) => fvDe(c)?.boussole?.eco != null);
 const sansBoussole = () => candidatsTries().filter((c) => fvDe(c)?.boussole?.eco == null);
 // « −96 » avec un vrai signe moins, « +12 », « 0 »
@@ -639,14 +635,20 @@ function etalerPoints(pts) {
   return p;
 }
 
-function svgBoussole({ focus = [], etiquettes = false, estomper = focus.length > 0 } = {}, sortie = {}) {
-  const { W, H, M, HAUT, L } = BQ;
+// Loupe : une fenêtre carrée de la boussole { e0, s0, cote } (en unités −100…+100) agrandie à la taille du cadre.
+const VUE_ENTIERE = { e0: -100, s0: -100, cote: 200 };
+function svgBoussole({ focus = [], etiquettes = false, fenetre = null, estomper = focus.length > 0 && !fenetre } = {}, sortie = {}) {
+  const { W, H, M, HAUT, L, P } = BQ;
+  const f0 = fenetre || VUE_ENTIERE;
+  const X = (v) => M + P + ((v - f0.e0) / f0.cote) * (L - 2 * P);
+  const Y = (v) => HAUT + P + ((f0.s0 + f0.cote - v) / f0.cote) * (L - 2 * P);
+  const visible = (b) => b.eco >= f0.e0 - 1 && b.eco <= f0.e0 + f0.cote + 1 && b.soc >= f0.s0 - 1 && b.soc <= f0.s0 + f0.cote + 1;
   const enAvant = new Set(focus.filter((id) => fvDe(parId(id) || {})?.boussole?.eco != null));
   const estFocus = (c) => enAvant.has(c.id);
   const rayon = (c) => (estFocus(c) ? (enAvant.size === 1 ? 10 : 8) : 6);
-  const pts = etalerPoints(avecBoussole().map((c) => {
+  const pts = etalerPoints(avecBoussole().filter((c) => visible(fvDe(c).boussole)).map((c) => {
     const b = fvDe(c).boussole;
-    return { c, tx: bqX(b.eco), ty: bqY(b.soc), r: rayon(c) };
+    return { c, tx: X(b.eco), ty: Y(b.soc), r: rayon(c) };
   }));
   sortie.pts = pts;
   const ou = new Map(pts.map((o) => [o.c.id, o]));
@@ -662,7 +664,8 @@ function svgBoussole({ focus = [], etiquettes = false, estomper = focus.length >
     const f = estFocus(c), o = ou.get(c.id), px = o.x, py = o.y;
     const larg = c.nom.length * (f ? 8.2 : 6.6) + 4, haut = f ? 16 : 12;
     // Anneaux de positions : au contact du point, puis plus loin (avec trait de rappel) pour le candidat mis en avant
-    const anneaux = f ? [0, 16, 32, 52, 76] : [0];
+    const large = f || !!fenetre;
+    const anneaux = large ? [0, 16, 32, 52, 76] : [0];
     const essais = [];
     for (const d of anneaux) {
       const e = rayon(c) + 4 + d;
@@ -674,12 +677,12 @@ function svgBoussole({ focus = [], etiquettes = false, estomper = focus.length >
       );
     }
     // Noms secondaires : uniquement juste à droite ou à gauche du point (jamais en diagonale, pour éviter toute ambiguïté)
-    const zones = (f ? essais : essais.slice(0, 2)).map(([l, t]) => ({ l, t, r: l + larg, b: t + haut }));
+    const zones = (large ? essais : essais.slice(0, 2)).map(([l, t]) => ({ l, t, r: l + larg, b: t + haut }));
     // Entre deux noms, marge supplémentaire : la largeur réelle du texte dépasse parfois l'estimation
     const eloigne = (p) => ({ l: p.l - 4, r: p.r + 4, t: p.t - 2, b: p.b + 2 });
     const libres = zones.filter((z) => dansCadre(z) && !places.some((p) => touche(z, eloigne(p))) && !obstacles.some((o) => touche(z, o)));
     let z = libres[0];
-    if (!z && f) z = zones.filter(dansCadre).sort((a, b2) => obstacles.filter((o) => touche(a, o)).length - obstacles.filter((o) => touche(b2, o)).length)[0];
+    if (!z && large) z = zones.filter(dansCadre).sort((a, b2) => obstacles.filter((o) => touche(a, o)).length - obstacles.filter((o) => touche(b2, o)).length)[0];
     if (!z) return '';
     places.push(z);
     // Trait de rappel si le nom est éloigné de son point
@@ -689,7 +692,7 @@ function svgBoussole({ focus = [], etiquettes = false, estomper = focus.length >
     return `${trait}<text x="${z.l + 2}" y="${z.b - (f ? 3 : 2.5)}" class="bp__nom${f ? ' bp__nom--focus' : ''}${estomper && !f ? ' bp__nom--estompe' : ''}">${esc(c.nom)}</text>`;
   }
   const lesFocus = pts.filter((o) => estFocus(o.c)).map((o) => o.c);
-  const aEtiqueter = [...lesFocus, ...(etiquettes ? pts.filter((o) => !estFocus(o.c)).map((o) => o.c) : [])];
+  const aEtiqueter = [...lesFocus, ...(etiquettes || fenetre ? pts.filter((o) => !estFocus(o.c)).map((o) => o.c) : [])];
   const textes = aEtiqueter.map(placer).join('');
 
   const r2 = (n) => Math.round(n * 10) / 10;
@@ -708,14 +711,18 @@ function svgBoussole({ focus = [], etiquettes = false, estomper = focus.length >
   // Les candidats mis en avant sont dessinés en dernier (au-dessus des autres points), les noms tout en haut
   const ordre = [...pts.filter((o) => !estFocus(o.c)), ...pts.filter((o) => estFocus(o.c))];
   const bas = HAUT + L;
-  return `<svg class="boussole" viewBox="0 0 ${W} ${H}" role="img" aria-label="Boussole politique : économie de gauche (interventionniste) à droite (libérale), société de bas (progressiste) en haut (conservatrice)${lesFocus.length ? `. En évidence : ${esc(lesFocus.map((c) => `${c.prenom} ${c.nom} (économie ${coord(fvDe(c).boussole.eco)}, société ${coord(fvDe(c).boussole.soc)})`).join(', '))}` : ''}">
+  // Axes (valeur 0) : seulement s'ils passent dans la fenêtre affichée
+  const ax = X(0), ay = Y(0);
+  const axes = `${ax >= M && ax <= W - M ? `<line x1="${r2(ax)}" x2="${r2(ax)}" y1="${HAUT}" y2="${bas}" class="boussole__axe"/>` : ''}${ay >= HAUT && ay <= bas ? `<line y1="${r2(ay)}" y2="${r2(ay)}" x1="${M}" x2="${W - M}" class="boussole__axe"/>` : ''}`;
+  const vueLoupe = fenetre ? `. Vue agrandie : économie de ${coord(f0.e0)} à ${coord(f0.e0 + f0.cote)}, société de ${coord(f0.s0)} à ${coord(f0.s0 + f0.cote)}` : '';
+  return `<svg class="boussole${fenetre ? ' boussole--loupe' : ''}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Boussole politique : économie de gauche (interventionniste) à droite (libérale), société de bas (progressiste) en haut (conservatrice)${vueLoupe}${lesFocus.length ? `. En évidence : ${esc(lesFocus.map((c) => `${c.prenom} ${c.nom} (économie ${coord(fvDe(c).boussole.eco)}, société ${coord(fvDe(c).boussole.soc)})`).join(', '))}` : ''}">
     <rect x="${M}" y="${HAUT}" width="${L}" height="${L}" class="boussole__fond"/>
-    <line x1="${W / 2}" x2="${W / 2}" y1="${HAUT}" y2="${bas}" class="boussole__axe"/>
-    <line y1="${HAUT + L / 2}" y2="${HAUT + L / 2}" x1="${M}" x2="${W - M}" class="boussole__axe"/>
+    ${axes}
     <text x="${W / 2}" y="${HAUT - 10}" text-anchor="middle" class="boussole__lib">↑ Société conservatrice</text>
     <text x="${M}" y="${bas + 18}" class="boussole__lib">← Interventionniste</text>
     <text x="${W - M}" y="${bas + 18}" text-anchor="end" class="boussole__lib">Libérale →</text>
     <text x="${W / 2}" y="${bas + 36}" text-anchor="middle" class="boussole__lib">↓ Société progressiste</text>
+    ${fenetre ? `<text x="${M + 8}" y="${HAUT + 14}" class="boussole__loupe">Loupe ×${Math.round((200 / f0.cote) * 10) / 10}</text>` : ''}
     <g class="bp__rappels" aria-hidden="true">${liens}</g>
     ${ordre.map(point).join('')}
     <g class="bp__noms" aria-hidden="true">${textes}</g>
@@ -727,16 +734,43 @@ function svgBoussole({ focus = [], etiquettes = false, estomper = focus.length >
 // Une boussole = un conteneur [data-bq] et sa configuration dans BOUSSOLES. activerBoussoles()
 // branche les événements après chaque rendu (les vues réécrivent app.innerHTML).
 const BOUSSOLES = new Map();
+// Zones serrées : candidats reliés de proche en proche par un écart de 16 au plus (vraies coordonnées).
+const SEUIL_ZONE = 16;
+function zonesDenses() {
+  const pts = avecBoussole();
+  const dist = (a, b) => Math.hypot(fvDe(a).boussole.eco - fvDe(b).boussole.eco, fvDe(a).boussole.soc - fvDe(b).boussole.soc);
+  const vus = new Set(), zones = [];
+  for (const c of pts) {
+    if (vus.has(c.id)) continue;
+    const zone = [c]; vus.add(c.id);
+    for (let i = 0; i < zone.length; i++) for (const x of pts) if (!vus.has(x.id) && dist(zone[i], x) <= SEUIL_ZONE) { zone.push(x); vus.add(x.id); }
+    if (zone.length > 1) zones.push(pts.filter((x) => zone.includes(x)).map((x) => x.id)); // ordre du site
+  }
+  return zones;
+}
+const zoneDe = (id) => zonesDenses().find((z) => z.includes(id)) || null;
+// Fenêtre carrée qui contient ces candidats, avec une marge, sans sortir de −100…+100
+function fenetreAutour(ids) {
+  const bs = ids.map((id) => fvDe(parId(id)).boussole);
+  const e = bs.map((b) => b.eco), so = bs.map((b) => b.soc);
+  const cote = Math.min(200, Math.max(36, Math.max(Math.max(...e) - Math.min(...e), Math.max(...so) - Math.min(...so)) + 16));
+  const borne = (v) => Math.max(-100, Math.min(100 - cote, v));
+  return { e0: borne((Math.max(...e) + Math.min(...e)) / 2 - cote / 2), s0: borne((Math.max(...so) + Math.min(...so)) / 2 - cote / 2), cote };
+}
 const VOISINAGE = 12; // « tout près » : écart de 12 au plus sur la vraie position (unités de la boussole)
-const AIDE_BQ = 'Touchez un point ou un nom pour le détail. Des points trop proches sont un peu écartés : un trait les relie à leur vraie position.';
+const AIDE_BQ = 'Touchez un point ou un nom pour le détail. Touchez une zone serrée pour l\'agrandir à la loupe. Des points trop proches sont un peu écartés : un trait les relie à leur vraie position.';
 
 function blocBoussole(id, { focus = [], contexte = null, etiquettes = false, liste = 'repliee', table = true, large = false } = {}) {
   if (!FV() || !avecBoussole().length) return '';
-  const cfg = { id, focus, contexte, etiquettes, liste, table, large, sel: null, grappe: null, pts: [] };
+  const cfg = { id, focus, contexte, etiquettes, liste, table, large, sel: null, grappe: null, loupe: null, pts: [] };
   BOUSSOLES.set(id, cfg);
   const places = avecBoussole();
   return `<div class="bq${large ? ' bq--large' : ''}" data-bq="${esc(id)}">
-    <div class="bq__dessin">${dessinBoussole(cfg)}</div>
+    <div class="bq__gauche">
+      <div class="bq__outils">${outilsBoussole(cfg)}</div>
+      <div class="bq__dessin">${dessinBoussole(cfg)}</div>
+      <div class="bq__zones">${zonesBoussole(cfg)}</div>
+    </div>
     <div class="bq__cote">
       <div class="bq__info" aria-live="polite">${infoBoussole(cfg)}</div>
       ${liste !== 'aucune' ? `
@@ -760,16 +794,37 @@ function blocBoussole(id, { focus = [], contexte = null, etiquettes = false, lis
 function dessinBoussole(cfg) {
   const focus = [...new Set([...cfg.focus, ...(cfg.sel ? [cfg.sel] : [])])];
   const sortie = {};
-  const html = svgBoussole({ focus, etiquettes: cfg.etiquettes }, sortie);
+  const html = svgBoussole({ focus, etiquettes: cfg.etiquettes, fenetre: cfg.loupe?.fenetre || null }, sortie);
   cfg.pts = sortie.pts;
   return html;
+}
+
+// Barre de la loupe : boutons des zones serrées (accès clavier), ou retour à la vue entière
+function outilsBoussole(cfg) {
+  if (cfg.loupe) {
+    const f = cfg.loupe.fenetre;
+    return `<button type="button" class="bq__retour" data-bq-loupe="sortir">← Revenir à la boussole entière</button>
+      <span class="mono small">Économie ${coord(Math.round(f.e0))} à ${coord(Math.round(f.e0 + f.cote))} · société ${coord(Math.round(f.s0))} à ${coord(Math.round(f.s0 + f.cote))}</span>`;
+  }
+  return '';
+}
+// Sous le dessin : un bouton par zone serrée (« Arthaud +4 »). Le nom accessible reprend le texte visible
+// puis la liste complète ; le survol l'affiche aussi.
+const ICONE_LOUPE = '<svg class="icone-loupe" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="6.5" cy="6.5" r="4.5"/><line x1="10" y1="10" x2="14.5" y2="14.5"/></svg>';
+function zonesBoussole(cfg) {
+  const zones = zonesDenses();
+  if (cfg.loupe || !zones.length) return '';
+  return `<span class="small">Loupe sur les points serrés :</span> ${zones.map((z, i) => {
+    const [premier, ...autres] = z.map((id) => parId(id).nom);
+    return `<button type="button" class="bq__zone" data-bq-loupe="zone:${i}" title="${esc(z.map((id) => parId(id).nom).join(', '))}">${ICONE_LOUPE}<span>${esc(premier)} +${autres.length}</span><span class="vh"> : ${esc(autres.join(', '))}</span></button>`;
+  }).join(' ')}`;
 }
 
 const boutonBq = (c) => `<button type="button" class="bq__choix" data-bq-sel="${c.id}"><span class="pastille" style="background:${c.couleur}"></span>${esc(c.prenom)} ${esc(c.nom)}</button>`;
 
 function infoBoussole(cfg) {
   if (cfg.grappe?.length > 1) {
-    return `<p class="bq__titre">${cfg.grappe.length} candidats à cet endroit :</p><div class="bq__choix-liste">${cfg.grappe.map((id) => boutonBq(parId(id))).join('')}</div>`;
+    return `<p class="bq__titre">${cfg.grappe.length} candidats ${cfg.loupe ? 'dans cette zone' : 'à cet endroit'} :</p><div class="bq__choix-liste">${cfg.grappe.map((id) => boutonBq(parId(id))).join('')}</div>`;
   }
   const c = cfg.sel && parId(cfg.sel);
   if (!c) return `<p class="small bq__aide">${AIDE_BQ}</p>`;
@@ -781,11 +836,14 @@ function infoBoussole(cfg) {
   return `<p class="bq__titre"><span class="pastille" style="background:${c.couleur}"></span><b>${esc(c.prenom)} ${esc(c.nom)}</b> ${pastilleParti(c)}</p>
     <p class="small">${lireBoussole(b)}</p>
     ${voisins.length ? `<p class="small">Tout près sur la boussole : </p><div class="bq__choix-liste">${voisins.map(boutonBq).join('')}</div>` : ''}
+    ${!cfg.loupe && zoneDe(c.id) ? `<p><button type="button" class="bq__zone" data-bq-loupe="cand:${c.id}">${ICONE_LOUPE}<span>Agrandir autour ${esc(de(c.nom))}</span></button></p>` : ''}
     ${px != null ? `<p class="small">Proximité avec ${esc(ctx.nom)} sur les ${FV().propositions.length} propositions : <b>${px}&nbsp;%</b> ${aide('proximite', 'Comment est calculée la proximité ?')}</p>` : ''}
     <p class="bq__liens"><a href="${URLS.candidat(c.id)}">Voir la fiche →</a>${lienCmp ? ` <a href="${lienCmp}">Comparer avec ${esc(ctx.nom)} →</a>` : ''}</p>`;
 }
 
 function majBoussole(el, cfg) {
+  el.querySelector('.bq__outils').innerHTML = outilsBoussole(cfg);
+  el.querySelector('.bq__zones').innerHTML = zonesBoussole(cfg);
   el.querySelector('.bq__dessin').innerHTML = dessinBoussole(cfg);
   el.querySelector('.bq__info').innerHTML = infoBoussole(cfg);
   el.querySelectorAll('.bq__liste [data-bq-sel]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.bqSel === cfg.sel));
@@ -798,9 +856,31 @@ function activerBoussoles(root = app) {
     const choisir = (id) => {
       cfg.sel = cfg.sel === id && !cfg.grappe ? null : id;
       cfg.grappe = null;
+      // Un candidat hors de la zone agrandie : on revient à la vue entière
+      const f = cfg.loupe?.fenetre, b = cfg.sel && fvDe(parId(cfg.sel)).boussole;
+      if (f && b && (b.eco < f.e0 || b.eco > f.e0 + f.cote || b.soc < f.s0 || b.soc > f.s0 + f.cote)) cfg.loupe = null;
       majBoussole(el, cfg);
     };
+    const ouvrirLoupe = (ids, garderSel = false) => {
+      cfg.loupe = { ids, fenetre: fenetreAutour(ids) };
+      cfg.grappe = garderSel ? null : ids;
+      if (!garderSel) cfg.sel = null;
+      majBoussole(el, cfg);
+    };
+    const fermerLoupe = () => { cfg.loupe = null; cfg.grappe = null; majBoussole(el, cfg); };
+    el.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && cfg.loupe) { fermerLoupe(); el.querySelector('.bq__zone')?.focus(); }
+    });
     el.addEventListener('click', (e) => {
+      const lp = e.target.closest('[data-bq-loupe]');
+      if (lp) {
+        const v = lp.dataset.bqLoupe;
+        if (v === 'sortir') { fermerLoupe(); el.querySelector('.bq__zone')?.focus(); return; }
+        if (v.startsWith('zone:')) ouvrirLoupe(zonesDenses()[+v.slice(5)] || []);
+        else if (v.startsWith('cand:')) ouvrirLoupe(zoneDe(v.slice(5)) || [v.slice(5)], true);
+        el.querySelector('.bq__retour')?.focus();
+        return;
+      }
       const btn = e.target.closest('[data-bq-sel]');
       if (btn) { choisir(btn.dataset.bqSel); return; }
       const svg = e.target.closest('svg.boussole');
@@ -810,12 +890,27 @@ function activerBoussoles(root = app) {
       if (!m) return;
       const pt = new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse());
       const direct = e.target.closest('[data-bp]')?.dataset.bp;
-      // Souris : le point visé. Toucher (doigt plus large qu'un point) : tous les points à portée du doigt.
-      const tolerance = e.pointerType === 'mouse' ? 0 : 14;
-      const aPortee = cfg.pts.filter((o) => Math.hypot(o.x - pt.x, o.y - pt.y) <= o.r + 5 + tolerance).map((o) => o.c.id);
-      if (direct && (e.pointerType === 'mouse' || aPortee.length <= 1)) return choisir(direct);
-      if (aPortee.length === 1) return choisir(aPortee[0]);
-      if (aPortee.length > 1) { cfg.grappe = aPortee; cfg.sel = null; majBoussole(el, cfg); return; }
+      // Toucher : le doigt est plus large qu'un point, on regarde tous les points à sa portée.
+      const souris = e.pointerType === 'mouse';
+      const portee = (tol) => cfg.pts.filter((o) => Math.hypot(o.x - pt.x, o.y - pt.y) <= o.r + 5 + tol)
+        .sort((a, b) => Math.hypot(a.x - pt.x, a.y - pt.y) - Math.hypot(b.x - pt.x, b.y - pt.y)).map((o) => o.c.id);
+      if (cfg.loupe) {
+        // Dans la loupe, les points sont espacés : on prend le plus proche du doigt ou de la souris
+        const ici = direct || portee(souris ? 0 : 10)[0];
+        if (ici) choisir(ici);
+        return;
+      }
+      const aPortee = portee(souris ? 3 : 14);
+      const vise = souris ? direct : (aPortee.length === 1 ? aPortee[0] : null);
+      // Zone serrée : on l'agrandit à la loupe. Si un point précis est visé (clic de souris, ou toucher sans
+      // ambiguïté), il est aussi sélectionné ; sinon le panneau liste les candidats de la zone.
+      const zone = [...new Set(aPortee.flatMap((id) => zoneDe(id) || (aPortee.length > 1 ? [id] : [])))];
+      if (zone.length > 1) {
+        if (vise) cfg.sel = vise;
+        ouvrirLoupe(zone, !!vise);
+        return;
+      }
+      if (direct || aPortee.length === 1) return choisir(direct || aPortee[0]);
       if (cfg.sel || cfg.grappe) { cfg.sel = null; cfg.grappe = null; majBoussole(el, cfg); }
     });
     // Survol (souris) ou focus (clavier) d'un nom ou d'un point : on fait ressortir le point et son nom
@@ -1598,7 +1693,7 @@ function vueMethodo() {
       <p>Deux axes, de −100 à +100&nbsp;: l'économie (de interventionniste à libérale) et la société (de progressiste à conservatrice). Pour chaque proposition, France-Vote indique combien elle compte sur chaque axe et dans quel sens&nbsp;: c'est son ${g('poids')}. Le site calcule la position de chaque candidat avec la méthode de France-Vote&nbsp;:</p>
       <p class="formule">score d'un axe = 100 × somme(position × poids) ÷ somme(2 × poids sans signe)</p>
       <p>Seules les propositions où le candidat a une position comptent. Entre −15 et +15, le site écrit ${g('au centre')} (économie) ou ${g('modérée')} (société).</p>
-      <p>Quand des points se touchent sur le dessin, ils sont un peu écartés les uns des autres, avec un trait vers leur vraie position (petit point noir). Ce déplacement est seulement visuel&nbsp;: l'infobulle, le panneau de détail, la liste des noms et le tableau des coordonnées donnent toujours la vraie position. Toucher une grappe de points affiche la liste des candidats qui s'y trouvent.</p>
+      <p>Quand des points se touchent sur le dessin, ils sont un peu écartés les uns des autres, avec un trait vers leur vraie position (petit point noir). Ce déplacement est seulement visuel&nbsp;: l'infobulle, le panneau de détail, la liste des noms et le tableau des coordonnées donnent toujours la vraie position. Toucher ou cliquer une zone serrée l'agrandit à la loupe, avec le nom de chaque candidat. Sous la boussole, un bouton par zone serrée ouvre la même loupe, y compris au clavier. Dans la loupe aussi, les coordonnées lues sont les vraies.</p>
       <h3 id="proximite">La proximité entre deux candidats</h3>
       <p>Le pourcentage compare deux candidats proposition par proposition, sur les seules propositions où les deux ont une position. L'écart entre deux positions va de 0 à 4 crans sur l'échelle ci-dessus.</p>
       <p class="formule">proximité = 100 − (écart moyen × 25)</p>
@@ -1808,13 +1903,19 @@ function enTete() {
   document.getElementById('footer-update').textContent = `Dernière mise à jour : ${dateFr(maj)}`;
 }
 
-// La barre du haut est collante et sa hauteur varie (rubriques sur une ou deux lignes, compte à rebours) :
-// --barre suit sa hauteur réelle, pour que les onglets collants et les ancres ne passent pas dessous.
+// La barre du haut est collante à partir de 720 px, et sa hauteur varie (rubriques sur une ou deux lignes,
+// compte à rebours) : --barre suit sa hauteur réelle quand elle est collante, et vaut 0 sinon (mobile),
+// pour que les onglets collants et les ancres ne passent pas dessous.
 // (Absent du DOM simulé de la génération : la valeur par défaut du CSS s'applique.)
 function suivreHauteurBarre() {
   const barre = document.querySelector('.topbar');
   if (!barre || typeof ResizeObserver !== 'function') return;
-  new ResizeObserver(() => document.documentElement.style.setProperty('--barre', `${Math.ceil(barre.getBoundingClientRect().height)}px`)).observe(barre);
+  const maj = () => {
+    const collante = getComputedStyle(barre).position === 'sticky';
+    document.documentElement.style.setProperty('--barre', `${collante ? Math.ceil(barre.getBoundingClientRect().height) : 0}px`);
+  };
+  new ResizeObserver(maj).observe(barre);
+  addEventListener('resize', maj);
 }
 
 async function init() {
