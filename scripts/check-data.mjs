@@ -103,6 +103,37 @@ try {
   }
 } catch (e) { if (e.code !== 'ENOENT') erreurs.push(`positions complémentaires illisibles : ${e.message}`); }
 
+// Données France-Vote : la boussole et les statistiques du site (page Statistiques, « En chiffres »)
+// sont calculées à partir de ces positions. On vérifie qu'elles sont cohérentes avant de les afficher.
+try {
+  const fv = JSON.parse(await readFile(new URL('../data/francevote.json', import.meta.url), 'utf8'));
+  const propsFV = new Map((fv.propositions || []).map((p) => [p.id, p]));
+  const themesFV = new Set(Object.keys(fv.themes || {}));
+  for (const p of propsFV.values()) if (!themesFV.has(p.theme)) erreurs.push(`France-Vote : proposition « ${p.id} » de thème inconnu « ${p.theme} »`);
+  // Même formule que scripts/sync-francevote.mjs : 100 × somme(position × poids) ÷ somme(2 × |poids|)
+  const axe = (positions, a) => {
+    let num = 0, den = 0;
+    for (const [id, v] of Object.entries(positions)) {
+      const w = propsFV.get(id)?.axes?.[a];
+      if (w == null || typeof v !== 'number') continue;
+      num += v * w; den += 2 * Math.abs(w);
+    }
+    return den ? Math.round((100 * num) / den) : null;
+  };
+  for (const [id, c] of Object.entries(fv.candidats || {})) {
+    if (!ids.has(id)) erreurs.push(`France-Vote : candidat « ${id} » absent de data/candidats.json`);
+    for (const [k, v] of Object.entries(c.positions || {})) {
+      if (!propsFV.has(k)) erreurs.push(`France-Vote ${id} : proposition inconnue « ${k} »`);
+      if (v !== null && ![-2, -1, 0, 1, 2].includes(v)) erreurs.push(`France-Vote ${id}/${k} : valeur ${v} hors échelle`);
+    }
+    for (const a of ['eco', 'soc']) {
+      const attendu = axe(c.positions || {}, a);
+      if ((c.boussole?.[a] ?? null) !== attendu) erreurs.push(`France-Vote ${id} : boussole « ${a} » = ${c.boussole?.[a]}, recalculée ${attendu} (relancer scripts/sync-francevote.mjs)`);
+      if (attendu != null && Math.abs(attendu) > 100) erreurs.push(`France-Vote ${id} : boussole « ${a} » hors de −100…+100`);
+    }
+  }
+} catch (e) { if (e.code !== 'ENOENT') erreurs.push(`données France-Vote illisibles : ${e.message}`); }
+
 if (avertissements.length) console.log(`Avertissements (non bloquants) :\n- ${avertissements.join('\n- ')}\n`);
 if (erreurs.length) { console.error(erreurs.join('\n')); process.exit(1); }
 console.log(`OK — ${d.candidats.length} candidats, ${d.candidats.reduce((n, c) => n + Object.values(c.propositions || {}).flat().length, 0)} propositions.`);
