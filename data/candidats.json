@@ -4987,13 +4987,17 @@
         "nucleaire": {
           "valeur": "Pour (EPR2)",
           "source": "https://api.napo2027.fr/api/v1/presse/public/communiques/7fa1dc1e-1f0b-4439-a5aa-f1b441a0d348.pdf"
+        },
+        "europe": {
+          "valeur": "Ne pas sortir de l'euro",
+          "source": "https://www.npolony.fr/projet/monnaie"
         }
       },
       "propositions": {
         "pouvoir-achat": [
           {
-            "titre": "Hausse des salaires",
-            "detail": "« Augmenter les salaires de 20 à 30 % ».",
+            "titre": "Augmenter les salaires de 20 à 30 %",
+            "detail": "Augmenter les salaires de 20 à 30 %, parmi les mesures annoncées lors de sa déclaration de candidature (France Inter, 14 octobre 2026).",
             "source": "https://lcp.fr/actualites/natacha-polony-annonce-sa-candidature-a-l-election-presidentielle-443808"
           }
         ],
@@ -5005,7 +5009,7 @@
           },
           {
             "titre": "Aides aux entreprises",
-            "detail": "Fin des aides aux entreprises qui ne sont pas liées à une production sur le sol national.",
+            "detail": "Suppression des aides aux entreprises qui ne sont pas conditionnées à une production sur le sol national.",
             "source": "https://lcp.fr/actualites/natacha-polony-annonce-sa-candidature-a-l-election-presidentielle-443808"
           },
           {
@@ -5031,15 +5035,22 @@
         "securite": [
           {
             "titre": "Centres éducatifs fermés",
-            "detail": "« Je suis pour des centres éducatifs fermés qui fonctionnent réellement pour les jeunes qui commencent à dériver » ; principe du casseur-payeur.",
+            "detail": "« Je suis pour des centres éducatifs fermés qui fonctionnent réellement pour les jeunes qui commencent à dériver » ; « Ceux qui cassent doivent être punis ».",
             "source": "https://www.sudradio.fr/sud-radio/no-future-et-irresponsabilite-generalisee-les-declarations-chocs-et-les-solutions-de-natacha-polony-pour-les-lycees-et-leducation"
           }
         ],
         "ecologie": [
           {
             "titre": "EDF et concurrence",
-            "detail": "« Redonner à EDF les moyens d'investir et de produire, sans être contraint de rémunérer des intermédiaires qui ne produisent rien ».",
+            "detail": "« Redonner à EDF les moyens d'investir et de produire, sans être contraint de rémunérer des intermédiaires qui ne produisent rien » ; les EPR2, « une infrastructure indispensable à notre économie, à notre indépendance et à notre décarbonation ».",
             "source": "https://api.napo2027.fr/api/v1/presse/public/communiques/7fa1dc1e-1f0b-4439-a5aa-f1b441a0d348.pdf"
+          }
+        ],
+        "europe": [
+          {
+            "titre": "Politique monétaire",
+            "detail": "« Il ne s'agit surtout pas de sortir de l'euro » ; la Banque de France doit « porter une véritable vision française au sein de la Banque centrale européenne, dans le respect des traités ».",
+            "source": "https://www.npolony.fr/projet/monnaie"
           }
         ]
       },
@@ -5174,7 +5185,7 @@
       "photo": "img/candidats/egger.jpg",
       "slogan": "Pour que voter serve enfin",
       "statut": "déclarée",
-      "declaration": "2026-04-19",
+      "declaration": "2026-04-20",
       "programme": "complet",
       "site": "https://solutiondemocratique.fr",
       "bio": "Candidate de Solution démocratique, centrée sur la démocratie directe.",
@@ -5185,6 +5196,10 @@
       "positions": {
         "europe": {
           "valeur": "Traités soumis aux électeurs",
+          "source": "https://solutiondemocratique.fr/wp-content/uploads/2026/11/Programme-de-Solution-Democratique-a-lelection-presidentielle-2027.pdf"
+        },
+        "nucleaire": {
+          "valeur": "Soumis à référendum",
           "source": "https://solutiondemocratique.fr/wp-content/uploads/2026/11/Programme-de-Solution-Democratique-a-lelection-presidentielle-2027.pdf"
         }
       },
@@ -5232,13 +5247,26 @@
             "titre": "Politiques environnementales soumises à référendum",
             "detail": "« Les principales politiques environnementales du gouvernement et du parlement, comme les traités dans ce domaine », « seront systématiquement soumises à référendum ».",
             "source": "https://solutiondemocratique.fr/presidentielle-2027-solution-democratique-devoile-son-programme-pour-rendre-aux-francais-le-pouvoir-de-decider/"
+          },
+          {
+            "titre": "Place du nucléaire soumise à référendum",
+            "detail": "« En l'absence d'initiative citoyenne, le président soumettra à référendum un projet de loi d'orientation proposé par le gouvernement » sur la place du nucléaire ; « il ne prendra pas lui-même position ».",
+            "source": "https://solutiondemocratique.fr/wp-content/uploads/2026/11/Programme-de-Solution-Democratique-a-lelection-presidentielle-2027.pdf"
+          }
+        ],
+        "immigration": [
+          {
+            "titre": "Bilan et référendum migratoires",
+            "detail": "« Dès la première année, l'équipe présidentielle dressera un bilan des politiques migratoires menées depuis trente ans » ; « Les décisions les plus importantes en matière migratoire seront soumises à référendum si suffisamment de Français le demandent. »",
+            "source": "https://solutiondemocratique.fr/wp-content/uploads/2026/11/Programme-de-Solution-Democratique-a-lelection-presidentielle-2027.pdf"
           }
         ]
       },
       "sources": [
         "https://solutiondemocratique.fr",
         "https://solutiondemocratique.fr/wp-content/uploads/2026/11/Programme-de-Solution-Democratique-a-lelection-presidentielle-2027.pdf",
-        "https://solutiondemocratique.fr/presidentielle-2027-solution-democratique-devoile-son-programme-pour-rendre-aux-francais-le-pouvoir-de-decider/"
+        "https://solutiondemocratique.fr/presidentielle-2027-solution-democratique-devoile-son-programme-pour-rendre-aux-francais-le-pouvoir-de-decider/",
+        "https://www.sudradio.fr/politique/presidentielle-2027-le-point-sur-toutes-les-candidatures"
       ],
       "photoCredit": "https://commons.wikimedia.org/wiki/File:Clara_Egger.jpg",
       "biographie": {
@@ -5668,6 +5696,10 @@
         "fortune": {
           "valeur": "Rétablir l'ISF",
           "source": "https://parti-equinoxe.fr/contre-budget-2027/"
+        },
+        "nucleaire": {
+          "valeur": "Prêt de 2 Md€ (EPR2)",
+          "source": "https://parti-equinoxe.fr/contre-budget-2027/"
         }
       },
       "propositions": {
@@ -5686,20 +5718,25 @@
         "ecologie": [
           {
             "titre": "Chambre citoyenne pour le climat",
-            "detail": "« Une Chambre citoyenne de 150 personnes tirées au sort, avec un droit de veto sur les lois qui la contredisent ».",
-            "source": "https://parti-equinoxe.fr/programme-2027/"
+            "detail": "« Une Chambre citoyenne de 150 personnes tirées au sort, avec un droit de veto sur les lois qui la contredisent » ; « Ce veto ne peut être activé que lorsque la Chambre propose en retour un autre consensus sur le sujet bloqué ».",
+            "source": "https://parti-equinoxe.fr/programme-2027/proteger-le-climat-au-dela-dun-mandat/"
           },
           {
             "titre": "Taxe carbone redistribuée",
             "detail": "Objectif minimal de 100 €/tCO2e d'ici 2030 ; « 80% des bénéfices de cette taxe sont redistribués aux ménages sous forme d'un revenu carbone mensuel ».",
-            "source": "https://parti-equinoxe.fr/programme-2027/"
+            "source": "https://parti-equinoxe.fr/programme-2027/recompenser-les-menages-les-plus-sobres/"
+          },
+          {
+            "titre": "Nucléaire et EPR2",
+            "detail": "« Nous investissons dans le nucléaire (0,6 milliard d'euros) » ; « nous prêtons deux milliards d'euros à EDF pour les EPR2 et apportons 0,3 milliard aux petits réacteurs modulaires ».",
+            "source": "https://parti-equinoxe.fr/contre-budget-2027/"
           }
         ],
         "sante": [
           {
             "titre": "Installation des médecins",
             "detail": "« Dans chaque territoire, les installations de médecins libéraux sont conditionnées aux besoins prioritaires ».",
-            "source": "https://parti-equinoxe.fr/programme-2027/"
+            "source": "https://parti-equinoxe.fr/programme-2027/un-soignant-pres-de-chez-vous/"
           },
           {
             "titre": "Prévention",
