@@ -2983,7 +2983,7 @@
         ],
         "securite": [
           {
-            "titre": "10 000 policiers",
+            "titre": "10 000 policiers supplémentaires",
             "detail": "« Nous recruterons 10 000 policiers supplémentaires » ; chaque affaire jugée « en dix-huit mois maximum ».",
             "source": "https://becht2027.fr/projet-france/les-5-refondations/refondation-securite/"
           },
@@ -2996,7 +2996,7 @@
         "institutions": [
           {
             "titre": "Provinces",
-            "detail": "Départements regroupés en « Provinces » dotées de plus de 4 milliards d'euros ; 10 milliards d'euros de l'État sur cinq ans ; reconnaissance du vote blanc et référendum d'initiative citoyenne.",
+            "detail": "Les départements « pourront fusionner en Provinces », dotées de moyens renforcés « à hauteur de plus de 4 milliards d'euros » ; 10 milliards d'euros de l'État sur cinq ans ; reconnaissance du vote blanc et référendum d'initiative citoyenne.",
             "source": "https://becht2027.fr/projet-france/les-5-refondations/refondation-democratique-territoriale/"
           }
         ],
@@ -3007,7 +3007,7 @@
             "source": "https://becht2027.fr/projet-france/les-5-refondations/refondation-energie/"
           },
           {
-            "titre": "Plan ferroviaire",
+            "titre": "Plan ferroviaire de 10 Md€",
             "detail": "« Grand plan ferroviaire de 10 milliards d'euros » pour rénover et entretenir les lignes.",
             "source": "https://becht2027.fr/projet-france/les-5-refondations/refondation-democratique-territoriale/"
           }
@@ -4213,9 +4213,9 @@
       "photo": "img/candidats/dupont-aignan.jpg",
       "slogan": "Libérons la France !",
       "statut": "déclaré",
-      "declaration": "2026-09-19",
+      "declaration": "2025-03-08",
       "programme": "partiel",
-      "site": "https://www.debout-la-france.fr",
+      "site": "https://www.dupontaignan.fr",
       "bio": "Président de Debout la France, maire honoraire de Yerres. Candidat en 2012, 2017 et 2022.",
       "phares": [
         "Prix de l'électricité divisé par deux",
@@ -4266,7 +4266,7 @@
           },
           {
             "titre": "Économies",
-            "detail": "Sortie de l'UE (15 milliards d'euros de contribution nette) ; fin de l'aide à l'Ukraine (7 milliards par an) ; suppression de l'ADEME et des ARS ; lutte contre la fraude sociale et la fraude à la TVA.",
+            "detail": "Sortie de l'UE (15 milliards d'euros de contribution nette) ; fin de l'aide à l'Ukraine (7 milliards par an) ; « supprimer progressivement les agences d'État : ADEME, ARS… » ; lutte contre la fraude sociale et la fraude à la TVA.",
             "source": "https://www.debout-la-france.fr/projet/economie-travail/"
           },
           {
@@ -4278,7 +4278,7 @@
         "travail": [
           {
             "titre": "Capital de 10 000 € à la naissance",
-            "detail": "« Doter chaque nouveau-né français d'un capital de 10 000 euros », bloqué jusqu'à la retraite (environ 6 milliards d'euros par an) ; heures supplémentaires défiscalisées au-delà de 1 607 heures par an.",
+            "detail": "« Doter chaque nouveau-né français d'un capital de 10 000 euros », bloqué jusqu'à la retraite (environ 6 milliards d'euros par an) ; heures supplémentaires défiscalisées au-delà de 1 607 heures par an, dans la limite de 300 heures par an.",
             "source": "https://www.debout-la-france.fr/projet/economie-travail/"
           },
           {
@@ -4297,7 +4297,8 @@
       },
       "sources": [
         "https://fr.wikipedia.org/wiki/Candidatures_%C3%A0_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027",
-        "https://www.debout-la-france.fr/projet/economie-travail/"
+        "https://www.debout-la-france.fr/projet/economie-travail/",
+        "https://www.franceinfo.fr/politique/nicolas-dupont-aignan/le-souverainiste-nicolas-dupont-aignan-se-lance-pour-la-4e-fois-dans-la-course-a-l-elysee_7118136.html"
       ],
       "photoCredit": "https://commons.wikimedia.org/wiki/File:Nicolas_Dupont-Aignan,_homme_politique_français_(cropped).jpg",
       "biographie": {
@@ -4361,7 +4362,7 @@
       "positions": {
         "europe": {
           "valeur": "Sortie de l'UE et de l'OTAN",
-          "source": "https://www.sudradio.fr/politique/je-suis-candidat-florian-philippot-se-lance-pour-la-presidentielle-de-2027"
+          "source": "https://www.franceinfo.fr/elections/presidentielle/presidentielle-2027-le-souverainiste-florian-philippot-annonce-sa-candidature-a-l-elysee_7993346.html"
         },
         "nucleaire": {
           "valeur": "Investir massivement",
@@ -4370,14 +4371,18 @@
         "retraite": {
           "valeur": "Baisser l'âge de départ",
           "source": "https://les-patriotes.fr/wp-content/uploads/2026/09/Projet-pour-la-France-2026-v2.pdf"
+        },
+        "immigration": {
+          "valeur": "Flux extrêmement limités",
+          "source": "https://les-patriotes.fr/wp-content/uploads/2026/09/Projet-pour-la-France-2026-v2.pdf"
         }
       },
       "propositions": {
         "europe": [
           {
             "titre": "Sortie de l'UE et de l'OTAN",
-            "detail": "Favorable à une sortie de la France de l'Union européenne et de l'OTAN, selon l'annonce de sa candidature.",
-            "source": "https://www.sudradio.fr/politique/je-suis-candidat-florian-philippot-se-lance-pour-la-presidentielle-de-2027"
+            "detail": "Il se présente comme président du « plus grand mouvement souverainiste de France pour sortir le pays de l'UE et de l'Otan ».",
+            "source": "https://www.franceinfo.fr/elections/presidentielle/presidentielle-2027-le-souverainiste-florian-philippot-annonce-sa-candidature-a-l-elysee_7993346.html"
           },
           {
             "titre": "Quitter les instances supranationales",
@@ -4388,7 +4393,7 @@
         "institutions": [
           {
             "titre": "RIC en toutes matières",
-            "detail": "Référendum d'initiative citoyenne sur tout sujet inscrit dans la Constitution ; révision de la Constitution uniquement par référendum ; inéligibilité à vie pour les élus condamnés pour corruption.",
+            "detail": "Référendum d'initiative citoyenne « sur tout sujet » inscrit dans la Constitution ; révision de la Constitution uniquement par référendum ; inéligibilité à vie pour les élus et responsables publics « condamnés définitivement pour corruption ».",
             "source": "https://les-patriotes.fr/wp-content/uploads/2026/09/Projet-pour-la-France-2026-v2.pdf"
           }
         ],
@@ -4402,7 +4407,7 @@
         "travail": [
           {
             "titre": "Retraite",
-            "detail": "« Baisser l'âge de départ à la retraite. »",
+            "detail": "« Baisser l'âge de départ à la retraite » : « Délivrée de la menace bruxelloise, la France pourra souverainement déterminer les conditions d'accession à la retraite et baisser l'âge de départ si les Français le désirent ».",
             "source": "https://les-patriotes.fr/wp-content/uploads/2026/09/Projet-pour-la-France-2026-v2.pdf"
           }
         ],
@@ -4419,12 +4424,20 @@
             "detail": "Supprimer les ARS ; centres de santé locaux ; investir dans les soins de proximité.",
             "source": "https://les-patriotes.fr/wp-content/uploads/2026/09/Projet-pour-la-France-2026-v2.pdf"
           }
+        ],
+        "immigration": [
+          {
+            "titre": "Quitter Schengen et la CEDH",
+            "detail": "Objectif de « flux extrêmement limités » : « Retrouver des frontières nationales en quittant l'espace Schengen et l'UE » ; quitter la CEDH ; « Mettre fin à l'immigration de travail et à la directive européenne des travailleurs détachés ».",
+            "source": "https://les-patriotes.fr/wp-content/uploads/2026/09/Projet-pour-la-France-2026-v2.pdf"
+          }
         ]
       },
       "sources": [
         "https://fr.wikipedia.org/wiki/Candidatures_%C3%A0_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027",
         "https://www.sudradio.fr/politique/je-suis-candidat-florian-philippot-se-lance-pour-la-presidentielle-de-2027",
-        "https://les-patriotes.fr/wp-content/uploads/2026/09/Projet-pour-la-France-2026-v2.pdf"
+        "https://les-patriotes.fr/wp-content/uploads/2026/09/Projet-pour-la-France-2026-v2.pdf",
+        "https://www.franceinfo.fr/elections/presidentielle/presidentielle-2027-le-souverainiste-florian-philippot-annonce-sa-candidature-a-l-elysee_7993346.html"
       ],
       "photoCredit": "https://commons.wikimedia.org/wiki/File:Florian_Philippot.jpg",
       "biographie": {
@@ -4636,13 +4649,13 @@
         "economie": [
           {
             "titre": "140 Md€ d'économies d'ici 2032",
-            "detail": "Contre-budget : « 140 milliards d'euros nets d'économie » d'ici 2032 ; déficit sous 3 % en 2030 ; dette ramenée à 112 % du PIB ; baisse nette d'impôts de 30 milliards d'euros sur le quinquennat ; baisse de la contribution française à l'UE.",
-            "source": "https://www.europe1.fr/politique/budget-2027-marine-le-pen-promet-140-milliards-deuros-nets-deconomies-dici-2032-pour-eviter-a-la-france-le-defaut-de-paiement-1126400"
+            "detail": "Contre-budget : « 140 milliards d'euros nets » d'économies en 2032 par rapport à 2026 ; déficit public sous 3 % dès 2030 ; dette ramenée à 112 % du PIB ; « 30 milliards » de baisse d'impôts ; contribution française à l'UE réduite de 8,9 milliards nets.",
+            "source": "https://www.moneyvox.fr/impot/actualites/110673/140-milliards-economies-ce-quil-faut-retenir-de-intervention-de-marine-le-pen"
           },
           {
             "titre": "Règle d'or budgétaire",
-            "detail": "« Règle d'or budgétaire » adoptée par référendum, imposant une baisse de la dette chaque année.",
-            "source": "https://www.europe1.fr/politique/budget-2027-marine-le-pen-promet-140-milliards-deuros-nets-deconomies-dici-2032-pour-eviter-a-la-france-le-defaut-de-paiement-1126400"
+            "detail": "Inscrire dans la Constitution, par référendum, une « règle d'or » budgétaire : « Notre règle d'or imposera un déficit systématiquement inférieur au seuil stabilisant de la dette ».",
+            "source": "https://lcp.fr/actualites/budget-comment-fonctionnerait-la-regle-d-or-que-marine-le-pen-veut-faire-adopter-par"
           },
           {
             "titre": "Suppression d'agences",
@@ -4698,8 +4711,8 @@
         ],
         "institutions": [
           {
-            "titre": "Arrêt des subventions aux associations « politisées »",
-            "detail": "« Il est absolument anormal que des associations se servent de l'argent de l'État » ; « la subvention, ce n'est pas un droit ».",
+            "titre": "Fin des subventions aux associations qui font de la politique",
+            "detail": "Supprimer les subventions aux associations qui font de la politique : « Il est absolument anormal que des associations se servent de l'argent de l'État ou des collectivités pour faire de la politique » ; « la subvention, ce n'est pas un droit ».",
             "source": "https://www.franceinfo.fr/elections/la-candidate-a-l-election-presidentielle-marine-le-pen-estime-que-couper-les-subventions-aux-associations-politisees-n-est-pas-du-chantage_8294897.html"
           },
           {
@@ -4729,7 +4742,9 @@
         "https://www.franceinfo.fr/france/outremer/marine-le-pen-promet-une-grande-loi-programme-pour-l-outre-mer_8303604.html",
         "https://lcp.fr/actualites/pouvoir-d-achat-securite-aller-retour-dans-l-hexagone-ce-que-promet-marine-le-pen-aux",
         "https://lcp.fr/actualites/permis-gratuit-apl-climatisation-des-ecoles-marine-le-pen-passe-son-brevet-presidentiel",
-        "https://lcp.fr/actualites/permis-de-conduire-gratuit-exoneration-d-impot-jusqu-a-30-ans-comment-le-rn-veut"
+        "https://lcp.fr/actualites/permis-de-conduire-gratuit-exoneration-d-impot-jusqu-a-30-ans-comment-le-rn-veut",
+        "https://www.moneyvox.fr/impot/actualites/110673/140-milliards-economies-ce-quil-faut-retenir-de-intervention-de-marine-le-pen",
+        "https://lcp.fr/actualites/budget-comment-fonctionnerait-la-regle-d-or-que-marine-le-pen-veut-faire-adopter-par"
       ],
       "photoCredit": "https://commons.wikimedia.org/wiki/File:Marine_Le_Pen_2025_(3x4_cropped).jpg",
       "biographie": {
