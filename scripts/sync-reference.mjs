@@ -9,11 +9,12 @@
 //    conservée, un avertissement est affiché et le code de sortie reste 0.
 //  - « recupereLe » ne change que si la valeur ou la période change (pas de commit quotidien pour rien).
 //
-// Usage : node scripts/sync-reference.mjs
+// Usage : node scripts/sync-reference.mjs [chemin d'un autre fichier, pour les tests]
 
 import { readFile, writeFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
 
-const FICHIER = new URL('../data/reference.json', import.meta.url);
+const FICHIER = process.argv[2] ? resolve(process.argv[2]) : new URL('../data/reference.json', import.meta.url);
 const aujourdhui = new Date().toISOString().slice(0, 10);
 const avertir = (m) => console.log(process.env.GITHUB_ACTIONS ? `::warning title=Chiffres de référence::${m}` : `⚠ ${m}`);
 const DELAI = 30000;
@@ -29,7 +30,8 @@ async function inseeBdm({ serie }) {
     .filter((o) => o.OBS_VALUE && o.OBS_VALUE !== 'NaN' && Number.isFinite(+o.OBS_VALUE))
     .sort((a, b) => b.TIME_PERIOD.localeCompare(a.TIME_PERIOD));
   if (!obs.length) throw new Error(`INSEE ${serie} : aucune observation`);
-  return { periode: obs[0].TIME_PERIOD, valeur: +obs[0].OBS_VALUE, provisoire: obs[0].OBS_STATUS === 'P' || obs[0].OBS_QUAL === 'P' };
+  // OBS_QUAL : « DEF » = définitive ; toute autre qualité (provisoire, semi-définitive, estimée) peut être révisée
+  return { periode: obs[0].TIME_PERIOD, valeur: +obs[0].OBS_VALUE, provisoire: !!obs[0].OBS_QUAL && obs[0].OBS_QUAL !== 'DEF' };
 }
 
 // Eurostat (API JSON-stat, accès libre) : dernière période d'une série entièrement filtrée (une seule valeur par période).

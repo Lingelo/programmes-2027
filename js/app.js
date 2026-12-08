@@ -1829,8 +1829,8 @@ function vueMethodo() {
       <p>Sous certaines mesures, et dans ${g('En un coup d\'œil')}, une ligne ${g('Aujourd\'hui')} donne la situation actuelle&nbsp;: le SMIC en vigueur sous une proposition de SMIC, l'âge légal de départ sous une proposition d'âge de départ, le déficit public sous un objectif de déficit. Elle sert à mesurer l'ampleur du changement proposé. Elle ne dit pas si la mesure est bonne, chiffrée ou réalisable.</p>
       <h3>D'où viennent les chiffres</h3>
       <p>Uniquement de sources officielles, en données ouvertes, citées avec leur date, leur lien et leur licence&nbsp;:</p>
-      <ul>${refSources().map((s) => `<li>${esc(s.editeur)}, licence ${esc(s.licence)}&nbsp;:${s.items.map((i) => ext(i.source.url, esc(i.libelle))).join(', ')}.</li>`).join('') || '<li>aucun chiffre de référence publié pour l\'instant.</li>'}</ul>
-      <p>Chaque valeur a été vérifiée en ouvrant sa source. La page <a href="${URLS.statistiques()}#chiffres-reference">Statistiques</a> les liste toutes, avec leur périmètre exact (net ou brut, France entière ou métropolitaine, génération concernée…). Au survol, le lien de la source donne la même précision.</p>
+      <ul>${refSources().map((s) => `<li>${esc(s.editeur)} — ${esc(s.licence)}&nbsp;: ${s.items.map((i) => ext(i.source.url, esc(i.libelle))).join(', ')}.</li>`).join('') || '<li>aucun chiffre de référence publié pour l\'instant.</li>'}</ul>
+      <p>Les valeurs saisies à la main ont été vérifiées en ouvrant leur source. Les valeurs mises à jour automatiquement sont lues dans les données ouvertes de l'INSEE ou d'Eurostat, sans retouche. La page <a href="${URLS.statistiques()}#chiffres-reference">Statistiques</a> les liste toutes, avec leur périmètre exact (net ou brut, France entière ou métropolitaine, génération concernée…). Sur ordinateur, le survol du lien de la source donne aussi cette précision.</p>
       <h3>Quelles mesures ont une ligne ${g('Aujourd\'hui')}&nbsp;?</h3>
       <p>Une mesure ou un résumé est relié à un chiffre quand il porte sur le même objet, avec le même périmètre, qu'il soit chiffré ou non. Une proposition de SMIC <em>net</em> est reliée au SMIC net, une proposition de SMIC <em>brut</em> au SMIC brut. Une proposition sur l'âge de départ est reliée à l'âge légal&nbsp;; une proposition sur la durée de cotisation, à la durée d'assurance pour le taux plein. La règle est la même pour tous les candidats.</p>
       <p>Ce lien est écrit à la main dans le fichier ${ext(`${DEPOT}/blob/main/data/reference.json`, '<code>data/reference.json</code>')} et relu avant publication. Il n'est jamais deviné à partir des mots de la mesure. En cas de doute sur le périmètre (une notion différente de l'âge légal, un revenu qui n'est pas le SMIC, une partie seulement de la dette), la mesure n'a pas de ligne ${g('Aujourd\'hui')}.</p>
@@ -1845,7 +1845,7 @@ function vueMethodo() {
       <h3>Ce que ces chiffres ne disent pas</h3>
       <ul>
         <li>Pas de coût, pas de chiffrage, pas d'écart calculé entre la mesure et la situation actuelle&nbsp;: le site affiche le chiffre, sa date et sa source, rien d'autre.</li>
-        <li>Une mesure peut viser une autre date (2030, fin du quinquennat), un autre champ ou une autre définition que le chiffre affiché. La précision du périmètre est donnée au survol de la source et sur la page Statistiques.</li>
+        <li>Une mesure peut viser une autre date (2030, fin du quinquennat), un autre champ ou une autre définition que le chiffre affiché. La précision du périmètre est donnée sur la page Statistiques (et, sur ordinateur, au survol de la source).</li>
         <li>Les données récentes sont souvent provisoires et peuvent être révisées (mention ${g('provisoire')}).</li>
         <li>L'absence de ligne ${g('Aujourd\'hui')} ne veut rien dire sur la mesure&nbsp;: aucun chiffre officiel ne correspond exactement, ou il n'a pas encore été relevé.</li>
       </ul>`)}
