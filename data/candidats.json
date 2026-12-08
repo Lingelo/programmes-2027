@@ -1571,7 +1571,7 @@
           "source": "https://lesecologistes.fr/document/3N4JsAEmq6vsx42IITGNZa/vdef-programme-1.pdf"
         },
         "nucleaire": {
-          "valeur": "Sortie en 20 ans",
+          "valeur": "Sortie sur une vingtaine d'années",
           "source": "https://lesecologistes.fr/document/3N4JsAEmq6vsx42IITGNZa/vdef-programme-1.pdf"
         },
         "immigration": {
@@ -1597,7 +1597,7 @@
           },
           {
             "titre": "Grandes entreprises",
-            "detail": "Impôt minimal sur les bénéfices des sociétés de plus d'un milliard d'euros de chiffre d'affaires ; taxe sur les services numériques de 3 à 5 % ; taxe sur les superprofits pétrogaziers.",
+            "detail": "Impôt minimal sur les bénéfices des sociétés dont le chiffre d'affaires dépasse un milliard d'euros ; taxe sur les services numériques relevée de 3 à 5 % ; taxe exceptionnelle sur les superprofits de l'industrie pétrogazière et du commerce maritime.",
             "source": "https://lesecologistes.fr/document/3N4JsAEmq6vsx42IITGNZa/vdef-programme-1.pdf"
           },
           {
@@ -1634,7 +1634,7 @@
           },
           {
             "titre": "Santé au travail",
-            "detail": "« Zéro mort au travail en 2032 » ; 200 inspecteurs du travail supplémentaires ; burn-out reconnu comme maladie professionnelle.",
+            "detail": "« Viser le zéro mort au travail en 2032 » ; créer 200 postes d'inspecteurs du travail ; intégrer le burn-out au tableau des maladies professionnelles.",
             "source": "https://lesecologistes.fr/document/3N4JsAEmq6vsx42IITGNZa/vdef-programme-1.pdf"
           },
           {
@@ -1651,12 +1651,12 @@
           },
           {
             "titre": "Fonctionnaires",
-            "detail": "Point d'indice indexé sur l'inflation ; +10 % pour les catégories B et C.",
+            "detail": "Point d'indice indexé sur l'inflation ; +10 % pour les catégories C et B et pour les catégories A « qui ont perdu en pouvoir d'achat ces 20 dernières années ».",
             "source": "https://lesecologistes.fr/document/3N4JsAEmq6vsx42IITGNZa/vdef-programme-1.pdf"
           },
           {
             "titre": "Garantie d'autonomie",
-            "detail": "Remplacer le RSA par une garantie d'autonomie à 50 % du SMIC net, dès 18 ans, sans les 15 heures d'activité.",
+            "detail": "Remplacer le RSA par une garantie d'autonomie à 50 % du SMIC net, accessible dès 18 ans « pour les personnes indépendantes fiscalement », sans la contrepartie de 15 heures d'activités hebdomadaires.",
             "source": "https://lesecologistes.fr/document/3N4JsAEmq6vsx42IITGNZa/vdef-programme-1.pdf"
           },
           {
@@ -1668,7 +1668,7 @@
         "ecologie": [
           {
             "titre": "Sortie du nucléaire",
-            "detail": "Fin des programmes EPR-2 et SMR ; arrêt progressif du parc « étalé sur une vingtaine d'années ».",
+            "detail": "« Mettre fin aux nouveaux programmes EPR-2 et SMR » ; arrêt progressif du parc, dont la mise hors service « doit être étalée sur une vingtaine d'années ».",
             "source": "https://lesecologistes.fr/document/3N4JsAEmq6vsx42IITGNZa/vdef-programme-1.pdf"
           },
           {
@@ -1712,7 +1712,7 @@
         "securite": [
           {
             "titre": "Maintien de l'ordre",
-            "detail": "Interdire les LBD40 et les grenades mutilantes, démanteler les unités de type BRAV-M, abroger la loi Cazeneuve sur l'ouverture du feu.",
+            "detail": "Interdire les LBD40 et les grenades mutilantes, démanteler les unités de type BRAV-M, « abroger les dispositions de la loi Cazeneuve sur l'ouverture du feu ».",
             "source": "https://lesecologistes.fr/document/3N4JsAEmq6vsx42IITGNZa/vdef-programme-1.pdf"
           },
           {
@@ -1722,7 +1722,7 @@
           },
           {
             "titre": "Justice",
-            "detail": "9 000 magistrats, 10 000 greffiers et 7 000 attachés de justice supplémentaires ; 250 000 à 350 000 postes publics créés.",
+            "detail": "9 000 magistrats, 10 000 greffiers et 7 000 assistants de justice supplémentaires ; 250 000 à 350 000 postes publics créés.",
             "source": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-sante-justice-education-cultureque-retenir-du-grand-oral-des-candidats-sur-les-services-publics"
           }
         ],
@@ -1734,7 +1734,7 @@
           },
           {
             "titre": "PFAS et perturbateurs endocriniens",
-            "detail": "Interdire tous les PFAS et perturbateurs endocriniens : immédiatement pour la nourriture, le textile et les cosmétiques, sous 18 mois pour le reste.",
+            "detail": "Interdire les PFAS et perturbateurs endocriniens : immédiatement pour la nourriture, le textile et les produits de beauté, sous 18 mois pour les autres, avec un régime d'exception de 5 à 10 ans au cas par cas pour les usages essentiels.",
             "source": "https://lesecologistes.fr/document/3N4JsAEmq6vsx42IITGNZa/vdef-programme-1.pdf"
           },
           {
@@ -1744,7 +1744,7 @@
           },
           {
             "titre": "Installation des médecins",
-            "detail": "Dans les zones bien dotées, une installation de médecin conditionnée au départ d'un autre ; un service public physique à moins de quinze minutes de chaque Français.",
+            "detail": "Dans les zones déjà bien dotées, une nouvelle installation de médecin conditionnée au départ à la retraite d'un autre praticien ; un « guichet physique accessible à quinze minutes de chaque Français ».",
             "source": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-sante-justice-education-cultureque-retenir-du-grand-oral-des-candidats-sur-les-services-publics"
           }
         ],
@@ -1768,7 +1768,7 @@
           },
           {
             "titre": "Proportionnelle et RIC",
-            "detail": "Proportionnelle intégrale aux législatives ; référendum d'initiative citoyenne propositionnel ou abrogatif ; vote obligatoire à l'Assemblée sur une pétition de 500 000 signatures.",
+            "detail": "Proportionnelle intégrale aux législatives ; référendum d'initiative citoyenne propositionnel ou abrogatif, « sous condition d'un contrôle de constitutionnalité préalable » ; vote obligatoire à l'Assemblée si 500 000 signatures sont collectées dans 30 départements.",
             "source": "https://lesecologistes.fr/document/3N4JsAEmq6vsx42IITGNZa/vdef-programme-1.pdf"
           }
         ],
@@ -2466,7 +2466,8 @@
       },
       "sources": [
         "https://fr.wikipedia.org/wiki/Candidatures_%C3%A0_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027",
-        "https://www.la-convention.fr/lettre"
+        "https://www.la-convention.fr/lettre",
+        "https://lcp.fr/actualites/presidentielle-2027-pret-a-se-lancer-dans-la-course-a-l-elysee-bernard-cazeneuve-decline"
       ],
       "photoCredit": "https://commons.wikimedia.org/wiki/File:Bernard_Cazeneuve,_(42399145362)_(cropped).jpg",
       "biographie": {
@@ -5226,7 +5227,7 @@
       "bio": "Ancien Premier ministre (2005-2007), fondateur du mouvement La France humaniste. Il annonce sa candidature le 20 novembre 2026 et présente un programme de 258 propositions, « Réussir à nouveau ».",
       "phares": [
         "Rétablissement de l'impôt sur la fortune",
-        "Déficit public sous 3 % en 2031",
+        "Déficit sous 3 % en 2031",
         "Bascule de plus de 200 milliards de cotisations vers la CSG"
       ],
       "positions": {
@@ -5292,7 +5293,7 @@
         ],
         "pouvoir-achat": [
           {
-            "titre": "Cotisations basculées vers la CSG",
+            "titre": "Bascule de plus de 200 milliards de cotisations vers la CSG",
             "detail": "« Décider la bascule massive de plus de 200 milliards d'euros de cotisations sociales non contributives vers la CSG », « sur une période de dix ans », pour augmenter « à terme de 200 euros les salaires mensuels nets moyens et de plus de 100 euros les salaires mensuels au salaire minimum ».",
             "source": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-12.html"
           },
