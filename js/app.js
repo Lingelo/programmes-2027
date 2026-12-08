@@ -1174,7 +1174,7 @@ function vueMethodo() {
       <p>Les mesures reprennent les mots du candidat, sans adjectif pour les juger.</p>
       <h3>Un site indépendant</h3>
       <p>Programmes 2027 est un site indépendant et non partisan. Il n'est pas financé et n'affiche aucune publicité.</p>
-      <p>Le code et les données sont publics et consultables sur ${ext(DEPOT, 'GitHub')}, avec tout leur historique. Le dépôt ne précise pas encore de licence pour le code du site. Les données reprises gardent leur licence&nbsp;: France-Vote (CC BY 4.0), textes de Wikipédia (CC BY-SA 4.0), photos (licence indiquée sur chaque fichier de Wikimedia Commons).</p>`)}`;
+      <p>Le code et les données sont publics et consultables sur ${ext(DEPOT, 'GitHub')}, avec tout leur historique. Le code du site est sous licence MIT. Les données reprises gardent leur licence&nbsp;: France-Vote (CC BY 4.0), textes de Wikipédia (CC BY-SA 4.0), photos (licence indiquée sur chaque fichier de Wikimedia Commons).</p>`)}`;
 
   // Arrivée par un lien direct (…/methodo/#corrections) : la page vient d'être réécrite, on
   // ramène la section visée à l'écran. Saut immédiat (sans le défilement doux du CSS), refait une fois
