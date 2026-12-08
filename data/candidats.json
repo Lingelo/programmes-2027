@@ -476,11 +476,18 @@
             "detail": "« Pas un homme, pas une femme, pas un euro pour les guerres impérialistes ».",
             "source": "https://npa-revolutionnaires.org/articles/intervention-de-selma-labib-a-la-fete-de-lhumanite-2026"
           }
+        ],
+        "economie": [
+          {
+            "titre": "Expropriation des grands groupes",
+            "detail": "Elle défend « l'expropriation des grands groupes capitalistes, sans indemnité ni rachat », ainsi que « l'interdiction de tous les licenciements et le partage du temps de travail sans perte de salaire ».",
+            "source": "https://npa-revolutionnaires.org/articles/meeting-de-lancement-de-campagne-de-selma-labib-conductrice-de-bus-et-candidate-du-npa-r"
+          }
         ]
       },
       "sources": [
         "https://speakoutsocialists.org/?p=31844",
-        "https://www.boursedirect.fr/fr/actualites/categorie/politique/on-ne-cherche-pas-un-accord-politique-sur-les-routes-le-npa-en-quete-de-parrainages-afp-d490d0889a7a24796c56526e925208b907c2a721",
+        "https://npa-revolutionnaires.org/articles/communique-presidentielle-2027-selma-labib-une-candidature-ouvriere-et-revolutionnaire-soutenue-par-gael-quirante",
         "https://npa-revolutionnaires.org/articles/intervention-de-selma-labib-a-la-fete-de-lhumanite-2026"
       ],
       "photoCredit": null,
@@ -968,18 +975,26 @@
         "fortune": {
           "valeur": "Rétablir l'ISF",
           "source": "https://www.franceinfo.fr/elections/presidentielle/presidentielle-fabien-roussel-propose-la-mise-en-place-de-60-000-policiers-gendarmes-et-douaniers-de-proximite_8279156.html"
+        },
+        "retraite": {
+          "valeur": "60 ans à taux plein",
+          "source": "https://www.fabienroussel2027.fr/pages/6PvrviL8flP14wf1fPJglI/retraite-a-60-ans"
+        },
+        "smic": {
+          "valeur": "2 200 € brut",
+          "source": "https://www.fabienroussel2027.fr/pages/7HZjytpL7f7QxpXnHWl7xL/smic-a-2-200-eur-brut-par-mois"
         }
       },
       "propositions": {
         "economie": [
           {
-            "titre": "Doubler la part de l'industrie",
+            "titre": "Doubler la part de l'industrie dans le PIB",
             "detail": "« Doubler la part d'industrie dans le PIB ».",
             "source": "https://www.france24.com/fr/france/20260906-pr%C3%A9sidentielle-2027-fabien-roussel-officialise-sa-candidature-avec-le-pcf"
           },
           {
             "titre": "Fraude fiscale",
-            "detail": "Durcir les sanctions contre les fraudeurs ; manque à gagner estimé de 80 à 100 milliards d'euros.",
+            "detail": "Durcir les sanctions contre les fraudeurs ; « un manque à gagner de 80 à 100 milliards d'euros », selon lui.",
             "source": "https://www.journaldunet.com/business/action-publique/1554447-fabien-roussel-officialise-sa-candidature-a-l-election-presidentielle-de-2027-investi-par-72-des-militants-du-pcf/"
           },
           {
@@ -1000,7 +1015,7 @@
         ],
         "ecologie": [
           {
-            "titre": "Doubler la production d'électricité",
+            "titre": "Doubler la production d'électricité nucléaire, renouvelable, hydraulique",
             "detail": "« Le doublement de la production d'électricité nucléaire, renouvelable, hydraulique ».",
             "source": "https://www.france24.com/fr/france/20260906-pr%C3%A9sidentielle-2027-fabien-roussel-officialise-sa-candidature-avec-le-pcf"
           }
@@ -1024,6 +1039,18 @@
             "titre": "Service public du logement",
             "detail": "Il veut un « service public du logement qui garantisse le droit au logement pour tous » et « un choc d'investissement dans les logements privés », avec une priorité mise sur la rénovation.",
             "source": "https://www.franceinfo.fr/elections/presidentielle/presidentielle-fabien-roussel-propose-la-mise-en-place-de-60-000-policiers-gendarmes-et-douaniers-de-proximite_8279156.html"
+          },
+          {
+            "titre": "SMIC à 2 200 € brut",
+            "detail": "« Porter le SMIC à 2 200 € brut », contre 1 867 € depuis le 1er juin 2026, soit une hausse d'environ 333 € par mois.",
+            "source": "https://www.fabienroussel2027.fr/pages/7HZjytpL7f7QxpXnHWl7xL/smic-a-2-200-eur-brut-par-mois"
+          }
+        ],
+        "travail": [
+          {
+            "titre": "Retraite à 60 ans",
+            "detail": "« L'abrogation totale de la réforme de 2023, qui a reporté l'âge légal à 64 ans, et le retour de la retraite à 60 ans à taux plein. »",
+            "source": "https://www.fabienroussel2027.fr/pages/6PvrviL8flP14wf1fPJglI/retraite-a-60-ans"
           }
         ]
       },
@@ -1416,7 +1443,7 @@
         "institutions": [
           {
             "titre": "Référendum d'initiative citoyenne",
-            "detail": "Référendum d'initiative citoyenne en toutes matières et mandats révocatoires, « comme en Suisse ».",
+            "detail": "Des « référendums d'initiative citoyenne, ainsi que des mandats révocatoires », « comme en Suisse ».",
             "source": "https://www.sudradio.fr/sud-radio/lavocat-juan-branco-candidat-a-la-presidentielle"
           },
           {
@@ -1428,7 +1455,7 @@
         "europe": [
           {
             "titre": "Se préparer à la sortie de l'UE",
-            "detail": "« Il faut se préparer à la sortie de l'Union européenne » ; renégociation des traités pour reprendre la main sur la monnaie, le budget et les frontières.",
+            "detail": "« Je pense qu'il faut se préparer à la sortie de l'Union européenne. »",
             "source": "https://www.sudradio.fr/sud-radio/lavocat-juan-branco-candidat-a-la-presidentielle"
           },
           {
@@ -1452,7 +1479,7 @@
         "pouvoir-achat": [
           {
             "titre": "SMIC déconcentré",
-            "detail": "« Déconcentration du SMIC, avec réhaussement du seuil minimal national à 1500 euros net ».",
+            "detail": "« Déconcentration du SMIC, avec rehaussement du seuil minimal national à 1500 euros net ».",
             "source": "https://ruches.org/le-projet"
           }
         ],
@@ -2527,8 +2554,8 @@
       "slogan": null,
       "statut": "déclaré",
       "declaration": "2026-05-22",
-      "programme": "complet",
-      "site": "https://parti-renaissance.fr",
+      "programme": "partiel",
+      "site": "https://attalpresident.fr",
       "bio": "Secrétaire général de Renaissance, ancien Premier ministre (2024). Candidat depuis mai 2026 ; propose une « grande primaire des démocrates ».",
       "phares": [
         "Brevet obligatoire pour entrer au lycée",
@@ -2538,19 +2565,19 @@
       "positions": {
         "retraite": {
           "valeur": "Durée de cotisation",
-          "source": "https://attalpresident.fr/programme"
+          "source": "https://attalpresident.fr/programme/mesures/retraite-duree-cotisation"
         },
         "fortune": {
           "valeur": "Pas de hausse d'impôt",
-          "source": "https://attalpresident.fr/programme"
+          "source": "https://attalpresident.fr/programme/mesures/aucune-hausse-impots"
         },
         "immigration": {
           "valeur": "Points et quotas",
           "source": "https://attalpresident.fr/programme"
         },
         "europe": {
-          "valeur": "Préférence européenne",
-          "source": "https://attalpresident.fr/programme"
+          "valeur": "États-Unis d'Europe",
+          "source": "https://attalpresident.fr/programme/mesures/etats-unis-d-europe"
         },
         "nucleaire": {
           "valeur": "14 EPR, un par an",
@@ -2560,14 +2587,14 @@
       "propositions": {
         "education": [
           {
-            "titre": "Brevet obligatoire",
-            "detail": "Obtention du brevet obligatoire pour accéder au lycée ; IA intégrée aux programmes dès le collège. « Pacte pour la jeunesse » présenté à Lyon le 10 octobre 2026.",
+            "titre": "Brevet obligatoire pour entrer au lycée",
+            "detail": "Obtention du brevet obligatoire pour accéder au lycée ; « intégration de l'IA (intelligence artificielle) à tous les programmes scolaires, dès le collège ».",
             "source": "https://actu.orange.fr/politique/presidentielle-2027-gabriel-attal-revele-les-premieres-lignes-de-son-programme-magic-CNT000002pzsbo.html"
           },
           {
             "titre": "Enseignants",
             "detail": "200 à 500 € net de plus par mois pour les enseignants.",
-            "source": "https://attalpresident.fr/programme"
+            "source": "https://attalpresident.fr/programme/mesures/revalorisation-salaires-professeurs"
           },
           {
             "titre": "Redoublement et groupes de niveau",
@@ -2577,7 +2604,7 @@
           {
             "titre": "Plan Voltaire",
             "detail": "« Trente minutes d'esprit critique par jour » ; maîtrise de l'IA intégrée aux savoirs fondamentaux ; 100 % des enseignants formés à l'IA.",
-            "source": "https://attalpresident.fr/programme"
+            "source": "https://attalpresident.fr/programme/mesures/plan-voltaire-esprit-critique"
           },
           {
             "titre": "Discipline scolaire",
@@ -2597,29 +2624,29 @@
         ],
         "travail": [
           {
-            "titre": "Former à l'IA",
+            "titre": "Former 20 millions de salariés à l'IA d'ici 2030",
             "detail": "« Vingt millions de salariés formés à l'intelligence artificielle d'ici 2030 ».",
             "source": "https://attalpresident.fr/programme/mesures/vingt-millions-salaries-ia"
           },
           {
             "titre": "Assurance chômage",
             "detail": "Réforme de l'assurance chômage pour 5 milliards d'euros d'économies.",
-            "source": "https://attalpresident.fr/programme"
+            "source": "https://attalpresident.fr/programme/mesures/reforme-assurance-chomage-cinq-milliards"
           },
           {
             "titre": "Part de capitalisation",
             "detail": "Introduire une part de capitalisation dans les retraites.",
-            "source": "https://attalpresident.fr/programme"
+            "source": "https://attalpresident.fr/programme/mesures/capitalisation-startups"
           },
           {
             "titre": "« Constitution du travail »",
             "detail": "Remplacer le Code du travail par une « Constitution du travail ».",
-            "source": "https://attalpresident.fr/programme"
+            "source": "https://attalpresident.fr/programme/mesures/constitution-du-travail"
           },
           {
             "titre": "Retraites",
-            "detail": "Reprise de la réforme de 2023 après sa suspension et nouveau système de retraite ; « l'âge légal remplacé par la durée de cotisation ».",
-            "source": "https://www.connexionfrance.com/news/france-2027-election-key-points-from-the-first-presidential-debate/811109"
+            "detail": "« Supprimer l'âge légal de départ et ne garder que la durée de cotisation, dans un système universel avec décote et surcote. »",
+            "source": "https://attalpresident.fr/programme/mesures/retraite-duree-cotisation"
           },
           {
             "titre": "Intéressement",
@@ -2645,8 +2672,8 @@
           },
           {
             "titre": "200 Md€ pour l'IA",
-            "detail": "200 milliards d'euros pour l'intelligence artificielle.",
-            "source": "https://attalpresident.fr/programme"
+            "detail": "« Deux cents milliards d'euros pour l'intelligence artificielle et l'innovation d'ici dix ans », à parts égales entre financement public et privé.",
+            "source": "https://attalpresident.fr/programme/mesures/plan-france-2040"
           },
           {
             "titre": "Simplification pour les entreprises",
@@ -2673,7 +2700,7 @@
           {
             "titre": "13e mois pour les classes moyennes",
             "detail": "« Droit au brut » : un 13e mois pour les classes moyennes.",
-            "source": "https://attalpresident.fr/programme"
+            "source": "https://attalpresident.fr/programme/mesures/droit-au-brut"
           },
           {
             "titre": "Prix de l'électricité et de l'eau",
@@ -2727,12 +2754,12 @@
           {
             "titre": "Prix planchers agricoles",
             "detail": "Prix planchers indexés sur les coûts de production.",
-            "source": "https://attalpresident.fr/programme"
+            "source": "https://attalpresident.fr/programme/mesures/prix-planchers-agricoles"
           },
           {
             "titre": "Géoénergie",
-            "detail": "Multiplier par cinq la production de géoénergie d'ici 2035 ; subventions doublées ; réponse aux demandes en moins de 90 jours.",
-            "source": "https://attalpresident.fr/programme"
+            "detail": "Multiplier par cinq les capacités de production en géoénergie d'ici 2035 ; subventions doublées ; réponse aux demandes en moins de 90 jours.",
+            "source": "https://attalpresident.fr/programme/mesures/quintupler-capacites-geoenergie"
           },
           {
             "titre": "Plan Messmer II",
@@ -2757,8 +2784,8 @@
         ],
         "securite": [
           {
-            "titre": "Comparution immédiate des mineurs",
-            "detail": "Comparution immédiate pour les mineurs ; perpétuité réelle pour les prédateurs sexuels en série.",
+            "titre": "Comparution immédiate des mineurs récidivistes",
+            "detail": "Ouvrir la comparution immédiate aux mineurs récidivistes ; perpétuité réelle pour les prédateurs sexuels en série.",
             "source": "https://attalpresident.fr/programme"
           },
           {
@@ -2802,7 +2829,7 @@
         "europe": [
           {
             "titre": "Dôme de fer européen",
-            "detail": "Dôme de fer européen et préférence européenne dans les achats de défense ; refus du Mercosur.",
+            "detail": "Dôme de fer européen et préférence européenne dans les achats de défense ; refuser le traité Mercosur « en l'état ».",
             "source": "https://attalpresident.fr/programme"
           },
           {
