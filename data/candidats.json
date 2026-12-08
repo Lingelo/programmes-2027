@@ -6,7 +6,7 @@
       "tour2": "2027-05-02",
       "source": "https://www.service-public.gouv.fr/particuliers/actualites/A15053"
     },
-    "contenuMisAJour": "2026-11-30",
+    "contenuMisAJour": "2026-12-08",
     "avertissement": "Les programmes 2027 sont encore en construction : la plupart des candidats publient leurs propositions par étapes. Chaque mesure renvoie vers sa source. Signalez une erreur via GitHub.",
     "regle": "Seules les mesures et positions attribuées au candidat pour la campagne 2027 (sources datées de 2025-2026) figurent sur le site."
   },
@@ -4461,7 +4461,7 @@
       "photo": "img/candidats/asselineau.jpg",
       "slogan": "La France retrouvée",
       "statut": "déclaré",
-      "declaration": "2023-08-31",
+      "declaration": "2026-09-26",
       "programme": "partiel",
       "site": "https://www.upr.fr",
       "bio": "Président de l'UPR, candidat en 2017. Défend la sortie de l'UE, de l'euro et de l'OTAN.",
@@ -4516,7 +4516,8 @@
       },
       "sources": [
         "https://fr.wikipedia.org/wiki/Candidatures_%C3%A0_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027",
-        "https://upr.fr/universites/discours-de-rentree-2026-de-francois-asselineau-la-liberation-nationale"
+        "https://upr.fr/universites/discours-de-rentree-2026-de-francois-asselineau-la-liberation-nationale",
+        "https://upr.fr/universites/inscrivez-vous-a-luniversite-dautomne-2026-de-lupr"
       ],
       "photoCredit": "https://commons.wikimedia.org/wiki/File:François_ASSELINEAU.jpg",
       "biographie": {
@@ -5050,7 +5051,7 @@
       ],
       "positions": {
         "retraite": {
-          "valeur": "Répartition + part de capitalisation",
+          "valeur": "Répartition, capitalisation non écartée",
           "source": "https://lcp.fr/actualites/retraites-salaires-securite-que-propose-teddy-riner-pour-la-presidentielle-444935"
         }
       },
@@ -5065,8 +5066,8 @@
         "pouvoir-achat": [
           {
             "titre": "Salaire net",
-            "detail": "Réduire l'écart entre le salaire net et le salaire brut ; alléger les « charges ».",
-            "source": "https://lcp.fr/actualites/retraites-salaires-securite-que-propose-teddy-riner-pour-la-presidentielle-444935"
+            "detail": "Hausse du salaire net, qui « doit passer par des allègements de charges ».",
+            "source": "https://www.france24.com/fr/france/20261109-le-champion-olympique-de-judo-teddy-riner-annonce-sa-candidature-%C3%A0-l-%C3%A9lection-pr%C3%A9sidentielle"
           }
         ],
         "europe": [
@@ -5550,6 +5551,13 @@
             "detail": "Repenser le système énergétique implique « de publier les capacités réellement en portefeuille pour chaque filière », « de définir les objectifs sur des bases techniques indiscutables » et « de respecter pleinement la convention d'Aarhus ».",
             "source": "https://les-ecologistes-mei.org/decarboner-sans-denaturer-refonder-la-politique-energetique-francaise/"
           }
+        ],
+        "institutions": [
+          {
+            "titre": "Relecture de la Déclaration des droits de l'homme",
+            "detail": "Première mesure annoncée : faire relire à l'ensemble des représentants des institutions françaises la Déclaration des droits de l'homme, dont les articles, selon lui, « ne sont plus appliqués ».",
+            "source": "https://www.lessentiel.lu/fr/story/luxembourgfrance-un-employe-du-luxembourg-candidat-a-la-presidentielle-en-france-103633662"
+          }
         ]
       },
       "sources": [
@@ -5573,13 +5581,14 @@
       "statut": "déclarée",
       "declaration": "2026-10-02",
       "programme": "non publié",
-      "site": "https://www.parti-animaliste.fr",
+      "site": "https://parti-animaliste.fr/mira-markovic-2027",
       "bio": "Candidate du Parti animaliste.",
       "phares": [],
       "positions": {},
       "propositions": {},
       "sources": [
-        "https://fr.wikipedia.org/wiki/Candidatures_%C3%A0_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027"
+        "https://fr.wikipedia.org/wiki/Candidatures_%C3%A0_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027",
+        "https://parti-animaliste.fr/news/communique-de-presse/mira-markovic-representera-le-parti-animaliste-a-la-presidentielle"
       ],
       "photoCredit": null,
       "photoRecherche": false
@@ -5813,7 +5822,8 @@
       "positions": {},
       "propositions": {},
       "sources": [
-        "https://fr.wikipedia.org/wiki/Candidatures_%C3%A0_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027"
+        "https://fr.wikipedia.org/wiki/Candidatures_%C3%A0_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027",
+        "https://www.letribunaldunet.fr/politique/sylvain-durif-grand-monarque-candidat-presidentielle-2027.html"
       ],
       "photoCredit": "https://commons.wikimedia.org/wiki/File:Sylvain_Durif.jpg",
       "biographie": {
@@ -5890,14 +5900,31 @@
       "slogan": null,
       "statut": "déclaré",
       "declaration": null,
-      "programme": "non publié",
+      "programme": "partiel",
       "site": "https://trajectoire2027.fr",
       "bio": "Candidat du mouvement Trajectoire, en recherche de parrainages.",
-      "phares": [],
+      "phares": [
+        "Référendum d'initiative constituante et VIe République"
+      ],
       "positions": {},
-      "propositions": {},
+      "propositions": {
+        "institutions": [
+          {
+            "titre": "Référendum d'initiative constituante et VIe République",
+            "detail": "Un référendum d'initiative constituante en juin ou juillet 2027 (« Scrutin couplé : en même temps que le 1er tour des législatives »), puis le « tirage au sort de l'assemblée constituante » et un référendum constituant en décembre 2028 : « Fin de la Ve République et promulgation de la VIe République. »",
+            "source": "https://trajectoire2027.fr/programme"
+          },
+          {
+            "titre": "Départ du président à l'issue du processus",
+            "detail": "« Que la nouvelle Constitution soit adoptée ou rejetée », « nous quittons la présidence de la République une fois le processus terminé ».",
+            "source": "https://trajectoire2027.fr/programme"
+          }
+        ]
+      },
       "sources": [
-        "https://fr.wikipedia.org/wiki/Candidatures_%C3%A0_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027"
+        "https://fr.wikipedia.org/wiki/Candidatures_%C3%A0_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027",
+        "https://trajectoire2027.fr/equipe",
+        "https://trajectoire2027.fr/programme"
       ],
       "photoCredit": null
     }
