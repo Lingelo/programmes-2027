@@ -1041,16 +1041,16 @@ function vueMethodo() {
       </ul>
       <p>Le site ne juge pas lui-même si une candidature est sérieuse. Il suit ces deux listes.</p>
       <h3>Votre candidature n'apparaît pas&nbsp;?</h3>
-      <p>Elle doit d'abord figurer sur l'une des deux listes. Sur Wikipédia, une candidature doit être appuyée par des sources secondaires, c'est-à-dire des articles de presse qui l'annoncent. Pour France-Vote, la demande se fait auprès de France-Vote. Ce site n'intervient dans aucune des deux listes.</p>
+      <p>Elle doit d'abord figurer sur l'une des deux listes. Sur Wikipédia, une candidature doit être appuyée par des sources secondaires, c'est-à-dire des articles de presse qui l'annoncent. Pour France-Vote, la demande se fait auprès de France-Vote (${ext('https://www.france-vote.fr/contact', 'page contact')}). Ce site n'intervient dans aucune des deux listes.</p>
       <h3>Combien de temps avant que la fiche apparaisse&nbsp;?</h3>
       <ul>
         <li>Un robot lit les deux listes <strong>deux fois par jour</strong>, le matin et le soir. Il peut avoir quelques heures de retard.</li>
         <li>Un nouveau nom est d'abord signalé sur la page d'accueil, dans l'encadré ${g('Veille auto')}, avec la mention ${g('en cours de vérification')}.</li>
-        <li>La fiche est ensuite créée à la main, après lecture d'une source datée qui annonce la candidature pour 2027 (presse ou site de campagne). Cette étape n'a pas de délai garanti.</li>
+        <li>La fiche est ensuite créée lors d'une mise à jour relue par un humain, après lecture d'une source datée qui annonce la candidature pour 2027 (presse ou site de campagne). Cette étape n'a pas de délai garanti.</li>
         <li>La photo et la biographie s'ajoutent ensuite automatiquement (voir <a href="#fiche">Comment lire une fiche</a>).</li>
       </ul>
       <h3>Un candidat se retire</h3>
-      <p>Aucun robot ne détecte un retrait. Il est enregistré à la main, lors de la mise à jour hebdomadaire ou d'une correction. La fiche et les comparaisons du candidat ne sont alors plus publiées (son ancienne adresse affiche ${g('page introuvable')}). Son nom figure dans la rubrique ${g('Ils se sont retirés')}, avec la date du retrait quand elle est connue. Ses données restent dans l'historique public du site.</p>`)}
+      <p>Le robot quotidien ne détecte pas les retraits. Un retrait est enregistré lors de la mise à jour hebdomadaire ou d'une correction, toujours relue par un humain. La fiche et les comparaisons du candidat ne sont alors plus publiées (son ancienne adresse affiche ${g('page introuvable')}). Son nom figure dans la rubrique ${g('Ils se sont retirés')}, avec la date du retrait quand elle est connue. Ses données restent dans l'historique public du site.</p>`)}
 
     ${section('sources', `
       ${titre('sources', 'D\'où viennent les mesures&nbsp;?')}
@@ -1061,7 +1061,7 @@ function vueMethodo() {
         <li>en dernier recours, des sites de synthèse.</li>
       </ol>
       <h3>Une mesure, une source</h3>
-      <p>Chaque mesure porte un lien ${g('source')} vers la page précise qui l'annonce&nbsp;: un article, une fiche, une page du programme. Jamais la page d'accueil d'un site. Un contrôle automatique refuse les pages d'accueil et les adresses liées à une élection passée (2012, 2017, 2022). Chaque source est lue en entier, pas seulement dans un résumé de moteur de recherche.</p>
+      <p>Chaque mesure porte un lien ${g('source')} vers la page précise qui l'annonce&nbsp;: un article, une fiche, une page du programme. Jamais la page d'accueil d'un site. Un contrôle automatique refuse les pages d'accueil et les adresses liées à une élection passée (2012, 2017, 2022). Avant publication, chaque source est ouverte et lue, pas seulement résumée par un moteur de recherche.</p>
       <h3 id="campagne-2027">Uniquement la campagne 2027</h3>
       <p>${esc(d.meta.regle || '')} La source doit attribuer explicitement la mesure au candidat, pour l'élection de 2027. Une position défendue en 2017 ou en 2022, ou dans le programme du Nouveau Front populaire de 2024, n'est reprise que si une source de la campagne 2027 la confirme.</p>
       <h3>Source sans date ou disparue</h3>
@@ -1086,7 +1086,7 @@ function vueMethodo() {
       <p>Les chiffres viennent des données ouvertes du Conseil constitutionnel (ou de leur copie sur data.gouv.fr). Pendant la collecte, le Conseil publie les parrainages validés au moins deux fois par semaine. Le robot les relit deux fois par jour. Seules les signatures publiées à partir du 1<sup>er</sup>&nbsp;décembre 2026 sont comptées.${collecteOuverte() ? '' : ' La collecte n\'est pas encore ouverte.'}</p>
       <p>La mention ${g('qualifié')} est calculée par le site&nbsp;: au moins ${regles.seuil} signatures venant d'au moins ${regles.minDepartements} départements, en comptant au plus ${regles.maxParDepartement} signatures par département. Elle est indicative&nbsp;: seule la liste officielle arrêtée par le Conseil constitutionnel fait foi.</p>
       <h3>Photo et biographie</h3>
-      <p>Les photos viennent de Wikimedia Commons, sous licence libre, avec un lien vers le fichier d'origine. Le robot prend la photo de l'article Wikipédia du candidat. Sans article, il cherche sur Commons un portrait dont le nom de fichier contient le nom exact du candidat. Une photo en place n'est jamais remplacée automatiquement. Sans photo libre, la fiche affiche une silhouette.</p>
+      <p>Les photos viennent de Wikimedia Commons, sous licence libre, avec un lien vers le fichier d'origine. Le robot prend la photo de l'article Wikipédia du candidat. Sans article, il cherche sur Commons un portrait dont le nom de fichier contient le nom exact du candidat. Une photo en place n'est jamais remplacée automatiquement. En attendant, le navigateur affiche l'image de l'article Wikipédia s'il y en a une, sinon une silhouette.</p>
       <p>La partie ${g('Qui est-ce ?')} reprend l'introduction de l'article Wikipédia en français (licence CC BY-SA 4.0) et des faits de Wikidata&nbsp;: naissance, formation, métiers, fonctions. Le robot la met à jour chaque jour. Elle décrit le parcours, pas le programme.</p>`)}
 
     ${section('grille', `
@@ -1128,7 +1128,7 @@ function vueMethodo() {
       </ul>
       <p>Ce robot ne modifie jamais les programmes.</p>
       <h3>Chaque semaine, les programmes, avec une IA</h3>
-      <p>Chaque lundi, les programmes sont mis à jour avec l'aide d'une intelligence artificielle, <strong>Claude</strong> (Anthropic). Elle cherche les nouvelles annonces de campagne, doit ouvrir et lire chaque source, puis prépare une proposition de modification. <strong>Rien n'est publié directement</strong>&nbsp;: un humain vérifie la proposition, source par source, avant de la publier. Ces propositions et leur relecture sont publiques sur ${ext(`${DEPOT}/pulls?q=is%3Apr`, 'GitHub')}.</p>
+      <p>Chaque lundi, les programmes sont mis à jour avec l'aide d'une intelligence artificielle, <strong>Claude</strong> (Anthropic). Elle cherche les nouvelles annonces de campagne et prépare une proposition de modification, avec la source de chaque mesure. <strong>Rien n'est publié directement</strong>&nbsp;: un humain ouvre et vérifie chaque source avant de publier. Ces propositions de modification sont publiques sur ${ext(`${DEPOT}/pulls?q=is%3Apr`, 'GitHub')}.</p>
       <h3>Dernière vérification</h3>
       <ul>
         <li>Programmes vérifiés le ${esc(dateFr(d.meta.contenuMisAJour))}.</li>
@@ -1160,7 +1160,14 @@ function vueMethodo() {
       ${titre('neutralite', 'Neutralité')}
       <h3>L'ordre d'affichage</h3>
       <p>Les candidats sont classés de la gauche vers la droite, par bord politique, dans cet ordre&nbsp;: ${d.bords.map((b) => esc(b.label)).join(', ')}. Dans un même bord, l'ordre est celui du fichier de données. Le site n'utilise aucun sondage.</p>
-      <p>Deux exceptions&nbsp;: la ${`<a href="${URLS.candidats()}">liste complète des candidatures</a>`} est classée par date d'annonce, de la plus récente à la plus ancienne. Et une fois la liste officielle publiée par le Conseil constitutionnel, ses candidats passent en tête de la page d'accueil, et elle s'affiche dans l'ordre de son tirage au sort.</p>
+      <p>Autres classements, tous automatiques&nbsp;:</p>
+      <ul>
+        <li>la <a href="${URLS.candidats()}">liste complète des candidatures</a> est classée par date d'annonce, de la plus récente à la plus ancienne&nbsp;;</li>
+        <li>le <a href="${URLS.signatures()}">compteur des parrainages</a> est classé par nombre de signatures&nbsp;;</li>
+        <li>une fois la liste officielle publiée par le Conseil constitutionnel, ses candidats passent en tête de la page d'accueil, et elle s'affiche dans l'ordre de son tirage au sort.</li>
+      </ul>
+      <h3>Les pages de duel</h3>
+      <p>Une page de duel (${g('X ou Y')}) existe pour chaque paire de candidats ayant au moins trois mesures sourcées chacun. La rubrique ${g('Les duels')} de la page d'accueil montre les huit paires qui réunissent le plus de mesures. Tous les candidats restent comparables entre eux dans le <a href="${URLS.comparer()}">comparateur</a>.</p>
       <h3>Bords politiques et couleurs</h3>
       <p>Le bord politique suit le classement d'une source&nbsp;: la ${g('famille')} indiquée par France-Vote, ou l'usage de la presse et de Wikipédia. À défaut, le candidat est classé ${g(esc(d.bords.find((b) => b.id === 'autre')?.label || 'Hors clivage / divers'))}. C'est une simplification&nbsp;: un candidat peut être plus à gauche sur un sujet et plus à droite sur un autre. La couleur est celle du parti du candidat. Elle sert à le repérer, pas à le juger.</p>
       <h3>Les mots du candidat</h3>
