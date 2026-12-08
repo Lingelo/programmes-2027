@@ -14,6 +14,7 @@ const URLS = {
   signatures: () => lien('signatures/'),
   methodo: () => lien('methodo/'),
   candidats: () => lien('candidats/'),
+  statistiques: () => lien('statistiques/'),
 };
 const MAX_COMPARE = 4;
 
@@ -169,6 +170,11 @@ const tagProgramme = (c) => ({
   partiel: '<span class="tag tag--partiel">Programme partiel</span>',
 }[c.programme] || '<span class="tag tag--non">Programme à venir</span>');
 const pastilleParti = (c) => `<span class="parti" style="${styleCouleur(c)}">${esc(c.partiCourt)}</span>`;
+// Lien contextuel vers la Méthodo. Compact : un « ? » visible ; le texte complet est lu par les
+// lecteurs d'écran et affiché au survol (le « ? » visible fait partie du nom du lien).
+const lienMethodo = (ancre) => `${URLS.methodo()}#${ancre}`;
+const aide = (ancre, texte) => `<a class="aide" href="${lienMethodo(ancre)}" title="${esc(texte)}"><span class="vh">${esc(texte.replace(/\s*\?$/, ''))}</span> ?</a>`;
+const aideTexte = (ancre, texte = 'Comment c\'est calculé ?') => `<a class="aide-texte" href="${lienMethodo(ancre)}">${esc(texte)}</a>`;
 
 // ---------- Vues ----------
 function vueAccueil() {
@@ -178,12 +184,23 @@ function vueAccueil() {
   const totalProps = cands.reduce((n, c) => n + nbProps(c), 0);
   const j = joursAvant(d.meta.election.tour1);
 
+  const bq = blocBoussole('accueil', { etiquettes: true, table: false });
+  const nonPlaces = sansBoussole();
   app.innerHTML = `
-    <section class="hero">
-      <span class="pill"><span class="dot-live"></span><span>1er tour · ${esc(dateFr(d.meta.election.tour1, { day: 'numeric', month: 'long' }))}</span></span>
-      <h1>Alors comme ça, vous savez <span class="surligne-rose">pour qui voter</span>&nbsp;? <span class="surligne-noir">Comparons.</span></h1>
-      <p class="chapo">Les programmes des candidats à l'élection présidentielle 2027, mesure par mesure, <strong>avec les sources</strong>. Choisissez <span class="chip-inline">2 à 4 candidats</span> et mettez-les face à face.</p>
-    </section>
+    <div class="accueil-tete${bq ? ' accueil-tete--bq' : ''}">
+      <section class="hero">
+        <span class="pill"><span class="dot-live"></span><span>1er tour · ${esc(dateFr(d.meta.election.tour1, { day: 'numeric', month: 'long' }))}</span></span>
+        <h1>Alors comme ça, vous savez <span class="surligne-rose">pour qui voter</span>&nbsp;? <span class="surligne-noir">Comparons.</span></h1>
+        <p class="chapo">Les programmes des candidats à l'élection présidentielle 2027, mesure par mesure, <strong>avec les sources</strong>. Choisissez <span class="chip-inline">2 à 4 candidats</span> et mettez-les face à face.</p>
+        ${bq ? '<p class="hero__raccourcis"><a href="#boussole-accueil">La boussole des candidats ↓</a> <a href="#candidats">Les candidats ↓</a></p>' : ''}
+      </section>
+      ${bq ? `
+      <section class="carte accueil-bq" id="boussole-accueil" aria-labelledby="titre-bq-accueil">
+        <h2 class="section-titre" id="titre-bq-accueil">La boussole des candidats ${aide('grille', 'Comment est calculée la boussole ?')}</h2>
+        ${bq}
+        <p class="mono small credit">${nonPlaces.length ? `${plur(nonPlaces.length, 'candidat')} sans boussole (pas couvert${nonPlaces.length > 1 ? 's' : ''} par France-Vote). ` : ''}<a href="${URLS.statistiques()}">Coordonnées et statistiques →</a></p>
+      </section>` : ''}
+    </div>
 
     <section class="section">
       <div class="panneau" aria-label="Compteurs">
@@ -196,6 +213,8 @@ function vueAccueil() {
           <div><b>${totalProps}</b> <span>mesures sourcées</span></div>
           <div><b>${d.themes.length}</b> <span>thèmes</span></div>
         </div>
+        <hr>
+        <a class="panneau__lien" href="${URLS.statistiques()}">Les candidats en chiffres →</a>
       </div>
     </section>
 
@@ -239,6 +258,7 @@ function vueAccueil() {
     app.querySelectorAll('[data-prog]').forEach((x) => x.setAttribute('aria-pressed', x === b));
     renderGrille();
   }));
+  activerBoussoles(app);
 }
 
 function blocVeille() {
@@ -320,7 +340,7 @@ function vueCandidat(id) {
             <span class="parti" style="${styleCouleur(c)}">${esc(c.parti)}</span>
             <span class="tag">${esc(bordDe(c)?.label)}</span>
             ${tagOfficiel(c)}
-            ${tagProgramme(c)}
+            ${tagProgramme(c)}${aide('statut-programme', 'Que veut dire « programme publié, partiel ou à venir » ?')}
           </div>
           ${c.slogan ? `<p class="fiche__slogan">« ${esc(c.slogan)} »</p>` : ''}
           <p class="fiche__bio">${esc(c.bio)}</p>
@@ -337,14 +357,14 @@ function vueCandidat(id) {
 
       ${c.phares?.length ? `
       <section class="section carte">
-        <h2 class="section-titre">Les mesures phares</h2>
+        <h2 class="section-titre">Les mesures phares ${aide('phares', 'Comment sont choisies les mesures phares ?')}</h2>
         <div class="etapes">${c.phares.map((p, i) => `<div class="etape"><span class="etape__num">${i + 1}</span><div><strong>${esc(p)}</strong></div></div>`).join('')}</div>
       </section>` : ''}
 
       ${positions.length ? `
       <section class="section">
         <div class="panneau">
-          <div class="panneau__titre"><span>EN UN COUP D'ŒIL</span></div>
+          <div class="panneau__titre"><span>EN UN COUP D'ŒIL ${aide('coup-d-oeil', 'D\'où viennent les résumés « en un coup d\'œil » ?')}</span></div>
           <hr>
           <div class="panneau__stats" style="grid-template-columns:1fr">
             ${positions.map((e) => `<div><span>${esc(e.label)} :</span> <b>${esc(c.positions[e.id].valeur)}</b> <a class="source source--sombre" href="${esc(c.positions[e.id].source)}" target="_blank" rel="noopener">source ↗</a></div>`).join('')}
@@ -352,8 +372,12 @@ function vueCandidat(id) {
         </div>
       </section>` : ''}
 
+      ${blocChiffresFiche(c)}
+
+      ${blocBoussoleFiche(c)}
+
       <section class="section">
-        <h2 class="section-titre">Le programme 2027 ${esc(de(`${c.prenom} ${c.nom}`))}</h2>
+        <h2 class="section-titre">Le programme 2027 ${esc(de(`${c.prenom} ${c.nom}`))} ${aide('sources', 'D\'où viennent les mesures ?')}</h2>
         ${themes.length ? themes.map((t, i) => `
           <details class="theme-bloc" ${i < 2 ? 'open' : ''}>
             <summary><span>${t.emoji}</span>${esc(t.label)} <span class="compte">${c.propositions[t.id].length}</span></summary>
@@ -375,7 +399,77 @@ function vueCandidat(id) {
     </article>`;
 
   app.querySelectorAll('[data-compare]').forEach((b) => b.addEventListener('click', () => basculerCompare(b.dataset.compare)));
+  activerBoussoles(app);
   hydraterPhotos(app);
+}
+
+// « En chiffres » sur la fiche : les statistiques de statsCandidat(), chacune avec sa définition.
+function blocChiffresFiche(c) {
+  const s = statsCandidat(c);
+  const nom = `${c.prenom} ${c.nom}`;
+  const tuile = (titre, ancre, question, valeur, detail = '') =>
+    `<div class="chiffre"><dt>${titre} ${aide(ancre, question)}</dt><dd><b>${valeur}</b>${detail ? ` <span class="small">${detail}</span>` : ''}</dd></div>`;
+  const g = s.grille;
+  const grille = !g ? ['Aucune', 'aucune position relevée pour l\'instant']
+    : g.origine === 'francevote' ? [`${g.connues}/${g.total}`, `positions France-Vote, dont ${g.sourcees} avec une source publiée`]
+      : [`${g.connues}/${g.total}`, 'positions relevées par le site, toutes sourcées'];
+  const bq = s.boussole ? [`${coord(s.boussole.eco)} · ${coord(s.boussole.soc)}`, `économie · société, <a href="#boussole">voir la boussole ↓</a>`]
+    : ['Non placé', g ? 'positions relevées par le site, pas de boussole' : 'aucune position connue'];
+  const proche = s.plusProche ? [`${esc(s.plusProche.x.nom)} · ${s.plusProche.p}&nbsp;%`, 'de proximité sur les 40 propositions'] : ['—', 'pas calculé sans grille France-Vote'];
+  const d = s.desaccords;
+  const desacc = d == null ? ['—', 'pas calculé sans grille France-Vote'] : [d.length ? plur(d.length, 'proposition') : 'Aucune', `où il est à l'inverse d'au moins 3 de ses ${NB_VOISINS} plus proches`];
+  return `
+      <section class="section carte" id="chiffres">
+        <h2 class="section-titre">En chiffres ${aide('statistiques', 'Comment sont calculées ces statistiques ?')}</h2>
+        <dl class="chiffres">
+          ${tuile('Mesures relevées', 'stat-mesures', 'Que comptent les mesures relevées ?', s.mesures, `${s.mesures > 1 ? 'mesures sourcées' : 'mesure sourcée'} sur ce site, ${plur(s.themes, 'thème')} sur ${s.nbThemes}`)}
+          ${tuile('Programme', 'statut-programme', 'Que veut dire le statut du programme ?', tagProgramme(c))}
+          ${tuile(`Grille des ${g?.total || FV()?.propositions.length || 40} propositions`, 'stat-grille', 'D\'où viennent les positions de la grille ?', ...grille)}
+          ${tuile('Boussole', 'grille', 'Comment est calculée la boussole ?', ...bq)}
+          ${tuile('Le plus proche', 'proximite', 'Comment est calculée la proximité ?', ...proche)}
+          ${tuile('Désaccords avec ses plus proches', 'stat-desaccords', 'Que sont les désaccords avec ses plus proches ?', ...desacc)}
+        </dl>
+        ${d?.length ? `
+        <details class="suite">
+          <summary>Voir ${d.length > 1 ? `les ${d.length} propositions` : 'la proposition'}</summary>
+          <ul class="liste-simple">${d.map(({ p, v, contre }) => `<li><strong>${esc(p.court)}</strong> : ${esc(nom)} ${chip(v)}, à l'inverse de ${contre.map((x) => esc(x.nom)).join(', ')}.</li>`).join('')}</ul>
+        </details>` : ''}
+        <p class="mono small credit">Des chiffres qui décrivent les données du site, pas une note du programme. <a href="${URLS.statistiques()}">Tous les candidats en chiffres →</a></p>
+      </section>`;
+}
+
+function blocBoussoleFiche(c) {
+  if (!FV()) return '';
+  const f = fvDe(c);
+  const nom = `${c.prenom} ${c.nom}`;
+  if (!f?.boussole || f.boussole.eco == null) {
+    const raison = f ? 'France-Vote ne couvre pas ce candidat, et le site ne calcule pas de boussole à partir des positions qu\'il relève lui-même' : 'aucune position connue sur les propositions de la grille';
+    return `<section class="section alerte" id="boussole"><b>BOUSSOLE</b> — ${esc(nom)} n'est pas placé${/e$/.test(c.statut) ? 'e' : ''} sur la boussole : ${raison}. ${aideTexte('grille', 'Comment est calculée la boussole ?')}</section>`;
+  }
+  const autres = parProximite(c);
+  const lienAvec = (x) => (estPrincipal(c) && estPrincipal(x) ? lienDuel(c, x) : URLS.comparer([c.id, x.id]));
+  const ligneProche = ({ x, p }) => `<a class="proche" href="${lienAvec(x)}" style="${styleCouleur(x)}">${avatar(x, 'sm')}<span>${esc(x.prenom)} ${esc(x.nom)}</span><b>${p}&nbsp;%</b></a>`;
+  const b = f.boussole;
+  return `
+      <section class="section carte" id="boussole" style="${styleCouleur(c)}">
+        <h2 class="section-titre">Sa boussole politique ${aide('grille', 'Comment est calculée la boussole ?')}</h2>
+        <div class="boussole-bloc">
+          ${blocBoussole('fiche', { focus: [c.id], contexte: c.id })}
+          <div>
+            <div class="coords" role="group" aria-label="Coordonnées de ${esc(nom)}">
+              <div><span>Économie</span><b>${coord(b.eco)}</b><small>${sens(b.eco, 'interventionniste', 'libérale', 'au centre')}</small></div>
+              <div><span>Société</span><b>${coord(b.soc)}</b><small>${sens(b.soc, 'progressiste', 'conservatrice', 'modérée')}</small></div>
+            </div>
+            <p class="small" style="margin:8px 0 12px">De −100 à +100. ${aideTexte('grille')}</p>
+            ${f.famille ? `<p class="small" style="margin:0 0 12px">Famille politique (France-Vote) : <b>${esc(f.famille)}</b></p>` : ''}
+            <h3 class="sous-titre" style="margin-top:0">Les plus proches ${aide('proximite', 'Comment est calculée la proximité ?')}</h3>
+            <div class="proches">${autres.slice(0, NB_VOISINS).map(ligneProche).join('')}</div>
+            <h3 class="sous-titre">Les plus éloignés</h3>
+            <div class="proches">${autres.slice(-3).reverse().map(ligneProche).join('')}</div>
+          </div>
+        </div>
+        ${creditFV()}
+      </section>`;
 }
 
 function blocBio(c) {
@@ -429,7 +523,9 @@ function fvDe(c) {
 const NIVEAUX = { '-2': 'Opposition nette', '-1': 'Plutôt opposé', 0: 'Nuancé', 1: 'Plutôt favorable', 2: 'Soutien net' };
 const chip = (v) => (typeof v === 'number' ? `<span class="niveau niveau--${v < 0 ? 'm' + -v : v}">${NIVEAUX[v]}</span>` : '<span class="niveau niveau--ne">Non évalué</span>');
 const sens = (v, neg, pos, centre) => (v == null ? '—' : v <= -15 ? neg : v >= 15 ? pos : centre);
-const lireBoussole = (b) => `Économie <b>${sens(b.eco, 'interventionniste', 'libérale', 'au centre')}</b> (${b.eco > 0 ? '+' : ''}${b.eco}) · société <b>${sens(b.soc, 'progressiste', 'conservatrice', 'modérée')}</b> (${b.soc > 0 ? '+' : ''}${b.soc})`;
+const lireBoussole = (b) => `Économie <b>${sens(b.eco, 'interventionniste', 'libérale', 'au centre')}</b> (${coord(b.eco)}) · société <b>${sens(b.soc, 'progressiste', 'conservatrice', 'modérée')}</b> (${coord(b.soc)})`;
+// Légende de l'échelle de la grille, avec le lien vers sa définition
+const legendeNiveaux = () => `<p class="legende small"><span>Échelle :</span> ${[-2, -1, 0, 1, 2].map(chip).join(' ')} ${chip(undefined)} ${aide('echelle', 'Que veulent dire ces niveaux ?')}</p>`;
 
 // Proximité : 100 % = mêmes positions sur toutes les propositions évaluées par les deux
 function proximite(a, b) {
@@ -439,28 +535,125 @@ function proximite(a, b) {
   if (ids.length < MIN_COMMUNES) return null;
   return Math.round(100 - (ids.reduce((s, k) => s + Math.abs(pa[k] - pb[k]), 0) / ids.length) * 25);
 }
+// Les autres candidats, du plus proche au plus éloigné (à égalité : ordre du site). Même liste que sur la fiche.
+const parProximite = (c) => candidatsTries().filter((x) => x.id !== c.id && fvDe(x))
+  .map((x) => ({ x, p: proximite(c, x) })).filter((o) => o.p != null).sort((a, b) => b.p - a.p);
 
-function svgBoussole(focus = null, etiquettes = false) {
-  const W = 300, H = 336, M = 26, HAUT = 30, L = W - 2 * M;
-  // Marge intérieure : un point à −100 ou +100 reste entièrement dans le cadre, loin des légendes
-  const P = 13;
-  const x = (v) => M + P + ((v + 100) / 200) * (L - 2 * P);
-  const y = (v) => HAUT + P + ((100 - v) / 200) * (L - 2 * P);
-  const pts = candidatsTries().filter((c) => fvDe(c)?.boussole?.eco != null);
-  if (focus && !pts.some((c) => c.id === focus.id)) focus = null;
-  const estFocus = (c) => focus && c.id === focus.id;
-  const rayon = (c) => (estFocus(c) ? 10 : 6);
+// ---------- Statistiques descriptives ----------
+// Toutes les statistiques du site sont calculées ici, une seule fois, à partir des données publiées
+// (candidats.json, francevote.json, positions-complementaires.json). Les définitions de la Méthodo
+// (#statistiques) décrivent exactement ces formules : modifier l'une impose de modifier l'autre.
+const NB_VOISINS = 4; // « ses plus proches » : les 4 premiers de parProximite (comme sur la fiche)
+const signe = (v) => (v > 0 ? 1 : v < 0 ? -1 : 0);
+// Population des comparaisons globales : candidats couverts par France-Vote (grille complète des 40 propositions).
+// Les positions « relevées » par le site sont partielles : les mélanger fausserait les décomptes.
+const populationFV = () => candidatsTries().filter((c) => fvDe(c)?.origine === 'francevote');
 
-  // Placement des noms sans chevauchement : 8 positions candidates autour de chaque point ;
+function statsCandidat(c) {
+  const f = fvDe(c);
+  const props = FV()?.propositions || [];
+  const connues = f ? props.filter((p) => typeof f.positions[p.id] === 'number') : [];
+  const voisins = f?.origine === 'francevote' ? parProximite(c).slice(0, NB_VOISINS) : [];
+  // Désaccords avec ses plus proches : propositions où le candidat est pour (ou contre) et où au moins
+  // 3 de ses 4 plus proches sont dans le sens inverse. « Nuancé » (0) ne compte ni pour ni contre.
+  const desaccords = voisins.length === NB_VOISINS ? props.filter((p) => {
+    const s = signe(f.positions[p.id]);
+    return s !== 0 && voisins.filter((o) => signe(fvDe(o.x).positions[p.id]) === -s).length >= 3;
+  }).map((p) => ({ p, v: f.positions[p.id], contre: voisins.filter((o) => signe(fvDe(o.x).positions[p.id]) === -signe(f.positions[p.id])).map((o) => o.x) })) : null;
+  return {
+    mesures: nbProps(c),
+    themes: state.data.themes.filter((t) => c.propositions?.[t.id]?.length).length,
+    nbThemes: state.data.themes.length,
+    programme: c.programme,
+    grille: f ? { origine: f.origine, connues: connues.length, sourcees: connues.filter((p) => f.sources?.[p.id]?.url).length, total: props.length } : null,
+    boussole: f?.boussole?.eco != null ? f.boussole : null,
+    plusProche: voisins[0] || null,
+    voisins,
+    desaccords,
+  };
+}
+
+// Pour chaque proposition : combien de candidats (population France-Vote) sont pour, contre, ou « nuancé ».
+function repartitionPropositions() {
+  const pop = populationFV();
+  return (FV()?.propositions || []).map((p) => {
+    const v = pop.map((c) => fvDe(c).positions[p.id]).filter((x) => typeof x === 'number');
+    const pour = v.filter((x) => x > 0).length, contre = v.filter((x) => x < 0).length;
+    return { p, n: v.length, pour, contre, nuance: v.length - pour - contre, memeSens: Math.max(pour, contre), partage: Math.min(pour, contre) };
+  });
+}
+// Rassemblent : le plus de candidats dans le même sens (à égalité, le moins dans l'autre sens).
+const lesPlusRassembleuses = (rep, n = 5) => [...rep].sort((a, b) => b.memeSens - a.memeSens || a.partage - b.partage).slice(0, n);
+// Divisent : le plus de candidats dans le sens minoritaire (pour et contre les plus équilibrés).
+const lesPlusDivisees = (rep, n = 5) => [...rep].sort((a, b) => b.partage - a.partage || Math.abs(a.pour - a.contre) - Math.abs(b.pour - b.contre)).slice(0, n);
+
+// ---------- Boussole (composant partagé : accueil, fiche, comparateur, candidatures, statistiques) ----------
+// Géométrie en unités du viewBox (300 × 336). Quand des points se chevauchent, leur DESSIN est
+// légèrement écarté (calcul déterministe, identique à la génération et dans le navigateur), avec un
+// trait vers la vraie position. Tout ce qui se lit (infobulle, panneau, liste, tableau) donne la vraie coordonnée.
+const BQ = { W: 300, H: 336, M: 26, HAUT: 30, P: 13 };
+BQ.L = BQ.W - 2 * BQ.M;
+const bqX = (v) => BQ.M + BQ.P + ((v + 100) / 200) * (BQ.L - 2 * BQ.P);
+const bqY = (v) => BQ.HAUT + BQ.P + ((100 - v) / 200) * (BQ.L - 2 * BQ.P);
+const avecBoussole = () => candidatsTries().filter((c) => fvDe(c)?.boussole?.eco != null);
+const sansBoussole = () => candidatsTries().filter((c) => fvDe(c)?.boussole?.eco == null);
+// « −96 » avec un vrai signe moins, « +12 », « 0 »
+const coord = (n) => (n == null ? '—' : `${n > 0 ? '+' : n < 0 ? '−' : ''}${Math.abs(n)}`);
+const ECART_MIN = 3; // espace minimal entre deux points dessinés (unités du viewBox)
+
+function etalerPoints(pts) {
+  const lim = { l: BQ.M + 2, r: BQ.W - BQ.M - 2, t: BQ.HAUT + 2, b: BQ.HAUT + BQ.L - 2 };
+  const p = pts.map((o) => ({ ...o, x: o.tx, y: o.ty }));
+  const borner = (o) => {
+    o.x = Math.min(lim.r - o.r, Math.max(lim.l + o.r, o.x));
+    o.y = Math.min(lim.b - o.r, Math.max(lim.t + o.r, o.y));
+  };
+  // 1) on écarte les points qui se touchent, avec un léger rappel vers la vraie position ;
+  // 2) puis, sans rappel, jusqu'à ce qu'aucun point n'en chevauche un autre.
+  for (let tour = 0; tour < 400; tour++) {
+    let chevauche = false;
+    for (let i = 0; i < p.length; i++) {
+      for (let j = i + 1; j < p.length; j++) {
+        const a = p[i], b = p[j], min = a.r + b.r + ECART_MIN;
+        const vx = b.x - a.x, vy = b.y - a.y, d = Math.hypot(vx, vy);
+        if (d >= min) continue;
+        chevauche = true;
+        // Points confondus : direction fixe tirée des indices (pas de hasard → même dessin partout)
+        const [ux, uy] = d < 0.01 ? [Math.cos((i + j) * 2.39996), Math.sin((i + j) * 2.39996)] : [vx / d, vy / d];
+        const pousse = (min - d) / 2 + 0.01;
+        a.x -= ux * pousse; a.y -= uy * pousse;
+        b.x += ux * pousse; b.y += uy * pousse;
+      }
+    }
+    if (tour < 120) for (const o of p) { o.x += (o.tx - o.x) * 0.05; o.y += (o.ty - o.y) * 0.05; }
+    p.forEach(borner);
+    if (!chevauche && tour >= 120) break;
+  }
+  return p;
+}
+
+function svgBoussole({ focus = [], etiquettes = false, estomper = focus.length > 0 } = {}, sortie = {}) {
+  const { W, H, M, HAUT, L } = BQ;
+  const enAvant = new Set(focus.filter((id) => fvDe(parId(id) || {})?.boussole?.eco != null));
+  const estFocus = (c) => enAvant.has(c.id);
+  const rayon = (c) => (estFocus(c) ? (enAvant.size === 1 ? 10 : 8) : 6);
+  const pts = etalerPoints(avecBoussole().map((c) => {
+    const b = fvDe(c).boussole;
+    return { c, tx: bqX(b.eco), ty: bqY(b.soc), r: rayon(c) };
+  }));
+  sortie.pts = pts;
+  const ou = new Map(pts.map((o) => [o.c.id, o]));
+
+  // Placement des noms sans chevauchement : 8 positions candidates autour de chaque point (dessiné) ;
   // un nom n'est retenu que s'il ne touche aucun point, aucun autre nom, et reste dans le cadre.
   // (Largeur estimée d'après la police ; marge de sécurité incluse.)
-  const obstacles = pts.map((c) => { const b = fvDe(c).boussole, r = rayon(c) + 2.5; return { l: x(b.eco) - r, r: x(b.eco) + r, t: y(b.soc) - r, b: y(b.soc) + r }; });
+  const obstacles = pts.map((o) => { const r = o.r + 2.5; return { l: o.x - r, r: o.x + r, t: o.y - r, b: o.y + r }; });
   const places = [];
   const touche = (a, b) => a.l < b.r && b.l < a.r && a.t < b.b && b.t < a.b;
   const dansCadre = (z) => z.l >= M + 2 && z.r <= W - M - 2 && z.t >= HAUT + 2 && z.b <= HAUT + L - 2;
   function placer(c) {
-    const f = estFocus(c), b = fvDe(c).boussole, px = x(b.eco), py = y(b.soc);
-    const larg = c.nom.length * (f ? 8.2 : 6.6) + 4, haut = f ? 14 : 12;
+    const f = estFocus(c), o = ou.get(c.id), px = o.x, py = o.y;
+    const larg = c.nom.length * (f ? 8.2 : 6.6) + 4, haut = f ? 16 : 12;
     // Anneaux de positions : au contact du point, puis plus loin (avec trait de rappel) pour le candidat mis en avant
     const anneaux = f ? [0, 16, 32, 52, 76] : [0];
     const essais = [];
@@ -476,7 +669,7 @@ function svgBoussole(focus = null, etiquettes = false) {
     // Noms secondaires : uniquement juste à droite ou à gauche du point (jamais en diagonale, pour éviter toute ambiguïté)
     const zones = (f ? essais : essais.slice(0, 2)).map(([l, t]) => ({ l, t, r: l + larg, b: t + haut }));
     // Entre deux noms, marge supplémentaire : la largeur réelle du texte dépasse parfois l'estimation
-    const eloigne = (p) => ({ l: p.l - 4, r: p.r + 4, t: p.t - 1, b: p.b + 1 });
+    const eloigne = (p) => ({ l: p.l - 4, r: p.r + 4, t: p.t - 2, b: p.b + 2 });
     const libres = zones.filter((z) => dansCadre(z) && !places.some((p) => touche(z, eloigne(p))) && !obstacles.some((o) => touche(z, o)));
     let z = libres[0];
     if (!z && f) z = zones.filter(dansCadre).sort((a, b2) => obstacles.filter((o) => touche(a, o)).length - obstacles.filter((o) => touche(b2, o)).length)[0];
@@ -486,21 +679,29 @@ function svgBoussole(focus = null, etiquettes = false) {
     const cx = Math.max(z.l, Math.min(px, z.r)), cy = Math.max(z.t, Math.min(py, z.b));
     const loin = Math.hypot(cx - px, cy - py) > rayon(c) + 8;
     const trait = loin ? `<line x1="${px}" y1="${py}" x2="${cx}" y2="${cy}" class="bp__trait"/>` : '';
-    return `${trait}<text x="${z.l + 2}" y="${z.b - (f ? 3 : 2.5)}" class="bp__nom${f ? ' bp__nom--focus' : ''}">${esc(c.nom)}</text>`;
+    return `${trait}<text x="${z.l + 2}" y="${z.b - (f ? 3 : 2.5)}" class="bp__nom${f ? ' bp__nom--focus' : ''}${estomper && !f ? ' bp__nom--estompe' : ''}">${esc(c.nom)}</text>`;
   }
-  const aEtiqueter = focus ? [focus, ...(etiquettes ? pts.filter((c) => !estFocus(c)) : [])] : (etiquettes ? pts : []);
+  const lesFocus = pts.filter((o) => estFocus(o.c)).map((o) => o.c);
+  const aEtiqueter = [...lesFocus, ...(etiquettes ? pts.filter((o) => !estFocus(o.c)).map((o) => o.c) : [])];
   const textes = aEtiqueter.map(placer).join('');
 
-  const point = (c) => {
-    const b = fvDe(c).boussole, f = estFocus(c);
-    return `<a href="${URLS.candidat(c.id)}" class="bp${f ? ' bp--focus' : ''}"><title>${esc(c.prenom)} ${esc(c.nom)} : économie ${b.eco}, société ${b.soc}</title>
-      <circle cx="${x(b.eco)}" cy="${y(b.soc)}" r="13" class="bp__cible"/>
-      <circle cx="${x(b.eco)}" cy="${y(b.soc)}" r="${rayon(c)}" fill="${c.couleur}" class="bp__point"/></a>`;
+  const r2 = (n) => Math.round(n * 10) / 10;
+  const classe = (c) => `${estFocus(c) ? ' bp--focus' : ''}${estomper && !estFocus(c) ? ' bp--estompe' : ''}`;
+  // Trait de rappel : relie le point dessiné à sa vraie position (petit point noir) quand il a été écarté
+  const liens = pts.filter((o) => Math.hypot(o.x - o.tx, o.y - o.ty) > 1.5).map((o) =>
+    `<g class="bp__rappel${classe(o.c)}" data-bp-rappel="${o.c.id}"><line x1="${r2(o.tx)}" y1="${r2(o.ty)}" x2="${r2(o.x)}" y2="${r2(o.y)}"/><circle cx="${r2(o.tx)}" cy="${r2(o.ty)}" r="1.8"/></g>`).join('');
+  // Les points ne sont pas dans l'ordre de tabulation : au clavier, on passe par la liste des noms
+  // (un seul chemin, pas 22 liens dans le dessin). Sans JavaScript, chaque point reste un lien vers la fiche.
+  const point = (o) => {
+    const c = o.c, b = fvDe(c).boussole;
+    return `<a href="${URLS.candidat(c.id)}" class="bp${classe(c)}" data-bp="${c.id}" tabindex="-1"><title>${esc(c.prenom)} ${esc(c.nom)} : économie ${coord(b.eco)}, société ${coord(b.soc)}</title>
+      <circle cx="${r2(o.x)}" cy="${r2(o.y)}" r="${o.r + 5}" class="bp__cible"/>
+      <circle cx="${r2(o.x)}" cy="${r2(o.y)}" r="${o.r}" fill="${c.couleur}" class="bp__point"/></a>`;
   };
-  // Le candidat mis en avant est dessiné en dernier (au-dessus des autres points), les noms tout en haut
-  const ordre = focus ? [...pts.filter((c) => !estFocus(c)), focus] : pts;
+  // Les candidats mis en avant sont dessinés en dernier (au-dessus des autres points), les noms tout en haut
+  const ordre = [...pts.filter((o) => !estFocus(o.c)), ...pts.filter((o) => estFocus(o.c))];
   const bas = HAUT + L;
-  return `<svg class="boussole" viewBox="0 0 ${W} ${H}" role="img" aria-label="Boussole politique : économie de gauche (interventionniste) à droite (libérale), société de bas (progressiste) en haut (conservatrice)">
+  return `<svg class="boussole" viewBox="0 0 ${W} ${H}" role="img" aria-label="Boussole politique : économie de gauche (interventionniste) à droite (libérale), société de bas (progressiste) en haut (conservatrice)${lesFocus.length ? `. En évidence : ${esc(lesFocus.map((c) => `${c.prenom} ${c.nom} (économie ${coord(fvDe(c).boussole.eco)}, société ${coord(fvDe(c).boussole.soc)})`).join(', '))}` : ''}">
     <rect x="${M}" y="${HAUT}" width="${L}" height="${L}" class="boussole__fond"/>
     <line x1="${W / 2}" x2="${W / 2}" y1="${HAUT}" y2="${bas}" class="boussole__axe"/>
     <line y1="${HAUT + L / 2}" y2="${HAUT + L / 2}" x1="${M}" x2="${W - M}" class="boussole__axe"/>
@@ -508,9 +709,137 @@ function svgBoussole(focus = null, etiquettes = false) {
     <text x="${M}" y="${bas + 18}" class="boussole__lib">← Interventionniste</text>
     <text x="${W - M}" y="${bas + 18}" text-anchor="end" class="boussole__lib">Libérale →</text>
     <text x="${W / 2}" y="${bas + 36}" text-anchor="middle" class="boussole__lib">↓ Société progressiste</text>
+    <g class="bp__rappels" aria-hidden="true">${liens}</g>
     ${ordre.map(point).join('')}
     <g class="bp__noms" aria-hidden="true">${textes}</g>
+    <g class="bp__bulle" aria-hidden="true"></g>
   </svg>`;
+}
+
+// ---------- Boussole interactive : dessin + panneau + liste des noms + tableau ----------
+// Une boussole = un conteneur [data-bq] et sa configuration dans BOUSSOLES. activerBoussoles()
+// branche les événements après chaque rendu (les vues réécrivent app.innerHTML).
+const BOUSSOLES = new Map();
+const VOISINAGE = 12; // « tout près » : écart de 12 au plus sur la vraie position (unités de la boussole)
+const AIDE_BQ = 'Touchez un point ou un nom pour le détail. Des points trop proches sont un peu écartés : un trait les relie à leur vraie position.';
+
+function blocBoussole(id, { focus = [], contexte = null, etiquettes = false, liste = 'repliee', table = true, large = false } = {}) {
+  if (!FV() || !avecBoussole().length) return '';
+  const cfg = { id, focus, contexte, etiquettes, liste, table, large, sel: null, grappe: null, pts: [] };
+  BOUSSOLES.set(id, cfg);
+  const places = avecBoussole();
+  return `<div class="bq${large ? ' bq--large' : ''}" data-bq="${esc(id)}">
+    <div class="bq__dessin">${dessinBoussole(cfg)}</div>
+    <div class="bq__cote">
+      <div class="bq__info" aria-live="polite">${infoBoussole(cfg)}</div>
+      ${liste !== 'aucune' ? `
+      <details class="bq__liste"${liste === 'ouverte' ? ' open' : ''}>
+        <summary>Les ${places.length} candidats placés, de la gauche à la droite</summary>
+        <ul>${places.map((c) => { const b = fvDe(c).boussole; return `<li><button type="button" data-bq-sel="${c.id}" aria-pressed="false"><span class="pastille" style="background:${c.couleur}"></span><span class="bq__nom">${esc(c.prenom)} ${esc(c.nom)}</span><span class="mono small">${coord(b.eco)} · ${coord(b.soc)}</span></button></li>`; }).join('')}</ul>
+      </details>` : ''}
+    </div>
+    ${table ? `
+    <details class="bq__table">
+      <summary>Tableau des coordonnées</summary>
+      <div class="matrice-wrap"><table class="matrice">
+        <caption class="vh">Coordonnées sur la boussole, de −100 à +100</caption>
+        <thead><tr><th scope="col">Candidat</th><th scope="col">Économie</th><th scope="col">Société</th></tr></thead>
+        <tbody>${places.map((c) => { const b = fvDe(c).boussole; return `<tr><th scope="row"><a href="${URLS.candidat(c.id)}">${esc(c.prenom)} ${esc(c.nom)}</a></th><td class="mono">${coord(b.eco)} <span class="small">${sens(b.eco, 'interventionniste', 'libérale', 'au centre')}</span></td><td class="mono">${coord(b.soc)} <span class="small">${sens(b.soc, 'progressiste', 'conservatrice', 'modérée')}</span></td></tr>`; }).join('')}</tbody>
+      </table></div>
+    </details>` : ''}
+  </div>`;
+}
+
+function dessinBoussole(cfg) {
+  const focus = [...new Set([...cfg.focus, ...(cfg.sel ? [cfg.sel] : [])])];
+  const sortie = {};
+  const html = svgBoussole({ focus, etiquettes: cfg.etiquettes }, sortie);
+  cfg.pts = sortie.pts;
+  return html;
+}
+
+const boutonBq = (c) => `<button type="button" class="bq__choix" data-bq-sel="${c.id}"><span class="pastille" style="background:${c.couleur}"></span>${esc(c.prenom)} ${esc(c.nom)}</button>`;
+
+function infoBoussole(cfg) {
+  if (cfg.grappe?.length > 1) {
+    return `<p class="bq__titre">${cfg.grappe.length} candidats à cet endroit :</p><div class="bq__choix-liste">${cfg.grappe.map((id) => boutonBq(parId(id))).join('')}</div>`;
+  }
+  const c = cfg.sel && parId(cfg.sel);
+  if (!c) return `<p class="small bq__aide">${AIDE_BQ}</p>`;
+  const b = fvDe(c).boussole;
+  const voisins = avecBoussole().filter((x) => x.id !== c.id && Math.hypot(fvDe(x).boussole.eco - b.eco, fvDe(x).boussole.soc - b.soc) <= VOISINAGE);
+  const ctx = cfg.contexte && cfg.contexte !== c.id ? parId(cfg.contexte) : null;
+  const px = ctx ? proximite(ctx, c) : null;
+  const lienCmp = ctx && (estPrincipal(ctx) && estPrincipal(c) ? lienDuel(ctx, c) : URLS.comparer([ctx.id, c.id]));
+  return `<p class="bq__titre"><span class="pastille" style="background:${c.couleur}"></span><b>${esc(c.prenom)} ${esc(c.nom)}</b> ${pastilleParti(c)}</p>
+    <p class="small">${lireBoussole(b)}</p>
+    ${voisins.length ? `<p class="small">Tout près sur la boussole : </p><div class="bq__choix-liste">${voisins.map(boutonBq).join('')}</div>` : ''}
+    ${px != null ? `<p class="small">Proximité avec ${esc(ctx.nom)} sur les ${FV().propositions.length} propositions : <b>${px}&nbsp;%</b> ${aide('proximite', 'Comment est calculée la proximité ?')}</p>` : ''}
+    <p class="bq__liens"><a href="${URLS.candidat(c.id)}">Voir la fiche →</a>${lienCmp ? ` <a href="${lienCmp}">Comparer avec ${esc(ctx.nom)} →</a>` : ''}</p>`;
+}
+
+function majBoussole(el, cfg) {
+  el.querySelector('.bq__dessin').innerHTML = dessinBoussole(cfg);
+  el.querySelector('.bq__info').innerHTML = infoBoussole(cfg);
+  el.querySelectorAll('.bq__liste [data-bq-sel]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.bqSel === cfg.sel));
+}
+
+function activerBoussoles(root = app) {
+  root.querySelectorAll('[data-bq]').forEach((el) => {
+    const cfg = BOUSSOLES.get(el.dataset.bq);
+    if (!cfg) return;
+    const choisir = (id) => {
+      cfg.sel = cfg.sel === id && !cfg.grappe ? null : id;
+      cfg.grappe = null;
+      majBoussole(el, cfg);
+    };
+    el.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-bq-sel]');
+      if (btn) { choisir(btn.dataset.bqSel); return; }
+      const svg = e.target.closest('svg.boussole');
+      if (!svg || typeof svg.getScreenCTM !== 'function') return;
+      e.preventDefault(); // un point est un lien (sans JavaScript) : ici, on affiche le détail à la place
+      const m = svg.getScreenCTM();
+      if (!m) return;
+      const pt = new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse());
+      const direct = e.target.closest('[data-bp]')?.dataset.bp;
+      // Souris : le point visé. Toucher (doigt plus large qu'un point) : tous les points à portée du doigt.
+      const tolerance = e.pointerType === 'mouse' ? 0 : 14;
+      const aPortee = cfg.pts.filter((o) => Math.hypot(o.x - pt.x, o.y - pt.y) <= o.r + 5 + tolerance).map((o) => o.c.id);
+      if (direct && (e.pointerType === 'mouse' || aPortee.length <= 1)) return choisir(direct);
+      if (aPortee.length === 1) return choisir(aPortee[0]);
+      if (aPortee.length > 1) { cfg.grappe = aPortee; cfg.sel = null; majBoussole(el, cfg); return; }
+      if (cfg.sel || cfg.grappe) { cfg.sel = null; cfg.grappe = null; majBoussole(el, cfg); }
+    });
+    // Survol (souris) ou focus (clavier) d'un nom ou d'un point : on fait ressortir le point et son nom
+    const surligner = (id) => {
+      el.querySelectorAll('.bp--survol, .bq__liste .survol').forEach((x) => x.classList.remove('bp--survol', 'survol'));
+      const bulle = el.querySelector('.bp__bulle');
+      if (bulle) bulle.innerHTML = '';
+      if (!id) return;
+      el.querySelector(`[data-bp="${id}"]`)?.classList.add('bp--survol');
+      el.querySelector(`[data-bp-rappel="${id}"]`)?.classList.add('bp--survol');
+      el.querySelector(`.bq__liste [data-bq-sel="${id}"]`)?.classList.add('survol');
+      const o = cfg.pts.find((p) => p.c.id === id);
+      if (!o || !bulle) return;
+      const b = fvDe(o.c).boussole;
+      bulle.innerHTML = `<rect class="bp__bulle-fond" rx="5" height="18"/><text class="bp__bulle-texte">${esc(o.c.nom)} ${coord(b.eco)} · ${coord(b.soc)}</text>`;
+      const t = bulle.querySelector('text'), rect = bulle.querySelector('rect');
+      const larg = (typeof t.getComputedTextLength === 'function' ? t.getComputedTextLength() : 80) + 10;
+      const gauche = o.x + o.r + 6 + larg > BQ.W - 2 ? o.x - o.r - 6 - larg : o.x + o.r + 6;
+      const haut = Math.max(2, o.y - 9);
+      rect.setAttribute('x', gauche); rect.setAttribute('y', haut); rect.setAttribute('width', larg);
+      t.setAttribute('x', gauche + 5); t.setAttribute('y', haut + 13);
+    };
+    el.addEventListener('pointerover', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      const id = e.target.closest('[data-bp]')?.dataset.bp || e.target.closest('.bq__liste [data-bq-sel]')?.dataset.bqSel;
+      surligner(id || null);
+    });
+    el.addEventListener('pointerleave', () => surligner(null));
+    el.addEventListener('focusin', (e) => { const id = e.target.closest('.bq__liste [data-bq-sel]')?.dataset.bqSel; if (id) surligner(id); });
+    el.addEventListener('focusout', () => surligner(null));
+  });
 }
 
 const creditFV = (avecSite = false) => FV() ? `<p class="mono small credit">Positions : <a href="${esc(FV().page)}" target="_blank" rel="noopener">France-Vote</a>, lecture éditoriale indicative, licence ${esc(FV().licence)} — données du ${esc(dateFr(FV().recupereLe))}. Boussole et proximités calculées par Programmes 2027 à partir de ces données.${avecSite ? ' Pour les candidats que France-Vote n\'évalue pas, positions relevées par Programmes 2027, uniquement quand une prise de position sourcée existe.' : ''}</p>` : '';
@@ -528,36 +857,23 @@ function blocPositionsFiche(c) {
   if (!FV()) return '';
   const f = fvDe(c);
   const nbProp = FV().propositions.length;
-  if (!f) return `<section class="section alerte"><b>${nbProp} PROPOSITIONS</b> — Aucune prise de position ${esc(de(`${c.prenom} ${c.nom}`))} n'a encore été relevée sur les ${nbProp} propositions du comparateur (retraites, SMIC, immigration, nucléaire, Europe…). Elles apparaîtront ici dès qu'une position sourcée sera publiée.</section>`;
+  if (!f) return `<section class="section alerte"><b>${nbProp} PROPOSITIONS</b> — Aucune prise de position ${esc(de(`${c.prenom} ${c.nom}`))} n'a encore été relevée sur les ${nbProp} propositions du comparateur (retraites, SMIC, immigration, nucléaire, Europe…). Elles apparaîtront ici dès qu'une position sourcée sera publiée. ${aideTexte('grille', 'Comment sont relevées les positions ?')}</section>`;
   if (f.origine === 'site' || !f.boussole) {
     const connues = FV().propositions.filter((p) => typeof f.positions[p.id] === 'number');
     return `
       <section class="section carte" style="${styleCouleur(c)}">
-        <h2 class="section-titre">Ses positions sur ${nbProp} propositions</h2>
+        <h2 class="section-titre">Ses positions sur ${nbProp} propositions ${aide('grille', 'D\'où viennent ces positions ?')}</h2>
         <p style="margin:0 0 12px"><strong>${connues.length} position${connues.length > 1 ? 's' : ''} connue${connues.length > 1 ? 's' : ''} sur ${nbProp}.</strong> Les autres propositions ne sont pas encore évaluées, faute de prise de position publique. Pas assez de positions pour placer ${esc(c.prenom)} ${esc(c.nom)} sur la boussole ou calculer ses candidats les plus proches.</p>
+        ${legendeNiveaux()}
         <div class="theme-bloc">${connues.map((p) => lignePosition(p, f)).join('')}</div>
         ${creditFV(true)}
       </section>`;
   }
-  const autres = candidatsTries().filter((x) => x.id !== c.id && fvDe(x)).map((x) => ({ x, p: proximite(c, x) })).filter((o) => o.p != null).sort((a, b) => b.p - a.p);
-  const lienAvec = (x) => (estPrincipal(c) && estPrincipal(x) ? lienDuel(c, x) : URLS.comparer([c.id, x.id]));
-  const ligneProche = ({ x, p }) => `<a class="proche" href="${lienAvec(x)}" style="${styleCouleur(x)}">${avatar(x, 'sm')}<span>${esc(x.prenom)} ${esc(x.nom)}</span><b>${p} %</b></a>`;
   const themes = Object.entries(FV().themes);
   return `
       <section class="section carte" style="${styleCouleur(c)}">
-        <h2 class="section-titre">Sa boussole politique</h2>
-        <div class="boussole-bloc">
-          ${svgBoussole(c)}
-          <div>
-            <p style="margin:0 0 12px">${lireBoussole(f.boussole)}</p>
-            ${f.famille ? `<p class="small" style="margin:0 0 12px">Famille politique (France-Vote) : <b>${esc(f.famille)}</b></p>` : ''}
-            <h3 class="sous-titre" style="margin-top:0">Les plus proches</h3>
-            <div class="proches">${autres.slice(0, 4).map(ligneProche).join('')}</div>
-            <h3 class="sous-titre">Les plus éloignés</h3>
-            <div class="proches">${autres.slice(-3).reverse().map(ligneProche).join('')}</div>
-          </div>
-        </div>
-        <h3 class="sous-titre">Ses positions sur ${FV().propositions.length} propositions</h3>
+        <h2 class="section-titre">Ses positions sur ${nbProp} propositions ${aide('grille', 'D\'où viennent ces positions ?')}</h2>
+        ${legendeNiveaux()}
         ${themes.map(([tid, tlib], i) => {
           const ps = FV().propositions.filter((p) => p.theme === tid);
           return `<details class="theme-bloc" ${i === 0 ? 'open' : ''}><summary>${esc(tlib)} <span class="compte">${ps.length}</span></summary>${ps.map((p) => lignePosition(p, f)).join('')}</details>`;
@@ -575,7 +891,8 @@ function blocPositionsComparees(choisis) {
   const partiels = choisis.filter((c) => fvDe(c)?.origine === 'site' || !fvDe(c));
   return `
     <section class="section">
-      <h2 class="section-titre">Les ${nb} propositions face à face${proxi != null ? ` · proximité ${proxi} %` : ''}</h2>
+      <h2 class="section-titre">Les ${nb} propositions face à face ${aide('grille', 'D\'où viennent ces positions ?')}${proxi != null ? ` · proximité ${proxi}&nbsp;% ${aide('proximite', 'Comment est calculée la proximité ?')}` : ''}</h2>
+      ${legendeNiveaux()}
       ${partiels.length ? `<p class="small" style="margin:0 0 10px">Peu ou pas de positions connues pour ${partiels.map((c) => esc(c.nom)).join(', ')} : les cases « non évalué » ne sont pas comptées${choisis.length === 2 ? ', et la proximité n\'est affichée qu\'à partir de ' + MIN_COMMUNES + ' propositions évaluées en commun' : ''}.</p>` : ''}
       <div class="matrice-wrap">
         <table class="matrice matrice--pos">
@@ -832,7 +1149,7 @@ function vueComparer(param) {
       <section class="section carte carte--creme"><p style="margin:0"><strong>Choisissez au moins 2 candidats</strong> pour lancer le match. Astuce : ceux qui ont le badge <span class="tag tag--complet">Programme publié</span> ou <span class="tag tag--partiel">Programme partiel</span> ont le plus de contenu.</p></section>` : `
 
     <section class="section">
-      <h2 class="section-titre">En un coup d'œil</h2>
+      <h2 class="section-titre">En un coup d'œil ${aide('coup-d-oeil', 'D\'où viennent les résumés « en un coup d\'œil » ?')}</h2>
       <div class="matrice-wrap">
         <table class="matrice">
           <thead><tr><th scope="col">Enjeu</th>${choisis.map((c) => `<th scope="col"><span class="th-cand">${avatar(c, 'sm')}${esc(c.nom)}</span></th>`).join('')}</tr></thead>
@@ -843,8 +1160,10 @@ function vueComparer(param) {
       </div>
     </section>
 
+    ${blocChiffresCompare(choisis)}
+
     <section class="section">
-      <h2 class="section-titre">Thème par thème</h2>
+      <h2 class="section-titre">Thème par thème ${aide('sources', 'D\'où viennent les mesures ?')}</h2>
       ${themesDispo.length ? `
       <div class="onglets filtres" role="tablist">
         ${themesDispo.map((t) => `<button type="button" role="tab" class="filtre" data-theme="${t.id}" aria-pressed="${t.id === state.themeCompare}" aria-selected="${t.id === state.themeCompare}">${t.emoji} ${esc(t.label)}</button>`).join('')}
@@ -871,7 +1190,43 @@ function vueComparer(param) {
   }));
   app.querySelector('#partager')?.addEventListener('click', partager);
   if (choisis.length >= 2 && themesDispo.length) renderColonnes(choisis);
+  activerBoussoles(app);
   hydraterPhotos(app);
+}
+
+// Comparateur : les mêmes statistiques que sur la fiche, côte à côte, et la boussole des candidats choisis.
+function blocChiffresCompare(choisis) {
+  const st = choisis.map(statsCandidat);
+  const ligne = (titre, ancre, question, cellule) => `<tr><th scope="row">${titre} ${aide(ancre, question)}</th>${st.map((s, i) => `<td>${cellule(s, choisis[i])}</td>`).join('')}</tr>`;
+  const non = (t = '—') => `<span class="inconnu">${t}</span>`;
+  const paires = [];
+  for (let i = 0; i < choisis.length; i++) for (let j = i + 1; j < choisis.length; j++) paires.push([choisis[i], choisis[j], proximite(choisis[i], choisis[j])]);
+  const places = choisis.filter((c) => fvDe(c)?.boussole?.eco != null);
+  const nonPlaces = choisis.filter((c) => !places.includes(c));
+  return `
+    <section class="section">
+      <h2 class="section-titre">En chiffres ${aide('statistiques', 'Comment sont calculées ces statistiques ?')}</h2>
+      <div class="matrice-wrap">
+        <table class="matrice matrice--chiffres">
+          <thead><tr><th scope="col">Statistique</th>${choisis.map((c) => `<th scope="col"><span class="th-cand">${avatar(c, 'sm')}${esc(c.nom)}</span></th>`).join('')}</tr></thead>
+          <tbody>
+            ${ligne('Programme', 'statut-programme', 'Que veut dire le statut du programme ?', (s, c) => tagProgramme(c))}
+            ${ligne('Mesures relevées', 'stat-mesures', 'Que comptent les mesures relevées ?', (s) => `<b>${s.mesures}</b> <span class="small">sur ${plur(s.themes, 'thème')}</span>`)}
+            ${ligne('Grille des propositions', 'stat-grille', 'D\'où viennent les positions de la grille ?', (s) => !s.grille ? non('aucune position') : `<b>${s.grille.connues}/${s.grille.total}</b> <span class="small">${s.grille.origine === 'francevote' ? `France-Vote, ${s.grille.sourcees} avec source publiée` : 'relevées par le site'}</span>`)}
+            ${ligne('Boussole', 'grille', 'Comment est calculée la boussole ?', (s) => s.boussole ? `<span class="mono">${coord(s.boussole.eco)} · ${coord(s.boussole.soc)}</span><br><span class="small">économie · société</span>` : non('non placé'))}
+            ${ligne('Le plus proche', 'proximite', 'Comment est calculée la proximité ?', (s) => s.plusProche ? `${esc(s.plusProche.x.nom)} <b>${s.plusProche.p}&nbsp;%</b>` : non())}
+            ${ligne('Désaccords avec ses plus proches', 'stat-desaccords', 'Que sont les désaccords avec ses plus proches ?', (s) => s.desaccords == null ? non() : s.desaccords.length ? `<b>${s.desaccords.length}</b> <span class="small">${s.desaccords.map((x) => esc(x.p.court)).join(', ')}</span>` : 'Aucun')}
+          </tbody>
+        </table>
+      </div>
+      ${paires.length > 1 ? `<p class="small" style="margin:10px 0 0">Proximité deux à deux ${aide('proximite', 'Comment est calculée la proximité ?')} : ${paires.map(([a, b, p]) => `${esc(a.nom)}–${esc(b.nom)} <b>${p != null ? `${p}&nbsp;%` : 'non calculée'}</b>`).join(' · ')}</p>` : ''}
+    </section>
+    ${FV() && avecBoussole().length ? `
+    <section class="section carte">
+      <h2 class="section-titre">Sur la boussole ${aide('grille', 'Comment est calculée la boussole ?')}</h2>
+      ${places.length ? blocBoussole('comparer', { focus: places.map((c) => c.id), large: true, table: false }) : ''}
+      ${nonPlaces.length ? `<p class="small" style="margin:12px 0 0">${nonPlaces.map((c) => esc(`${c.prenom} ${c.nom}`)).join(', ')} : pas de place sur la boussole, faute de positions France-Vote. ${aideTexte('grille', 'Pourquoi ?')}</p>` : ''}
+    </section>` : ''}`;
 }
 
 function renderColonnes(choisis) {
@@ -951,9 +1306,9 @@ function vueCandidatures() {
     ${blocListeOfficielle()}
 
     ${FV() ? `<section class="section carte">
-      <h2 class="section-titre">La boussole des candidats</h2>
-      <div class="boussole-bloc boussole-bloc--large">${svgBoussole(null, true)}
-        <p class="small" style="margin:0">Chaque point est un candidat, calculé à partir de ses positions sur ${FV().propositions.length} propositions : à gauche une économie plus interventionniste, à droite plus libérale ; en haut des positions de société plus conservatrices, en bas plus progressistes. Touchez un point pour ouvrir la fiche. Les coordonnées figurent dans le tableau ci-dessous.</p></div>
+      <h2 class="section-titre">La boussole des candidats ${aide('grille', 'Comment est calculée la boussole ?')}</h2>
+      <p class="small" style="margin:0 0 12px">Chaque point est un candidat, calculé à partir de ses positions sur ${FV().propositions.length} propositions : à gauche une économie plus interventionniste, à droite plus libérale ; en haut des positions de société plus conservatrices, en bas plus progressistes. Les coordonnées figurent aussi dans le tableau ci-dessous.</p>
+      ${blocBoussole('candidats', { etiquettes: true, table: false, large: true })}
       ${creditFV()}
     </section>` : ''}
 
@@ -986,15 +1341,137 @@ function vueCandidatures() {
       </div>
       <p class="mono small credit">Sources : <a href="https://www.conseil-constitutionnel.fr" target="_blank" rel="noopener">Conseil constitutionnel</a> · <a href="https://www.vie-publique.fr" target="_blank" rel="noopener">vie-publique.fr</a></p>
     </section>`;
+  activerBoussoles(app);
   hydraterPhotos(app);
+}
+
+// ---------- Statistiques ----------
+// Ordre par défaut : celui du site (gauche → droite). Seul un clic du visiteur sur une colonne trie.
+const COLONNES_STATS = [
+  { id: 'mesures', lib: 'Mesures relevées', ancre: 'stat-mesures', q: 'Que comptent les mesures relevées ?', val: (s) => s.mesures },
+  { id: 'themes', lib: 'Thèmes couverts', ancre: 'stat-mesures', q: 'Que comptent les thèmes couverts ?', val: (s) => s.themes },
+  { id: 'grille', lib: 'Positions connues', ancre: 'stat-grille', q: 'D\'où viennent les positions de la grille ?', val: (s) => s.grille?.connues ?? null },
+  { id: 'sourcees', lib: 'Dont source publiée', ancre: 'stat-grille', q: 'Que veut dire « source publiée » ?', val: (s) => (s.grille ? s.grille.sourcees : null) },
+  { id: 'eco', lib: 'Économie', ancre: 'grille', q: 'Comment est calculée la boussole ?', val: (s) => s.boussole?.eco ?? null },
+  { id: 'soc', lib: 'Société', ancre: 'grille', q: 'Comment est calculée la boussole ?', val: (s) => s.boussole?.soc ?? null },
+  { id: 'proche', lib: 'Le plus proche', ancre: 'proximite', q: 'Comment est calculée la proximité ?', val: (s) => s.plusProche?.p ?? null },
+  { id: 'desaccords', lib: 'Désaccords avec ses plus proches', ancre: 'stat-desaccords', q: 'Que sont les désaccords avec ses plus proches ?', val: (s) => s.desaccords?.length ?? null },
+];
+const triStats = { col: null, sens: -1 };
+
+function vueStatistiques() {
+  const d = state.data;
+  const fv = FV();
+  const rep = fv ? repartitionPropositions() : [];
+  const nbPop = populationFV().length;
+  const barre = (r) => {
+    const pc = (n) => (r.n ? (100 * n) / r.n : 0);
+    return `<span class="repartition" role="img" aria-label="${r.pour} pour, ${r.nuance} nuancé ou sans position tranchée, ${r.contre} contre"><span class="rep--pour" style="width:${pc(r.pour)}%"></span><span class="rep--nuance" style="width:${pc(r.nuance)}%"></span><span class="rep--contre" style="width:${pc(r.contre)}%"></span></span>`;
+  };
+  const lignePropo = (r) => `<li><div class="rep__tete"><strong title="${esc(r.p.texte)}">${esc(r.p.court)}</strong><span class="mono small">${r.pour} pour · ${r.contre} contre · ${r.nuance} nuancé${r.nuance > 1 ? 's' : ''}</span></div>${barre(r)}</li>`;
+
+  app.innerHTML = `
+    <section class="hero">
+      <span class="pill">Statistiques</span>
+      <h1>Les candidats <span class="surligne-rose">en chiffres</span>.</h1>
+      <p class="chapo">Des chiffres qui décrivent les données publiées sur ce site. Ils ne notent pas les programmes et ne les classent pas. Aucun sondage, aucun chiffrage. ${aideTexte('statistiques', 'Définitions et limites')}</p>
+    </section>
+
+    ${fv && avecBoussole().length ? `
+    <section class="section carte" id="boussole">
+      <h2 class="section-titre">La boussole ${aide('grille', 'Comment est calculée la boussole ?')}</h2>
+      ${blocBoussole('stats', { etiquettes: true, liste: 'ouverte', large: true })}
+      ${sansBoussole().length ? `<p class="small" style="margin:12px 0 0">Sans boussole, faute de positions France-Vote : ${sansBoussole().map((c) => `<a href="${URLS.candidat(c.id)}">${esc(c.prenom)} ${esc(c.nom)}</a>`).join(', ')}. ${aideTexte('grille', 'Pourquoi ?')}</p>` : ''}
+      ${creditFV()}
+    </section>` : ''}
+
+    <section class="section" id="tableau">
+      <h2 class="section-titre">Candidat par candidat ${aide('statistiques', 'Comment sont calculées ces statistiques ?')}</h2>
+      <p class="small" style="margin:0 0 10px">Classés de la gauche vers la droite, comme partout sur le site. Touchez un titre de colonne pour trier vous-même. <button type="button" class="lien-bouton" id="tri-reset"${triStats.col ? '' : ' hidden'}>Revenir à l'ordre du site</button></p>
+      <div class="matrice-wrap">
+        <table class="matrice matrice--stats">
+          <caption class="vh">Statistiques descriptives par candidat</caption>
+          <thead><tr>
+            <th scope="col">Candidat</th>
+            <th scope="col">Programme ${aide('statut-programme', 'Que veut dire le statut du programme ?')}</th>
+            ${COLONNES_STATS.map((col) => `<th scope="col" data-col="${col.id}"><button type="button" class="tri" data-tri="${col.id}">${esc(col.lib)}<span class="tri__fleche" aria-hidden="true"></span></button> ${aide(col.ancre, col.q)}</th>`).join('')}
+          </tr></thead>
+          <tbody id="stats-corps"></tbody>
+        </table>
+      </div>
+      <p class="mono small credit">« — » : pas de donnée, ou statistique non calculable pour ce candidat (voir la Méthodo).</p>
+    </section>
+
+    ${fv ? `
+    <section class="section carte" id="consensus">
+      <h2 class="section-titre">Ce qui rassemble, ce qui divise ${aide('stat-consensus', 'Comment sont choisies ces propositions ?')}</h2>
+      <p class="small" style="margin:0 0 12px">Parmi les ${plur(nbPop, 'candidat')} dont France-Vote publie la grille complète. Ces chiffres comptent des candidats, pas des électeurs : ils ne disent rien de l'opinion publique ni de la valeur d'une proposition.</p>
+      <div class="consensus">
+        <div><h3 class="sous-titre">Le plus de candidats dans le même sens</h3><ol class="rep-liste">${lesPlusRassembleuses(rep).map(lignePropo).join('')}</ol></div>
+        <div><h3 class="sous-titre">Les plus partagées entre pour et contre</h3><ol class="rep-liste">${lesPlusDivisees(rep).map(lignePropo).join('')}</ol></div>
+      </div>
+      <p class="legende small"><span class="rep-cle rep--pour"></span> pour (soutien net ou plutôt favorable) <span class="rep-cle rep--nuance"></span> nuancé, non tranché ou absent <span class="rep-cle rep--contre"></span> contre (opposition nette ou plutôt opposé)</p>
+      <details class="theme-bloc">
+        <summary>Les ${fv.propositions.length} propositions <span class="compte">${fv.propositions.length}</span></summary>
+        ${Object.entries(fv.themes).map(([tid, tlib]) => `<h3 class="rep__theme">${esc(tlib)}</h3><ul class="rep-liste">${rep.filter((r) => r.p.theme === tid).map(lignePropo).join('')}</ul>`).join('')}
+      </details>
+      ${creditFV()}
+    </section>` : ''}
+
+    <section class="section alerte">
+      <b>CE QUE CES CHIFFRES NE DISENT PAS</b> — Une mesure de plus ne fait pas un meilleur programme : le site relève ce qui est annoncé et sourcé, et certains candidats publient plus tôt ou plus en détail que d'autres. La boussole et la grille reposent sur la lecture éditoriale de France-Vote. ${aideTexte('stat-limites', 'Toutes les limites')}
+    </section>`;
+
+  renderTableauStats();
+  app.querySelectorAll('[data-tri]').forEach((b) => b.addEventListener('click', () => {
+    triStats.sens = triStats.col === b.dataset.tri ? -triStats.sens : -1;
+    triStats.col = b.dataset.tri;
+    renderTableauStats();
+  }));
+  app.querySelector('#tri-reset')?.addEventListener('click', () => { triStats.col = null; triStats.sens = -1; renderTableauStats(); });
+  activerBoussoles(app);
+  hydraterPhotos(app);
+}
+
+function renderTableauStats() {
+  const corps = document.getElementById('stats-corps');
+  if (!corps) return;
+  const lignes = candidatsTries().map((c) => ({ c, s: statsCandidat(c) }));
+  const col = COLONNES_STATS.find((x) => x.id === triStats.col);
+  // Tri du visiteur : les « — » restent toujours en bas ; à égalité, ordre du site (tri stable)
+  if (col) lignes.sort((a, b) => { const va = col.val(a.s), vb = col.val(b.s); return va == null ? (vb == null ? 0 : 1) : vb == null ? -1 : (va - vb) * triStats.sens; });
+  const non = '<span class="inconnu">—</span>';
+  const n = (v) => (v == null ? non : `<b>${v}</b>`);
+  corps.innerHTML = lignes.map(({ c, s }) => `<tr style="${styleCouleur(c)}">
+    <th scope="row"><a class="th-cand" href="${URLS.candidat(c.id)}">${avatar(c, 'sm')}<span>${esc(c.prenom)} ${esc(c.nom)}</span></a></th>
+    <td>${tagProgramme(c)}</td>
+    <td>${n(s.mesures)}</td>
+    <td>${n(s.themes)}<span class="small">/${s.nbThemes}</span></td>
+    <td>${s.grille ? `${n(s.grille.connues)}<span class="small">/${s.grille.total}${s.grille.origine === 'site' ? ' relevées' : ''}</span>` : non}</td>
+    <td>${s.grille ? `${n(s.grille.sourcees)}<span class="small">${s.grille.origine === 'site' ? ' (toutes)' : ''}</span>` : non}</td>
+    <td class="mono">${s.boussole ? coord(s.boussole.eco) : non}</td>
+    <td class="mono">${s.boussole ? coord(s.boussole.soc) : non}</td>
+    <td>${s.plusProche ? `${esc(s.plusProche.x.nom)} <b>${s.plusProche.p}&nbsp;%</b>` : non}</td>
+    <td>${s.desaccords == null ? non : s.desaccords.length ? `<a href="${URLS.candidat(c.id)}#chiffres" title="${esc(s.desaccords.map((x) => x.p.court).join(', '))}"><b>${s.desaccords.length}</b></a>` : '0'}</td>
+  </tr>`).join('');
+  document.querySelectorAll('.matrice--stats th[data-col]').forEach((th) => {
+    const actif = th.dataset.col === triStats.col;
+    if (actif) th.setAttribute('aria-sort', triStats.sens < 0 ? 'descending' : 'ascending'); else th.removeAttribute('aria-sort');
+    th.querySelector('.tri__fleche').textContent = actif ? (triStats.sens < 0 ? ' ↓' : ' ↑') : '';
+  });
+  const reset = document.getElementById('tri-reset');
+  if (reset) reset.hidden = !triStats.col;
+  hydraterPhotos(corps);
 }
 
 // ---------- Méthodo ----------
 // Cette page sert de réponse aux campagnes (demande d'ajout, contestation, correction) : on y
 // renvoie par lien direct, par exemple …/methodo/#corrections.
 // ⚠ ANCRES STABLES — les id des sections (inclusion, sources, campagne-2027, fiche, grille,
-// mise-a-jour, corrections, neutralite, avertissement) ne doivent JAMAIS changer ni disparaître :
-// des liens envoyés aux campagnes en dépendent. On peut en ajouter, pas en renommer.
+// mise-a-jour, corrections, neutralite, avertissement, statistiques) et des sous-parties citées par les
+// liens « ? » du site (phares, coup-d-oeil, statut-programme, echelle, boussole, proximite, stat-mesures,
+// stat-grille, stat-desaccords, stat-consensus, stat-limites) ne doivent JAMAIS changer ni disparaître :
+// des liens envoyés aux campagnes et les liens contextuels du site en dépendent. On peut en ajouter, pas en renommer.
 // scripts/build-site.mjs échoue si l'une d'elles manque dans la page générée.
 // Chaque affirmation de cette page décrit le fonctionnement réel du code (scripts/, .github/workflows/) :
 // si ce fonctionnement change, mettre la page à jour dans la même pull request.
@@ -1006,6 +1483,7 @@ const SOMMAIRE_METHODO = [
   ['sources', 'D\'où viennent les mesures ?'],
   ['fiche', 'Comment lire une fiche'],
   ['grille', 'Les propositions et la boussole'],
+  ['statistiques', 'Les statistiques'],
   ['mise-a-jour', 'Les mises à jour'],
   ['corrections', 'Signaler une erreur ou contester'],
   ['neutralite', 'Neutralité'],
@@ -1078,12 +1556,12 @@ function vueMethodo() {
 
     ${section('fiche', `
       ${titre('fiche', 'Comment lire une fiche')}
-      <h3>Les mesures phares</h3>
+      <h3 id="phares">Les mesures phares</h3>
       <p>Une à trois mesures, choisies parmi celles que le candidat met lui-même le plus en avant. Chacune reprend une mesure du programme détaillé de la fiche, avec sa source. Sans mesure sourcée, pas de mesure phare. Un contrôle automatique signale tout écart avant publication.</p>
-      <h3>${g('En un coup d\'œil')}</h3>
+      <h3 id="coup-d-oeil">${g('En un coup d\'œil')}</h3>
       <p>Quelques mots par enjeu (${d.enjeux.map((e) => esc(/^\p{Lu}\p{Ll}/u.test(e.label) ? e.label[0].toLowerCase() + e.label.slice(1) : e.label)).join(', ')}). Chaque résumé vient d'une mesure sourcée qui tranche la question, avec un lien vers sa source. Il n'est jamais déduit de la ligne du parti.</p>
       <p>Dans le comparateur, quand ce résumé manque pour un candidat, la case affiche sa position sur la proposition équivalente de la <a href="#grille">grille des ${nbProp} propositions</a>, avec la mention ${g('France-Vote')} ou ${g('relevé')}. Sinon, elle affiche ${g('non précisé')}.</p>
-      <h3>Programme publié, partiel ou à venir</h3>
+      <h3 id="statut-programme">Programme publié, partiel ou à venir</h3>
       <ul>
         <li>${tagProgramme({ programme: 'complet' })}&nbsp;: le candidat a présenté un document comme son programme.</li>
         <li>${tagProgramme({ programme: 'partiel' })}&nbsp;: le candidat annonce ses mesures par étapes.</li>
@@ -1100,18 +1578,19 @@ function vueMethodo() {
       ${titre('grille', `Les ${nbProp} propositions et la boussole`)}
       <h3>D'où viennent les positions</h3>
       <p>Pour les candidats qu'il couvre, le site reprend les ${ext('https://www.france-vote.fr/donnees', 'données ouvertes de France-Vote')}, publiées sous licence ${esc(fv?.licence || 'CC BY 4.0')}. Elles sont <strong>copiées sans modification</strong>&nbsp;: le site ne change aucune position.${fv?.avertissement ? ` France-Vote précise&nbsp;: ${g(esc(fv.avertissement))}` : ''} Quand France-Vote ne publie pas de source pour une position, le site l'indique&nbsp;: ${g('lecture indicative, sans source publiée')}.</p>
-      <h3>L'échelle</h3>
+      <h3 id="echelle">L'échelle</h3>
       <ul class="echelle">
         ${[-2, -1, 0, 1, 2].map((v) => `<li>${chip(v)}${v === 0 ? `<span class="small">${esc(fv?.echelle?.['0'] || 'Position nuancée, non tranchée ou absente')} (définition de France-Vote)</span>` : ''}</li>`).join('')}
         <li>${chip(undefined)}<span class="small">aucune position connue</span></li>
       </ul>
       <h3>Candidats que France-Vote ne couvre pas</h3>
       <p>Pour eux${nbComplements ? ` (${plur(nbComplements, 'candidat')} aujourd'hui)` : ''}, le site relève lui-même des positions sur les mêmes propositions, lors des mises à jour des programmes. Une position n'est notée que si le candidat a pris publiquement position pour 2027, avec une source datée qui correspond clairement au texte de la proposition. Les autres propositions restent ${g('non évaluées')}. Ces positions portent la mention ${g('relevé')} et chacune a sa source. Le site ne calcule pas de boussole pour ces candidats. Dès que France-Vote couvre un candidat, ses données remplacent celles du site.</p>
-      <h3>La boussole</h3>
+      <h3 id="boussole">La boussole</h3>
       <p>Deux axes, de −100 à +100&nbsp;: l'économie (de interventionniste à libérale) et la société (de progressiste à conservatrice). Pour chaque proposition, France-Vote indique combien elle compte sur chaque axe et dans quel sens&nbsp;: c'est son ${g('poids')}. Le site calcule la position de chaque candidat avec la méthode de France-Vote&nbsp;:</p>
       <p class="formule">score d'un axe = 100 × somme(position × poids) ÷ somme(2 × poids sans signe)</p>
       <p>Seules les propositions où le candidat a une position comptent. Entre −15 et +15, le site écrit ${g('au centre')} (économie) ou ${g('modérée')} (société).</p>
-      <h3>La proximité entre deux candidats</h3>
+      <p>Quand des points se touchent sur le dessin, ils sont un peu écartés les uns des autres, avec un trait vers leur vraie position (petit point noir). Ce déplacement est seulement visuel&nbsp;: l'infobulle, le panneau de détail, la liste des noms et le tableau des coordonnées donnent toujours la vraie position. Toucher une grappe de points affiche la liste des candidats qui s'y trouvent.</p>
+      <h3 id="proximite">La proximité entre deux candidats</h3>
       <p>Le pourcentage compare deux candidats proposition par proposition, sur les seules propositions où les deux ont une position. L'écart entre deux positions va de 0 à 4 crans sur l'échelle ci-dessus.</p>
       <p class="formule">proximité = 100 − (écart moyen × 25)</p>
       <ul>
@@ -1119,7 +1598,37 @@ function vueMethodo() {
         <li>Un cran d'écart en moyenne&nbsp;: 75&nbsp;%.</li>
         <li>Toujours opposés (soutien net contre opposition nette)&nbsp;: 0&nbsp;%.</li>
       </ul>
-      <p>Une position ${g('nuancé')} compte comme une position. Aucun pourcentage n'est affiché en dessous de ${MIN_COMMUNES} propositions évaluées en commun. Sur une fiche, le site affiche les quatre candidats les plus proches et les trois plus éloignés. Dans le comparateur, avec deux candidats, le pourcentage apparaît dans le titre de la grille.</p>`)}
+      <p>Une position ${g('nuancé')} compte comme une position. Aucun pourcentage n'est affiché en dessous de ${MIN_COMMUNES} propositions évaluées en commun. Sur une fiche, le site affiche les quatre candidats les plus proches et les trois plus éloignés. Dans le comparateur, avec deux candidats, le pourcentage apparaît dans le titre de la grille&nbsp;; avec trois ou quatre, la proximité de chaque paire apparaît sous ${g('En chiffres')}.</p>`)}
+
+    ${section('statistiques', `
+      ${titre('statistiques', 'Les statistiques')}
+      <p>La page <a href="${URLS.statistiques()}">Statistiques</a>, le bloc ${g('En chiffres')} des fiches et celui du comparateur affichent les mêmes chiffres. Le site les calcule à partir des données qu'il publie déjà&nbsp;: les mesures de chaque fiche et la grille des ${nbProp} propositions. Ils décrivent ces données. Ils ne notent pas les programmes et ne les classent pas. Le site n'utilise ni sondage ni chiffrage financier.</p>
+      <h3 id="stat-mesures">Mesures relevées et thèmes couverts</h3>
+      <p class="formule">mesures relevées = nombre de mesures sourcées de la fiche<br>thèmes couverts = nombre de thèmes (sur ${d.themes.length}) avec au moins une mesure</p>
+      <p>C'est ce que le site a relevé, pas la taille ni la qualité d'un programme. Un candidat qui publie tôt, ou en détail, a plus de mesures. Une annonce peut donner une ou plusieurs mesures selon sa forme.</p>
+      <h3 id="stat-grille">Positions connues et sources publiées</h3>
+      <p class="formule">positions connues = propositions de la grille avec une position (sur ${nbProp})<br>dont source publiée = positions pour lesquelles une source est publiée</p>
+      <ul>
+        <li>Candidats couverts par France-Vote&nbsp;: France-Vote donne une position sur chaque proposition, le niveau ${g('nuancé')} compris. Le nombre de sources publiées décrit la documentation de France-Vote, pas le candidat.</li>
+        <li>Positions ${g('relevées')} par le site&nbsp;: une position n'est notée qu'avec sa source. Elles ont donc toutes une source.</li>
+      </ul>
+      <h3 id="stat-proche">Le plus proche</h3>
+      <p>Le premier des candidats ${g('les plus proches')} de la fiche, avec sa <a href="#proximite">proximité</a>. À égalité, l'ordre du site départage.</p>
+      <h3 id="stat-desaccords">Désaccords avec ses plus proches</h3>
+      <p>Les propositions où le candidat est pour (ou contre), alors qu'au moins 3 de ses 4 candidats les plus proches sont dans le sens inverse.</p>
+      <p class="formule">pour = soutien net ou plutôt favorable&nbsp;; contre = opposition nette ou plutôt opposé<br>désaccord = le candidat est pour (ou contre) et au moins 3 de ses 4 plus proches sont contre (ou pour)</p>
+      <p>${g('Nuancé')} ne compte ni pour ni contre. Calculé seulement pour les candidats couverts par France-Vote, dont la grille est complète.</p>
+      <h3 id="stat-consensus">Ce qui rassemble, ce qui divise</h3>
+      <p>Pour chaque proposition, le site compte les candidats couverts par France-Vote qui sont pour, contre, ou ${g('nuancé')} (France-Vote&nbsp;: ${g('nuancée, non tranchée ou absente')}).</p>
+      <p class="formule">le plus de candidats dans le même sens = le plus grand max(pour, contre)&nbsp;; à égalité, le moins de candidats dans l'autre sens<br>les plus partagées = le plus grand min(pour, contre)&nbsp;; à égalité, le plus petit écart entre pour et contre</p>
+      <p>La page montre les cinq premières propositions de chaque liste, puis la répartition des ${nbProp} propositions. Les candidats aux positions ${g('relevées')} par le site ne sont pas comptés&nbsp;: leur grille est incomplète. Ces chiffres comptent des candidats, pas des électeurs.</p>
+      <h3 id="stat-limites">Limites et choix</h3>
+      <ul>
+        <li>Le site n'enregistre pas la date de chaque mesure. Il ne mesure donc pas la fraîcheur d'un programme.</li>
+        <li>Pas de score global ni de classement. Les tableaux suivent l'ordre du site&nbsp;; vous pouvez les trier vous-même, colonne par colonne.</li>
+        <li>La boussole, les proximités, les désaccords et la répartition des propositions reposent sur la grille de France-Vote, une lecture éditoriale et indicative.</li>
+        <li>Les chiffres changent à chaque mise à jour des données.</li>
+      </ul>`)}
 
     ${section('mise-a-jour', `
       ${titre('mise-a-jour', 'Les mises à jour')}
@@ -1172,7 +1681,9 @@ function vueMethodo() {
       <ul>
         <li>la <a href="${URLS.candidats()}">liste complète des candidatures</a> est classée par date d'annonce, de la plus récente à la plus ancienne&nbsp;;</li>
         <li>le <a href="${URLS.signatures()}">compteur des parrainages</a> est classé par nombre de signatures&nbsp;;</li>
-        <li>une fois la liste officielle publiée par le Conseil constitutionnel, ses candidats passent en tête de la page d'accueil, et elle s'affiche dans l'ordre de son tirage au sort.</li>
+        <li>une fois la liste officielle publiée par le Conseil constitutionnel, ses candidats passent en tête de la page d'accueil, et elle s'affiche dans l'ordre de son tirage au sort&nbsp;;</li>
+        <li>sur la page <a href="${URLS.statistiques()}">Statistiques</a>, le tableau suit l'ordre du site, sauf si vous triez une colonne&nbsp;; les listes ${g('ce qui rassemble, ce qui divise')} sont classées par nombre de candidats (voir <a href="#stat-consensus">leur définition</a>)&nbsp;;</li>
+        <li>sur une fiche, ${g('les plus proches')} et ${g('les plus éloignés')} sont classés par <a href="#proximite">proximité</a>.</li>
       </ul>
       <h3>Les pages de duel</h3>
       <p>Une page de duel (${g('X ou Y')}) existe pour chaque paire de candidats ayant au moins trois mesures sourcées chacun. La rubrique ${g('Les duels')} de la page d'accueil montre les huit paires qui réunissent le plus de mesures. Tous les candidats restent comparables entre eux dans le <a href="${URLS.comparer()}">comparateur</a>.</p>
@@ -1235,6 +1746,7 @@ function router() {
     (a.dataset.nav === 'themes' && (route === 'themes' || route === 'theme')) ||
     (a.dataset.nav === 'compare' && route === 'comparer') ||
     (a.dataset.nav === 'parrainages' && route === 'signatures') ||
+    (a.dataset.nav === 'stats' && route === 'statistiques') ||
     (a.dataset.nav === 'methodo' && route === 'methodo')));
   switch (route) {
     case '': vueAccueil(); break;
@@ -1249,6 +1761,7 @@ function router() {
     case 'methodo': vueMethodo(); break;
     case 'candidats': vueCandidatures(); break;
     case 'signatures': vueParrainages(); break;
+    case 'statistiques': vueStatistiques(); break;
     default: vue404();
   }
   majTray();
@@ -1262,7 +1775,7 @@ function redirigerAncienneAdresse() {
   const [, route = '', param = ''] = h.split('/');
   const cible = {
     '': URLS.accueil(), candidat: URLS.candidat(param), themes: URLS.themes(), theme: URLS.theme(param),
-    comparer: URLS.comparer(param ? param.split(',') : []), parrainages: URLS.signatures(), methodo: URLS.methodo(),
+    comparer: URLS.comparer(param ? param.split(',') : []), parrainages: URLS.signatures(), methodo: URLS.methodo(), statistiques: URLS.statistiques(),
   }[route];
   if (cible) { location.replace(cible); return true; }
   return false;
