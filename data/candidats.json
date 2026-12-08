@@ -3793,19 +3793,27 @@
       "positions": {
         "retraite": {
           "valeur": "65 ans + capitalisation",
-          "source": "https://www.unenouvelleenergie.fr/notre-programme/reussir-une-nouvelle-ambition-francaise/"
+          "source": "https://www.unenouvelleenergie.fr/questions/quel-age-de-depart-a-la-retraite-david-lisnard-defend-il/"
         },
         "immigration": {
           "valeur": "Quotas, fin des régularisations",
           "source": "https://www.unenouvelleenergie.fr/notre-programme/reussir-une-nouvelle-ambition-francaise/"
+        },
+        "nucleaire": {
+          "valeur": "EPR de nouvelle génération",
+          "source": "https://www.unenouvelleenergie.fr/questions/quel-candidat-veut-construire-de-nouveaux-reacteurs-nucleaires/"
+        },
+        "europe": {
+          "valeur": "Souveraineté juridique, sans affaiblir l'UE",
+          "source": "https://www.unenouvelleenergie.fr/questions/que-pense-david-lisnard-de-l-union-europeenne/"
         }
       },
       "propositions": {
         "economie": [
           {
             "titre": "Diviser par deux les impôts de production",
-            "detail": "Supprimer la C3S et, si nécessaire, la CVAE, pour ramener les impôts de production de 2 % à 1 % du PIB.",
-            "source": "https://www.unenouvelleenergie.fr/notre-programme/reussir-une-nouvelle-ambition-francaise/"
+            "detail": "Supprimer la C3S et, le cas échéant, la CVAE, soit « une diminution de moitié des impôts de production, de 2 % à 1 % du PIB ».",
+            "source": "https://www.unenouvelleenergie.fr/questions/david-lisnard-veut-il-baisser-les-impots/"
           },
           {
             "titre": "Contrat de travail unique",
@@ -3831,8 +3839,8 @@
         "travail": [
           {
             "titre": "Retraite à 65 ans et capitalisation",
-            "detail": "Âge légal à 65 ans ; pension de base par répartition dès 65 ans et minimum vieillesse de 1 000 € par mois ; le reste en capitalisation obligatoire.",
-            "source": "https://www.unenouvelleenergie.fr/notre-programme/reussir-une-nouvelle-ambition-francaise/"
+            "detail": "Âge légal à 65 ans, « un impératif national urgent » ; socle de pension minimale par répartition dès 65 ans, « complété par un minimum-vieillesse de 1 000 euros par mois » ; « tous les autres régimes évolueraient vers la capitalisation ».",
+            "source": "https://www.unenouvelleenergie.fr/questions/quel-age-de-depart-a-la-retraite-david-lisnard-defend-il/"
           }
         ],
         "securite": [
@@ -3900,6 +3908,18 @@
             "titre": "Fin des surtranspositions agricoles",
             "detail": "« Nous proposons d'en finir avec les surtranspositions françaises » ; « oui aux bassines, lorsqu'elles sont techniquement justifiées et localement décidées ».",
             "source": "https://www.unenouvelleenergie.fr/notre-programme/agriculture/"
+          },
+          {
+            "titre": "EPR de nouvelle génération",
+            "detail": "Le programme qu'il porte prévoit la « prolongation de la durée de vie des réacteurs jusqu'à 60 ans », la « construction d'EPR de nouvelle génération » et le « déploiement de mini-réacteurs ».",
+            "source": "https://www.unenouvelleenergie.fr/questions/quel-candidat-veut-construire-de-nouveaux-reacteurs-nucleaires/"
+          }
+        ],
+        "europe": [
+          {
+            "titre": "Souveraineté juridique",
+            "detail": "« Il est hors de question d'affaiblir l'Union européenne » ; pour « retrouver notre souveraineté juridique », lever deux verrous : la Convention européenne des droits de l'homme et le droit de l'Union (discours de Bayeux, 17 juin 2026).",
+            "source": "https://www.unenouvelleenergie.fr/questions/que-pense-david-lisnard-de-l-union-europeenne/"
           }
         ]
       },
@@ -3911,7 +3931,11 @@
         "https://www.journaldelagence.com/1414680-presidentielle-2027-quelles-sont-les-propositions-de-david-lisnard-pour-le-logement",
         "https://www.france24.com/fr/france/20261124-france-presidentielle-2027-david-lisnard-candidat-ultraliberal-chamboule-campagne-droite",
         "https://www.unenouvelleenergie.fr/notre-programme/sante/",
-        "https://www.unenouvelleenergie.fr/notre-programme/agriculture/"
+        "https://www.unenouvelleenergie.fr/notre-programme/agriculture/",
+        "https://www.unenouvelleenergie.fr/questions/david-lisnard-veut-il-baisser-les-impots/",
+        "https://www.unenouvelleenergie.fr/questions/quel-age-de-depart-a-la-retraite-david-lisnard-defend-il/",
+        "https://www.unenouvelleenergie.fr/questions/quel-candidat-veut-construire-de-nouveaux-reacteurs-nucleaires/",
+        "https://www.unenouvelleenergie.fr/questions/que-pense-david-lisnard-de-l-union-europeenne/"
       ],
       "photoCredit": "https://commons.wikimedia.org/wiki/File:David_Lisnard_en_2026.jpg",
       "biographie": {
@@ -4816,13 +4840,13 @@
       "site": "https://www.parti-reconquete.fr",
       "bio": "Président de Reconquête, candidat en 2022 (7,07 %). Programme 2027 en consultation (« Le Programme pour la France »).",
       "phares": [
-        "« Remigration »",
+        "Deux millions d'immigrés en moins",
         "Renvoi des délinquants étrangers"
       ],
       "positions": {
         "immigration": {
-          "valeur": "Remigration",
-          "source": "https://www.blick.ch/fr/monde/france/france-eric-zemmour-candidat-pour-la-presidentielle-2027/5mndjbp"
+          "valeur": "Deux millions d'immigrés en moins",
+          "source": "https://www.sudradio.fr/societe/eric-zemmour-annonce-sa-candidature-a-la-presidentielle-pour-conserver-une-france-francaise"
         }
       },
       "propositions": {
@@ -4841,7 +4865,7 @@
         "immigration": [
           {
             "titre": "Remigration",
-            "detail": "« Remigration » : « l'expulsion des étrangers et pas seulement l'arrêt de l'immigration » ; un étranger, même en situation régulière, au chômage depuis un an « devrait être contraint de quitter la France ».",
+            "detail": "Adepte du principe de « remigration », défini par l'AFP comme l'expulsion des étrangers, et pas seulement l'arrêt de l'immigration.",
             "source": "https://www.blick.ch/fr/monde/france/france-eric-zemmour-candidat-pour-la-presidentielle-2027/5mndjbp"
           },
           {
@@ -4857,11 +4881,6 @@
         ],
         "economie": [
           {
-            "titre": "Plan de redressement",
-            "detail": "Un « plan de redressement » des finances publiques.",
-            "source": "https://www.franceinfo.fr/elections/presidentielle/eric-zemmour-leader-du-parti-d-extreme-droite-reconquete-officialise-sa-candidature-a-la-presidentielle_8276858.html"
-          },
-          {
             "titre": "800 000 postes publics en moins",
             "detail": "Supprimer 800 000 postes publics en cinq ans, en préservant enseignants, policiers, militaires et soignants.",
             "source": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-sante-justice-education-cultureque-retenir-du-grand-oral-des-candidats-sur-les-services-publics"
@@ -4870,11 +4889,6 @@
             "titre": "Suppression des droits de succession",
             "detail": "« Nous supprimerons les droits de succession ».",
             "source": "https://www.franceinfo.fr/elections/presidentielle/direct-eric-zemmour-lance-sa-campagne-pour-l-election-presidentielle-avec-un-meeting-a-toulon_8293517.html"
-          },
-          {
-            "titre": "Plan de 280 Md€ d'économies",
-            "detail": "« Mettre en œuvre un grand plan d'économies de 280 milliards d'euros » : « 140 milliards pour financer les baisses d'impôts, 140 milliards pour combler le déficit public ».",
-            "source": "https://fr.finance.yahoo.com/actualites/salaire-augment%C3%A9-10-rien-co%C3%BBter-083001943.html"
           }
         ],
         "education": [
@@ -4918,7 +4932,6 @@
         "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-sante-justice-education-cultureque-retenir-du-grand-oral-des-candidats-sur-les-services-publics",
         "https://www.sudradio.fr/societe/eric-zemmour-annonce-sa-candidature-a-la-presidentielle-pour-conserver-une-france-francaise",
         "https://www.franceinfo.fr/elections/presidentielle/direct-eric-zemmour-lance-sa-campagne-pour-l-election-presidentielle-avec-un-meeting-a-toulon_8293517.html",
-        "https://fr.finance.yahoo.com/actualites/salaire-augment%C3%A9-10-rien-co%C3%BBter-083001943.html",
         "https://france3-regions.franceinfo.fr/provence-alpes-cote-d-azur/var/toulon/candidat-de-la-liberte-attaques-contre-l-arcom-eric-zemmour-en-difficulte-dans-les-sondages-lance-sa-campagne-a-toulon-3453951.html",
         "https://www.france24.com/fr/info-en-continu/20261121-zemmour-se-pose-en-candidat-de-la-libert%C3%A9-de-parler-face-au-totalitarisme-d-atmosph%C3%A8re"
       ],
