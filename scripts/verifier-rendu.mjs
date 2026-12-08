@@ -51,7 +51,7 @@ const serveur = createServer(async (req, res) => {
 await new Promise((r) => serveur.listen(0, '127.0.0.1', r));
 const ORIGINE = `http://127.0.0.1:${serveur.address().port}${BASE}`;
 
-const principales = ['', 'candidats/', 'themes/', 'theme/travail/', 'signatures/', 'methodo/', 'comparer/', 'comparer/?c=zemmour,polony,becht,egger'];
+const principales = ['', 'candidats/', 'themes/', 'theme/travail/', 'signatures/', 'statistiques/', 'methodo/', 'comparer/', 'comparer/?c=zemmour,polony,becht,egger', 'comparer/?c=arthaud,kazib,melenchon,labib'];
 let pages = principales;
 if (!rapide) {
   const duels = (await readdir(join(RACINE, 'comparer')).catch(() => [])).filter((d) => d.includes('-vs-')).filter((_, i) => i % 6 === 0);
@@ -78,12 +78,25 @@ for (const w of largeurs) {
       const out = [];
       const inter = (a, b, marge = 0.5) => a.left < b.right - marge && b.left < a.right - marge && a.top < b.bottom - marge && b.top < a.bottom - marge;
       if (document.documentElement.scrollWidth > innerWidth + 1) out.push(`page plus large que l'écran (${document.documentElement.scrollWidth}px)`);
+      // Menu : aucune rubrique ne doit être cachée hors de l'écran ou dans un défilement horizontal
+      const nav = document.querySelector('.topnav');
+      if (nav) {
+        const bord = nav.getBoundingClientRect().right;
+        const cachees = [...nav.querySelectorAll('a')].filter((a) => a.getBoundingClientRect().right > Math.min(bord, innerWidth) + 1).map((a) => a.textContent.trim());
+        if (nav.scrollWidth > nav.clientWidth + 1 || cachees.length) out.push(`menu : rubrique(s) cachée(s) : ${cachees.join(', ') || '(défilement)'}`);
+      }
       document.querySelectorAll('svg.boussole').forEach((svg, k) => {
         const textes = [...svg.querySelectorAll('text')].map((t) => ({ t: t.textContent, r: t.getBoundingClientRect() }));
         const points = [...svg.querySelectorAll('.bp__point')].map((c) => c.getBoundingClientRect());
         for (let i = 0; i < textes.length; i++) for (let j = i + 1; j < textes.length; j++)
           if (inter(textes[i].r, textes[j].r)) out.push(`boussole ${k} : « ${textes[i].t} » chevauche « ${textes[j].t} »`);
         textes.forEach(({ t, r }) => points.forEach((pt) => { if (inter(r, pt, 1)) out.push(`boussole ${k} : « ${t} » sur un point`); }));
+        // Points superposés : deux points dessinés ne doivent jamais se recouvrir (ils sont écartés, avec un trait de rappel)
+        const disques = [...svg.querySelectorAll('.bp__point')].map((c) => ({ id: c.closest('[data-bp]')?.dataset.bp, x: +c.getAttribute('cx'), y: +c.getAttribute('cy'), r: +c.getAttribute('r') }));
+        for (let i = 0; i < disques.length; i++) for (let j = i + 1; j < disques.length; j++) {
+          const a = disques[i], b = disques[j];
+          if (Math.hypot(a.x - b.x, a.y - b.y) < a.r + b.r) out.push(`boussole ${k} : les points « ${a.id} » et « ${b.id} » se recouvrent`);
+        }
         const vb = svg.getBoundingClientRect();
         textes.forEach(({ t, r }) => { if (r.left < vb.left - 1 || r.right > vb.right + 1) out.push(`boussole ${k} : « ${t} » coupé au bord`); });
       });

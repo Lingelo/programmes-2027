@@ -187,6 +187,14 @@ ajouter({
 });
 
 ajouter({
+  chemin: 'statistiques/',
+  titre: 'Les candidats à la présidentielle 2027 en chiffres | Programmes 2027',
+  description: 'Boussole politique, mesures relevées, positions sur 40 propositions, proximités, ce qui rassemble et ce qui divise les candidats à la présidentielle 2027 : des statistiques descriptives, sans sondage ni classement.',
+  priorite: '0.7', frequence: 'weekly',
+  jsonld: [fil({ name: 'Statistiques', chemin: 'statistiques/' })],
+});
+
+ajouter({
   chemin: 'methodo/',
   titre: 'Méthodologie et sources | Programmes 2027',
   description: 'Qui a une fiche, d\'où viennent les mesures, calcul de la boussole, mises à jour (robots et IA relue par un humain), corrections et neutralité du comparatif des programmes 2027.',
@@ -267,7 +275,10 @@ for (const dossier of ['candidat', 'candidats', 'theme', 'comparer']) await rm(f
 
 // Ancres de la page Méthodo citées par lien direct dans les réponses aux campagnes :
 // elles ne doivent jamais disparaître (voir le commentaire de vueMethodo dans js/app.js).
-const ANCRES_METHODO = ['inclusion', 'sources', 'campagne-2027', 'fiche', 'grille', 'mise-a-jour', 'corrections', 'neutralite', 'avertissement'];
+const ANCRES_METHODO = ['inclusion', 'sources', 'campagne-2027', 'fiche', 'grille', 'mise-a-jour', 'corrections', 'neutralite', 'avertissement',
+  // Ajoutées avec la page Statistiques et les liens « ? » du site (fiche, comparateur, boussole) :
+  'statistiques', 'phares', 'coup-d-oeil', 'statut-programme', 'echelle', 'boussole', 'proximite',
+  'stat-mesures', 'stat-grille', 'stat-proche', 'stat-desaccords', 'stat-consensus', 'stat-limites'];
 
 for (const p of pages) {
   const html = await rendre(p);
