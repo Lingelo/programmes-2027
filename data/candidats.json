@@ -155,12 +155,12 @@
       "statut": "déclarée",
       "declaration": "2025-12-08",
       "programme": "partiel",
-      "site": "https://www.lutte-ouvriere.org",
+      "site": "https://www.nathalie-arthaud.info",
       "bio": "Porte-parole de Lutte ouvrière, professeure d'économie-gestion. Quatrième candidature à la présidentielle après 2012, 2017 et 2022.",
       "phares": [
         "SMIC à 2 200 € net et salaires indexés sur les prix",
         "Répartir le travail entre tous, sans perte de salaire",
-        "Expropriation des industries pétrolières et de guerre"
+        "Expropriation sans indemnité ni rachat"
       ],
       "positions": {
         "smic": {
@@ -174,17 +174,13 @@
         "immigration": {
           "valeur": "Régulariser tous les sans-papiers",
           "source": "https://www.lutte-ouvriere.org/medias/document/fichiers/2026/06/brochure-ete-2026.pdf"
-        },
-        "europe": {
-          "valeur": "Contre l'« Europe-forteresse »",
-          "source": "https://www.lutte-ouvriere.org/medias/document/fichiers/2026/06/brochure-ete-2026.pdf"
         }
       },
       "propositions": {
         "pouvoir-achat": [
           {
             "titre": "SMIC à 2 200 € net",
-            "detail": "« Il faut gagner au moins 2 200 euros net par mois pour s'en sortir. Eh bien voilà ce que nous devons exiger ! » ; « Nous défendrons le SMIC à 2 200 € nets ».",
+            "detail": "« Nous défendrons le SMIC à 2 200 € nets » ; « 2 200 € est un minimum pour vivre décemment ».",
             "source": "https://lutte-ouvriere.org/portail/brochures/meeting-26-septembre-2026-discours-nathalie-arthaud-197446.html"
           },
           {
@@ -194,14 +190,14 @@
           },
           {
             "titre": "Carburants à prix coûtant",
-            "detail": "« Obliger Total à vendre son carburant à prix coûtant ».",
+            "detail": "« Quand nous aurons la force d'obliger Total à vendre son carburant à prix coûtant. »",
             "source": "https://lutte-ouvriere.org/portail/brochures/meeting-26-septembre-2026-discours-nathalie-arthaud-197446.html"
           }
         ],
         "travail": [
           {
             "titre": "Répartir le travail entre tous",
-            "detail": "« Imposer que le travail soit réparti entre tous » ; « baisser le temps et la charge de travail sans perte de salaire » ; « on ne licencie personne et on maintient les salaires ».",
+            "detail": "« Imposer que le travail soit réparti entre tous » ; « baisser le temps et la charge de travail sans perte de salaire pour permettre à tous de vivre ».",
             "source": "https://www.lutte-ouvriere.org/medias/document/fichiers/2026/06/brochure-ete-2026.pdf"
           }
         ],
@@ -217,7 +213,7 @@
             "source": "https://www.lutte-ouvriere.org/medias/document/fichiers/2026/06/brochure-ete-2026.pdf"
           },
           {
-            "titre": "Expropriation",
+            "titre": "Expropriation sans indemnité ni rachat",
             "detail": "« Expropriation sans indemnité ni rachat de leurs actionnaires en commençant par ceux de l'industrie pétrolière et des industries de guerre ».",
             "source": "https://www.lutte-ouvriere.org/medias/document/fichiers/2026/06/brochure-ete-2026.pdf"
           }
@@ -232,7 +228,7 @@
         "europe": [
           {
             "titre": "Contre l'« Europe-forteresse » et la guerre",
-            "detail": "« À bas l'Europe-forteresse ! » ; refus du protectionnisme et de « l'unité nationale » derrière les dépenses militaires.",
+            "detail": "« À bas l'Europe-forteresse ! » ; refus du protectionnisme ; « Refusons l'unité nationale derrière les dirigeants irresponsables qui emmènent la société vers la barbarie et derrière les généraux dévoués aux industriels et aux banquiers ! »",
             "source": "https://www.lutte-ouvriere.org/medias/document/fichiers/2026/06/brochure-ete-2026.pdf"
           }
         ]
@@ -284,7 +280,7 @@
       "statut": "déclaré",
       "declaration": "2026-06-01",
       "programme": "partiel",
-      "site": "https://www.revolutionpermanente.fr",
+      "site": "https://anasse2027.fr",
       "bio": "Cheminot et syndicaliste, porte-parole de Révolution permanente.",
       "phares": [
         "SMIC à 2 000 € net",
@@ -357,7 +353,7 @@
         "immigration": [
           {
             "titre": "Régularisation de tous les sans-papiers",
-            "detail": "Régularisation de tous les sans-papiers, liberté de circulation et d'installation ; abrogation de la loi de 2004.",
+            "detail": "Régularisation de tous les sans-papiers, liberté de circulation et d'installation ; « abrogation de toutes les lois sécuritaires, racistes et islamophobes, à commencer par la loi de 2004 ».",
             "source": "https://anasse2027.fr/programme"
           }
         ],
@@ -390,7 +386,7 @@
         "europe": [
           {
             "titre": "Contre la guerre",
-            "detail": "« Pas un sou pour la guerre » ; retrait des troupes françaises à l'étranger ; soutien à la libération de la Palestine et de la Kanaky.",
+            "detail": "« Pas un euro pour la guerre » ; retrait des troupes françaises à l'étranger ; lutte pour la libération de la Palestine et de la Kanaky.",
             "source": "https://anasse2027.fr/programme"
           }
         ]
@@ -509,13 +505,13 @@
       "site": "https://melenchon2027.fr",
       "bio": "Fondateur de La France insoumise, ancien ministre et député. Quatrième candidature consécutive (2012, 2017, 2022). Programme 2027 en cours de réécriture : nouvelle version annoncée les 6 et 7 novembre 2026.",
       "phares": [
-        "Retraite à 62 ans puis 60 ans avec 40 annuités",
+        "Retraite à 60 ans avec 40 annuités",
         "SMIC à 1 700 € net",
-        "Règle verte dans la Constitution et VIe République"
+        "Règle verte dans la Constitution"
       ],
       "positions": {
         "retraite": {
-          "valeur": "62 ans puis 60 ans",
+          "valeur": "60 ans, 40 annuités",
           "source": "https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale/chapitre1"
         },
         "smic": {
@@ -527,7 +523,7 @@
           "source": "https://melenchon2027.fr/programme/livre/une-economie-au-service-des-besoins/chapitre2"
         },
         "nucleaire": {
-          "valeur": "Sortie",
+          "valeur": "Sortie progressive",
           "source": "https://lcp.fr/actualites/presidentielle-2027-ce-qui-change-dans-le-nouveau-programme-de-jean-luc-melenchon-444841"
         },
         "immigration": {
@@ -535,8 +531,8 @@
           "source": "https://melenchon2027.fr/programme/livre/un-monde-ordonne/chapitre3"
         },
         "europe": {
-          "valeur": "Réécrire les traités",
-          "source": "https://fr.news.yahoo.com/programme-2027-jean-luc-m%C3%A9lenchon-110620899.html"
+          "valeur": "Fonder de nouveaux traités",
+          "source": "https://melenchon2027.fr/programme/livre/un-monde-ordonne/chapitre1"
         }
       },
       "propositions": {
@@ -579,8 +575,8 @@
         ],
         "travail": [
           {
-            "titre": "Retraite à 62 ans puis 60 ans",
-            "detail": "Abrogation du départ à 64 ans, retour à 62 ans puis à 60 ans à taux plein après 40 annuités ; pension minimale au niveau du SMIC revalorisé.",
+            "titre": "Retraite à 60 ans avec 40 annuités",
+            "detail": "Abroger la réforme portant l'âge de départ à 64 ans, « puis abaisser l'âge de départ jusqu'à restaurer le droit à la retraite à 60 ans à taux plein pour 40 annuités de cotisations » ; porter, a minima, toutes les pensions pour une carrière complète au niveau du SMIC revalorisé.",
             "source": "https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale/chapitre1"
           },
           {
@@ -590,7 +586,7 @@
           },
           {
             "titre": "Garantie d'emploi",
-            "detail": "« Tout chômeur de longue durée pourra se voir proposer d'être embauché au moins au SMIC revalorisé dans un secteur d'urgence » (bifurcation écologique, action sociale), sur la base du volontariat.",
+            "detail": "« Tout chômeur de longue durée pourra se voir proposer d'être embauché au moins au SMIC revalorisé », dans les secteurs d'urgence (bifurcation écologique, action sociale), « sur la base du volontariat ».",
             "source": "https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale/chapitre1"
           },
           {
@@ -616,7 +612,7 @@
             "source": "https://lcp.fr/actualites/presidentielle-2027-ce-qui-change-dans-le-nouveau-programme-de-jean-luc-melenchon-444841"
           },
           {
-            "titre": "Blocage des prix alimentaires",
+            "titre": "Encadrement des prix alimentaires",
             "detail": "Encadrement des prix de l'alimentation et lutte contre la « réduflation » ; gratuité des premières quantités d'énergie et d'eau.",
             "source": "https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale/chapitre1"
           },
@@ -644,7 +640,7 @@
         "ecologie": [
           {
             "titre": "Règle verte dans la Constitution",
-            "detail": "Inscrire la « règle verte » dans la Constitution, ainsi qu'une « règle bleue » pour l'eau.",
+            "detail": "Inscrire la « règle verte » dans la Constitution, ainsi qu'une « règle bleue » reposant sur le même principe.",
             "source": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-avec-la-nouvelle-france-jean-luc-melenchon-fait-de-lecologie-la-cle-de-voute-de-son-programme"
           },
           {
@@ -654,7 +650,7 @@
           },
           {
             "titre": "Sortie du nucléaire",
-            "detail": "Sortie du nucléaire, avec passage aux énergies renouvelables.",
+            "detail": "Sortie « progressive » du nucléaire, avec passage aux énergies renouvelables.",
             "source": "https://lcp.fr/actualites/presidentielle-2027-ce-qui-change-dans-le-nouveau-programme-de-jean-luc-melenchon-444841"
           },
           {
@@ -674,7 +670,7 @@
           },
           {
             "titre": "Conscription citoyenne écologique",
-            "detail": "Conscription citoyenne écologique rémunérée au SMIC.",
+            "detail": "« Conscription citoyenne écologique » obligatoire, rémunérée au SMIC.",
             "source": "https://lcp.fr/actualites/presidentielle-2027-ce-qui-change-dans-le-nouveau-programme-de-jean-luc-melenchon-444841"
           }
         ],
@@ -723,7 +719,7 @@
           },
           {
             "titre": "Armes et techniques policières",
-            "detail": "Interdire tasers, grenades et LBD, la nasse et les techniques d'immobilisation mortelles ; port du RIO obligatoire ; interdire la reconnaissance faciale.",
+            "detail": "Interdire les tasers, les grenades de désencerclement et les LBD pour la police du quotidien et la gestion des rassemblements, ainsi que la nasse et les techniques d'immobilisation mortelles ; port du RIO obligatoire ; interdire la reconnaissance faciale.",
             "source": "https://melenchon2027.fr/programme/livre/fonder-la-6e-republique/chapitre2"
           },
           {
@@ -787,7 +783,7 @@
           },
           {
             "titre": "Moins de 19 élèves par classe",
-            "detail": "Classes de moins de 19 élèves ; scolarité obligatoire jusqu'à 18 ans.",
+            "detail": "« Faire mieux que la moyenne européenne de 19 élèves par classe » ; scolarité obligatoire jusqu'à 18 ans.",
             "source": "https://melenchon2027.fr/programme/livre/le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/chapitre2"
           },
           {
@@ -811,20 +807,20 @@
             "source": "https://melenchon2027.fr/programme/livre/le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/chapitre2"
           },
           {
-            "titre": "Services publics et étudiants",
-            "detail": "22 milliards d'euros pour les services publics dans les premiers mois ; bac professionnel en quatre ans ; revenu étudiant au-dessus du seuil de pauvreté (environ 1 300 €).",
+            "titre": "Services publics et lycée professionnel",
+            "detail": "22 milliards d'euros pour les services publics dans les premiers mois ; bac professionnel en quatre ans ; garantir aux élèves une rémunération supérieure au seuil de pauvreté, « autour de 1 300 euros ».",
             "source": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-sante-justice-education-cultureque-retenir-du-grand-oral-des-candidats-sur-les-services-publics"
           }
         ],
         "europe": [
           {
-            "titre": "Réécrire les traités européens",
-            "detail": "Réécrire les traités, supprimer les plafonds de dette et de déficit, référendum sur toute modification des traités, BCE sous contrôle démocratique.",
-            "source": "https://fr.news.yahoo.com/programme-2027-jean-luc-m%C3%A9lenchon-110620899.html"
+            "titre": "Fonder de nouveaux traités européens",
+            "detail": "« Fonder de nouveaux traités » : souveraineté budgétaire des parlements nationaux, « une BCE placée sous contrôle démocratique », suspension pour tous des règles budgétaires des 3 % de déficit ; « En cas d'accord, il sera soumis à un référendum. »",
+            "source": "https://melenchon2027.fr/programme/livre/un-monde-ordonne/chapitre1"
           },
           {
             "titre": "Désobéir aux règles bloquantes",
-            "detail": "Moratoire sur la libre circulation des marchandises et des capitaux, les règles de concurrence et les accords de libre-échange ; désobéir aux règles bloquantes.",
+            "detail": "Moratoire sur la libre circulation des marchandises et des capitaux, les règles de concurrence appliquées aux services publics et les accords de libre-échange ; désobéir aux règles bloquantes.",
             "source": "https://lcp.fr/actualites/presidentielle-2027-ce-qui-change-dans-le-nouveau-programme-de-jean-luc-melenchon-444841"
           },
           {
@@ -846,7 +842,7 @@
         "institutions": [
           {
             "titre": "VIe République",
-            "detail": "Convocation d'une Assemblée constituante.",
+            "detail": "Convoquer une Assemblée constituante par référendum « pour refonder les institutions ».",
             "source": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-avec-la-nouvelle-france-jean-luc-melenchon-fait-de-lecologie-la-cle-de-voute-de-son-programme"
           },
           {
@@ -866,8 +862,8 @@
           },
           {
             "titre": "Lutte contre le racisme",
-            "detail": "Plan d'un milliard d'euros contre le racisme ; testing, CV anonyme, récépissé de contrôle d'identité.",
-            "source": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-avec-la-nouvelle-france-jean-luc-melenchon-fait-de-lecologie-la-cle-de-voute-de-son-programme"
+            "detail": "Un milliard d'euros contre l'islamophobie, l'antisémitisme et toutes les formes de racisme ; « généraliser les campagnes de testing » ; dossiers anonymes dans l'accès à l'emploi, au logement et aux études ; « mettre en place le récépissé de contrôle d'identité ».",
+            "source": "https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale/chapitre4"
           }
         ]
       },
