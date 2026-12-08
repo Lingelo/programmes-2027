@@ -47,6 +47,12 @@ const styleCouleur = (c) => `--c:${c.couleur};--ct:${couleurTexte(c.couleur)}`;
 
 function dateFr(iso, opts = { day: 'numeric', month: 'long', year: 'numeric' }) {
   if (!iso) return '';
+  // Date partielle d'une source (« 2026 », « 2026-03 ») : on n'invente ni jour ni mois.
+  if (/^\d{4}$/.test(iso)) return iso;
+  if (/^\d{4}-\d{2}$/.test(iso)) {
+    const m = new Date(iso + '-15T12:00:00');
+    return isNaN(m) ? '' : m.toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' });
+  }
   const d = new Date(iso.length === 10 ? iso + 'T12:00:00' : iso);
   return isNaN(d) ? '' : d.toLocaleDateString('fr-FR', opts);
 }
