@@ -3122,12 +3122,12 @@
       "statut": "déclaré",
       "declaration": "2024-09-03",
       "programme": "complet",
-      "site": "https://horizonsleparti.fr",
+      "site": "https://www.edouardphilippe.fr",
       "bio": "Maire du Havre, président d'Horizons, ancien Premier ministre (2017-2020). Mise sur le travail et la baisse des dépenses publiques.",
       "phares": [
-        "Retraite à 65 ans et 45 annuités",
+        "Retraite à 65 ans, 45 annuités",
         "Diviser par deux l'immigration",
-        "+20 % de rémunération pour les enseignants"
+        "+20 % pour les enseignants"
       ],
       "positions": {
         "retraite": {
@@ -3155,7 +3155,7 @@
         "economie": [
           {
             "titre": "Baisse des impôts de production",
-            "detail": "« 50 Md€ » d'impôts de production en moins, compensés par 50 Md€ d'aides publiques en moins.",
+            "detail": "« Un pacte fiscal massif : 50 milliards d'euros d'impôts de production en moins » « contre 50 milliards d'euros d'aides en moins ».",
             "source": "https://www.edouardphilippe.fr/programme/entreprises"
           },
           {
@@ -3165,12 +3165,12 @@
           },
           {
             "titre": "250 000 postes en moins",
-            "detail": "Ne pas remplacer un fonctionnaire sur trois, soit 250 000 postes en moins sur le quinquennat ; regrouper ou privatiser les agences qui font doublon.",
+            "detail": "Réduire de 250 000 le nombre de postes de fonctionnaires sur le quinquennat : « Dans les fonctions de bureau, un fonctionnaire sur trois partant à la retraite ne sera pas remplacé » ; regrouper ou privatiser les agences de l'État qui font doublon.",
             "source": "https://www.edouardphilippe.fr/programme/comptes-publics"
           },
           {
             "titre": "Ni nouvel impôt ni nouvelle norme",
-            "detail": "Aucun nouvel impôt ni nouvelle norme pendant cinq ans ; zéro surtransposition ; suppression du code de la commande publique ; maintien du pacte Dutreil.",
+            "detail": "Aucun nouvel impôt ni nouvelle norme pendant cinq ans ; zéro surtransposition ; « supprimer le code français des marchés publics dès l'entrée en vigueur du futur règlement européen » ; maintien du pacte Dutreil.",
             "source": "https://www.edouardphilippe.fr/programme/entreprises"
           },
           {
@@ -3217,7 +3217,7 @@
           },
           {
             "titre": "Chômage et RSA",
-            "detail": "Indemnisation chômage limitée à 12 mois pour les moins de 50 ans ; durée du RSA limitée.",
+            "detail": "Indemnisation chômage limitée à 12 mois pour les moins de 50 ans ; « diminuer de 30 % le nombre d'allocataires du RSA en intensifiant le suivi individuel ».",
             "source": "https://www.edouardphilippe.fr/programme/comptes-publics"
           },
           {
@@ -3239,7 +3239,7 @@
         "pouvoir-achat": [
           {
             "titre": "Heures supplémentaires exonérées",
-            "detail": "Heures au-delà de 35 heures exonérées de cotisations et d'impôt : environ 1 000 € par an pour un salarié au SMIC qui travaille deux heures de plus par semaine.",
+            "detail": "Les heures au-delà de 35 heures « seront exonérées d'impôt et de cotisations salariales » : « Pour un salarié au SMIC qui travaille deux heures de plus par semaine, le gain sera de plus de 1 000 € par an. »",
             "source": "https://www.edouardphilippe.fr/programme/travail"
           },
           {
@@ -3283,7 +3283,7 @@
         "immigration": [
           {
             "titre": "Diviser par deux l'immigration",
-            "detail": "Immigration divisée par deux ; quotas pour l'immigration de travail ; pas de régularisation massive.",
+            "detail": "« Diviser l'immigration légale par deux, pour la ramener au niveau d'il y a 15 ans » ; quotas pour l'immigration de travail ; pas de régularisation massive.",
             "source": "https://www.edouardphilippe.fr/programme/immigration"
           },
           {
@@ -3298,7 +3298,7 @@
           },
           {
             "titre": "Mayotte et Guyane",
-            "detail": "Moratoire total sur l'immigration à Mayotte, droit du sol suspendu à Mayotte, demandes d'asile suspendues à Mayotte et en Guyane pendant le quinquennat.",
+            "detail": "Moratoire total sur l'immigration à Mayotte pendant le quinquennat ; « suspension totale du droit du sol à Mayotte pendant plusieurs années » ; demandes d'asile suspendues à Mayotte et en Guyane pendant le quinquennat.",
             "source": "https://www.edouardphilippe.fr/programme/outre-mer"
           }
         ],
@@ -3357,12 +3357,7 @@
           },
           {
             "titre": "Une semaine par an en zone sous-dotée",
-            "detail": "« Chaque médecin consacrera au moins une semaine par an à des consultations ou à des gardes dans les zones les plus touchées par le manque de soignants, à proximité de son lieu d'exercice. » ; « Régulation de l'installation des médecins si la concertation échoue. »",
-            "source": "https://www.edouardphilippe.fr/programme/sante"
-          },
-          {
-            "titre": "Dépassements d'honoraires plafonnés",
-            "detail": "« Plafonnement des dépassements d'honoraires et obligation d'une part d'activité sans dépassement. »",
+            "detail": "« Chaque médecin consacrera au moins une semaine par an à des consultations ou à des gardes dans les zones qui manquent de soignants, près de son lieu d'exercice. » ; « Régulation de l'installation des médecins si la concertation échoue. »",
             "source": "https://www.edouardphilippe.fr/programme/sante"
           },
           {
@@ -3384,7 +3379,7 @@
           },
           {
             "titre": "Autonomie des établissements",
-            "detail": "Les chefs d'établissement fixent méthodes, horaires et discipline ; rentrée avancée d'une à deux semaines pour les élèves qui en ont besoin.",
+            "detail": "« Créer un nouveau statut d'école publique autonome » : chaque établissement volontaire sera libre d'adapter ses méthodes, ses horaires et l'organisation de ses classes, et de fixer les règles de discipline ; rentrée avancée d'une à deux semaines pour les élèves qui en ont besoin.",
             "source": "https://www.edouardphilippe.fr/programme/ecole"
           },
           {
@@ -3401,7 +3396,7 @@
         "europe": [
           {
             "titre": "Massification des armées",
-            "detail": "Loi de massification ; « le rétablissement d'un service national obligatoire, avec le choix entre une option militaire et plusieurs options civiles, et 250 000 réservistes » ; « au moins 1 % de la richesse nationale des pays de l'Union européenne consacré à des équipements fabriqués en Europe » ; « soutenir pleinement l'Ukraine ».",
+            "detail": "Loi de massification ; « le rétablissement d'un service national obligatoire et universel, avec le choix entre une option militaire et plusieurs options civiles, et 250 000 réservistes » ; « au moins 1 % de la richesse nationale des pays de l'Union européenne consacré à des équipements fabriqués en Europe » ; « soutenir pleinement l'Ukraine ».",
             "source": "https://www.edouardphilippe.fr/programme/defense"
           },
           {
@@ -3954,7 +3949,7 @@
       "photo": "img/candidats/bertrand.jpg",
       "slogan": null,
       "statut": "déclaré",
-      "declaration": "2024-02-03",
+      "declaration": "2026-08-27",
       "programme": "partiel",
       "site": "https://nousfrance.fr",
       "bio": "Président de la région Hauts-de-France, ancien ministre.",
@@ -3980,7 +3975,8 @@
       },
       "sources": [
         "https://fr.wikipedia.org/wiki/Candidatures_%C3%A0_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027",
-        "https://france3-regions.franceinfo.fr/corse/corse-du-sud/ajaccio/l-etat-regarde-la-corse-avec-suffisance-les-propositions-de-xavier-bertrand-a-l-aube-de-l-election-presidentielle-3399214.html"
+        "https://france3-regions.franceinfo.fr/corse/corse-du-sud/ajaccio/l-etat-regarde-la-corse-avec-suffisance-les-propositions-de-xavier-bertrand-a-l-aube-de-l-election-presidentielle-3399214.html",
+        "https://lcp.fr/actualites/2027-figure-de-la-droite-xavier-bertrand-confirme-qu-il-sera-candidat-a-l-election"
       ],
       "photoCredit": "https://commons.wikimedia.org/wiki/File:Xavier_Bertrand_-_2025_(cropped).jpg",
       "biographie": {
