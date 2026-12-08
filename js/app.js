@@ -525,11 +525,14 @@ const lireBoussole = (b) => `Économie <b>${sens(b.eco, 'interventionniste', 'li
 // Légende de l'échelle de la grille, avec le lien vers sa définition
 const legendeNiveaux = () => `<p class="legende small"><span>Échelle :</span> ${[-2, -1, 0, 1, 2].map(chip).join(' ')} ${chip(undefined)} ${aide('echelle', 'Que veulent dire ces niveaux ?')}</p>`;
 
-// Proximité : 100 % = mêmes positions sur toutes les propositions évaluées par les deux
+// Proximité : 100 % = mêmes positions sur toutes les propositions comparées.
+// Une proposition est comparée si les deux candidats y ont une position, SAUF si tous deux sont au niveau 0
+// (« nuancée, non tranchée ou absente » pour France-Vote) : deux absences ne font pas un accord.
+// Le seuil MIN_COMMUNES s'applique aux propositions comparées (décision du propriétaire, décembre 2026).
 function proximite(a, b) {
   const pa = fvDe(a)?.positions, pb = fvDe(b)?.positions;
   if (!pa || !pb) return null;
-  const ids = Object.keys(pa).filter((k) => typeof pa[k] === 'number' && typeof pb[k] === 'number');
+  const ids = Object.keys(pa).filter((k) => typeof pa[k] === 'number' && typeof pb[k] === 'number' && !(pa[k] === 0 && pb[k] === 0));
   if (ids.length < MIN_COMMUNES) return null;
   return Math.round(100 - (ids.reduce((s, k) => s + Math.abs(pa[k] - pb[k]), 0) / ids.length) * 25);
 }
@@ -1695,14 +1698,14 @@ function vueMethodo() {
       <p>Seules les propositions où le candidat a une position comptent. Entre −15 et +15, le site écrit ${g('au centre')} (économie) ou ${g('modérée')} (société).</p>
       <p>Quand des points se touchent sur le dessin, ils sont un peu écartés les uns des autres, avec un trait vers leur vraie position (petit point noir). Ce déplacement est seulement visuel&nbsp;: l'infobulle, le panneau de détail, la liste des noms et le tableau des coordonnées donnent toujours la vraie position. Toucher ou cliquer une zone serrée l'agrandit à la loupe, avec le nom de chaque candidat. Sous la boussole, un bouton par zone serrée ouvre la même loupe, y compris au clavier. Dans la loupe aussi, les coordonnées lues sont les vraies.</p>
       <h3 id="proximite">La proximité entre deux candidats</h3>
-      <p>Le pourcentage compare deux candidats proposition par proposition, sur les seules propositions où les deux ont une position. L'écart entre deux positions va de 0 à 4 crans sur l'échelle ci-dessus.</p>
-      <p class="formule">proximité = 100 − (écart moyen × 25)</p>
+      <p>Le pourcentage compare deux candidats proposition par proposition, sur les seules propositions où les deux ont une position. Une proposition n'est pas comparée quand les deux candidats y sont au niveau 0&nbsp;: France-Vote définit ce niveau comme ${g('nuancée, non tranchée ou absente')}, et deux absences ne font pas un accord. Quand un seul des deux est au niveau 0, la proposition est comparée. L'écart entre deux positions va de 0 à 4 crans sur l'échelle ci-dessus.</p>
+      <p class="formule">propositions comparées = propositions où les deux ont une position, sauf celles où les deux sont au niveau 0<br>proximité = 100 − (écart moyen sur les propositions comparées × 25)</p>
       <ul>
         <li>Mêmes positions partout&nbsp;: 100&nbsp;%.</li>
         <li>Un cran d'écart en moyenne&nbsp;: 75&nbsp;%.</li>
         <li>Toujours opposés (soutien net contre opposition nette)&nbsp;: 0&nbsp;%.</li>
       </ul>
-      <p>Une position ${g('nuancé')} compte comme une position. Or France-Vote définit ce niveau 0 comme ${g('nuancée, non tranchée ou absente')}&nbsp;: deux candidats qui ont beaucoup de niveaux 0 en commun peuvent donc paraître proches en partie à cause de positions absentes. La proximité ne fait pas la différence. Aucun pourcentage n'est affiché en dessous de ${MIN_COMMUNES} propositions évaluées en commun. Sur une fiche, le site affiche les quatre candidats les plus proches et les trois plus éloignés. Dans le comparateur, avec deux candidats, le pourcentage apparaît dans le titre de la grille&nbsp;; avec trois ou quatre, la proximité de chaque paire apparaît sous ${g('En chiffres')}.</p>`)}
+      <p>Aucun pourcentage n'est affiché en dessous de ${MIN_COMMUNES} propositions comparées. Sur une fiche, le site affiche les quatre candidats les plus proches et les trois plus éloignés. Dans le comparateur, avec deux candidats, le pourcentage apparaît dans le titre de la grille&nbsp;; avec trois ou quatre, la proximité de chaque paire apparaît sous ${g('En chiffres')}.</p>`)}
 
     ${section('statistiques', `
       ${titre('statistiques', 'Les statistiques')}
@@ -1717,7 +1720,7 @@ function vueMethodo() {
         <li>Positions ${g('relevées')} par le site&nbsp;: une position n'est notée qu'avec sa source. Elles ont donc toutes une source. ${g('Pour ou contre')} est compté parmi ces positions relevées.</li>
       </ul>
       <h3 id="stat-proche">Le plus proche</h3>
-      <p>Le premier des candidats ${g('les plus proches')} de la fiche, avec sa <a href="#proximite">proximité</a>. À égalité, l'ordre du site départage. Même limite que la proximité&nbsp;: les niveaux 0 communs comptent comme un accord.</p>
+      <p>Le premier des candidats ${g('les plus proches')} de la fiche, avec sa <a href="#proximite">proximité</a>. À égalité, l'ordre du site départage. Comme pour la proximité, les propositions où les deux candidats sont au niveau 0 ne sont pas comparées.</p>
       <h3 id="stat-desaccords">Désaccords avec ses plus proches</h3>
       <p>Les propositions où le candidat est pour (ou contre), alors qu'au moins 3 de ses 4 candidats les plus proches sont dans le sens inverse.</p>
       <p class="formule">pour = soutien net ou plutôt favorable&nbsp;; contre = opposition nette ou plutôt opposé<br>désaccord = le candidat est pour (ou contre) et au moins 3 de ses 4 plus proches sont contre (ou pour)</p>
