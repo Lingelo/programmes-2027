@@ -189,7 +189,7 @@ ajouter({
 ajouter({
   chemin: 'methodo/',
   titre: 'Méthodologie et sources | Programmes 2027',
-  description: 'Comment sont choisies et vérifiées les mesures du comparatif des programmes 2027 : sources datées de la campagne, neutralité, mises à jour automatiques.',
+  description: 'Qui a une fiche, d\'où viennent les mesures, calcul de la boussole, mises à jour (robots et IA relue par un humain), corrections et neutralité du comparatif des programmes 2027.',
   priorite: '0.4', frequence: 'monthly',
   jsonld: [fil({ name: 'Méthodo', chemin: 'methodo/' })],
 });
@@ -265,8 +265,16 @@ async function rendre(p) {
 // Nettoyage des anciennes pages générées (candidats ou duels disparus)
 for (const dossier of ['candidat', 'candidats', 'theme', 'comparer']) await rm(fichier(dossier), { recursive: true, force: true });
 
+// Ancres de la page Méthodo citées par lien direct dans les réponses aux campagnes :
+// elles ne doivent jamais disparaître (voir le commentaire de vueMethodo dans js/app.js).
+const ANCRES_METHODO = ['inclusion', 'sources', 'campagne-2027', 'fiche', 'grille', 'mise-a-jour', 'corrections', 'neutralite', 'avertissement'];
+
 for (const p of pages) {
   const html = await rendre(p);
+  if (p.chemin === 'methodo/') {
+    const manquantes = ANCRES_METHODO.filter((a) => !html.includes(`id="${a}"`));
+    if (manquantes.length) throw new Error(`Méthodo : ancre(s) stable(s) disparue(s) : ${manquantes.join(', ')}`);
+  }
   const dest = p.chemin ? `${p.chemin}index.html` : 'index.html';
   await mkdir(new URL('.', fichier(dest)), { recursive: true });
   await writeFile(fichier(dest), html);
