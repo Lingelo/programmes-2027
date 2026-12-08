@@ -6,7 +6,7 @@
       "tour2": "2027-05-02",
       "source": "https://www.service-public.gouv.fr/particuliers/actualites/A15053"
     },
-    "contenuMisAJour": "2026-11-30",
+    "contenuMisAJour": "2026-12-08",
     "avertissement": "Les programmes 2027 sont encore en construction : la plupart des candidats publient leurs propositions par étapes. Chaque mesure renvoie vers sa source. Signalez une erreur via le formulaire de la page Méthodo (rubrique « Signaler une erreur »).",
     "regle": "Seules les mesures et positions attribuées au candidat pour la campagne 2027 (sources datées de 2025-2026) figurent sur le site."
   },
@@ -155,12 +155,12 @@
       "statut": "déclarée",
       "declaration": "2025-12-08",
       "programme": "partiel",
-      "site": "https://www.lutte-ouvriere.org",
+      "site": "https://www.nathalie-arthaud.info",
       "bio": "Porte-parole de Lutte ouvrière, professeure d'économie-gestion. Quatrième candidature à la présidentielle après 2012, 2017 et 2022.",
       "phares": [
         "SMIC à 2 200 € net et salaires indexés sur les prix",
         "Répartir le travail entre tous, sans perte de salaire",
-        "Expropriation des industries pétrolières et de guerre"
+        "Expropriation sans indemnité ni rachat"
       ],
       "positions": {
         "smic": {
@@ -174,17 +174,13 @@
         "immigration": {
           "valeur": "Régulariser tous les sans-papiers",
           "source": "https://www.lutte-ouvriere.org/medias/document/fichiers/2026/06/brochure-ete-2026.pdf"
-        },
-        "europe": {
-          "valeur": "Contre l'« Europe-forteresse »",
-          "source": "https://www.lutte-ouvriere.org/medias/document/fichiers/2026/06/brochure-ete-2026.pdf"
         }
       },
       "propositions": {
         "pouvoir-achat": [
           {
             "titre": "SMIC à 2 200 € net",
-            "detail": "« Il faut gagner au moins 2 200 euros net par mois pour s'en sortir. Eh bien voilà ce que nous devons exiger ! » ; « Nous défendrons le SMIC à 2 200 € nets ».",
+            "detail": "« Nous défendrons le SMIC à 2 200 € nets » ; « 2 200 € est un minimum pour vivre décemment ».",
             "source": "https://lutte-ouvriere.org/portail/brochures/meeting-26-septembre-2026-discours-nathalie-arthaud-197446.html"
           },
           {
@@ -194,14 +190,14 @@
           },
           {
             "titre": "Carburants à prix coûtant",
-            "detail": "« Obliger Total à vendre son carburant à prix coûtant ».",
+            "detail": "« Quand nous aurons la force d'obliger Total à vendre son carburant à prix coûtant. »",
             "source": "https://lutte-ouvriere.org/portail/brochures/meeting-26-septembre-2026-discours-nathalie-arthaud-197446.html"
           }
         ],
         "travail": [
           {
             "titre": "Répartir le travail entre tous",
-            "detail": "« Imposer que le travail soit réparti entre tous » ; « baisser le temps et la charge de travail sans perte de salaire » ; « on ne licencie personne et on maintient les salaires ».",
+            "detail": "« Imposer que le travail soit réparti entre tous » ; « baisser le temps et la charge de travail sans perte de salaire pour permettre à tous de vivre ».",
             "source": "https://www.lutte-ouvriere.org/medias/document/fichiers/2026/06/brochure-ete-2026.pdf"
           }
         ],
@@ -217,7 +213,7 @@
             "source": "https://www.lutte-ouvriere.org/medias/document/fichiers/2026/06/brochure-ete-2026.pdf"
           },
           {
-            "titre": "Expropriation",
+            "titre": "Expropriation sans indemnité ni rachat",
             "detail": "« Expropriation sans indemnité ni rachat de leurs actionnaires en commençant par ceux de l'industrie pétrolière et des industries de guerre ».",
             "source": "https://www.lutte-ouvriere.org/medias/document/fichiers/2026/06/brochure-ete-2026.pdf"
           }
@@ -232,7 +228,7 @@
         "europe": [
           {
             "titre": "Contre l'« Europe-forteresse » et la guerre",
-            "detail": "« À bas l'Europe-forteresse ! » ; refus du protectionnisme et de « l'unité nationale » derrière les dépenses militaires.",
+            "detail": "« À bas l'Europe-forteresse ! » ; refus du protectionnisme ; « Refusons l'unité nationale derrière les dirigeants irresponsables qui emmènent la société vers la barbarie et derrière les généraux dévoués aux industriels et aux banquiers ! »",
             "source": "https://www.lutte-ouvriere.org/medias/document/fichiers/2026/06/brochure-ete-2026.pdf"
           }
         ]
@@ -284,7 +280,7 @@
       "statut": "déclaré",
       "declaration": "2026-06-01",
       "programme": "partiel",
-      "site": "https://www.revolutionpermanente.fr",
+      "site": "https://anasse2027.fr",
       "bio": "Cheminot et syndicaliste, porte-parole de Révolution permanente.",
       "phares": [
         "SMIC à 2 000 € net",
@@ -357,7 +353,7 @@
         "immigration": [
           {
             "titre": "Régularisation de tous les sans-papiers",
-            "detail": "Régularisation de tous les sans-papiers, liberté de circulation et d'installation ; abrogation de la loi de 2004.",
+            "detail": "Régularisation de tous les sans-papiers, liberté de circulation et d'installation ; « abrogation de toutes les lois sécuritaires, racistes et islamophobes, à commencer par la loi de 2004 ».",
             "source": "https://anasse2027.fr/programme"
           }
         ],
@@ -390,7 +386,7 @@
         "europe": [
           {
             "titre": "Contre la guerre",
-            "detail": "« Pas un sou pour la guerre » ; retrait des troupes françaises à l'étranger ; soutien à la libération de la Palestine et de la Kanaky.",
+            "detail": "« Pas un euro pour la guerre » ; retrait des troupes françaises à l'étranger ; lutte pour la libération de la Palestine et de la Kanaky.",
             "source": "https://anasse2027.fr/programme"
           }
         ]
@@ -480,11 +476,18 @@
             "detail": "« Pas un homme, pas une femme, pas un euro pour les guerres impérialistes ».",
             "source": "https://npa-revolutionnaires.org/articles/intervention-de-selma-labib-a-la-fete-de-lhumanite-2026"
           }
+        ],
+        "economie": [
+          {
+            "titre": "Expropriation des grands groupes",
+            "detail": "Elle défend « l'expropriation des grands groupes capitalistes, sans indemnité ni rachat », ainsi que « l'interdiction de tous les licenciements et le partage du temps de travail sans perte de salaire ».",
+            "source": "https://npa-revolutionnaires.org/articles/meeting-de-lancement-de-campagne-de-selma-labib-conductrice-de-bus-et-candidate-du-npa-r"
+          }
         ]
       },
       "sources": [
         "https://speakoutsocialists.org/?p=31844",
-        "https://www.boursedirect.fr/fr/actualites/categorie/politique/on-ne-cherche-pas-un-accord-politique-sur-les-routes-le-npa-en-quete-de-parrainages-afp-d490d0889a7a24796c56526e925208b907c2a721",
+        "https://npa-revolutionnaires.org/articles/communique-presidentielle-2027-selma-labib-une-candidature-ouvriere-et-revolutionnaire-soutenue-par-gael-quirante",
         "https://npa-revolutionnaires.org/articles/intervention-de-selma-labib-a-la-fete-de-lhumanite-2026"
       ],
       "photoCredit": null,
@@ -509,13 +512,13 @@
       "site": "https://melenchon2027.fr",
       "bio": "Fondateur de La France insoumise, ancien ministre et député. Quatrième candidature consécutive (2012, 2017, 2022). Programme 2027 en cours de réécriture : nouvelle version annoncée les 6 et 7 novembre 2026.",
       "phares": [
-        "Retraite à 62 ans puis 60 ans avec 40 annuités",
+        "Retraite à 60 ans avec 40 annuités",
         "SMIC à 1 700 € net",
-        "Règle verte dans la Constitution et VIe République"
+        "Règle verte dans la Constitution"
       ],
       "positions": {
         "retraite": {
-          "valeur": "62 ans puis 60 ans",
+          "valeur": "60 ans, 40 annuités",
           "source": "https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale/chapitre1"
         },
         "smic": {
@@ -527,7 +530,7 @@
           "source": "https://melenchon2027.fr/programme/livre/une-economie-au-service-des-besoins/chapitre2"
         },
         "nucleaire": {
-          "valeur": "Sortie",
+          "valeur": "Sortie progressive",
           "source": "https://lcp.fr/actualites/presidentielle-2027-ce-qui-change-dans-le-nouveau-programme-de-jean-luc-melenchon-444841"
         },
         "immigration": {
@@ -535,8 +538,8 @@
           "source": "https://melenchon2027.fr/programme/livre/un-monde-ordonne/chapitre3"
         },
         "europe": {
-          "valeur": "Réécrire les traités",
-          "source": "https://fr.news.yahoo.com/programme-2027-jean-luc-m%C3%A9lenchon-110620899.html"
+          "valeur": "Fonder de nouveaux traités",
+          "source": "https://melenchon2027.fr/programme/livre/un-monde-ordonne/chapitre1"
         }
       },
       "propositions": {
@@ -579,8 +582,8 @@
         ],
         "travail": [
           {
-            "titre": "Retraite à 62 ans puis 60 ans",
-            "detail": "Abrogation du départ à 64 ans, retour à 62 ans puis à 60 ans à taux plein après 40 annuités ; pension minimale au niveau du SMIC revalorisé.",
+            "titre": "Retraite à 60 ans avec 40 annuités",
+            "detail": "Abroger la réforme portant l'âge de départ à 64 ans, « puis abaisser l'âge de départ jusqu'à restaurer le droit à la retraite à 60 ans à taux plein pour 40 annuités de cotisations » ; porter, a minima, toutes les pensions pour une carrière complète au niveau du SMIC revalorisé.",
             "source": "https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale/chapitre1"
           },
           {
@@ -590,7 +593,7 @@
           },
           {
             "titre": "Garantie d'emploi",
-            "detail": "« Tout chômeur de longue durée pourra se voir proposer d'être embauché au moins au SMIC revalorisé dans un secteur d'urgence » (bifurcation écologique, action sociale), sur la base du volontariat.",
+            "detail": "« Tout chômeur de longue durée pourra se voir proposer d'être embauché au moins au SMIC revalorisé », dans les secteurs d'urgence (bifurcation écologique, action sociale), « sur la base du volontariat ».",
             "source": "https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale/chapitre1"
           },
           {
@@ -616,7 +619,7 @@
             "source": "https://lcp.fr/actualites/presidentielle-2027-ce-qui-change-dans-le-nouveau-programme-de-jean-luc-melenchon-444841"
           },
           {
-            "titre": "Blocage des prix alimentaires",
+            "titre": "Encadrement des prix alimentaires",
             "detail": "Encadrement des prix de l'alimentation et lutte contre la « réduflation » ; gratuité des premières quantités d'énergie et d'eau.",
             "source": "https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale/chapitre1"
           },
@@ -644,7 +647,7 @@
         "ecologie": [
           {
             "titre": "Règle verte dans la Constitution",
-            "detail": "Inscrire la « règle verte » dans la Constitution, ainsi qu'une « règle bleue » pour l'eau.",
+            "detail": "Inscrire la « règle verte » dans la Constitution, ainsi qu'une « règle bleue » reposant sur le même principe.",
             "source": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-avec-la-nouvelle-france-jean-luc-melenchon-fait-de-lecologie-la-cle-de-voute-de-son-programme"
           },
           {
@@ -654,7 +657,7 @@
           },
           {
             "titre": "Sortie du nucléaire",
-            "detail": "Sortie du nucléaire, avec passage aux énergies renouvelables.",
+            "detail": "Sortie « progressive » du nucléaire, avec passage aux énergies renouvelables.",
             "source": "https://lcp.fr/actualites/presidentielle-2027-ce-qui-change-dans-le-nouveau-programme-de-jean-luc-melenchon-444841"
           },
           {
@@ -674,7 +677,7 @@
           },
           {
             "titre": "Conscription citoyenne écologique",
-            "detail": "Conscription citoyenne écologique rémunérée au SMIC.",
+            "detail": "« Conscription citoyenne écologique » obligatoire, rémunérée au SMIC.",
             "source": "https://lcp.fr/actualites/presidentielle-2027-ce-qui-change-dans-le-nouveau-programme-de-jean-luc-melenchon-444841"
           }
         ],
@@ -723,7 +726,7 @@
           },
           {
             "titre": "Armes et techniques policières",
-            "detail": "Interdire tasers, grenades et LBD, la nasse et les techniques d'immobilisation mortelles ; port du RIO obligatoire ; interdire la reconnaissance faciale.",
+            "detail": "Interdire les tasers, les grenades de désencerclement et les LBD pour la police du quotidien et la gestion des rassemblements, ainsi que la nasse et les techniques d'immobilisation mortelles ; port du RIO obligatoire ; interdire la reconnaissance faciale.",
             "source": "https://melenchon2027.fr/programme/livre/fonder-la-6e-republique/chapitre2"
           },
           {
@@ -787,7 +790,7 @@
           },
           {
             "titre": "Moins de 19 élèves par classe",
-            "detail": "Classes de moins de 19 élèves ; scolarité obligatoire jusqu'à 18 ans.",
+            "detail": "« Faire mieux que la moyenne européenne de 19 élèves par classe » ; scolarité obligatoire jusqu'à 18 ans.",
             "source": "https://melenchon2027.fr/programme/livre/le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/chapitre2"
           },
           {
@@ -811,20 +814,20 @@
             "source": "https://melenchon2027.fr/programme/livre/le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/chapitre2"
           },
           {
-            "titre": "Services publics et étudiants",
-            "detail": "22 milliards d'euros pour les services publics dans les premiers mois ; bac professionnel en quatre ans ; revenu étudiant au-dessus du seuil de pauvreté (environ 1 300 €).",
+            "titre": "Services publics et lycée professionnel",
+            "detail": "22 milliards d'euros pour les services publics dans les premiers mois ; bac professionnel en quatre ans ; garantir aux élèves une rémunération supérieure au seuil de pauvreté, « autour de 1 300 euros ».",
             "source": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-sante-justice-education-cultureque-retenir-du-grand-oral-des-candidats-sur-les-services-publics"
           }
         ],
         "europe": [
           {
-            "titre": "Réécrire les traités européens",
-            "detail": "Réécrire les traités, supprimer les plafonds de dette et de déficit, référendum sur toute modification des traités, BCE sous contrôle démocratique.",
-            "source": "https://fr.news.yahoo.com/programme-2027-jean-luc-m%C3%A9lenchon-110620899.html"
+            "titre": "Fonder de nouveaux traités européens",
+            "detail": "« Fonder de nouveaux traités » : souveraineté budgétaire des parlements nationaux, « une BCE placée sous contrôle démocratique », suspension pour tous des règles budgétaires des 3 % de déficit ; « En cas d'accord, il sera soumis à un référendum. »",
+            "source": "https://melenchon2027.fr/programme/livre/un-monde-ordonne/chapitre1"
           },
           {
             "titre": "Désobéir aux règles bloquantes",
-            "detail": "Moratoire sur la libre circulation des marchandises et des capitaux, les règles de concurrence et les accords de libre-échange ; désobéir aux règles bloquantes.",
+            "detail": "Moratoire sur la libre circulation des marchandises et des capitaux, les règles de concurrence appliquées aux services publics et les accords de libre-échange ; désobéir aux règles bloquantes.",
             "source": "https://lcp.fr/actualites/presidentielle-2027-ce-qui-change-dans-le-nouveau-programme-de-jean-luc-melenchon-444841"
           },
           {
@@ -846,7 +849,7 @@
         "institutions": [
           {
             "titre": "VIe République",
-            "detail": "Convocation d'une Assemblée constituante.",
+            "detail": "Convoquer une Assemblée constituante par référendum « pour refonder les institutions ».",
             "source": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-avec-la-nouvelle-france-jean-luc-melenchon-fait-de-lecologie-la-cle-de-voute-de-son-programme"
           },
           {
@@ -866,8 +869,8 @@
           },
           {
             "titre": "Lutte contre le racisme",
-            "detail": "Plan d'un milliard d'euros contre le racisme ; testing, CV anonyme, récépissé de contrôle d'identité.",
-            "source": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-avec-la-nouvelle-france-jean-luc-melenchon-fait-de-lecologie-la-cle-de-voute-de-son-programme"
+            "detail": "Un milliard d'euros contre l'islamophobie, l'antisémitisme et toutes les formes de racisme ; « généraliser les campagnes de testing » ; dossiers anonymes dans l'accès à l'emploi, au logement et aux études ; « mettre en place le récépissé de contrôle d'identité ».",
+            "source": "https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale/chapitre4"
           }
         ]
       },
@@ -972,18 +975,26 @@
         "fortune": {
           "valeur": "Rétablir l'ISF",
           "source": "https://www.franceinfo.fr/elections/presidentielle/presidentielle-fabien-roussel-propose-la-mise-en-place-de-60-000-policiers-gendarmes-et-douaniers-de-proximite_8279156.html"
+        },
+        "retraite": {
+          "valeur": "60 ans à taux plein",
+          "source": "https://www.fabienroussel2027.fr/pages/6PvrviL8flP14wf1fPJglI/retraite-a-60-ans"
+        },
+        "smic": {
+          "valeur": "2 200 € brut",
+          "source": "https://www.fabienroussel2027.fr/pages/7HZjytpL7f7QxpXnHWl7xL/smic-a-2-200-eur-brut-par-mois"
         }
       },
       "propositions": {
         "economie": [
           {
-            "titre": "Doubler la part de l'industrie",
+            "titre": "Doubler la part de l'industrie dans le PIB",
             "detail": "« Doubler la part d'industrie dans le PIB ».",
             "source": "https://www.france24.com/fr/france/20260906-pr%C3%A9sidentielle-2027-fabien-roussel-officialise-sa-candidature-avec-le-pcf"
           },
           {
             "titre": "Fraude fiscale",
-            "detail": "Durcir les sanctions contre les fraudeurs ; manque à gagner estimé de 80 à 100 milliards d'euros.",
+            "detail": "Durcir les sanctions contre les fraudeurs ; « un manque à gagner de 80 à 100 milliards d'euros », selon lui.",
             "source": "https://www.journaldunet.com/business/action-publique/1554447-fabien-roussel-officialise-sa-candidature-a-l-election-presidentielle-de-2027-investi-par-72-des-militants-du-pcf/"
           },
           {
@@ -1004,7 +1015,7 @@
         ],
         "ecologie": [
           {
-            "titre": "Doubler la production d'électricité",
+            "titre": "Doubler la production d'électricité nucléaire, renouvelable, hydraulique",
             "detail": "« Le doublement de la production d'électricité nucléaire, renouvelable, hydraulique ».",
             "source": "https://www.france24.com/fr/france/20260906-pr%C3%A9sidentielle-2027-fabien-roussel-officialise-sa-candidature-avec-le-pcf"
           }
@@ -1028,6 +1039,18 @@
             "titre": "Service public du logement",
             "detail": "Il veut un « service public du logement qui garantisse le droit au logement pour tous » et « un choc d'investissement dans les logements privés », avec une priorité mise sur la rénovation.",
             "source": "https://www.franceinfo.fr/elections/presidentielle/presidentielle-fabien-roussel-propose-la-mise-en-place-de-60-000-policiers-gendarmes-et-douaniers-de-proximite_8279156.html"
+          },
+          {
+            "titre": "SMIC à 2 200 € brut",
+            "detail": "« Porter le SMIC à 2 200 € brut », contre 1 867 € depuis le 1er juin 2026, soit une hausse d'environ 333 € par mois.",
+            "source": "https://www.fabienroussel2027.fr/pages/7HZjytpL7f7QxpXnHWl7xL/smic-a-2-200-eur-brut-par-mois"
+          }
+        ],
+        "travail": [
+          {
+            "titre": "Retraite à 60 ans",
+            "detail": "« L'abrogation totale de la réforme de 2023, qui a reporté l'âge légal à 64 ans, et le retour de la retraite à 60 ans à taux plein. »",
+            "source": "https://www.fabienroussel2027.fr/pages/6PvrviL8flP14wf1fPJglI/retraite-a-60-ans"
           }
         ]
       },
@@ -1420,7 +1443,7 @@
         "institutions": [
           {
             "titre": "Référendum d'initiative citoyenne",
-            "detail": "Référendum d'initiative citoyenne en toutes matières et mandats révocatoires, « comme en Suisse ».",
+            "detail": "Des « référendums d'initiative citoyenne, ainsi que des mandats révocatoires », « comme en Suisse ».",
             "source": "https://www.sudradio.fr/sud-radio/lavocat-juan-branco-candidat-a-la-presidentielle"
           },
           {
@@ -1432,7 +1455,7 @@
         "europe": [
           {
             "titre": "Se préparer à la sortie de l'UE",
-            "detail": "« Il faut se préparer à la sortie de l'Union européenne » ; renégociation des traités pour reprendre la main sur la monnaie, le budget et les frontières.",
+            "detail": "« Je pense qu'il faut se préparer à la sortie de l'Union européenne. »",
             "source": "https://www.sudradio.fr/sud-radio/lavocat-juan-branco-candidat-a-la-presidentielle"
           },
           {
@@ -1456,7 +1479,7 @@
         "pouvoir-achat": [
           {
             "titre": "SMIC déconcentré",
-            "detail": "« Déconcentration du SMIC, avec réhaussement du seuil minimal national à 1500 euros net ».",
+            "detail": "« Déconcentration du SMIC, avec rehaussement du seuil minimal national à 1500 euros net ».",
             "source": "https://ruches.org/le-projet"
           }
         ],
@@ -1571,7 +1594,7 @@
           "source": "https://lesecologistes.fr/document/3N4JsAEmq6vsx42IITGNZa/vdef-programme-1.pdf"
         },
         "nucleaire": {
-          "valeur": "Sortie en 20 ans",
+          "valeur": "Sortie sur une vingtaine d'années",
           "source": "https://lesecologistes.fr/document/3N4JsAEmq6vsx42IITGNZa/vdef-programme-1.pdf"
         },
         "immigration": {
@@ -1597,7 +1620,7 @@
           },
           {
             "titre": "Grandes entreprises",
-            "detail": "Impôt minimal sur les bénéfices des sociétés de plus d'un milliard d'euros de chiffre d'affaires ; taxe sur les services numériques de 3 à 5 % ; taxe sur les superprofits pétrogaziers.",
+            "detail": "Impôt minimal sur les bénéfices des sociétés dont le chiffre d'affaires dépasse un milliard d'euros ; taxe sur les services numériques relevée de 3 à 5 % ; taxe exceptionnelle sur les superprofits de l'industrie pétrogazière et du commerce maritime.",
             "source": "https://lesecologistes.fr/document/3N4JsAEmq6vsx42IITGNZa/vdef-programme-1.pdf"
           },
           {
@@ -1634,7 +1657,7 @@
           },
           {
             "titre": "Santé au travail",
-            "detail": "« Zéro mort au travail en 2032 » ; 200 inspecteurs du travail supplémentaires ; burn-out reconnu comme maladie professionnelle.",
+            "detail": "« Viser le zéro mort au travail en 2032 » ; créer 200 postes d'inspecteurs du travail ; intégrer le burn-out au tableau des maladies professionnelles.",
             "source": "https://lesecologistes.fr/document/3N4JsAEmq6vsx42IITGNZa/vdef-programme-1.pdf"
           },
           {
@@ -1651,12 +1674,12 @@
           },
           {
             "titre": "Fonctionnaires",
-            "detail": "Point d'indice indexé sur l'inflation ; +10 % pour les catégories B et C.",
+            "detail": "Point d'indice indexé sur l'inflation ; +10 % pour les catégories C et B et pour les catégories A « qui ont perdu en pouvoir d'achat ces 20 dernières années ».",
             "source": "https://lesecologistes.fr/document/3N4JsAEmq6vsx42IITGNZa/vdef-programme-1.pdf"
           },
           {
             "titre": "Garantie d'autonomie",
-            "detail": "Remplacer le RSA par une garantie d'autonomie à 50 % du SMIC net, dès 18 ans, sans les 15 heures d'activité.",
+            "detail": "Remplacer le RSA par une garantie d'autonomie à 50 % du SMIC net, accessible dès 18 ans « pour les personnes indépendantes fiscalement », sans la contrepartie de 15 heures d'activités hebdomadaires.",
             "source": "https://lesecologistes.fr/document/3N4JsAEmq6vsx42IITGNZa/vdef-programme-1.pdf"
           },
           {
@@ -1668,7 +1691,7 @@
         "ecologie": [
           {
             "titre": "Sortie du nucléaire",
-            "detail": "Fin des programmes EPR-2 et SMR ; arrêt progressif du parc « étalé sur une vingtaine d'années ».",
+            "detail": "« Mettre fin aux nouveaux programmes EPR-2 et SMR » ; arrêt progressif du parc, dont la mise hors service « doit être étalée sur une vingtaine d'années ».",
             "source": "https://lesecologistes.fr/document/3N4JsAEmq6vsx42IITGNZa/vdef-programme-1.pdf"
           },
           {
@@ -1712,7 +1735,7 @@
         "securite": [
           {
             "titre": "Maintien de l'ordre",
-            "detail": "Interdire les LBD40 et les grenades mutilantes, démanteler les unités de type BRAV-M, abroger la loi Cazeneuve sur l'ouverture du feu.",
+            "detail": "Interdire les LBD40 et les grenades mutilantes, démanteler les unités de type BRAV-M, « abroger les dispositions de la loi Cazeneuve sur l'ouverture du feu ».",
             "source": "https://lesecologistes.fr/document/3N4JsAEmq6vsx42IITGNZa/vdef-programme-1.pdf"
           },
           {
@@ -1722,7 +1745,7 @@
           },
           {
             "titre": "Justice",
-            "detail": "9 000 magistrats, 10 000 greffiers et 7 000 attachés de justice supplémentaires ; 250 000 à 350 000 postes publics créés.",
+            "detail": "9 000 magistrats, 10 000 greffiers et 7 000 assistants de justice supplémentaires ; 250 000 à 350 000 postes publics créés.",
             "source": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-sante-justice-education-cultureque-retenir-du-grand-oral-des-candidats-sur-les-services-publics"
           }
         ],
@@ -1734,7 +1757,7 @@
           },
           {
             "titre": "PFAS et perturbateurs endocriniens",
-            "detail": "Interdire tous les PFAS et perturbateurs endocriniens : immédiatement pour la nourriture, le textile et les cosmétiques, sous 18 mois pour le reste.",
+            "detail": "Interdire les PFAS et perturbateurs endocriniens : immédiatement pour la nourriture, le textile et les produits de beauté, sous 18 mois pour les autres, avec un régime d'exception de 5 à 10 ans au cas par cas pour les usages essentiels.",
             "source": "https://lesecologistes.fr/document/3N4JsAEmq6vsx42IITGNZa/vdef-programme-1.pdf"
           },
           {
@@ -1744,7 +1767,7 @@
           },
           {
             "titre": "Installation des médecins",
-            "detail": "Dans les zones bien dotées, une installation de médecin conditionnée au départ d'un autre ; un service public physique à moins de quinze minutes de chaque Français.",
+            "detail": "Dans les zones déjà bien dotées, une nouvelle installation de médecin conditionnée au départ à la retraite d'un autre praticien ; un « guichet physique accessible à quinze minutes de chaque Français ».",
             "source": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-sante-justice-education-cultureque-retenir-du-grand-oral-des-candidats-sur-les-services-publics"
           }
         ],
@@ -1768,7 +1791,7 @@
           },
           {
             "titre": "Proportionnelle et RIC",
-            "detail": "Proportionnelle intégrale aux législatives ; référendum d'initiative citoyenne propositionnel ou abrogatif ; vote obligatoire à l'Assemblée sur une pétition de 500 000 signatures.",
+            "detail": "Proportionnelle intégrale aux législatives ; référendum d'initiative citoyenne propositionnel ou abrogatif, « sous condition d'un contrôle de constitutionnalité préalable » ; vote obligatoire à l'Assemblée si 500 000 signatures sont collectées dans 30 départements.",
             "source": "https://lesecologistes.fr/document/3N4JsAEmq6vsx42IITGNZa/vdef-programme-1.pdf"
           }
         ],
@@ -1854,7 +1877,7 @@
         },
         "fortune": {
           "valeur": "Contribution exceptionnelle 50 Md€",
-          "source": "https://glucks2027.fr/revolution-ecologique/"
+          "source": "https://glucks2027.fr/wp-content/uploads/2026/11/livret_progr_revolution_ecologique_2027.pdf"
         },
         "immigration": {
           "valeur": "Régulariser 250 000 à 300 000 travailleurs",
@@ -1879,12 +1902,12 @@
           {
             "titre": "Chèque énergie",
             "detail": "Chèque énergie de 500 € pour six millions de familles et de 200 € pour dix millions de familles des classes moyennes ; prix de l'électricité qui n'augmente pas plus vite que l'inflation.",
-            "source": "https://glucks2027.fr/revolution-ecologique/"
+            "source": "https://glucks2027.fr/wp-content/uploads/2026/11/livret_progr_revolution_ecologique_2027.pdf"
           },
           {
             "titre": "Pass mobilité jeunes",
-            "detail": "Pass Mobilité Durable à 1 € par jour pour les moins de 25 ans ; 5 000 lignes de covoiturage d'ici 2035.",
-            "source": "https://glucks2027.fr/revolution-ecologique/"
+            "detail": "Pass Mobilité Durable Jeunes à 1 € par jour pour les moins de 25 ans ; 5 000 lignes de covoiturage d'ici 2035.",
+            "source": "https://glucks2027.fr/wp-content/uploads/2026/11/livret_progr_revolution_ecologique_2027.pdf"
           }
         ],
         "economie": [
@@ -1895,18 +1918,18 @@
           },
           {
             "titre": "Taxer les très gros héritages",
-            "detail": "Hausse de l'imposition des très gros héritages pour financer la baisse des prélèvements sur les salaires (15 milliards d'euros selon l'estimation citée).",
-            "source": "https://www.parlons-politique.fr/elections/presidentielle-2027-glucksmann-mise-sur-le-salaire-net-pour-rassembler-une-gauche-sans-accord-avec-la-france-insoumise_25614/"
+            "detail": "Taxer « les 1% des plus gros héritages » pour augmenter la rémunération nette des travailleurs : « 15 milliards d'euros ».",
+            "source": "https://www.publicsenat.fr/actualites/politique/fiscalite-ecole-immigration-ce-que-propose-raphael-glucksmann"
           },
           {
             "titre": "Contribution exceptionnelle de 50 Md€",
-            "detail": "Contribution exceptionnelle, une seule année, sur les plus hauts patrimoines pour l'investissement climatique : 50 milliards d'euros ; taxe européenne sur les superprofits pétroliers et gaziers.",
-            "source": "https://glucks2027.fr/revolution-ecologique/"
+            "detail": "Contribution exceptionnelle, une seule année, sur les plus hauts patrimoines pour l'investissement climatique : 50 milliards d'euros ; « nous défendrons la création d'une taxe sur les superprofits pétroliers et gaziers au niveau européen ».",
+            "source": "https://glucks2027.fr/wp-content/uploads/2026/11/livret_progr_revolution_ecologique_2027.pdf"
           },
           {
             "titre": "Livret de souveraineté écologique",
             "detail": "Plafond du livret A doublé et fusionné avec le LDDS en un « Livret de souveraineté écologique et sociale » rémunéré à 2,5 % ; fin de l'exonération de taxe sur le kérosène des vols intérieurs.",
-            "source": "https://glucks2027.fr/revolution-ecologique/"
+            "source": "https://glucks2027.fr/wp-content/uploads/2026/11/livret_progr_revolution_ecologique_2027.pdf"
           },
           {
             "titre": "Réviser le pacte Dutreil",
@@ -1923,17 +1946,17 @@
           {
             "titre": "200 Md€ pour la révolution écologique",
             "detail": "200 milliards d'euros d'argent public sur le quinquennat ; état d'urgence écologique inscrit à l'article 1 de la Constitution ; loi de programmation écologique ; neutralité carbone en 2050.",
-            "source": "https://glucks2027.fr/revolution-ecologique/"
+            "source": "https://glucks2027.fr/wp-content/uploads/2026/11/livret_progr_revolution_ecologique_2027.pdf"
           },
           {
             "titre": "Renouvelables et nucléaire",
             "detail": "Au moins doubler d'ici 2035 les capacités de production renouvelable ; prolonger et sécuriser les réacteurs nucléaires existants ; retrait d'EDF, Framatome et Orano des partenariats avec Rosatom.",
-            "source": "https://glucks2027.fr/revolution-ecologique/"
+            "source": "https://glucks2027.fr/wp-content/uploads/2026/11/livret_progr_revolution_ecologique_2027.pdf"
           },
           {
             "titre": "Leasing social et pompes à chaleur",
-            "detail": "1 million de voitures électriques en leasing à 100 € par mois sans apport ; 1 million de pompes à chaleur à 1 € par jour.",
-            "source": "https://glucks2027.fr/revolution-ecologique/"
+            "detail": "1 million de voitures électriques sur cinq ans en leasing à 100 € par mois sans apport ; 1 million de pompes à chaleur à 1 € par jour.",
+            "source": "https://glucks2027.fr/wp-content/uploads/2026/11/livret_progr_revolution_ecologique_2027.pdf"
           },
           {
             "titre": "Programme de nouveaux réacteurs",
@@ -1944,13 +1967,13 @@
         "education": [
           {
             "titre": "Plan de sauvetage de l'école publique",
-            "detail": "Un « plan de sauvetage » de l'école publique.",
-            "source": "https://www.parlons-politique.fr/elections/presidentielle-2027-glucksmann-mise-sur-le-salaire-net-pour-rassembler-une-gauche-sans-accord-avec-la-france-insoumise_25614/"
+            "detail": "« Un plan de sauvetage de l'école publique » sur cinq ans : « d'abord la hausse de la rémunération des enseignants, ensuite une baisse du nombre d'élèves par classe en primaire et la rénovation du bâti scolaire ».",
+            "source": "https://www.publicsenat.fr/actualites/politique/fiscalite-ecole-immigration-ce-que-propose-raphael-glucksmann"
           },
           {
             "titre": "Rénovation des écoles",
             "detail": "Rénover 4 000 écoles primaires par an et plus de 2 800 collèges et lycées.",
-            "source": "https://glucks2027.fr/revolution-ecologique/"
+            "source": "https://glucks2027.fr/wp-content/uploads/2026/11/livret_progr_revolution_ecologique_2027.pdf"
           },
           {
             "titre": "Enseignants et Parcoursup",
@@ -1995,15 +2018,15 @@
           },
           {
             "titre": "Grand emprunt écologique européen",
-            "detail": "Grand emprunt écologique européen ; mesures miroirs et renforcement du mécanisme d'ajustement carbone aux frontières ; « sortir des logiques de libre-échange ».",
-            "source": "https://glucks2027.fr/revolution-ecologique/"
+            "detail": "Grand emprunt européen pour la transition écologique ; mesures miroirs et renforcement du mécanisme d'ajustement carbone aux frontières, « en sortant des logiques de libre-échange ».",
+            "source": "https://glucks2027.fr/wp-content/uploads/2026/11/livret_progr_revolution_ecologique_2027.pdf"
           }
         ],
         "securite": [
           {
             "titre": "Sécurité civile",
             "detail": "1 milliard d'euros d'investissement dans la sécurité civile dès juin 2027 ; fonds d'indemnisation avançant le paiement des dommages aux sinistrés.",
-            "source": "https://glucks2027.fr/revolution-ecologique/"
+            "source": "https://glucks2027.fr/wp-content/uploads/2026/11/livret_progr_revolution_ecologique_2027.pdf"
           }
         ]
       },
@@ -2013,11 +2036,12 @@
         "https://lcp.fr/actualites/gagner-en-2027-raphael-glucksmann-lance-sa-campagne-et-veut-ramener-la-gauche-au-pouvoir",
         "https://www.parlons-politique.fr/elections/presidentielle-2027-glucksmann-mise-sur-le-salaire-net-pour-rassembler-une-gauche-sans-accord-avec-la-france-insoumise_25614/",
         "https://www.connexionfrance.com/news/france-2027-election-key-points-from-the-first-presidential-debate/811109",
-        "https://en.wikipedia.org/wiki/2026_United_Left_primary",
+        "https://www.publicsenat.fr/actualites/politique/primaire-de-la-gauche-raphael-glucksmann-plie-le-match-et-remporte-le-scrutin-des-le-premier-tour-avec-66",
         "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-sante-justice-education-cultureque-retenir-du-grand-oral-des-candidats-sur-les-services-publics",
         "https://www.publicsenat.fr/actualites/politique/fiscalite-ecole-immigration-ce-que-propose-raphael-glucksmann",
         "https://actu.orange.fr/politique/presidentielle-2027-jean-luc-melenchon-perdra-au-second-tour-affirme-raphael-glucksmann-l-express-via-6medias-CNT000002tNlSa.html",
-        "https://www.france24.com/fr/info-en-continu/20261109-rapha%C3%ABl-glucksmann-veut-embarquer-les-verts-dans-sa-r%C3%A9volution-%C3%A9cologique"
+        "https://www.france24.com/fr/info-en-continu/20261109-rapha%C3%ABl-glucksmann-veut-embarquer-les-verts-dans-sa-r%C3%A9volution-%C3%A9cologique",
+        "https://glucks2027.fr/wp-content/uploads/2026/11/livret_progr_revolution_ecologique_2027.pdf"
       ],
       "photoCredit": "https://commons.wikimedia.org/wiki/File:1720448398743_20240708_GLUCKSMANN_Raphael_FR_006.jpg",
       "biographie": {
@@ -2466,7 +2490,8 @@
       },
       "sources": [
         "https://fr.wikipedia.org/wiki/Candidatures_%C3%A0_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027",
-        "https://www.la-convention.fr/lettre"
+        "https://www.la-convention.fr/lettre",
+        "https://lcp.fr/actualites/presidentielle-2027-pret-a-se-lancer-dans-la-course-a-l-elysee-bernard-cazeneuve-decline"
       ],
       "photoCredit": "https://commons.wikimedia.org/wiki/File:Bernard_Cazeneuve,_(42399145362)_(cropped).jpg",
       "biographie": {
@@ -2530,8 +2555,8 @@
       "slogan": null,
       "statut": "déclaré",
       "declaration": "2026-05-22",
-      "programme": "complet",
-      "site": "https://parti-renaissance.fr",
+      "programme": "partiel",
+      "site": "https://attalpresident.fr",
       "bio": "Secrétaire général de Renaissance, ancien Premier ministre (2024). Candidat depuis mai 2026 ; propose une « grande primaire des démocrates ».",
       "phares": [
         "Brevet obligatoire pour entrer au lycée",
@@ -2541,19 +2566,19 @@
       "positions": {
         "retraite": {
           "valeur": "Durée de cotisation",
-          "source": "https://attalpresident.fr/programme"
+          "source": "https://attalpresident.fr/programme/mesures/retraite-duree-cotisation"
         },
         "fortune": {
           "valeur": "Pas de hausse d'impôt",
-          "source": "https://attalpresident.fr/programme"
+          "source": "https://attalpresident.fr/programme/mesures/aucune-hausse-impots"
         },
         "immigration": {
           "valeur": "Points et quotas",
           "source": "https://attalpresident.fr/programme"
         },
         "europe": {
-          "valeur": "Préférence européenne",
-          "source": "https://attalpresident.fr/programme"
+          "valeur": "États-Unis d'Europe",
+          "source": "https://attalpresident.fr/programme/mesures/etats-unis-d-europe"
         },
         "nucleaire": {
           "valeur": "14 EPR, un par an",
@@ -2563,14 +2588,14 @@
       "propositions": {
         "education": [
           {
-            "titre": "Brevet obligatoire",
-            "detail": "Obtention du brevet obligatoire pour accéder au lycée ; IA intégrée aux programmes dès le collège. « Pacte pour la jeunesse » présenté à Lyon le 10 octobre 2026.",
+            "titre": "Brevet obligatoire pour entrer au lycée",
+            "detail": "Obtention du brevet obligatoire pour accéder au lycée ; « intégration de l'IA (intelligence artificielle) à tous les programmes scolaires, dès le collège ».",
             "source": "https://actu.orange.fr/politique/presidentielle-2027-gabriel-attal-revele-les-premieres-lignes-de-son-programme-magic-CNT000002pzsbo.html"
           },
           {
             "titre": "Enseignants",
             "detail": "200 à 500 € net de plus par mois pour les enseignants.",
-            "source": "https://attalpresident.fr/programme"
+            "source": "https://attalpresident.fr/programme/mesures/revalorisation-salaires-professeurs"
           },
           {
             "titre": "Redoublement et groupes de niveau",
@@ -2580,7 +2605,7 @@
           {
             "titre": "Plan Voltaire",
             "detail": "« Trente minutes d'esprit critique par jour » ; maîtrise de l'IA intégrée aux savoirs fondamentaux ; 100 % des enseignants formés à l'IA.",
-            "source": "https://attalpresident.fr/programme"
+            "source": "https://attalpresident.fr/programme/mesures/plan-voltaire-esprit-critique"
           },
           {
             "titre": "Discipline scolaire",
@@ -2600,29 +2625,29 @@
         ],
         "travail": [
           {
-            "titre": "Former à l'IA",
+            "titre": "Former 20 millions de salariés à l'IA d'ici 2030",
             "detail": "« Vingt millions de salariés formés à l'intelligence artificielle d'ici 2030 ».",
             "source": "https://attalpresident.fr/programme/mesures/vingt-millions-salaries-ia"
           },
           {
             "titre": "Assurance chômage",
             "detail": "Réforme de l'assurance chômage pour 5 milliards d'euros d'économies.",
-            "source": "https://attalpresident.fr/programme"
+            "source": "https://attalpresident.fr/programme/mesures/reforme-assurance-chomage-cinq-milliards"
           },
           {
             "titre": "Part de capitalisation",
             "detail": "Introduire une part de capitalisation dans les retraites.",
-            "source": "https://attalpresident.fr/programme"
+            "source": "https://attalpresident.fr/programme/mesures/capitalisation-startups"
           },
           {
             "titre": "« Constitution du travail »",
             "detail": "Remplacer le Code du travail par une « Constitution du travail ».",
-            "source": "https://attalpresident.fr/programme"
+            "source": "https://attalpresident.fr/programme/mesures/constitution-du-travail"
           },
           {
             "titre": "Retraites",
-            "detail": "Reprise de la réforme de 2023 après sa suspension et nouveau système de retraite ; « l'âge légal remplacé par la durée de cotisation ».",
-            "source": "https://www.connexionfrance.com/news/france-2027-election-key-points-from-the-first-presidential-debate/811109"
+            "detail": "« Supprimer l'âge légal de départ et ne garder que la durée de cotisation, dans un système universel avec décote et surcote. »",
+            "source": "https://attalpresident.fr/programme/mesures/retraite-duree-cotisation"
           },
           {
             "titre": "Intéressement",
@@ -2648,8 +2673,8 @@
           },
           {
             "titre": "200 Md€ pour l'IA",
-            "detail": "200 milliards d'euros pour l'intelligence artificielle.",
-            "source": "https://attalpresident.fr/programme"
+            "detail": "« Deux cents milliards d'euros pour l'intelligence artificielle et l'innovation d'ici dix ans », à parts égales entre financement public et privé.",
+            "source": "https://attalpresident.fr/programme/mesures/plan-france-2040"
           },
           {
             "titre": "Simplification pour les entreprises",
@@ -2676,7 +2701,7 @@
           {
             "titre": "13e mois pour les classes moyennes",
             "detail": "« Droit au brut » : un 13e mois pour les classes moyennes.",
-            "source": "https://attalpresident.fr/programme"
+            "source": "https://attalpresident.fr/programme/mesures/droit-au-brut"
           },
           {
             "titre": "Prix de l'électricité et de l'eau",
@@ -2730,12 +2755,12 @@
           {
             "titre": "Prix planchers agricoles",
             "detail": "Prix planchers indexés sur les coûts de production.",
-            "source": "https://attalpresident.fr/programme"
+            "source": "https://attalpresident.fr/programme/mesures/prix-planchers-agricoles"
           },
           {
             "titre": "Géoénergie",
-            "detail": "Multiplier par cinq la production de géoénergie d'ici 2035 ; subventions doublées ; réponse aux demandes en moins de 90 jours.",
-            "source": "https://attalpresident.fr/programme"
+            "detail": "Multiplier par cinq les capacités de production en géoénergie d'ici 2035 ; subventions doublées ; réponse aux demandes en moins de 90 jours.",
+            "source": "https://attalpresident.fr/programme/mesures/quintupler-capacites-geoenergie"
           },
           {
             "titre": "Plan Messmer II",
@@ -2760,8 +2785,8 @@
         ],
         "securite": [
           {
-            "titre": "Comparution immédiate des mineurs",
-            "detail": "Comparution immédiate pour les mineurs ; perpétuité réelle pour les prédateurs sexuels en série.",
+            "titre": "Comparution immédiate des mineurs récidivistes",
+            "detail": "Ouvrir la comparution immédiate aux mineurs récidivistes ; perpétuité réelle pour les prédateurs sexuels en série.",
             "source": "https://attalpresident.fr/programme"
           },
           {
@@ -2805,7 +2830,7 @@
         "europe": [
           {
             "titre": "Dôme de fer européen",
-            "detail": "Dôme de fer européen et préférence européenne dans les achats de défense ; refus du Mercosur.",
+            "detail": "Dôme de fer européen et préférence européenne dans les achats de défense ; refuser le traité Mercosur « en l'état ».",
             "source": "https://attalpresident.fr/programme"
           },
           {
@@ -2958,7 +2983,7 @@
         ],
         "securite": [
           {
-            "titre": "10 000 policiers",
+            "titre": "10 000 policiers supplémentaires",
             "detail": "« Nous recruterons 10 000 policiers supplémentaires » ; chaque affaire jugée « en dix-huit mois maximum ».",
             "source": "https://becht2027.fr/projet-france/les-5-refondations/refondation-securite/"
           },
@@ -2971,7 +2996,7 @@
         "institutions": [
           {
             "titre": "Provinces",
-            "detail": "Départements regroupés en « Provinces » dotées de plus de 4 milliards d'euros ; 10 milliards d'euros de l'État sur cinq ans ; reconnaissance du vote blanc et référendum d'initiative citoyenne.",
+            "detail": "Les départements « pourront fusionner en Provinces », dotées de moyens renforcés « à hauteur de plus de 4 milliards d'euros » ; 10 milliards d'euros de l'État sur cinq ans ; reconnaissance du vote blanc et référendum d'initiative citoyenne.",
             "source": "https://becht2027.fr/projet-france/les-5-refondations/refondation-democratique-territoriale/"
           }
         ],
@@ -2982,7 +3007,7 @@
             "source": "https://becht2027.fr/projet-france/les-5-refondations/refondation-energie/"
           },
           {
-            "titre": "Plan ferroviaire",
+            "titre": "Plan ferroviaire de 10 Md€",
             "detail": "« Grand plan ferroviaire de 10 milliards d'euros » pour rénover et entretenir les lignes.",
             "source": "https://becht2027.fr/projet-france/les-5-refondations/refondation-democratique-territoriale/"
           }
@@ -3122,12 +3147,12 @@
       "statut": "déclaré",
       "declaration": "2024-09-03",
       "programme": "complet",
-      "site": "https://horizonsleparti.fr",
+      "site": "https://www.edouardphilippe.fr",
       "bio": "Maire du Havre, président d'Horizons, ancien Premier ministre (2017-2020). Mise sur le travail et la baisse des dépenses publiques.",
       "phares": [
-        "Retraite à 65 ans et 45 annuités",
+        "Retraite à 65 ans, 45 annuités",
         "Diviser par deux l'immigration",
-        "+20 % de rémunération pour les enseignants"
+        "+20 % pour les enseignants"
       ],
       "positions": {
         "retraite": {
@@ -3155,7 +3180,7 @@
         "economie": [
           {
             "titre": "Baisse des impôts de production",
-            "detail": "« 50 Md€ » d'impôts de production en moins, compensés par 50 Md€ d'aides publiques en moins.",
+            "detail": "« Un pacte fiscal massif : 50 milliards d'euros d'impôts de production en moins » « contre 50 milliards d'euros d'aides en moins ».",
             "source": "https://www.edouardphilippe.fr/programme/entreprises"
           },
           {
@@ -3165,12 +3190,12 @@
           },
           {
             "titre": "250 000 postes en moins",
-            "detail": "Ne pas remplacer un fonctionnaire sur trois, soit 250 000 postes en moins sur le quinquennat ; regrouper ou privatiser les agences qui font doublon.",
+            "detail": "Réduire de 250 000 le nombre de postes de fonctionnaires sur le quinquennat : « Dans les fonctions de bureau, un fonctionnaire sur trois partant à la retraite ne sera pas remplacé » ; regrouper ou privatiser les agences de l'État qui font doublon.",
             "source": "https://www.edouardphilippe.fr/programme/comptes-publics"
           },
           {
             "titre": "Ni nouvel impôt ni nouvelle norme",
-            "detail": "Aucun nouvel impôt ni nouvelle norme pendant cinq ans ; zéro surtransposition ; suppression du code de la commande publique ; maintien du pacte Dutreil.",
+            "detail": "Aucun nouvel impôt ni nouvelle norme pendant cinq ans ; zéro surtransposition ; « supprimer le code français des marchés publics dès l'entrée en vigueur du futur règlement européen » ; maintien du pacte Dutreil.",
             "source": "https://www.edouardphilippe.fr/programme/entreprises"
           },
           {
@@ -3216,8 +3241,8 @@
             "source": "https://www.edouardphilippe.fr/programme/travail"
           },
           {
-            "titre": "Chômage et RSA",
-            "detail": "Indemnisation chômage limitée à 12 mois pour les moins de 50 ans ; durée du RSA limitée.",
+            "titre": "Chômage limité à 12 mois",
+            "detail": "« Limiter à 12 mois l'indemnisation chômage des moins de 50 ans. »",
             "source": "https://www.edouardphilippe.fr/programme/comptes-publics"
           },
           {
@@ -3239,7 +3264,7 @@
         "pouvoir-achat": [
           {
             "titre": "Heures supplémentaires exonérées",
-            "detail": "Heures au-delà de 35 heures exonérées de cotisations et d'impôt : environ 1 000 € par an pour un salarié au SMIC qui travaille deux heures de plus par semaine.",
+            "detail": "Les heures au-delà de 35 heures « seront exonérées d'impôt et de cotisations salariales » : « Pour un salarié au SMIC qui travaille deux heures de plus par semaine, le gain sera de plus de 1 000 € par an. »",
             "source": "https://www.edouardphilippe.fr/programme/travail"
           },
           {
@@ -3283,7 +3308,7 @@
         "immigration": [
           {
             "titre": "Diviser par deux l'immigration",
-            "detail": "Immigration divisée par deux ; quotas pour l'immigration de travail ; pas de régularisation massive.",
+            "detail": "« Diviser l'immigration légale par deux, pour la ramener au niveau d'il y a 15 ans » ; quotas pour l'immigration de travail ; pas de régularisation massive.",
             "source": "https://www.edouardphilippe.fr/programme/immigration"
           },
           {
@@ -3298,7 +3323,7 @@
           },
           {
             "titre": "Mayotte et Guyane",
-            "detail": "Moratoire total sur l'immigration à Mayotte, droit du sol suspendu à Mayotte, demandes d'asile suspendues à Mayotte et en Guyane pendant le quinquennat.",
+            "detail": "Moratoire total sur l'immigration à Mayotte pendant le quinquennat ; « suspension totale du droit du sol à Mayotte pendant plusieurs années » ; demandes d'asile suspendues à Mayotte et en Guyane pendant le quinquennat.",
             "source": "https://www.edouardphilippe.fr/programme/outre-mer"
           }
         ],
@@ -3357,12 +3382,7 @@
           },
           {
             "titre": "Une semaine par an en zone sous-dotée",
-            "detail": "« Chaque médecin consacrera au moins une semaine par an à des consultations ou à des gardes dans les zones les plus touchées par le manque de soignants, à proximité de son lieu d'exercice. » ; « Régulation de l'installation des médecins si la concertation échoue. »",
-            "source": "https://www.edouardphilippe.fr/programme/sante"
-          },
-          {
-            "titre": "Dépassements d'honoraires plafonnés",
-            "detail": "« Plafonnement des dépassements d'honoraires et obligation d'une part d'activité sans dépassement. »",
+            "detail": "« Chaque médecin consacrera au moins une semaine par an à des consultations ou à des gardes dans les zones qui manquent de soignants, près de son lieu d'exercice. » ; « Régulation de l'installation des médecins si la concertation échoue. »",
             "source": "https://www.edouardphilippe.fr/programme/sante"
           },
           {
@@ -3384,7 +3404,7 @@
           },
           {
             "titre": "Autonomie des établissements",
-            "detail": "Les chefs d'établissement fixent méthodes, horaires et discipline ; rentrée avancée d'une à deux semaines pour les élèves qui en ont besoin.",
+            "detail": "« Créer un nouveau statut d'école publique autonome » : chaque établissement volontaire sera libre d'adapter ses méthodes, ses horaires et l'organisation de ses classes, et de fixer les règles de discipline ; rentrée avancée d'une à deux semaines pour les élèves qui en ont besoin.",
             "source": "https://www.edouardphilippe.fr/programme/ecole"
           },
           {
@@ -3401,7 +3421,7 @@
         "europe": [
           {
             "titre": "Massification des armées",
-            "detail": "Loi de massification ; « le rétablissement d'un service national obligatoire, avec le choix entre une option militaire et plusieurs options civiles, et 250 000 réservistes » ; « au moins 1 % de la richesse nationale des pays de l'Union européenne consacré à des équipements fabriqués en Europe » ; « soutenir pleinement l'Ukraine ».",
+            "detail": "Loi de massification ; « le rétablissement d'un service national obligatoire et universel, avec le choix entre une option militaire et plusieurs options civiles, et 250 000 réservistes » ; « au moins 1 % de la richesse nationale des pays de l'Union européenne consacré à des équipements fabriqués en Europe » ; « soutenir pleinement l'Ukraine ».",
             "source": "https://www.edouardphilippe.fr/programme/defense"
           },
           {
@@ -3521,7 +3541,7 @@
       "statut": "désigné",
       "declaration": "2026-04-19",
       "programme": "partiel",
-      "site": "https://republicains.fr",
+      "site": "https://www.avecretailleau.fr",
       "bio": "Président des Républicains, ancien ministre de l'Intérieur. Désigné par les adhérents LR en avril 2026.",
       "phares": [
         "Référendum sur l'immigration",
@@ -3534,8 +3554,8 @@
           "source": "https://www.franceinfo.fr/politique/bruno-retailleau/s-il-est-elu-bruno-retailleau-veut-instaurer-un-age-minimal-de-depart-a-la-retraite-a-63-ans-le-taux-plein-a-65_8205254.html"
         },
         "immigration": {
-          "valeur": "Forte baisse (référendum)",
-          "source": "https://www.europe1.fr/politique/je-trace-ma-route-candidat-a-la-presidentielle-2027-bruno-retailleau-devoile-les-grandes-lignes-de-son-programme-895492"
+          "valeur": "Maîtriser l'immigration (référendum)",
+          "source": "https://actu.orange.fr/politique/presidentielle-2027-bruno-retailleau-promet-d-organiser-un-referendum-sur-l-immigration-en-cas-de-victoire-l-express-via-6medias-CNT000002txUGH.html"
         },
         "europe": {
           "valeur": "Primauté du droit français",
@@ -3550,12 +3570,12 @@
         "immigration": [
           {
             "titre": "Référendum sur l'immigration",
-            "detail": "Soumettre une forte baisse de l'immigration à référendum.",
-            "source": "https://www.europe1.fr/politique/je-trace-ma-route-candidat-a-la-presidentielle-2027-bruno-retailleau-devoile-les-grandes-lignes-de-son-programme-895492"
+            "detail": "Organiser un référendum sur l'immigration en cas de victoire : « Si on veut maîtriser l'immigration, il faut faire un référendum. »",
+            "source": "https://actu.orange.fr/politique/presidentielle-2027-bruno-retailleau-promet-d-organiser-un-referendum-sur-l-immigration-en-cas-de-victoire-l-express-via-6medias-CNT000002txUGH.html"
           },
           {
             "titre": "AME et prestations sociales",
-            "detail": "Supprimer l'aide médicale d'État, sauf soins urgents ; délai de cinq ans avant qu'un étranger perçoive des prestations sociales ; quotas et baisse des visas, y compris étudiants ; centres de retour à l'étranger dans des pays volontaires.",
+            "detail": "Supprimer l'aide médicale d'État ou la réserver aux situations d'urgence ; délai de carence de cinq ans avant qu'un étranger perçoive les prestations sociales ; pour l'immigration étudiante, quotas et diminution des visas ; centres de retour à l'étranger, dans des pays volontaires.",
             "source": "https://actu.orange.fr/politique/presidentielle-2027-bruno-retailleau-promet-d-organiser-un-referendum-sur-l-immigration-en-cas-de-victoire-l-express-via-6medias-CNT000002txUGH.html"
           },
           {
@@ -3567,17 +3587,17 @@
         "securite": [
           {
             "titre": "État d'urgence contre le narcotrafic",
-            "detail": "État d'urgence dans les quartiers touchés et réforme de la justice pénale, elle aussi par référendum.",
-            "source": "https://www.europe1.fr/politique/je-trace-ma-route-candidat-a-la-presidentielle-2027-bruno-retailleau-devoile-les-grandes-lignes-de-son-programme-895492"
+            "detail": "« État d'urgence anti-trafics » dans les quartiers touchés par le trafic de drogue, à « boucler » 24 heures sur 24 ; détention provisoire allongée et sanctions plus fermes pour les mineurs.",
+            "source": "https://www.lagazettefrance.fr/article/presidentielle-retailleau-lr-veut-boucler-les-quartiers-du-narcotrafic"
           },
           {
             "titre": "Juge d'application des peines",
-            "detail": "« La suppression ou l'encadrement drastique » du juge d'application des peines ; rétablir les courtes peines de prison.",
+            "detail": "Suppression ou encadrement du juge d'application des peines ; rétablir les courtes peines de prison.",
             "source": "https://www.planet.fr/politique-presidentielle-2027-justice-immigration-et-rsa-le-programme-radical-de-retailleau.2994292.29334.html"
           },
           {
             "titre": "Peines minimales",
-            "detail": "« Peines minimales pour certains crimes et délits graves » ; « rétention de sûreté » pour certaines personnes dangereuses après leur peine.",
+            "detail": "La « Charte de l'ordre républicain » pourrait inscrire dans la Constitution des « peines minimales pour certains crimes et délits graves » et la « rétention de sûreté » pour certaines personnes dangereuses après leur peine.",
             "source": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-bruno-retailleau-veut-renverser-la-table-avec-une-profonde-reforme-constitutionnelle"
           },
           {
@@ -3654,12 +3674,12 @@
         "economie": [
           {
             "titre": "Fonction publique",
-            "detail": "Ne remplacer qu'une partie des quelque 400 000 départs de fonctionnaires ; suppression d'agences, à commencer par l'Ademe.",
+            "detail": "Ne pas remplacer 400 000 fonctionnaires, dont 300 000 postes qui pourraient être économisés grâce à l'intelligence artificielle et à la réorganisation des services ; réduire le nombre d'agences de l'État, à commencer par l'Ademe.",
             "source": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-sante-justice-education-cultureque-retenir-du-grand-oral-des-candidats-sur-les-services-publics"
           },
           {
             "titre": "197 milliards d'euros d'économies",
-            "detail": "197 milliards d'euros d'économies sur le quinquennat ; excédent primaire en 2030, déficit sous le maximum prévu par les traités européens en 2031 ; transfert de la formation professionnelle aux régions.",
+            "detail": "197 milliards d'euros d'économies sur le quinquennat ; excédent primaire en 2030 ; « ramener le déficit sous les 3 % du PIB en 2031 » ; transfert de la formation professionnelle aux régions.",
             "source": "https://www.publicsenat.fr/actualites/economie/presidentielle-2027-bruno-retailleau-sengage-sur-un-plan-deconomies-de-pres-de-200-milliards-deuros-sil-est-elu"
           },
           {
@@ -3687,7 +3707,9 @@
         "https://www.publicsenat.fr/actualites/economie/presidentielle-2027-bruno-retailleau-sengage-sur-un-plan-deconomies-de-pres-de-200-milliards-deuros-sil-est-elu",
         "https://www.franceinfo.fr/elections/presidentielle/presidentielle-bruno-retailleau-veut-economiser-300-000-postes-dans-la-fonction-publique-grace-a-l-intelligence-artificielle_8279522.html",
         "https://republicains.fr/actualites/2026/08/26/je-serai-le-president-qui-baissera-les-impots-de-succession/",
-        "https://www.sfen.org/rgn/presidentielle-2027-au-colloque-de-lufe-les-grands-partis-listent-leurs-positions-sur-le-nucleaire/"
+        "https://www.sfen.org/rgn/presidentielle-2027-au-colloque-de-lufe-les-grands-partis-listent-leurs-positions-sur-le-nucleaire/",
+        "https://www.lagazettefrance.fr/article/presidentielle-retailleau-lr-veut-boucler-les-quartiers-du-narcotrafic",
+        "https://www.publicsenat.fr/actualites/politique/je-suis-pret-bruno-retailleau-se-declare-candidat-a-lelection-presidentielle-2027"
       ],
       "photoCredit": "https://commons.wikimedia.org/wiki/File:Bruno_Retailleau_-_Ministre_de_l'Intérieur_français_(3x4_cropped).jpg",
       "biographie": {
@@ -3771,19 +3793,27 @@
       "positions": {
         "retraite": {
           "valeur": "65 ans + capitalisation",
-          "source": "https://www.unenouvelleenergie.fr/notre-programme/reussir-une-nouvelle-ambition-francaise/"
+          "source": "https://www.unenouvelleenergie.fr/questions/quel-age-de-depart-a-la-retraite-david-lisnard-defend-il/"
         },
         "immigration": {
           "valeur": "Quotas, fin des régularisations",
           "source": "https://www.unenouvelleenergie.fr/notre-programme/reussir-une-nouvelle-ambition-francaise/"
+        },
+        "nucleaire": {
+          "valeur": "EPR de nouvelle génération",
+          "source": "https://www.unenouvelleenergie.fr/questions/quel-candidat-veut-construire-de-nouveaux-reacteurs-nucleaires/"
+        },
+        "europe": {
+          "valeur": "Souveraineté juridique, sans affaiblir l'UE",
+          "source": "https://www.unenouvelleenergie.fr/questions/que-pense-david-lisnard-de-l-union-europeenne/"
         }
       },
       "propositions": {
         "economie": [
           {
             "titre": "Diviser par deux les impôts de production",
-            "detail": "Supprimer la C3S et, si nécessaire, la CVAE, pour ramener les impôts de production de 2 % à 1 % du PIB.",
-            "source": "https://www.unenouvelleenergie.fr/notre-programme/reussir-une-nouvelle-ambition-francaise/"
+            "detail": "Supprimer la C3S et, le cas échéant, la CVAE, soit « une diminution de moitié des impôts de production, de 2 % à 1 % du PIB ».",
+            "source": "https://www.unenouvelleenergie.fr/questions/david-lisnard-veut-il-baisser-les-impots/"
           },
           {
             "titre": "Contrat de travail unique",
@@ -3809,8 +3839,8 @@
         "travail": [
           {
             "titre": "Retraite à 65 ans et capitalisation",
-            "detail": "Âge légal à 65 ans ; pension de base par répartition dès 65 ans et minimum vieillesse de 1 000 € par mois ; le reste en capitalisation obligatoire.",
-            "source": "https://www.unenouvelleenergie.fr/notre-programme/reussir-une-nouvelle-ambition-francaise/"
+            "detail": "Âge légal à 65 ans, « un impératif national urgent » ; socle de pension minimale par répartition dès 65 ans, « complété par un minimum-vieillesse de 1 000 euros par mois » ; « tous les autres régimes évolueraient vers la capitalisation ».",
+            "source": "https://www.unenouvelleenergie.fr/questions/quel-age-de-depart-a-la-retraite-david-lisnard-defend-il/"
           }
         ],
         "securite": [
@@ -3878,6 +3908,18 @@
             "titre": "Fin des surtranspositions agricoles",
             "detail": "« Nous proposons d'en finir avec les surtranspositions françaises » ; « oui aux bassines, lorsqu'elles sont techniquement justifiées et localement décidées ».",
             "source": "https://www.unenouvelleenergie.fr/notre-programme/agriculture/"
+          },
+          {
+            "titre": "EPR de nouvelle génération",
+            "detail": "Le programme qu'il porte prévoit la « prolongation de la durée de vie des réacteurs jusqu'à 60 ans », la « construction d'EPR de nouvelle génération » et le « déploiement de mini-réacteurs ».",
+            "source": "https://www.unenouvelleenergie.fr/questions/quel-candidat-veut-construire-de-nouveaux-reacteurs-nucleaires/"
+          }
+        ],
+        "europe": [
+          {
+            "titre": "Souveraineté juridique",
+            "detail": "« Il est hors de question d'affaiblir l'Union européenne » ; pour « retrouver notre souveraineté juridique », lever deux verrous : la Convention européenne des droits de l'homme et le droit de l'Union (discours de Bayeux, 17 juin 2026).",
+            "source": "https://www.unenouvelleenergie.fr/questions/que-pense-david-lisnard-de-l-union-europeenne/"
           }
         ]
       },
@@ -3889,7 +3931,11 @@
         "https://www.journaldelagence.com/1414680-presidentielle-2027-quelles-sont-les-propositions-de-david-lisnard-pour-le-logement",
         "https://www.france24.com/fr/france/20261124-france-presidentielle-2027-david-lisnard-candidat-ultraliberal-chamboule-campagne-droite",
         "https://www.unenouvelleenergie.fr/notre-programme/sante/",
-        "https://www.unenouvelleenergie.fr/notre-programme/agriculture/"
+        "https://www.unenouvelleenergie.fr/notre-programme/agriculture/",
+        "https://www.unenouvelleenergie.fr/questions/david-lisnard-veut-il-baisser-les-impots/",
+        "https://www.unenouvelleenergie.fr/questions/quel-age-de-depart-a-la-retraite-david-lisnard-defend-il/",
+        "https://www.unenouvelleenergie.fr/questions/quel-candidat-veut-construire-de-nouveaux-reacteurs-nucleaires/",
+        "https://www.unenouvelleenergie.fr/questions/que-pense-david-lisnard-de-l-union-europeenne/"
       ],
       "photoCredit": "https://commons.wikimedia.org/wiki/File:David_Lisnard_en_2026.jpg",
       "biographie": {
@@ -3954,7 +4000,7 @@
       "photo": "img/candidats/bertrand.jpg",
       "slogan": null,
       "statut": "déclaré",
-      "declaration": "2024-02-03",
+      "declaration": "2026-08-27",
       "programme": "partiel",
       "site": "https://nousfrance.fr",
       "bio": "Président de la région Hauts-de-France, ancien ministre.",
@@ -3980,7 +4026,8 @@
       },
       "sources": [
         "https://fr.wikipedia.org/wiki/Candidatures_%C3%A0_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027",
-        "https://france3-regions.franceinfo.fr/corse/corse-du-sud/ajaccio/l-etat-regarde-la-corse-avec-suffisance-les-propositions-de-xavier-bertrand-a-l-aube-de-l-election-presidentielle-3399214.html"
+        "https://france3-regions.franceinfo.fr/corse/corse-du-sud/ajaccio/l-etat-regarde-la-corse-avec-suffisance-les-propositions-de-xavier-bertrand-a-l-aube-de-l-election-presidentielle-3399214.html",
+        "https://lcp.fr/actualites/2027-figure-de-la-droite-xavier-bertrand-confirme-qu-il-sera-candidat-a-l-election"
       ],
       "photoCredit": "https://commons.wikimedia.org/wiki/File:Xavier_Bertrand_-_2025_(cropped).jpg",
       "biographie": {
@@ -4190,9 +4237,9 @@
       "photo": "img/candidats/dupont-aignan.jpg",
       "slogan": "Libérons la France !",
       "statut": "déclaré",
-      "declaration": "2026-09-19",
+      "declaration": "2025-03-08",
       "programme": "partiel",
-      "site": "https://www.debout-la-france.fr",
+      "site": "https://www.dupontaignan.fr",
       "bio": "Président de Debout la France, maire honoraire de Yerres. Candidat en 2012, 2017 et 2022.",
       "phares": [
         "Prix de l'électricité divisé par deux",
@@ -4243,7 +4290,7 @@
           },
           {
             "titre": "Économies",
-            "detail": "Sortie de l'UE (15 milliards d'euros de contribution nette) ; fin de l'aide à l'Ukraine (7 milliards par an) ; suppression de l'ADEME et des ARS ; lutte contre la fraude sociale et la fraude à la TVA.",
+            "detail": "Sortie de l'UE (15 milliards d'euros de contribution nette) ; fin de l'aide à l'Ukraine (7 milliards par an) ; « supprimer progressivement les agences d'État : ADEME, ARS… » ; lutte contre la fraude sociale et la fraude à la TVA.",
             "source": "https://www.debout-la-france.fr/projet/economie-travail/"
           },
           {
@@ -4255,7 +4302,7 @@
         "travail": [
           {
             "titre": "Capital de 10 000 € à la naissance",
-            "detail": "« Doter chaque nouveau-né français d'un capital de 10 000 euros », bloqué jusqu'à la retraite (environ 6 milliards d'euros par an) ; heures supplémentaires défiscalisées au-delà de 1 607 heures par an.",
+            "detail": "« Doter chaque nouveau-né français d'un capital de 10 000 euros », bloqué jusqu'à la retraite (environ 6 milliards d'euros par an) ; heures supplémentaires défiscalisées au-delà de 1 607 heures par an, dans la limite de 300 heures par an.",
             "source": "https://www.debout-la-france.fr/projet/economie-travail/"
           },
           {
@@ -4274,7 +4321,8 @@
       },
       "sources": [
         "https://fr.wikipedia.org/wiki/Candidatures_%C3%A0_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027",
-        "https://www.debout-la-france.fr/projet/economie-travail/"
+        "https://www.debout-la-france.fr/projet/economie-travail/",
+        "https://www.franceinfo.fr/politique/nicolas-dupont-aignan/le-souverainiste-nicolas-dupont-aignan-se-lance-pour-la-4e-fois-dans-la-course-a-l-elysee_7118136.html"
       ],
       "photoCredit": "https://commons.wikimedia.org/wiki/File:Nicolas_Dupont-Aignan,_homme_politique_français_(cropped).jpg",
       "biographie": {
@@ -4338,7 +4386,7 @@
       "positions": {
         "europe": {
           "valeur": "Sortie de l'UE et de l'OTAN",
-          "source": "https://www.sudradio.fr/politique/je-suis-candidat-florian-philippot-se-lance-pour-la-presidentielle-de-2027"
+          "source": "https://www.franceinfo.fr/elections/presidentielle/presidentielle-2027-le-souverainiste-florian-philippot-annonce-sa-candidature-a-l-elysee_7993346.html"
         },
         "nucleaire": {
           "valeur": "Investir massivement",
@@ -4347,14 +4395,18 @@
         "retraite": {
           "valeur": "Baisser l'âge de départ",
           "source": "https://les-patriotes.fr/wp-content/uploads/2026/09/Projet-pour-la-France-2026-v2.pdf"
+        },
+        "immigration": {
+          "valeur": "Flux extrêmement limités",
+          "source": "https://les-patriotes.fr/wp-content/uploads/2026/09/Projet-pour-la-France-2026-v2.pdf"
         }
       },
       "propositions": {
         "europe": [
           {
             "titre": "Sortie de l'UE et de l'OTAN",
-            "detail": "Favorable à une sortie de la France de l'Union européenne et de l'OTAN, selon l'annonce de sa candidature.",
-            "source": "https://www.sudradio.fr/politique/je-suis-candidat-florian-philippot-se-lance-pour-la-presidentielle-de-2027"
+            "detail": "Il se présente comme président du « plus grand mouvement souverainiste de France pour sortir le pays de l'UE et de l'Otan ».",
+            "source": "https://www.franceinfo.fr/elections/presidentielle/presidentielle-2027-le-souverainiste-florian-philippot-annonce-sa-candidature-a-l-elysee_7993346.html"
           },
           {
             "titre": "Quitter les instances supranationales",
@@ -4365,7 +4417,7 @@
         "institutions": [
           {
             "titre": "RIC en toutes matières",
-            "detail": "Référendum d'initiative citoyenne sur tout sujet inscrit dans la Constitution ; révision de la Constitution uniquement par référendum ; inéligibilité à vie pour les élus condamnés pour corruption.",
+            "detail": "Référendum d'initiative citoyenne « sur tout sujet » inscrit dans la Constitution ; révision de la Constitution uniquement par référendum ; inéligibilité à vie pour les élus et responsables publics « condamnés définitivement pour corruption ».",
             "source": "https://les-patriotes.fr/wp-content/uploads/2026/09/Projet-pour-la-France-2026-v2.pdf"
           }
         ],
@@ -4379,7 +4431,7 @@
         "travail": [
           {
             "titre": "Retraite",
-            "detail": "« Baisser l'âge de départ à la retraite. »",
+            "detail": "« Baisser l'âge de départ à la retraite » : « Délivrée de la menace bruxelloise, la France pourra souverainement déterminer les conditions d'accession à la retraite et baisser l'âge de départ si les Français le désirent ».",
             "source": "https://les-patriotes.fr/wp-content/uploads/2026/09/Projet-pour-la-France-2026-v2.pdf"
           }
         ],
@@ -4396,12 +4448,20 @@
             "detail": "Supprimer les ARS ; centres de santé locaux ; investir dans les soins de proximité.",
             "source": "https://les-patriotes.fr/wp-content/uploads/2026/09/Projet-pour-la-France-2026-v2.pdf"
           }
+        ],
+        "immigration": [
+          {
+            "titre": "Quitter Schengen et la CEDH",
+            "detail": "Objectif de « flux extrêmement limités » : « Retrouver des frontières nationales en quittant l'espace Schengen et l'UE » ; quitter la CEDH ; « Mettre fin à l'immigration de travail et à la directive européenne des travailleurs détachés ».",
+            "source": "https://les-patriotes.fr/wp-content/uploads/2026/09/Projet-pour-la-France-2026-v2.pdf"
+          }
         ]
       },
       "sources": [
         "https://fr.wikipedia.org/wiki/Candidatures_%C3%A0_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027",
         "https://www.sudradio.fr/politique/je-suis-candidat-florian-philippot-se-lance-pour-la-presidentielle-de-2027",
-        "https://les-patriotes.fr/wp-content/uploads/2026/09/Projet-pour-la-France-2026-v2.pdf"
+        "https://les-patriotes.fr/wp-content/uploads/2026/09/Projet-pour-la-France-2026-v2.pdf",
+        "https://www.franceinfo.fr/elections/presidentielle/presidentielle-2027-le-souverainiste-florian-philippot-annonce-sa-candidature-a-l-elysee_7993346.html"
       ],
       "photoCredit": "https://commons.wikimedia.org/wiki/File:Florian_Philippot.jpg",
       "biographie": {
@@ -4461,7 +4521,7 @@
       "photo": "img/candidats/asselineau.jpg",
       "slogan": "La France retrouvée",
       "statut": "déclaré",
-      "declaration": "2023-08-31",
+      "declaration": "2026-09-26",
       "programme": "partiel",
       "site": "https://www.upr.fr",
       "bio": "Président de l'UPR, candidat en 2017. Défend la sortie de l'UE, de l'euro et de l'OTAN.",
@@ -4516,7 +4576,8 @@
       },
       "sources": [
         "https://fr.wikipedia.org/wiki/Candidatures_%C3%A0_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027",
-        "https://upr.fr/universites/discours-de-rentree-2026-de-francois-asselineau-la-liberation-nationale"
+        "https://upr.fr/universites/discours-de-rentree-2026-de-francois-asselineau-la-liberation-nationale",
+        "https://upr.fr/universites/inscrivez-vous-a-luniversite-dautomne-2026-de-lupr"
       ],
       "photoCredit": "https://commons.wikimedia.org/wiki/File:François_ASSELINEAU.jpg",
       "biographie": {
@@ -4612,13 +4673,13 @@
         "economie": [
           {
             "titre": "140 Md€ d'économies d'ici 2032",
-            "detail": "Contre-budget : « 140 milliards d'euros nets d'économie » d'ici 2032 ; déficit sous 3 % en 2030 ; dette ramenée à 112 % du PIB ; baisse nette d'impôts de 30 milliards d'euros sur le quinquennat ; baisse de la contribution française à l'UE.",
-            "source": "https://www.europe1.fr/politique/budget-2027-marine-le-pen-promet-140-milliards-deuros-nets-deconomies-dici-2032-pour-eviter-a-la-france-le-defaut-de-paiement-1126400"
+            "detail": "Contre-budget : « 140 milliards d'euros nets » d'économies en 2032 par rapport à 2026 ; déficit public sous 3 % dès 2030 ; dette ramenée à 112 % du PIB ; « 30 milliards » de baisse d'impôts ; contribution française à l'UE réduite de 8,9 milliards nets.",
+            "source": "https://www.moneyvox.fr/impot/actualites/110673/140-milliards-economies-ce-quil-faut-retenir-de-intervention-de-marine-le-pen"
           },
           {
             "titre": "Règle d'or budgétaire",
-            "detail": "« Règle d'or budgétaire » adoptée par référendum, imposant une baisse de la dette chaque année.",
-            "source": "https://www.europe1.fr/politique/budget-2027-marine-le-pen-promet-140-milliards-deuros-nets-deconomies-dici-2032-pour-eviter-a-la-france-le-defaut-de-paiement-1126400"
+            "detail": "Inscrire dans la Constitution, par référendum, une « règle d'or » budgétaire : « Notre règle d'or imposera un déficit systématiquement inférieur au seuil stabilisant de la dette ».",
+            "source": "https://lcp.fr/actualites/budget-comment-fonctionnerait-la-regle-d-or-que-marine-le-pen-veut-faire-adopter-par"
           },
           {
             "titre": "Suppression d'agences",
@@ -4674,8 +4735,8 @@
         ],
         "institutions": [
           {
-            "titre": "Arrêt des subventions aux associations « politisées »",
-            "detail": "« Il est absolument anormal que des associations se servent de l'argent de l'État » ; « la subvention, ce n'est pas un droit ».",
+            "titre": "Fin des subventions aux associations qui font de la politique",
+            "detail": "Supprimer les subventions aux associations qui font de la politique : « Il est absolument anormal que des associations se servent de l'argent de l'État ou des collectivités pour faire de la politique » ; « la subvention, ce n'est pas un droit ».",
             "source": "https://www.franceinfo.fr/elections/la-candidate-a-l-election-presidentielle-marine-le-pen-estime-que-couper-les-subventions-aux-associations-politisees-n-est-pas-du-chantage_8294897.html"
           },
           {
@@ -4705,7 +4766,9 @@
         "https://www.franceinfo.fr/france/outremer/marine-le-pen-promet-une-grande-loi-programme-pour-l-outre-mer_8303604.html",
         "https://lcp.fr/actualites/pouvoir-d-achat-securite-aller-retour-dans-l-hexagone-ce-que-promet-marine-le-pen-aux",
         "https://lcp.fr/actualites/permis-gratuit-apl-climatisation-des-ecoles-marine-le-pen-passe-son-brevet-presidentiel",
-        "https://lcp.fr/actualites/permis-de-conduire-gratuit-exoneration-d-impot-jusqu-a-30-ans-comment-le-rn-veut"
+        "https://lcp.fr/actualites/permis-de-conduire-gratuit-exoneration-d-impot-jusqu-a-30-ans-comment-le-rn-veut",
+        "https://www.moneyvox.fr/impot/actualites/110673/140-milliards-economies-ce-quil-faut-retenir-de-intervention-de-marine-le-pen",
+        "https://lcp.fr/actualites/budget-comment-fonctionnerait-la-regle-d-or-que-marine-le-pen-veut-faire-adopter-par"
       ],
       "photoCredit": "https://commons.wikimedia.org/wiki/File:Marine_Le_Pen_2025_(3x4_cropped).jpg",
       "biographie": {
@@ -4777,13 +4840,13 @@
       "site": "https://www.parti-reconquete.fr",
       "bio": "Président de Reconquête, candidat en 2022 (7,07 %). Programme 2027 en consultation (« Le Programme pour la France »).",
       "phares": [
-        "« Remigration »",
+        "Deux millions d'immigrés en moins",
         "Renvoi des délinquants étrangers"
       ],
       "positions": {
         "immigration": {
-          "valeur": "Remigration",
-          "source": "https://www.blick.ch/fr/monde/france/france-eric-zemmour-candidat-pour-la-presidentielle-2027/5mndjbp"
+          "valeur": "Deux millions d'immigrés en moins",
+          "source": "https://www.sudradio.fr/societe/eric-zemmour-annonce-sa-candidature-a-la-presidentielle-pour-conserver-une-france-francaise"
         }
       },
       "propositions": {
@@ -4802,7 +4865,7 @@
         "immigration": [
           {
             "titre": "Remigration",
-            "detail": "« Remigration » : « l'expulsion des étrangers et pas seulement l'arrêt de l'immigration » ; un étranger, même en situation régulière, au chômage depuis un an « devrait être contraint de quitter la France ».",
+            "detail": "Adepte du principe de « remigration », défini par l'AFP comme l'expulsion des étrangers, et pas seulement l'arrêt de l'immigration.",
             "source": "https://www.blick.ch/fr/monde/france/france-eric-zemmour-candidat-pour-la-presidentielle-2027/5mndjbp"
           },
           {
@@ -4818,11 +4881,6 @@
         ],
         "economie": [
           {
-            "titre": "Plan de redressement",
-            "detail": "Un « plan de redressement » des finances publiques.",
-            "source": "https://www.franceinfo.fr/elections/presidentielle/eric-zemmour-leader-du-parti-d-extreme-droite-reconquete-officialise-sa-candidature-a-la-presidentielle_8276858.html"
-          },
-          {
             "titre": "800 000 postes publics en moins",
             "detail": "Supprimer 800 000 postes publics en cinq ans, en préservant enseignants, policiers, militaires et soignants.",
             "source": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-sante-justice-education-cultureque-retenir-du-grand-oral-des-candidats-sur-les-services-publics"
@@ -4831,11 +4889,6 @@
             "titre": "Suppression des droits de succession",
             "detail": "« Nous supprimerons les droits de succession ».",
             "source": "https://www.franceinfo.fr/elections/presidentielle/direct-eric-zemmour-lance-sa-campagne-pour-l-election-presidentielle-avec-un-meeting-a-toulon_8293517.html"
-          },
-          {
-            "titre": "Plan de 280 Md€ d'économies",
-            "detail": "« Mettre en œuvre un grand plan d'économies de 280 milliards d'euros » : « 140 milliards pour financer les baisses d'impôts, 140 milliards pour combler le déficit public ».",
-            "source": "https://fr.finance.yahoo.com/actualites/salaire-augment%C3%A9-10-rien-co%C3%BBter-083001943.html"
           }
         ],
         "education": [
@@ -4879,7 +4932,6 @@
         "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-sante-justice-education-cultureque-retenir-du-grand-oral-des-candidats-sur-les-services-publics",
         "https://www.sudradio.fr/societe/eric-zemmour-annonce-sa-candidature-a-la-presidentielle-pour-conserver-une-france-francaise",
         "https://www.franceinfo.fr/elections/presidentielle/direct-eric-zemmour-lance-sa-campagne-pour-l-election-presidentielle-avec-un-meeting-a-toulon_8293517.html",
-        "https://fr.finance.yahoo.com/actualites/salaire-augment%C3%A9-10-rien-co%C3%BBter-083001943.html",
         "https://france3-regions.franceinfo.fr/provence-alpes-cote-d-azur/var/toulon/candidat-de-la-liberte-attaques-contre-l-arcom-eric-zemmour-en-difficulte-dans-les-sondages-lance-sa-campagne-a-toulon-3453951.html",
         "https://www.france24.com/fr/info-en-continu/20261121-zemmour-se-pose-en-candidat-de-la-libert%C3%A9-de-parler-face-au-totalitarisme-d-atmosph%C3%A8re"
       ],
@@ -4935,13 +4987,17 @@
         "nucleaire": {
           "valeur": "Pour (EPR2)",
           "source": "https://api.napo2027.fr/api/v1/presse/public/communiques/7fa1dc1e-1f0b-4439-a5aa-f1b441a0d348.pdf"
+        },
+        "europe": {
+          "valeur": "Ne pas sortir de l'euro",
+          "source": "https://www.npolony.fr/projet/monnaie"
         }
       },
       "propositions": {
         "pouvoir-achat": [
           {
-            "titre": "Hausse des salaires",
-            "detail": "« Augmenter les salaires de 20 à 30 % ».",
+            "titre": "Augmenter les salaires de 20 à 30 %",
+            "detail": "Augmenter les salaires de 20 à 30 %, parmi les mesures annoncées lors de sa déclaration de candidature (France Inter, 14 octobre 2026).",
             "source": "https://lcp.fr/actualites/natacha-polony-annonce-sa-candidature-a-l-election-presidentielle-443808"
           }
         ],
@@ -4953,7 +5009,7 @@
           },
           {
             "titre": "Aides aux entreprises",
-            "detail": "Fin des aides aux entreprises qui ne sont pas liées à une production sur le sol national.",
+            "detail": "Suppression des aides aux entreprises qui ne sont pas conditionnées à une production sur le sol national.",
             "source": "https://lcp.fr/actualites/natacha-polony-annonce-sa-candidature-a-l-election-presidentielle-443808"
           },
           {
@@ -4979,15 +5035,22 @@
         "securite": [
           {
             "titre": "Centres éducatifs fermés",
-            "detail": "« Je suis pour des centres éducatifs fermés qui fonctionnent réellement pour les jeunes qui commencent à dériver » ; principe du casseur-payeur.",
+            "detail": "« Je suis pour des centres éducatifs fermés qui fonctionnent réellement pour les jeunes qui commencent à dériver » ; « Ceux qui cassent doivent être punis ».",
             "source": "https://www.sudradio.fr/sud-radio/no-future-et-irresponsabilite-generalisee-les-declarations-chocs-et-les-solutions-de-natacha-polony-pour-les-lycees-et-leducation"
           }
         ],
         "ecologie": [
           {
             "titre": "EDF et concurrence",
-            "detail": "« Redonner à EDF les moyens d'investir et de produire, sans être contraint de rémunérer des intermédiaires qui ne produisent rien ».",
+            "detail": "« Redonner à EDF les moyens d'investir et de produire, sans être contraint de rémunérer des intermédiaires qui ne produisent rien » ; les EPR2, « une infrastructure indispensable à notre économie, à notre indépendance et à notre décarbonation ».",
             "source": "https://api.napo2027.fr/api/v1/presse/public/communiques/7fa1dc1e-1f0b-4439-a5aa-f1b441a0d348.pdf"
+          }
+        ],
+        "europe": [
+          {
+            "titre": "Politique monétaire",
+            "detail": "« Il ne s'agit surtout pas de sortir de l'euro » ; la Banque de France doit « porter une véritable vision française au sein de la Banque centrale européenne, dans le respect des traités ».",
+            "source": "https://www.npolony.fr/projet/monnaie"
           }
         ]
       },
@@ -5050,7 +5113,7 @@
       ],
       "positions": {
         "retraite": {
-          "valeur": "Répartition + part de capitalisation",
+          "valeur": "Répartition, capitalisation non écartée",
           "source": "https://lcp.fr/actualites/retraites-salaires-securite-que-propose-teddy-riner-pour-la-presidentielle-444935"
         }
       },
@@ -5065,8 +5128,8 @@
         "pouvoir-achat": [
           {
             "titre": "Salaire net",
-            "detail": "Réduire l'écart entre le salaire net et le salaire brut ; alléger les « charges ».",
-            "source": "https://lcp.fr/actualites/retraites-salaires-securite-que-propose-teddy-riner-pour-la-presidentielle-444935"
+            "detail": "Hausse du salaire net, qui « doit passer par des allègements de charges ».",
+            "source": "https://www.france24.com/fr/france/20261109-le-champion-olympique-de-judo-teddy-riner-annonce-sa-candidature-%C3%A0-l-%C3%A9lection-pr%C3%A9sidentielle"
           }
         ],
         "europe": [
@@ -5122,7 +5185,7 @@
       "photo": "img/candidats/egger.jpg",
       "slogan": "Pour que voter serve enfin",
       "statut": "déclarée",
-      "declaration": "2026-04-19",
+      "declaration": "2026-04-20",
       "programme": "complet",
       "site": "https://solutiondemocratique.fr",
       "bio": "Candidate de Solution démocratique, centrée sur la démocratie directe.",
@@ -5133,6 +5196,10 @@
       "positions": {
         "europe": {
           "valeur": "Traités soumis aux électeurs",
+          "source": "https://solutiondemocratique.fr/wp-content/uploads/2026/11/Programme-de-Solution-Democratique-a-lelection-presidentielle-2027.pdf"
+        },
+        "nucleaire": {
+          "valeur": "Soumis à référendum",
           "source": "https://solutiondemocratique.fr/wp-content/uploads/2026/11/Programme-de-Solution-Democratique-a-lelection-presidentielle-2027.pdf"
         }
       },
@@ -5180,13 +5247,26 @@
             "titre": "Politiques environnementales soumises à référendum",
             "detail": "« Les principales politiques environnementales du gouvernement et du parlement, comme les traités dans ce domaine », « seront systématiquement soumises à référendum ».",
             "source": "https://solutiondemocratique.fr/presidentielle-2027-solution-democratique-devoile-son-programme-pour-rendre-aux-francais-le-pouvoir-de-decider/"
+          },
+          {
+            "titre": "Place du nucléaire soumise à référendum",
+            "detail": "« En l'absence d'initiative citoyenne, le président soumettra à référendum un projet de loi d'orientation proposé par le gouvernement » sur la place du nucléaire ; « il ne prendra pas lui-même position ».",
+            "source": "https://solutiondemocratique.fr/wp-content/uploads/2026/11/Programme-de-Solution-Democratique-a-lelection-presidentielle-2027.pdf"
+          }
+        ],
+        "immigration": [
+          {
+            "titre": "Bilan et référendum migratoires",
+            "detail": "« Dès la première année, l'équipe présidentielle dressera un bilan des politiques migratoires menées depuis trente ans » ; « Les décisions les plus importantes en matière migratoire seront soumises à référendum si suffisamment de Français le demandent. »",
+            "source": "https://solutiondemocratique.fr/wp-content/uploads/2026/11/Programme-de-Solution-Democratique-a-lelection-presidentielle-2027.pdf"
           }
         ]
       },
       "sources": [
         "https://solutiondemocratique.fr",
         "https://solutiondemocratique.fr/wp-content/uploads/2026/11/Programme-de-Solution-Democratique-a-lelection-presidentielle-2027.pdf",
-        "https://solutiondemocratique.fr/presidentielle-2027-solution-democratique-devoile-son-programme-pour-rendre-aux-francais-le-pouvoir-de-decider/"
+        "https://solutiondemocratique.fr/presidentielle-2027-solution-democratique-devoile-son-programme-pour-rendre-aux-francais-le-pouvoir-de-decider/",
+        "https://www.sudradio.fr/politique/presidentielle-2027-le-point-sur-toutes-les-candidatures"
       ],
       "photoCredit": "https://commons.wikimedia.org/wiki/File:Clara_Egger.jpg",
       "biographie": {
@@ -5229,7 +5309,7 @@
       "bio": "Ancien Premier ministre (2005-2007), fondateur du mouvement La France humaniste. Il annonce sa candidature le 20 novembre 2026 et présente un programme de 258 propositions, « Réussir à nouveau ».",
       "phares": [
         "Rétablissement de l'impôt sur la fortune",
-        "Déficit public sous 3 % en 2031",
+        "Déficit sous 3 % en 2031",
         "Bascule de plus de 200 milliards de cotisations vers la CSG"
       ],
       "positions": {
@@ -5295,7 +5375,7 @@
         ],
         "pouvoir-achat": [
           {
-            "titre": "Cotisations basculées vers la CSG",
+            "titre": "Bascule de plus de 200 milliards de cotisations vers la CSG",
             "detail": "« Décider la bascule massive de plus de 200 milliards d'euros de cotisations sociales non contributives vers la CSG », « sur une période de dix ans », pour augmenter « à terme de 200 euros les salaires mensuels nets moyens et de plus de 100 euros les salaires mensuels au salaire minimum ».",
             "source": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-12.html"
           },
@@ -5550,6 +5630,13 @@
             "detail": "Repenser le système énergétique implique « de publier les capacités réellement en portefeuille pour chaque filière », « de définir les objectifs sur des bases techniques indiscutables » et « de respecter pleinement la convention d'Aarhus ».",
             "source": "https://les-ecologistes-mei.org/decarboner-sans-denaturer-refonder-la-politique-energetique-francaise/"
           }
+        ],
+        "institutions": [
+          {
+            "titre": "Relecture de la Déclaration des droits de l'homme",
+            "detail": "Première mesure annoncée : faire relire à l'ensemble des représentants des institutions françaises la Déclaration des droits de l'homme, dont les articles, selon lui, « ne sont plus appliqués ».",
+            "source": "https://www.lessentiel.lu/fr/story/luxembourgfrance-un-employe-du-luxembourg-candidat-a-la-presidentielle-en-france-103633662"
+          }
         ]
       },
       "sources": [
@@ -5573,13 +5660,14 @@
       "statut": "déclarée",
       "declaration": "2026-10-02",
       "programme": "non publié",
-      "site": "https://www.parti-animaliste.fr",
+      "site": "https://parti-animaliste.fr/mira-markovic-2027",
       "bio": "Candidate du Parti animaliste.",
       "phares": [],
       "positions": {},
       "propositions": {},
       "sources": [
-        "https://fr.wikipedia.org/wiki/Candidatures_%C3%A0_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027"
+        "https://fr.wikipedia.org/wiki/Candidatures_%C3%A0_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027",
+        "https://parti-animaliste.fr/news/communique-de-presse/mira-markovic-representera-le-parti-animaliste-a-la-presidentielle"
       ],
       "photoCredit": null,
       "photoRecherche": false
@@ -5608,6 +5696,10 @@
         "fortune": {
           "valeur": "Rétablir l'ISF",
           "source": "https://parti-equinoxe.fr/contre-budget-2027/"
+        },
+        "nucleaire": {
+          "valeur": "Prêt de 2 Md€ (EPR2)",
+          "source": "https://parti-equinoxe.fr/contre-budget-2027/"
         }
       },
       "propositions": {
@@ -5626,20 +5718,25 @@
         "ecologie": [
           {
             "titre": "Chambre citoyenne pour le climat",
-            "detail": "« Une Chambre citoyenne de 150 personnes tirées au sort, avec un droit de veto sur les lois qui la contredisent ».",
-            "source": "https://parti-equinoxe.fr/programme-2027/"
+            "detail": "« Une Chambre citoyenne de 150 personnes tirées au sort, avec un droit de veto sur les lois qui la contredisent » ; « Ce veto ne peut être activé que lorsque la Chambre propose en retour un autre consensus sur le sujet bloqué ».",
+            "source": "https://parti-equinoxe.fr/programme-2027/proteger-le-climat-au-dela-dun-mandat/"
           },
           {
             "titre": "Taxe carbone redistribuée",
             "detail": "Objectif minimal de 100 €/tCO2e d'ici 2030 ; « 80% des bénéfices de cette taxe sont redistribués aux ménages sous forme d'un revenu carbone mensuel ».",
-            "source": "https://parti-equinoxe.fr/programme-2027/"
+            "source": "https://parti-equinoxe.fr/programme-2027/recompenser-les-menages-les-plus-sobres/"
+          },
+          {
+            "titre": "Nucléaire et EPR2",
+            "detail": "« Nous investissons dans le nucléaire (0,6 milliard d'euros) » ; « nous prêtons deux milliards d'euros à EDF pour les EPR2 et apportons 0,3 milliard aux petits réacteurs modulaires ».",
+            "source": "https://parti-equinoxe.fr/contre-budget-2027/"
           }
         ],
         "sante": [
           {
             "titre": "Installation des médecins",
             "detail": "« Dans chaque territoire, les installations de médecins libéraux sont conditionnées aux besoins prioritaires ».",
-            "source": "https://parti-equinoxe.fr/programme-2027/"
+            "source": "https://parti-equinoxe.fr/programme-2027/un-soignant-pres-de-chez-vous/"
           },
           {
             "titre": "Prévention",
@@ -5813,7 +5910,8 @@
       "positions": {},
       "propositions": {},
       "sources": [
-        "https://fr.wikipedia.org/wiki/Candidatures_%C3%A0_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027"
+        "https://fr.wikipedia.org/wiki/Candidatures_%C3%A0_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027",
+        "https://www.letribunaldunet.fr/politique/sylvain-durif-grand-monarque-candidat-presidentielle-2027.html"
       ],
       "photoCredit": "https://commons.wikimedia.org/wiki/File:Sylvain_Durif.jpg",
       "biographie": {
@@ -5890,14 +5988,31 @@
       "slogan": null,
       "statut": "déclaré",
       "declaration": null,
-      "programme": "non publié",
+      "programme": "partiel",
       "site": "https://trajectoire2027.fr",
       "bio": "Candidat du mouvement Trajectoire, en recherche de parrainages.",
-      "phares": [],
+      "phares": [
+        "Référendum d'initiative constituante et VIe République"
+      ],
       "positions": {},
-      "propositions": {},
+      "propositions": {
+        "institutions": [
+          {
+            "titre": "Référendum d'initiative constituante et VIe République",
+            "detail": "Un référendum d'initiative constituante en juin ou juillet 2027 (« Scrutin couplé : en même temps que le 1er tour des législatives »), puis le « tirage au sort de l'assemblée constituante », un référendum constituant en décembre 2028 et, au 1er janvier 2029, la « Fin de la Ve République et promulgation de la VIe République ».",
+            "source": "https://trajectoire2027.fr/programme"
+          },
+          {
+            "titre": "Départ du président à l'issue du processus",
+            "detail": "« Que la nouvelle Constitution soit adoptée ou rejetée », « nous quittons la présidence de la République une fois le processus terminé ».",
+            "source": "https://trajectoire2027.fr/programme"
+          }
+        ]
+      },
       "sources": [
-        "https://fr.wikipedia.org/wiki/Candidatures_%C3%A0_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027"
+        "https://fr.wikipedia.org/wiki/Candidatures_%C3%A0_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027",
+        "https://trajectoire2027.fr/equipe",
+        "https://trajectoire2027.fr/programme"
       ],
       "photoCredit": null
     }
