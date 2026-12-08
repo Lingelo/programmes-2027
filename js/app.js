@@ -999,6 +999,7 @@ function vueCandidatures() {
 // Chaque affirmation de cette page décrit le fonctionnement réel du code (scripts/, .github/workflows/) :
 // si ce fonctionnement change, mettre la page à jour dans la même pull request.
 const DEPOT = 'https://github.com/Lingelo/programmes-2027';
+const FORMULAIRE = 'https://docs.google.com/forms/d/e/1FAIpQLScPNl-BrR1nj4qtd5pKM5rjnaGY_tOYxxa1SCponge3mYFX0Q/viewform';
 const PAGE_WIKI_CANDIDATURES = 'https://fr.wikipedia.org/wiki/Candidatures_%C3%A0_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027';
 const SOMMAIRE_METHODO = [
   ['inclusion', 'Qui a une fiche ?'],
@@ -1146,7 +1147,8 @@ function vueMethodo() {
     ${section('corrections', `
       ${titre('corrections', 'Signaler une erreur ou contester')}
       <h3>Une mesure, une fiche, un résumé ${g('en un coup d\'œil')}</h3>
-      <p>Tout passe par GitHub, en public (un compte gratuit est nécessaire)&nbsp;:</p>
+      <p>Le plus simple&nbsp;: remplir le ${ext(FORMULAIRE, 'formulaire de signalement')} (sans compte). Chaque demande est lue, puis traitée selon les règles ci-dessous.</p>
+      <p>Si vous avez un compte GitHub (gratuit), vous pouvez aussi, en public&nbsp;:</p>
       <ul>
         <li>${ext(`${DEPOT}/issues/new`, 'ouvrir un ticket')} pour décrire l'erreur&nbsp;;</li>
         <li>ou proposer directement la modification du fichier ${ext(`${DEPOT}/blob/main/data/candidats.json`, '<code>data/candidats.json</code>')}&nbsp;: GitHub crée alors une demande de modification (${g('pull request')}), relue avant publication.</li>
