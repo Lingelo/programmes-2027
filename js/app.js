@@ -983,29 +983,214 @@ function vueCandidatures() {
   hydraterPhotos(app);
 }
 
+// ---------- Méthodo ----------
+// Cette page sert de réponse aux campagnes (demande d'ajout, contestation, correction) : on y
+// renvoie par lien direct, par exemple …/methodo/#corrections.
+// ⚠ ANCRES STABLES — les id des sections (inclusion, sources, campagne-2027, fiche, grille,
+// mise-a-jour, corrections, neutralite, avertissement) ne doivent JAMAIS changer ni disparaître :
+// des liens envoyés aux campagnes en dépendent. On peut en ajouter, pas en renommer.
+// scripts/build-site.mjs échoue si l'une d'elles manque dans la page générée.
+// Chaque affirmation de cette page décrit le fonctionnement réel du code (scripts/, .github/workflows/) :
+// si ce fonctionnement change, mettre la page à jour dans la même pull request.
+const DEPOT = 'https://github.com/Lingelo/programmes-2027';
+const PAGE_WIKI_CANDIDATURES = 'https://fr.wikipedia.org/wiki/Candidatures_%C3%A0_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027';
+const SOMMAIRE_METHODO = [
+  ['inclusion', 'Qui a une fiche ?'],
+  ['sources', 'D\'où viennent les mesures ?'],
+  ['fiche', 'Comment lire une fiche'],
+  ['grille', 'Les propositions et la boussole'],
+  ['mise-a-jour', 'Les mises à jour'],
+  ['corrections', 'Signaler une erreur ou contester'],
+  ['neutralite', 'Neutralité'],
+];
+
 function vueMethodo() {
   const d = state.data;
+  const fv = FV();
+  const p = P();
+  const nbProp = fv?.propositions?.length || 40;
+  const regles = p?.regles || { seuil: 500, minDepartements: 30, maxParDepartement: 50 };
+  const nbComplements = Object.keys(state.complements?.candidats || {}).length;
+  const ext = (url, texte) => `<a href="${esc(url)}" target="_blank" rel="noopener">${texte}</a>`;
+  const g = (s) => `«&nbsp;${s}&nbsp;»`;
+  const titre = (id, texte) => `<h2 id="titre-${id}">${texte}</h2>`;
+  const section = (id, contenu) => `<section class="section carte prose methodo-bloc" id="${id}" aria-labelledby="titre-${id}">${contenu}</section>`;
+
   app.innerHTML = `
-    <section class="hero"><span class="pill">Méthodo</span><h1>Comment c'est <span class="surligne-rose">fabriqué</span>.</h1></section>
-    <section class="section carte prose">
-      <h2>D'où viennent les données ?</h2>
-      <p>Chaque mesure renvoie à une source : site de campagne, presse nationale ou fiches de synthèse. La liste des candidats réunit deux sources : les candidats déclarés de la page Wikipédia <a href="https://fr.wikipedia.org/wiki/Candidatures_%C3%A0_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027" target="_blank" rel="noopener">Candidatures à l'élection présidentielle française de 2027</a> et ceux de <a href="https://www.france-vote.fr/candidats" target="_blank" rel="noopener">France-Vote</a>. Un candidat absent des deux n'a pas de fiche, même s'il a déclaré sa candidature ailleurs : le site ne juge pas lui-même du sérieux d'une candidature. Les photos viennent de Wikimedia Commons.</p>
-      <h2>Comment ça se met à jour ?</h2>
+    <section class="hero">
+      <span class="pill">Méthodo</span>
+      <h1>Comment c'est <span class="surligne-rose">fabriqué</span>.</h1>
+      <p class="chapo">Qui a une fiche, d'où viennent les mesures, comment tout est calculé et mis à jour, et comment demander une correction.</p>
+    </section>
+
+    <nav class="section carte sommaire" aria-labelledby="titre-sommaire">
+      <h2 class="section-titre" id="titre-sommaire">Sommaire</h2>
+      <ol>${SOMMAIRE_METHODO.map(([id, lib]) => `<li><a href="#${id}">${esc(lib)}</a></li>`).join('')}</ol>
+    </nav>
+
+    ${section('avertissement', `
+      ${titre('avertissement', 'Des programmes encore en construction')}
+      <p>${esc(d.meta.avertissement)}</p>`)}
+
+    ${section('inclusion', `
+      ${titre('inclusion', 'Qui a une fiche&nbsp;?')}
+      <p>Un candidat a une fiche s'il figure dans l'une de ces deux listes publiques&nbsp;:</p>
       <ul>
-        <li><strong>Tous les jours</strong>, un robot (GitHub Actions) vérifie la liste des candidats sur Wikipédia et France-Vote, signale les nouveaux noms et rafraîchit les photos.</li>
-        <li><strong>Chaque semaine</strong>, un second robot recherche les nouvelles annonces de programme et propose une mise à jour, <strong>relue par un humain</strong> avant publication.</li>
-        <li>Tout le monde peut proposer une correction : les données sont un simple fichier <code>data/candidats.json</code>.</li>
+        <li>les candidats déclarés (ou désignés) de la page Wikipédia ${ext(PAGE_WIKI_CANDIDATURES, g('Candidatures à l\'élection présidentielle française de 2027'))}&nbsp;;</li>
+        <li>les candidatures déclarées de ${ext('https://www.france-vote.fr/candidats', 'France-Vote')}.</li>
       </ul>
-      <h2>Bords politiques</h2>
-      <p>Le classement suit l'usage courant de la presse et de Wikipédia. Il reste une simplification : un candidat peut être plus à gauche sur un sujet et plus à droite sur un autre.</p>
-      <h2>Avertissement</h2>
-      <p>${esc(d.meta.avertissement)}</p>
-      <h2>Les 40 propositions et la boussole</h2>
-      <p>Les positions de chaque candidat sur 40 propositions (de « opposition nette » à « soutien net ») viennent des <a href="https://www.france-vote.fr/donnees" target="_blank" rel="noopener">données ouvertes de France-Vote</a>, publiées sous licence CC BY 4.0. Il s'agit d'une lecture éditoriale et indicative : une position sans source publiée est signalée comme telle. La boussole (économie et société, de −100 à +100) et les pourcentages de proximité sont calculés par ce site à partir de ces données, avec la méthode de France-Vote pour la boussole. Les données sont mises à jour automatiquement.</p>
-      <h2>Uniquement la campagne 2027</h2>
-      <p>${esc(d.meta.regle || '')} Une position que le candidat défendait en 2017 ou en 2022 n'est reprise que si une source de la campagne 2027 la confirme. « Non précisé » signifie qu'aucune source 2027 n'a encore été trouvée, pas que le candidat n'a pas d'avis.</p>
-      <p class="mono small">Contenu vérifié le ${esc(dateFr(d.meta.contenuMisAJour))}${state.veille?.checkedAt ? ` · liste vérifiée sur Wikipédia et France-Vote le ${esc(dateFr(state.veille.checkedAt))}` : ''}.</p>
-    </section>`;
+      <p>Le site ne juge pas lui-même si une candidature est sérieuse. Il suit ces deux listes.</p>
+      <h3>Votre candidature n'apparaît pas&nbsp;?</h3>
+      <p>Elle doit d'abord figurer sur l'une des deux listes. Sur Wikipédia, une candidature doit être appuyée par des sources secondaires, c'est-à-dire des articles de presse qui l'annoncent. Pour France-Vote, la demande se fait auprès de France-Vote (${ext('https://www.france-vote.fr/contact', 'page contact')}). Ce site n'intervient dans aucune des deux listes.</p>
+      <h3>Combien de temps avant que la fiche apparaisse&nbsp;?</h3>
+      <ul>
+        <li>Un robot lit les deux listes <strong>deux fois par jour</strong>, le matin et le soir. Il peut avoir quelques heures de retard.</li>
+        <li>Un nouveau nom est d'abord signalé sur la page d'accueil, dans l'encadré ${g('Veille auto')}, avec la mention ${g('en cours de vérification')}.</li>
+        <li>La fiche est ensuite créée lors d'une mise à jour relue par un humain, après lecture d'une source datée qui annonce la candidature pour 2027 (presse ou site de campagne). Cette étape n'a pas de délai garanti.</li>
+        <li>La photo et la biographie s'ajoutent ensuite automatiquement (voir <a href="#fiche">Comment lire une fiche</a>).</li>
+      </ul>
+      <h3>Un candidat se retire</h3>
+      <p>Le robot quotidien ne détecte pas les retraits. Un retrait est enregistré lors de la mise à jour hebdomadaire ou d'une correction, toujours relue par un humain. La fiche et les comparaisons du candidat ne sont alors plus publiées (son ancienne adresse affiche ${g('page introuvable')}). Son nom figure dans la rubrique ${g('Ils se sont retirés')}, avec la date du retrait quand elle est connue. Ses données restent dans l'historique public du site.</p>`)}
+
+    ${section('sources', `
+      ${titre('sources', 'D\'où viennent les mesures&nbsp;?')}
+      <p>Chaque mesure vient d'une source publique, dans cet ordre de préférence&nbsp;:</p>
+      <ol>
+        <li>le site de campagne du candidat&nbsp;;</li>
+        <li>la presse, nationale en priorité (Le Monde, Le Figaro, Libération, franceinfo, AFP, Les Échos…)&nbsp;;</li>
+        <li>en dernier recours, des sites de synthèse.</li>
+      </ol>
+      <h3>Une mesure, une source</h3>
+      <p>Chaque mesure porte un lien ${g('source')} vers la page précise qui l'annonce&nbsp;: un article, une fiche, une page du programme. Jamais la page d'accueil d'un site. Un contrôle automatique refuse les pages d'accueil et les adresses liées à une élection passée (2012, 2017, 2022). Avant publication, chaque source est ouverte et lue, pas seulement résumée par un moteur de recherche.</p>
+      <h3 id="campagne-2027">Uniquement la campagne 2027</h3>
+      <p>${esc(d.meta.regle || '')} La source doit attribuer explicitement la mesure au candidat, pour l'élection de 2027. Une position défendue en 2017 ou en 2022, ou dans le programme du Nouveau Front populaire de 2024, n'est reprise que si une source de la campagne 2027 la confirme.</p>
+      <h3>Source sans date ou disparue</h3>
+      <p>Une source sans date n'est pas acceptée. Le site ne vérifie pas automatiquement que les liens fonctionnent encore. Si une source ne s'ouvre plus, <a href="#corrections">signalez-le</a>&nbsp;: la mesure est alors rattachée à une autre source datée, ou retirée s'il n'en existe pas.</p>
+      <h3>${g('Non précisé')} et ${g('non évalué')}</h3>
+      <p>${g('Non précisé')} signifie qu'aucune source 2027 n'a encore été trouvée sur ce sujet. Cela ne veut pas dire que le candidat n'a pas d'avis. ${g('Non évalué')} a le même sens dans la grille des ${nbProp} propositions. Le site ne déduit jamais une position de l'histoire d'un parti.</p>`)}
+
+    ${section('fiche', `
+      ${titre('fiche', 'Comment lire une fiche')}
+      <h3>Les mesures phares</h3>
+      <p>Une à trois mesures, choisies parmi celles que le candidat met lui-même le plus en avant. Chacune reprend une mesure du programme détaillé de la fiche, avec sa source. Sans mesure sourcée, pas de mesure phare. Un contrôle automatique signale tout écart avant publication.</p>
+      <h3>${g('En un coup d\'œil')}</h3>
+      <p>Quelques mots par enjeu (${d.enjeux.map((e) => esc(/^\p{Lu}\p{Ll}/u.test(e.label) ? e.label[0].toLowerCase() + e.label.slice(1) : e.label)).join(', ')}). Chaque résumé vient d'une mesure sourcée qui tranche la question, avec un lien vers sa source. Il n'est jamais déduit de la ligne du parti.</p>
+      <p>Dans le comparateur, quand ce résumé manque pour un candidat, la case affiche sa position sur la proposition équivalente de la <a href="#grille">grille des ${nbProp} propositions</a>, avec la mention ${g('France-Vote')} ou ${g('relevé')}. Sinon, elle affiche ${g('non précisé')}.</p>
+      <h3>Programme publié, partiel ou à venir</h3>
+      <ul>
+        <li>${tagProgramme({ programme: 'complet' })}&nbsp;: le candidat a présenté un document comme son programme.</li>
+        <li>${tagProgramme({ programme: 'partiel' })}&nbsp;: le candidat annonce ses mesures par étapes.</li>
+        <li>${tagProgramme({ programme: 'non publié' })}&nbsp;: aucune mesure sourcée pour l'instant.</li>
+      </ul>
+      <h3>Parrainages</h3>
+      <p>Les chiffres viennent des données ouvertes du Conseil constitutionnel (ou de leur copie sur data.gouv.fr). Pendant la collecte, le Conseil publie les parrainages validés au moins deux fois par semaine. Le robot les relit deux fois par jour. Seules les signatures publiées à partir du 1<sup>er</sup>&nbsp;décembre 2026 sont comptées.${collecteOuverte() ? '' : ' La collecte n\'est pas encore ouverte.'}</p>
+      <p>La mention ${g('qualifié')} est calculée par le site&nbsp;: au moins ${regles.seuil} signatures venant d'au moins ${regles.minDepartements} départements, en comptant au plus ${regles.maxParDepartement} signatures par département. Elle est indicative&nbsp;: seule la liste officielle arrêtée par le Conseil constitutionnel fait foi.</p>
+      <h3>Photo et biographie</h3>
+      <p>Les photos viennent de Wikimedia Commons, sous licence libre, avec un lien vers le fichier d'origine. Le robot prend la photo de l'article Wikipédia du candidat. Sans article, il cherche sur Commons un portrait dont le nom de fichier contient le nom exact du candidat. Une photo en place n'est jamais remplacée automatiquement. En attendant, le navigateur affiche l'image de l'article Wikipédia s'il y en a une, sinon une silhouette.</p>
+      <p>La partie ${g('Qui est-ce ?')} reprend l'introduction de l'article Wikipédia en français (licence CC BY-SA 4.0) et des faits de Wikidata&nbsp;: naissance, formation, métiers, fonctions. Le robot la met à jour chaque jour. Elle décrit le parcours, pas le programme.</p>`)}
+
+    ${section('grille', `
+      ${titre('grille', `Les ${nbProp} propositions et la boussole`)}
+      <h3>D'où viennent les positions</h3>
+      <p>Pour les candidats qu'il couvre, le site reprend les ${ext('https://www.france-vote.fr/donnees', 'données ouvertes de France-Vote')}, publiées sous licence ${esc(fv?.licence || 'CC BY 4.0')}. Elles sont <strong>copiées sans modification</strong>&nbsp;: le site ne change aucune position.${fv?.avertissement ? ` France-Vote précise&nbsp;: ${g(esc(fv.avertissement))}` : ''} Quand France-Vote ne publie pas de source pour une position, le site l'indique&nbsp;: ${g('lecture indicative, sans source publiée')}.</p>
+      <h3>L'échelle</h3>
+      <ul class="echelle">
+        ${[-2, -1, 0, 1, 2].map((v) => `<li>${chip(v)}${v === 0 ? `<span class="small">${esc(fv?.echelle?.['0'] || 'Position nuancée, non tranchée ou absente')} (définition de France-Vote)</span>` : ''}</li>`).join('')}
+        <li>${chip(undefined)}<span class="small">aucune position connue</span></li>
+      </ul>
+      <h3>Candidats que France-Vote ne couvre pas</h3>
+      <p>Pour eux${nbComplements ? ` (${plur(nbComplements, 'candidat')} aujourd'hui)` : ''}, le site relève lui-même des positions sur les mêmes propositions, lors des mises à jour des programmes. Une position n'est notée que si le candidat a pris publiquement position pour 2027, avec une source datée qui correspond clairement au texte de la proposition. Les autres propositions restent ${g('non évaluées')}. Ces positions portent la mention ${g('relevé')} et chacune a sa source. Le site ne calcule pas de boussole pour ces candidats. Dès que France-Vote couvre un candidat, ses données remplacent celles du site.</p>
+      <h3>La boussole</h3>
+      <p>Deux axes, de −100 à +100&nbsp;: l'économie (de interventionniste à libérale) et la société (de progressiste à conservatrice). Pour chaque proposition, France-Vote indique combien elle compte sur chaque axe et dans quel sens&nbsp;: c'est son ${g('poids')}. Le site calcule la position de chaque candidat avec la méthode de France-Vote&nbsp;:</p>
+      <p class="formule">score d'un axe = 100 × somme(position × poids) ÷ somme(2 × poids sans signe)</p>
+      <p>Seules les propositions où le candidat a une position comptent. Entre −15 et +15, le site écrit ${g('au centre')} (économie) ou ${g('modérée')} (société).</p>
+      <h3>La proximité entre deux candidats</h3>
+      <p>Le pourcentage compare deux candidats proposition par proposition, sur les seules propositions où les deux ont une position. L'écart entre deux positions va de 0 à 4 crans sur l'échelle ci-dessus.</p>
+      <p class="formule">proximité = 100 − (écart moyen × 25)</p>
+      <ul>
+        <li>Mêmes positions partout&nbsp;: 100&nbsp;%.</li>
+        <li>Un cran d'écart en moyenne&nbsp;: 75&nbsp;%.</li>
+        <li>Toujours opposés (soutien net contre opposition nette)&nbsp;: 0&nbsp;%.</li>
+      </ul>
+      <p>Une position ${g('nuancé')} compte comme une position. Aucun pourcentage n'est affiché en dessous de ${MIN_COMMUNES} propositions évaluées en commun. Sur une fiche, le site affiche les quatre candidats les plus proches et les trois plus éloignés. Dans le comparateur, avec deux candidats, le pourcentage apparaît dans le titre de la grille.</p>`)}
+
+    ${section('mise-a-jour', `
+      ${titre('mise-a-jour', 'Les mises à jour')}
+      <h3>Tous les jours, un robot</h3>
+      <p>Deux fois par jour, le matin et le soir, un robot (GitHub Actions)&nbsp;:</p>
+      <ul>
+        <li>lit les listes de candidats de Wikipédia et de France-Vote, et signale les nouveaux noms&nbsp;;</li>
+        <li>ajoute les photos manquantes et met à jour les biographies (Wikipédia, Wikidata)&nbsp;;</li>
+        <li>relit les parrainages publiés par le Conseil constitutionnel&nbsp;;</li>
+        <li>récupère les données ouvertes de France-Vote (${nbProp} propositions)&nbsp;;</li>
+        <li>de février à mai 2027, cherche la liste officielle des candidats arrêtée par le Conseil constitutionnel&nbsp;;</li>
+        <li>vérifie les données, régénère les pages et les publie.</li>
+      </ul>
+      <p>Ce robot ne modifie jamais les programmes.</p>
+      <h3>Chaque semaine, les programmes, avec une IA</h3>
+      <p>Chaque lundi, les programmes sont mis à jour avec l'aide d'une intelligence artificielle, <strong>Claude</strong> (Anthropic). Elle cherche les nouvelles annonces de campagne et prépare une proposition de modification, avec la source de chaque mesure. <strong>Rien n'est publié directement</strong>&nbsp;: un humain ouvre et vérifie chaque source avant de publier. Ces propositions de modification sont publiques sur ${ext(`${DEPOT}/pulls?q=is%3Apr`, 'GitHub')}.</p>
+      <h3>Dernière vérification</h3>
+      <ul>
+        <li>Programmes vérifiés le ${esc(dateFr(d.meta.contenuMisAJour))}.</li>
+        ${state.veille?.checkedAt ? `<li>Liste des candidats vérifiée sur Wikipédia et France-Vote le ${esc(dateFr(state.veille.checkedAt))}.</li>` : ''}
+        ${fv?.recupereLe ? `<li>Données France-Vote du ${esc(dateFr(fv.recupereLe))}.</li>` : ''}
+        ${p?.verifieLe ? `<li>Parrainages vérifiés le ${esc(dateFr(p.verifieLe))}.</li>` : ''}
+      </ul>`)}
+
+    ${section('corrections', `
+      ${titre('corrections', 'Signaler une erreur ou contester')}
+      <h3>Une mesure, une fiche, un résumé ${g('en un coup d\'œil')}</h3>
+      <p>Tout passe par GitHub, en public (un compte gratuit est nécessaire)&nbsp;:</p>
+      <ul>
+        <li>${ext(`${DEPOT}/issues/new`, 'ouvrir un ticket')} pour décrire l'erreur&nbsp;;</li>
+        <li>ou proposer directement la modification du fichier ${ext(`${DEPOT}/blob/main/data/candidats.json`, '<code>data/candidats.json</code>')}&nbsp;: GitHub crée alors une demande de modification (${g('pull request')}), relue avant publication.</li>
+      </ul>
+      <h3>Une position de la grille des ${nbProp} propositions</h3>
+      <p>Si le candidat est couvert par France-Vote, la position vient de France-Vote&nbsp;: le site la reprend telle quelle et ne peut pas la modifier. Adressez-vous à France-Vote, par son formulaire ${ext('https://www.france-vote.fr/contact?motif=erreur', g('Signaler une erreur'))}, en indiquant la proposition concernée et une source. Dès que France-Vote corrige ses données, le site se met à jour tout seul, au passage suivant du robot.</p>
+      <p>Relèvent en revanche du site, et donc de GitHub&nbsp;: les positions marquées ${g('relevé')} (fichier ${ext(`${DEPOT}/blob/main/data/positions-complementaires.json`, '<code>data/positions-complementaires.json</code>')}), le calcul de la boussole et des proximités, le bord politique et la couleur d'un candidat.</p>
+      <h3>Ce que doit contenir une demande</h3>
+      <ul>
+        <li>le nom du candidat et l'élément concerné (l'adresse de la page du site)&nbsp;;</li>
+        <li>ce qui est faux ou manquant&nbsp;;</li>
+        <li><strong>un lien vers une source publique et datée</strong> (2025 ou 2026) qui attribue la mesure ou la position au candidat pour 2027. Pour une nouvelle candidature ou un retrait, la source qui l'annonce.</li>
+      </ul>
+      <p>Une demande sans source publique ne peut pas être prise en compte. Les mêmes règles s'appliquent à toutes les campagnes.</p>`)}
+
+    ${section('neutralite', `
+      ${titre('neutralite', 'Neutralité')}
+      <h3>L'ordre d'affichage</h3>
+      <p>Les candidats sont classés de la gauche vers la droite, par bord politique, dans cet ordre&nbsp;: ${d.bords.map((b) => esc(b.label)).join(', ')}. Dans un même bord, l'ordre est celui du fichier de données. Le site n'utilise aucun sondage.</p>
+      <p>Autres classements, tous automatiques&nbsp;:</p>
+      <ul>
+        <li>la <a href="${URLS.candidats()}">liste complète des candidatures</a> est classée par date d'annonce, de la plus récente à la plus ancienne&nbsp;;</li>
+        <li>le <a href="${URLS.signatures()}">compteur des parrainages</a> est classé par nombre de signatures&nbsp;;</li>
+        <li>une fois la liste officielle publiée par le Conseil constitutionnel, ses candidats passent en tête de la page d'accueil, et elle s'affiche dans l'ordre de son tirage au sort.</li>
+      </ul>
+      <h3>Les pages de duel</h3>
+      <p>Une page de duel (${g('X ou Y')}) existe pour chaque paire de candidats ayant au moins trois mesures sourcées chacun. La rubrique ${g('Les duels')} de la page d'accueil montre les huit paires qui réunissent le plus de mesures. Tous les candidats restent comparables entre eux dans le <a href="${URLS.comparer()}">comparateur</a>.</p>
+      <h3>Bords politiques et couleurs</h3>
+      <p>Le bord politique suit le classement d'une source&nbsp;: la ${g('famille')} indiquée par France-Vote, ou l'usage de la presse et de Wikipédia. À défaut, le candidat est classé ${g(esc(d.bords.find((b) => b.id === 'autre')?.label || 'Hors clivage / divers'))}. C'est une simplification&nbsp;: un candidat peut être plus à gauche sur un sujet et plus à droite sur un autre. La couleur est celle du parti du candidat. Elle sert à le repérer, pas à le juger.</p>
+      <h3>Les mots du candidat</h3>
+      <p>Les mesures reprennent les mots du candidat, sans adjectif pour les juger.</p>
+      <h3>Un site indépendant</h3>
+      <p>Programmes 2027 est un site indépendant et non partisan. Il n'est pas financé et n'affiche aucune publicité.</p>
+      <p>Le code et les données sont publics et consultables sur ${ext(DEPOT, 'GitHub')}, avec tout leur historique. Le code du site est sous licence MIT. Les données reprises gardent leur licence&nbsp;: France-Vote (CC BY 4.0), textes de Wikipédia (CC BY-SA 4.0), photos (licence indiquée sur chaque fichier de Wikimedia Commons).</p>`)}`;
+
+  // Arrivée par un lien direct (…/methodo/#corrections) : la page vient d'être réécrite, on
+  // ramène la section visée à l'écran. Saut immédiat (sans le défilement doux du CSS), refait une fois
+  // les polices chargées car elles changent la hauteur des paragraphes.
+  // (scrollIntoView n'existe pas dans le DOM simulé de la génération : d'où le test.)
+  const cible = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if (cible && typeof cible.scrollIntoView === 'function') {
+    const aller = () => {
+      const racine = document.documentElement;
+      racine.style.scrollBehavior = 'auto';
+      cible.scrollIntoView({ block: 'start' });
+      racine.style.scrollBehavior = '';
+    };
+    aller();
+    document.fonts?.ready?.then(aller);
+  }
 }
 
 function vue404() {
