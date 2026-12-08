@@ -411,13 +411,13 @@ function blocChiffresFiche(c) {
     `<div class="chiffre"><dt>${titre} ${aide(ancre, question)}</dt><dd><b>${valeur}</b>${detail ? ` <span class="small">${detail}</span>` : ''}</dd></div>`;
   const g = s.grille;
   const grille = !g ? ['Aucune', 'aucune position relevée pour l\'instant']
-    : g.origine === 'francevote' ? [`${g.connues}/${g.total}`, `positions France-Vote, dont ${g.sourcees} avec une source publiée`]
-      : [`${g.connues}/${g.total}`, 'positions relevées par le site, toutes sourcées'];
+    : g.origine === 'francevote' ? [`${g.pourContre}/${g.total}`, `pour ou contre (France-Vote) ; ${g.nuance} « nuancée, non tranchée ou absente » ; ${g.sourcees} avec une source publiée`]
+      : [`${g.pourContre}/${g.total}`, `pour ou contre, sur ${plur(g.connues, 'position relevée', 'positions relevées')} par le site, toutes sourcées`];
   const bq = s.boussole ? [`${coord(s.boussole.eco)} · ${coord(s.boussole.soc)}`, `économie · société, <a href="#boussole">voir la boussole ↓</a>`]
     : ['Non placé', g ? 'positions relevées par le site, pas de boussole' : 'aucune position connue'];
   const proche = s.plusProche ? [`${esc(s.plusProche.x.nom)} · ${s.plusProche.p}&nbsp;%`, 'de proximité sur les 40 propositions'] : ['—', 'pas calculé sans grille France-Vote'];
   const d = s.desaccords;
-  const desacc = d == null ? ['—', 'pas calculé sans grille France-Vote'] : [d.length ? plur(d.length, 'proposition') : 'Aucune', `où il est à l'inverse d'au moins 3 de ses ${NB_VOISINS} plus proches`];
+  const desacc = d == null ? ['—', 'pas calculé sans grille France-Vote'] : [d.length ? plur(d.length, 'proposition') : 'Aucune', `à l'inverse d'au moins 3 de ses ${NB_VOISINS} plus proches`];
   return `
       <section class="section carte" id="chiffres">
         <h2 class="section-titre">En chiffres ${aide('statistiques', 'Comment sont calculées ces statistiques ?')}</h2>
@@ -565,7 +565,14 @@ function statsCandidat(c) {
     themes: state.data.themes.filter((t) => c.propositions?.[t.id]?.length).length,
     nbThemes: state.data.themes.length,
     programme: c.programme,
-    grille: f ? { origine: f.origine, connues: connues.length, sourcees: connues.filter((p) => f.sources?.[p.id]?.url).length, total: props.length } : null,
+    // « pourContre » : positions de soutien ou d'opposition. Le niveau 0 de France-Vote veut dire
+    // « nuancée, non tranchée ou absente » : il est compté à part, jamais comme une position connue.
+    grille: f ? {
+      origine: f.origine, total: props.length, connues: connues.length,
+      pourContre: connues.filter((p) => signe(f.positions[p.id]) !== 0).length,
+      nuance: connues.filter((p) => f.positions[p.id] === 0).length,
+      sourcees: connues.filter((p) => f.sources?.[p.id]?.url).length,
+    } : null,
     boussole: f?.boussole?.eco != null ? f.boussole : null,
     plusProche: voisins[0] || null,
     voisins,
@@ -1212,10 +1219,10 @@ function blocChiffresCompare(choisis) {
           <tbody>
             ${ligne('Programme', 'statut-programme', 'Que veut dire le statut du programme ?', (s, c) => tagProgramme(c))}
             ${ligne('Mesures relevées', 'stat-mesures', 'Que comptent les mesures relevées ?', (s) => `<b>${s.mesures}</b> <span class="small">sur ${plur(s.themes, 'thème')}</span>`)}
-            ${ligne('Grille des propositions', 'stat-grille', 'D\'où viennent les positions de la grille ?', (s) => !s.grille ? non('aucune position') : `<b>${s.grille.connues}/${s.grille.total}</b> <span class="small">${s.grille.origine === 'francevote' ? `France-Vote, ${s.grille.sourcees} avec source publiée` : 'relevées par le site'}</span>`)}
+            ${ligne('Grille des propositions', 'stat-grille', 'D\'où viennent les positions de la grille ?', (s) => !s.grille ? non('aucune position') : `<b>${s.grille.pourContre}/${s.grille.total}</b> <span class="small">${s.grille.origine === 'francevote' ? `pour ou contre (France-Vote), ${s.grille.nuance} « nuancée, non tranchée ou absente », ${s.grille.sourcees} avec source publiée` : `pour ou contre, sur ${s.grille.connues} relevée${s.grille.connues > 1 ? 's' : ''} par le site`}</span>`)}
             ${ligne('Boussole', 'grille', 'Comment est calculée la boussole ?', (s) => s.boussole ? `<span class="mono">${coord(s.boussole.eco)} · ${coord(s.boussole.soc)}</span><br><span class="small">économie · société</span>` : non('non placé'))}
             ${ligne('Le plus proche', 'proximite', 'Comment est calculée la proximité ?', (s) => s.plusProche ? `${esc(s.plusProche.x.nom)} <b>${s.plusProche.p}&nbsp;%</b>` : non())}
-            ${ligne('Désaccords avec ses plus proches', 'stat-desaccords', 'Que sont les désaccords avec ses plus proches ?', (s) => s.desaccords == null ? non() : s.desaccords.length ? `<b>${s.desaccords.length}</b> <span class="small">${s.desaccords.map((x) => esc(x.p.court)).join(', ')}</span>` : 'Aucun')}
+            ${ligne('Désaccords avec ses plus proches', 'stat-desaccords', 'Que sont les désaccords avec ses plus proches ?', (s) => s.desaccords == null ? non() : s.desaccords.length ? `<b>${s.desaccords.length}</b> <span class="small">${s.desaccords.map((x) => esc(x.p.court)).join(', ')}</span>` : 'Aucune')}
           </tbody>
         </table>
       </div>
@@ -1350,7 +1357,8 @@ function vueCandidatures() {
 const COLONNES_STATS = [
   { id: 'mesures', lib: 'Mesures relevées', ancre: 'stat-mesures', q: 'Que comptent les mesures relevées ?', val: (s) => s.mesures },
   { id: 'themes', lib: 'Thèmes couverts', ancre: 'stat-mesures', q: 'Que comptent les thèmes couverts ?', val: (s) => s.themes },
-  { id: 'grille', lib: 'Positions connues', ancre: 'stat-grille', q: 'D\'où viennent les positions de la grille ?', val: (s) => s.grille?.connues ?? null },
+  { id: 'grille', lib: 'Pour ou contre', ancre: 'stat-grille', q: 'Que compte « pour ou contre » ?', val: (s) => s.grille?.pourContre ?? null },
+  { id: 'nuance', lib: 'Nuancée, non tranchée ou absente', ancre: 'stat-grille', q: 'Que veut dire « nuancée, non tranchée ou absente » ?', val: (s) => (s.grille?.origine === 'francevote' ? s.grille.nuance : null) },
   { id: 'sourcees', lib: 'Dont source publiée', ancre: 'stat-grille', q: 'Que veut dire « source publiée » ?', val: (s) => (s.grille ? s.grille.sourcees : null) },
   { id: 'eco', lib: 'Économie', ancre: 'grille', q: 'Comment est calculée la boussole ?', val: (s) => s.boussole?.eco ?? null },
   { id: 'soc', lib: 'Société', ancre: 'grille', q: 'Comment est calculée la boussole ?', val: (s) => s.boussole?.soc ?? null },
@@ -1447,7 +1455,8 @@ function renderTableauStats() {
     <td>${tagProgramme(c)}</td>
     <td>${n(s.mesures)}</td>
     <td>${n(s.themes)}<span class="small">/${s.nbThemes}</span></td>
-    <td>${s.grille ? `${n(s.grille.connues)}<span class="small">/${s.grille.total}${s.grille.origine === 'site' ? ' relevées' : ''}</span>` : non}</td>
+    <td>${s.grille ? `${n(s.grille.pourContre)}<span class="small">/${s.grille.total}${s.grille.origine === 'site' ? ` (sur ${s.grille.connues} relevée${s.grille.connues > 1 ? 's' : ''})` : ''}</span>` : non}</td>
+    <td>${s.grille?.origine === 'francevote' ? n(s.grille.nuance) : non}</td>
     <td>${s.grille ? `${n(s.grille.sourcees)}<span class="small">${s.grille.origine === 'site' ? ' (toutes)' : ''}</span>` : non}</td>
     <td class="mono">${s.boussole ? coord(s.boussole.eco) : non}</td>
     <td class="mono">${s.boussole ? coord(s.boussole.soc) : non}</td>
@@ -1606,11 +1615,11 @@ function vueMethodo() {
       <h3 id="stat-mesures">Mesures relevées et thèmes couverts</h3>
       <p class="formule">mesures relevées = nombre de mesures sourcées de la fiche<br>thèmes couverts = nombre de thèmes (sur ${d.themes.length}) avec au moins une mesure</p>
       <p>C'est ce que le site a relevé, pas la taille ni la qualité d'un programme. Un candidat qui publie tôt, ou en détail, a plus de mesures. Une annonce peut donner une ou plusieurs mesures selon sa forme.</p>
-      <h3 id="stat-grille">Positions connues et sources publiées</h3>
-      <p class="formule">positions connues = propositions de la grille avec une position (sur ${nbProp})<br>dont source publiée = positions pour lesquelles une source est publiée</p>
+      <h3 id="stat-grille">Pour ou contre, nuancé, sources publiées</h3>
+      <p class="formule">pour ou contre = propositions où le candidat est noté soutien net, plutôt favorable, plutôt opposé ou opposition nette (sur ${nbProp})<br>nuancée, non tranchée ou absente = propositions notées au niveau 0 par France-Vote<br>avec source publiée = positions pour lesquelles une source est publiée</p>
       <ul>
-        <li>Candidats couverts par France-Vote&nbsp;: France-Vote donne une position sur chaque proposition, le niveau ${g('nuancé')} compris. Le nombre de sources publiées décrit la documentation de France-Vote, pas le candidat.</li>
-        <li>Positions ${g('relevées')} par le site&nbsp;: une position n'est notée qu'avec sa source. Elles ont donc toutes une source.</li>
+        <li>Candidats couverts par France-Vote&nbsp;: France-Vote note chaque proposition. Son niveau 0 veut dire ${g('nuancée, non tranchée ou absente')}&nbsp;: le site ne peut pas distinguer une position nuancée d'une absence de position, il le compte donc à part et ne le présente pas comme une position connue. Le nombre de sources publiées décrit la documentation de France-Vote, pas le candidat.</li>
+        <li>Positions ${g('relevées')} par le site&nbsp;: une position n'est notée qu'avec sa source. Elles ont donc toutes une source. ${g('Pour ou contre')} est compté parmi ces positions relevées.</li>
       </ul>
       <h3 id="stat-proche">Le plus proche</h3>
       <p>Le premier des candidats ${g('les plus proches')} de la fiche, avec sa <a href="#proximite">proximité</a>. À égalité, l'ordre du site départage.</p>
@@ -1799,6 +1808,15 @@ function enTete() {
   document.getElementById('footer-update').textContent = `Dernière mise à jour : ${dateFr(maj)}`;
 }
 
+// La barre du haut est collante et sa hauteur varie (rubriques sur une ou deux lignes, compte à rebours) :
+// --barre suit sa hauteur réelle, pour que les onglets collants et les ancres ne passent pas dessous.
+// (Absent du DOM simulé de la génération : la valeur par défaut du CSS s'applique.)
+function suivreHauteurBarre() {
+  const barre = document.querySelector('.topbar');
+  if (!barre || typeof ResizeObserver !== 'function') return;
+  new ResizeObserver(() => document.documentElement.style.setProperty('--barre', `${Math.ceil(barre.getBoundingClientRect().height)}px`)).observe(barre);
+}
+
 async function init() {
   if (redirigerAncienneAdresse()) return;
   if (!app.children.length) app.innerHTML = '<p class="chargement">Chargement des programmes…</p>';
@@ -1821,6 +1839,7 @@ async function init() {
     state.parrainages = parrainages;
     state.compare = state.compare.filter(parId);
     enTete();
+    suivreHauteurBarre();
     router();
   } catch (e) {
     console.error(e);

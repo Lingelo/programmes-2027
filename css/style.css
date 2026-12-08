@@ -79,7 +79,9 @@ h1, h2, h3 { line-height: 1.08; margin: 0; letter-spacing: -0.02em; }
   background: var(--encre); color: var(--jaune);
   font-family: var(--mono); font-weight: 700; text-decoration: none;
 }
-.topnav { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+/* Les rubriques passent à la ligne plutôt que de se cacher dans un défilement horizontal ;
+   --barre suit la hauteur réelle de la barre (mise à jour par js/app.js). */
+.topnav { display: flex; flex-wrap: wrap; gap: 6px; }
 .topnav::-webkit-scrollbar { display: none; }
 .topnav a {
   flex: none;
@@ -90,7 +92,7 @@ h1, h2, h3 { line-height: 1.08; margin: 0; letter-spacing: -0.02em; }
 .topnav a.actif { background: var(--encre); color: var(--jaune); }
 .countdown { display: none; }
 
-@media (min-width: 720px) {
+@media (min-width: 1000px) {
   .countdown {
     display: block; margin-left: auto;
     background: var(--blanc); border: var(--bord); border-radius: 14px;
@@ -402,12 +404,12 @@ main { display: block; max-width: 1100px; margin: 0 auto; padding: 22px 16px 120
 .spark__ligne { fill: none; stroke: var(--encre); stroke-width: 3; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
 .spark__seuil { stroke: var(--rouge); stroke-width: 2; stroke-dasharray: 6 5; vector-effect: non-scaling-stroke; }
 
-/* Petits écrans : les 6 rubriques tiennent sur deux lignes (aucune n'est cachée hors de l'écran) */
+/* Petits écrans : rubriques plus compactes, sur deux lignes */
 @media (max-width: 480px) {
   :root { --barre: 92px; }
   .topbar { gap: 8px; padding: 8px 10px; }
   .logo { width: 38px; height: 38px; font-size: .9rem; }
-  .topnav { flex-wrap: wrap; gap: 5px; overflow: visible; }
+  .topnav { gap: 5px; }
   .topnav a { padding: 5px 9px; font-size: .8rem; box-shadow: 2px 2px 0 var(--encre); }
 }
 @media (max-width: 420px) { .logo { display: none; } }
@@ -512,7 +514,7 @@ main { display: block; max-width: 1100px; margin: 0 auto; padding: 22px 16px 120
 .bq { display: grid; gap: 12px; }
 .bq__dessin .boussole { margin: 0 auto; }
 @media (min-width: 720px) {
-  .bq--large { grid-template-columns: minmax(300px, 460px) 1fr; align-items: start; gap: 18px; }
+  .bq--large { grid-template-columns: minmax(280px, 460px) minmax(0, 1fr); align-items: start; gap: 18px; }
   .bq--large .bq__table { grid-column: 1 / -1; }
 }
 .bq__info { background: var(--creme); border: 2.5px solid var(--encre); border-radius: var(--radius-sm); padding: 10px 12px; font-size: .92rem; }
@@ -527,7 +529,7 @@ main { display: block; max-width: 1100px; margin: 0 auto; padding: 22px 16px 120
 .bq__liste, .bq__table { margin-top: 10px; }
 .bq__liste summary, .bq__table summary { cursor: pointer; font-weight: 700; font-size: .92rem; }
 .bq__liste ul { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 5px; }
-@media (min-width: 560px) { .bq--large .bq__liste ul { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1000px) { .bq--large .bq__liste ul { grid-template-columns: 1fr 1fr; } }
 .bq__liste button { width: 100%; display: flex; align-items: center; gap: 8px; text-align: left; min-height: 36px; padding: 4px 10px; border: 2px solid var(--encre); border-radius: 10px; background: var(--blanc); font-size: .86rem; font-weight: 700; }
 .bq__liste button .mono { margin-left: auto; font-weight: 400; white-space: nowrap; }
 .bq__liste button.survol { background: var(--creme); }

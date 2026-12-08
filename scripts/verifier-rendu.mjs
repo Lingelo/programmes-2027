@@ -78,6 +78,13 @@ for (const w of largeurs) {
       const out = [];
       const inter = (a, b, marge = 0.5) => a.left < b.right - marge && b.left < a.right - marge && a.top < b.bottom - marge && b.top < a.bottom - marge;
       if (document.documentElement.scrollWidth > innerWidth + 1) out.push(`page plus large que l'écran (${document.documentElement.scrollWidth}px)`);
+      // Menu : aucune rubrique ne doit être cachée hors de l'écran ou dans un défilement horizontal
+      const nav = document.querySelector('.topnav');
+      if (nav) {
+        const bord = nav.getBoundingClientRect().right;
+        const cachees = [...nav.querySelectorAll('a')].filter((a) => a.getBoundingClientRect().right > Math.min(bord, innerWidth) + 1).map((a) => a.textContent.trim());
+        if (nav.scrollWidth > nav.clientWidth + 1 || cachees.length) out.push(`menu : rubrique(s) cachée(s) : ${cachees.join(', ') || '(défilement)'}`);
+      }
       document.querySelectorAll('svg.boussole').forEach((svg, k) => {
         const textes = [...svg.querySelectorAll('text')].map((t) => ({ t: t.textContent, r: t.getBoundingClientRect() }));
         const points = [...svg.querySelectorAll('.bp__point')].map((c) => c.getBoundingClientRect());
