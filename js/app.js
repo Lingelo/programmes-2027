@@ -25,6 +25,7 @@ const state = {
   listeOfficielle: null,
   fv: null,
   complements: null,
+  reference: null,
   filtreBord: null,
   recherche: '',
   avecProgramme: false,
@@ -175,6 +176,59 @@ const pastilleParti = (c) => `<span class="parti" style="${styleCouleur(c)}">${e
 const lienMethodo = (ancre) => `${URLS.methodo()}#${ancre}`;
 const aide = (ancre, texte) => `<a class="aide" href="${lienMethodo(ancre)}" title="${esc(texte)}"><span class="vh">${esc(texte.replace(/\s*\?$/, ''))}</span> ?</a>`;
 const aideTexte = (ancre, texte = 'Comment c\'est calculé ?') => `<a class="aide-texte" href="${lienMethodo(ancre)}">${esc(texte)}</a>`;
+
+// ---------- Chiffres de référence (data/reference.json) ----------
+// « Aujourd'hui : … » : la situation actuelle, tirée d'une source officielle, à côté des mesures qui portent
+// sur le même objet. Le rattachement est explicite (table « rattachements » du fichier, revue à la main) :
+// aucune détection de mots. Même présentation pour tous les candidats : valeur, date, source, rien d'autre.
+const REF = () => state.reference;
+const indicateurRef = (id) => REF()?.indicateurs?.find((i) => i.id === id) || null;
+const nombreFr = (v, dec = 0) => v.toLocaleString('fr-FR', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+const valeurRef = (i) => (typeof i.valeur === 'number' ? `${nombreFr(i.valeur, i.decimales ?? 0)}${i.unite ? ` ${i.unite}` : ''}` : String(i.valeur));
+const MOIS_FR = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+// Date de la donnée, lisible : « depuis le 1er décembre 2026 », « fin du 2e trimestre 2026 », « en 2025 », « fin 2024 »
+function quandRef(i) {
+  if (i.periodeLibelle) return i.periodeLibelle;
+  if (i.nature === 'legal') return i.dateEffet ? `depuis le ${dateFr(i.dateEffet).replace(/^1 /, '1er ')}` : '';
+  const p = String(i.periode || '');
+  const fin = i.nature === 'stock';
+  let m;
+  if ((m = p.match(/^(\d{4})-Q([1-4])$/))) return `${fin ? 'fin du' : 'au'} ${m[2] === '1' ? '1er' : `${m[2]}e`} trimestre ${m[1]}`;
+  if ((m = p.match(/^(\d{4})-(\d{2})$/))) return `${fin ? 'fin' : 'en'} ${MOIS_FR[+m[2] - 1]} ${m[1]}`;
+  if (/^\d{4}$/.test(p)) return `${fin ? 'fin' : 'en'} ${p}`;
+  return dateFr(p);
+}
+const sourceRefCourte = (i) => i.source.editeur.replace(/\s*\(.*\)$/, '').replace(/\.gouv\.fr$/, '');
+const infobulleRef = (i) => `${i.libelle} : ${valeurRef(i)}${i.complement ? ` (${i.complement})` : ''}, ${quandRef(i)}${i.provisoire ? ', donnée provisoire' : ''}. ${i.precision} Source : ${i.source.editeur}, « ${i.source.titre} », licence ${i.source.licence}.`;
+const lienSourceRef = (i) => `<a class="ref__source" href="${esc(i.source.url)}" target="_blank" rel="noopener" title="${esc(infobulleRef(i))}">${esc(sourceRefCourte(i))} ↗</a>`;
+// Une ligne « Aujourd'hui : … » pour une liste d'indicateurs (ids inconnus ignorés). sombre : sur fond noir.
+function ligneRef(ids, { sombre = false } = {}) {
+  const inds = [...new Set(ids || [])].map(indicateurRef).filter(Boolean);
+  if (!inds.length) return '';
+  const item = (i) => `<span class="ref__item">${esc(i.libelle)}&nbsp;: <b>${esc(valeurRef(i))}</b>${i.complement ? ` <span class="ref__compl">(${esc(i.complement)})</span>` : ''}, <span class="ref__quand">${esc(quandRef(i))}${i.provisoire ? ', provisoire' : ''}</span> · ${lienSourceRef(i)}</span>`;
+  return `<p class="ref${inds.length === 1 ? ' ref--un' : ''}${sombre ? ' ref--sombre' : ''}"><span class="ref__tete">Aujourd'hui&nbsp;: ${aide('chiffres-reference', 'D\'où viennent les chiffres « Aujourd\'hui » ?')}</span> ${inds.map(item).join(' ')}</p>`;
+}
+// Méthodo : sources regroupées par éditeur, et indicateurs selon leur mode de mise à jour
+function refSources() {
+  const groupes = new Map();
+  for (const i of REF()?.indicateurs || []) {
+    const cle = `${i.source.editeur}|${i.source.licence}`;
+    if (!groupes.has(cle)) groupes.set(cle, { editeur: i.source.editeur, licence: i.source.licence, items: [] });
+    groupes.get(cle).items.push(i);
+  }
+  return [...groupes.values()];
+}
+const refParType = (type) => (REF()?.indicateurs || []).filter((i) => (
+  type === 'auto' ? i.auto : type === 'legal' ? i.nature === 'legal' : type === 'controle' ? i.controle : !i.auto && i.nature !== 'legal'
+)).map((i) => i.libelle[0].toLowerCase() + i.libelle.slice(1).replace(/^smic/i, 'SMIC'));
+const refsMesure = (c, p) => (c && p ? REF()?.rattachements?.[c.id]?.mesures?.[p.titre] : null) || [];
+const refsPosition = (c, enjeu) => REF()?.rattachements?.[c.id]?.positions?.[enjeu] || [];
+// En-tête de ligne du comparateur : la valeur de référence de l'enjeu (même pour tous les candidats de la ligne)
+function refEnTete(enjeu) {
+  const inds = (REF()?.enjeux?.[enjeu] || []).map(indicateurRef).filter(Boolean);
+  if (!inds.length) return '';
+  return `<span class="ref-ligne"><span class="ref__tete">Aujourd'hui&nbsp;:</span> ${inds.map((i) => `<span class="ref-ligne__item"><b>${esc(valeurRef(i))}</b>${i.complement ? ` <span class="ref__compl">(${esc(i.complement)})</span>` : ''} ${lienSourceRef(i)}</span>`).join(' ')} ${aide('chiffres-reference', 'D\'où viennent les chiffres « Aujourd\'hui » ?')}</span>`;
+}
 
 // ---------- Vues ----------
 function vueAccueil() {
@@ -365,7 +419,7 @@ function vueCandidat(id) {
           <div class="panneau__titre"><span>EN UN COUP D'ŒIL ${aide('coup-d-oeil', 'D\'où viennent les résumés « en un coup d\'œil » ?')}</span></div>
           <hr>
           <div class="panneau__stats" style="grid-template-columns:1fr">
-            ${positions.map((e) => `<div><span>${esc(e.label)} :</span> <b>${esc(c.positions[e.id].valeur)}</b> <a class="source source--sombre" href="${esc(c.positions[e.id].source)}" target="_blank" rel="noopener">source ↗</a></div>`).join('')}
+            ${positions.map((e) => `<div><span>${esc(e.label)} :</span> <b>${esc(c.positions[e.id].valeur)}</b> <a class="source source--sombre" href="${esc(c.positions[e.id].source)}" target="_blank" rel="noopener">source ↗</a>${ligneRef(refsPosition(c, e.id), { sombre: true })}</div>`).join('')}
           </div>
         </div>
       </section>` : ''}
@@ -379,7 +433,7 @@ function vueCandidat(id) {
         ${themes.length ? themes.map((t, i) => `
           <details class="theme-bloc" ${i < 2 ? 'open' : ''}>
             <summary><span>${t.emoji}</span>${esc(t.label)} <span class="compte">${c.propositions[t.id].length}</span></summary>
-            ${c.propositions[t.id].map(prop).join('')}
+            ${c.propositions[t.id].map((p) => prop(p, c)).join('')}
           </details>`).join('') : `
           <div class="alerte">Ce candidat n'a pas encore publié de programme détaillé. La fiche sera complétée automatiquement dès que des propositions seront annoncées.</div>`}
       </section>
@@ -1212,13 +1266,15 @@ function blocRetires() {
     </section>`;
 }
 
-function prop(p) {
+// Une mesure ; c (le candidat) sert à retrouver ses chiffres de référence rattachés
+function prop(p, c = null) {
   let host = '';
   try { host = p.source ? new URL(p.source).hostname.replace(/^www\./, '') : ''; } catch { /* ignore */ }
   return `<div class="prop">
     <h4>${esc(p.titre)}</h4>
     <p>${esc(p.detail)}</p>
     ${p.source ? `<a class="source" href="${esc(p.source)}" target="_blank" rel="noopener">source : ${esc(host)} ↗</a>` : ''}
+    ${ligneRef(refsMesure(c, p))}
   </div>`;
 }
 
@@ -1259,7 +1315,7 @@ function vueComparer(param) {
         <table class="matrice">
           <thead><tr><th scope="col">Enjeu</th>${choisis.map((c) => `<th scope="col"><span class="th-cand">${avatar(c, 'sm')}${esc(c.nom)}</span></th>`).join('')}</tr></thead>
           <tbody>
-            ${d.enjeux.map((e) => `<tr><th scope="row">${esc(e.label)}</th>${choisis.map((c) => `<td>${celluleEnjeu(c, e)}</td>`).join('')}</tr>`).join('')}
+            ${d.enjeux.map((e) => `<tr><th scope="row">${esc(e.label)}${refEnTete(e.id)}</th>${choisis.map((c) => `<td>${celluleEnjeu(c, e)}</td>`).join('')}</tr>`).join('')}
           </tbody>
         </table>
       </div>
@@ -1341,7 +1397,7 @@ function renderColonnes(choisis) {
   el.innerHTML = choisis.map((c) => `
     <div class="col" style="${styleCouleur(c)}">
       <div class="col__tete">${avatar(c, 'sm')}<a href="${URLS.candidat(c.id)}">${esc(c.prenom)} ${esc(c.nom)}<br><small class="mono">${esc(c.partiCourt)}</small></a></div>
-      <div class="col__corps">${c.propositions?.[t]?.length ? c.propositions[t].map(prop).join('') : '<p class="vide">Pas de proposition publiée sur ce thème.</p>'}</div>
+      <div class="col__corps">${c.propositions?.[t]?.length ? c.propositions[t].map((p) => prop(p, c)).join('') : '<p class="vide">Pas de proposition publiée sur ce thème.</p>'}</div>
     </div>`).join('');
   hydraterPhotos(el);
 }
@@ -1389,7 +1445,7 @@ function vueTheme(id) {
           ${avatar(c, 'sm')}
           <div class="ligne-cand__corps">
             <a class="ligne-cand__nom" href="${URLS.candidat(c.id)}">${esc(c.prenom)} ${esc(c.nom)}</a> ${pastilleParti(c)}
-            ${c.propositions[t.id].map((p) => `<div style="margin-top:8px"><strong>${esc(p.titre)}</strong> — ${esc(p.detail)} ${p.source ? `<a class="source" href="${esc(p.source)}" target="_blank" rel="noopener">source ↗</a>` : ''}</div>`).join('')}
+            ${c.propositions[t.id].map((p) => `<div style="margin-top:8px"><strong>${esc(p.titre)}</strong> — ${esc(p.detail)} ${p.source ? `<a class="source" href="${esc(p.source)}" target="_blank" rel="noopener">source ↗</a>` : ''}${ligneRef(refsMesure(c, p))}</div>`).join('')}
           </div>
         </div>`).join('') || '<p class="vide">Aucune proposition publiée pour l\'instant.</p>'}
     </section>
@@ -1524,6 +1580,8 @@ function vueStatistiques() {
       ${creditFV()}
     </section>` : ''}
 
+    ${blocChiffresReference()}
+
     <section class="section alerte">
       <b>CE QUE CES CHIFFRES NE DISENT PAS</b> — Une mesure de plus ne fait pas un meilleur programme : le site relève ce qui est annoncé et sourcé, et certains candidats publient plus tôt ou plus en détail que d'autres. La boussole et la grille reposent sur la lecture éditoriale de France-Vote. ${aideTexte('stat-limites', 'Toutes les limites')}
     </section>`;
@@ -1537,6 +1595,34 @@ function vueStatistiques() {
   app.querySelector('#tri-reset')?.addEventListener('click', () => { triStats.col = null; triStats.sens = -1; renderTableauStats(); });
   activerBoussoles(app);
   hydraterPhotos(app);
+}
+
+// Page Statistiques : tous les chiffres de référence, avec le nombre de mesures et de résumés qui y renvoient.
+function blocChiffresReference() {
+  const r = REF();
+  if (!r?.indicateurs?.length) return '';
+  const actifs = new Set(state.data.candidats.map((c) => c.id));
+  const nb = (id) => Object.entries(r.rattachements || {}).filter(([cid]) => actifs.has(cid))
+    .reduce((n, [, x]) => n + [...Object.values(x.positions || {}), ...Object.values(x.mesures || {})].filter((l) => l.includes(id)).length, 0);
+  return `
+    <section class="section" id="chiffres-reference">
+      <h2 class="section-titre">Chiffres de référence ${aide('chiffres-reference', 'D\'où viennent les chiffres de référence ?')}</h2>
+      <p class="small" style="margin:0 0 10px">La situation actuelle, affichée sous les mesures qui portent sur le même sujet (« Aujourd'hui&nbsp;: … »). Sources officielles en données ouvertes. Ces chiffres ne jugent aucune mesure.</p>
+      <div class="matrice-wrap">
+        <table class="matrice matrice--ref">
+          <caption class="vh">Chiffres de référence : valeur actuelle, date et source</caption>
+          <thead><tr><th scope="col">Indicateur</th><th scope="col">Valeur</th><th scope="col">Date</th><th scope="col">Source</th><th scope="col">Rattachés</th></tr></thead>
+          <tbody>${r.indicateurs.map((i) => `<tr>
+            <th scope="row">${esc(i.libelle)}</th>
+            <td><b>${esc(valeurRef(i))}</b>${i.complement ? `<br><span class="small">${esc(i.complement)}</span>` : ''}<br><span class="small">${esc(i.precision)}</span></td>
+            <td>${esc(quandRef(i))}${i.provisoire ? '<br><span class="small">provisoire</span>' : ''}<br><span class="small">${i.auto ? 'mise à jour automatique' : 'vérifié'} le ${esc(dateFr(i.auto ? i.recupereLe : i.verifieLe))}</span></td>
+            <td><a href="${esc(i.source.url)}" target="_blank" rel="noopener">${esc(i.source.editeur)} ↗</a><br><span class="small">${esc(i.source.titre)} · ${esc(i.source.licence)}</span></td>
+            <td class="mono">${nb(i.id)}</td>
+          </tr>`).join('')}</tbody>
+        </table>
+      </div>
+      <p class="mono small credit">« Rattachés » : nombre de mesures et de résumés « en un coup d'œil » qui affichent ce chiffre. ${aideTexte('chiffres-reference', 'Règle de rattachement et limites')}</p>
+    </section>`;
 }
 
 function renderTableauStats() {
@@ -1577,7 +1663,7 @@ function renderTableauStats() {
 // ⚠ ANCRES STABLES — les id des sections (inclusion, sources, campagne-2027, fiche, grille,
 // mise-a-jour, corrections, neutralite, avertissement, statistiques) et des sous-parties citées par les
 // liens « ? » du site (phares, coup-d-oeil, statut-programme, echelle, boussole, proximite, stat-mesures,
-// stat-grille, stat-desaccords, stat-consensus, stat-limites) ne doivent JAMAIS changer ni disparaître :
+// stat-grille, stat-desaccords, stat-consensus, stat-limites, chiffres-reference) ne doivent JAMAIS changer ni disparaître :
 // des liens envoyés aux campagnes et les liens contextuels du site en dépendent. On peut en ajouter, pas en renommer.
 // scripts/build-site.mjs échoue si l'une d'elles manque dans la page générée.
 // Chaque affirmation de cette page décrit le fonctionnement réel du code (scripts/, .github/workflows/) :
@@ -1591,6 +1677,7 @@ const SOMMAIRE_METHODO = [
   ['fiche', 'Comment lire une fiche'],
   ['grille', 'Les propositions et la boussole'],
   ['statistiques', 'Les statistiques'],
+  ['chiffres-reference', 'Les chiffres de référence'],
   ['mise-a-jour', 'Les mises à jour'],
   ['corrections', 'Signaler une erreur ou contester'],
   ['neutralite', 'Neutralité'],
@@ -1737,6 +1824,32 @@ function vueMethodo() {
         <li>Les chiffres changent à chaque mise à jour des données.</li>
       </ul>`)}
 
+    ${section('chiffres-reference', `
+      ${titre('chiffres-reference', 'Les chiffres de référence')}
+      <p>Sous certaines mesures, et dans ${g('En un coup d\'œil')}, une ligne ${g('Aujourd\'hui')} donne la situation actuelle&nbsp;: le SMIC en vigueur sous une proposition de SMIC, l'âge légal de départ sous une proposition d'âge de départ, le déficit public sous un objectif de déficit. Elle sert à mesurer l'ampleur du changement proposé. Elle ne dit pas si la mesure est bonne, chiffrée ou réalisable.</p>
+      <h3>D'où viennent les chiffres</h3>
+      <p>Uniquement de sources officielles, en données ouvertes, citées avec leur date, leur lien et leur licence&nbsp;:</p>
+      <ul>${refSources().map((s) => `<li>${esc(s.editeur)} — ${esc(s.licence)}&nbsp;: ${s.items.map((i) => ext(i.source.url, esc(i.libelle))).join(', ')}.</li>`).join('') || '<li>aucun chiffre de référence publié pour l\'instant.</li>'}</ul>
+      <p>Les valeurs saisies à la main ont été vérifiées en ouvrant leur source. Les valeurs mises à jour automatiquement sont lues dans les données ouvertes de l'INSEE ou d'Eurostat, sans retouche. La page <a href="${URLS.statistiques()}#chiffres-reference">Statistiques</a> les liste toutes, avec leur périmètre exact (net ou brut, France entière ou métropolitaine, génération concernée…). Sur ordinateur, le survol du lien de la source donne aussi cette précision.</p>
+      <h3>Quelles mesures ont une ligne ${g('Aujourd\'hui')}&nbsp;?</h3>
+      <p>Une mesure ou un résumé est relié à un chiffre quand il porte sur le même objet, avec le même périmètre, qu'il soit chiffré ou non. Une proposition de SMIC <em>net</em> est reliée au SMIC net, une proposition de SMIC <em>brut</em> au SMIC brut. Une proposition sur l'âge de départ est reliée à l'âge légal&nbsp;; une proposition sur la durée de cotisation, à la durée d'assurance pour le taux plein. La règle est la même pour tous les candidats.</p>
+      <p>Ce lien est écrit à la main dans le fichier ${ext(`${DEPOT}/blob/main/data/reference.json`, '<code>data/reference.json</code>')} et relu avant publication. Il n'est jamais deviné à partir des mots de la mesure. En cas de doute sur le périmètre (une notion différente de l'âge légal, un revenu qui n'est pas le SMIC, une partie seulement de la dette), la mesure n'a pas de ligne ${g('Aujourd\'hui')}.</p>
+      <p>Dans le <a href="${URLS.comparer()}">comparateur</a>, une ligne du tableau ${g('En un coup d\'œil')} qui porte sur un seul sujet chiffré (SMIC, âge de départ) affiche le chiffre actuel dans son titre, le même pour tous les candidats.</p>
+      <h3>Fraîcheur</h3>
+      <ul>
+        ${refParType('auto').length ? `<li>Relus <strong>chaque jour</strong> par le robot dans les données ouvertes de l'INSEE et d'Eurostat&nbsp;: ${esc(refParType('auto').join(', '))}. Si la source ne répond pas, l'ancienne valeur reste affichée.</li>` : ''}
+        ${refParType('legal').length ? `<li>Valeurs fixées par la loi, vérifiées à la main dans le texte officiel ou sur service-public.gouv.fr, avec leur date d'effet&nbsp;: ${esc(refParType('legal').join(', '))}.${refParType('controle').length ? ` Pour ${esc(refParType('controle').join(' et '))}, le robot compare chaque jour la valeur affichée à la série de l'INSEE et signale tout écart, par exemple après une revalorisation.` : ''}</li>` : ''}
+        ${refParType('manuel').length ? `<li>Mises à jour à la main, à chaque nouvelle publication&nbsp;: ${esc(refParType('manuel').join(', '))}.</li>` : ''}
+        <li>Un contrôle automatique signale toute statistique dont la période a plus de 18 mois. Certaines sources publient avec ce délai&nbsp;: le seuil de pauvreté d'une année paraît en juillet de l'année N+2.</li>
+      </ul>
+      <h3>Ce que ces chiffres ne disent pas</h3>
+      <ul>
+        <li>Pas de coût, pas de chiffrage, pas d'écart calculé entre la mesure et la situation actuelle&nbsp;: le site affiche le chiffre, sa date et sa source, rien d'autre.</li>
+        <li>Une mesure peut viser une autre date (2030, fin du quinquennat), un autre champ ou une autre définition que le chiffre affiché. La précision du périmètre est donnée sur la page Statistiques (et, sur ordinateur, au survol de la source).</li>
+        <li>Les données récentes sont souvent provisoires et peuvent être révisées (mention ${g('provisoire')}).</li>
+        <li>L'absence de ligne ${g('Aujourd\'hui')} ne veut rien dire sur la mesure&nbsp;: aucun chiffre officiel ne correspond exactement, ou il n'a pas encore été relevé.</li>
+      </ul>`)}
+
     ${section('mise-a-jour', `
       ${titre('mise-a-jour', 'Les mises à jour')}
       <h3>Tous les jours, un robot</h3>
@@ -1747,6 +1860,7 @@ function vueMethodo() {
         <li>relit les parrainages publiés par le Conseil constitutionnel&nbsp;;</li>
         <li>récupère les données ouvertes de France-Vote (${nbProp} propositions)&nbsp;;</li>
         <li>de février à mai 2027, cherche la liste officielle des candidats arrêtée par le Conseil constitutionnel&nbsp;;</li>
+        <li>relit les <a href="#chiffres-reference">chiffres de référence</a> publiés par l'INSEE et Eurostat (un échec ne bloque pas le reste)&nbsp;;</li>
         <li>vérifie les données, régénère les pages et les publie.</li>
       </ul>
       <p>Ce robot ne modifie jamais les programmes.</p>
@@ -1800,7 +1914,7 @@ function vueMethodo() {
       <p>Les mesures reprennent les mots du candidat, sans adjectif pour les juger.</p>
       <h3>Un site indépendant</h3>
       <p>Programmes 2027 est un site indépendant et non partisan. Il n'est pas financé et n'affiche aucune publicité.</p>
-      <p>Le code et les données sont publics et consultables sur ${ext(DEPOT, 'GitHub')}, avec tout leur historique. Le code du site est sous licence MIT. Les données reprises gardent leur licence&nbsp;: France-Vote (CC BY 4.0), textes de Wikipédia (CC BY-SA 4.0), photos (licence indiquée sur chaque fichier de Wikimedia Commons).</p>`)}`;
+      <p>Le code et les données sont publics et consultables sur ${ext(DEPOT, 'GitHub')}, avec tout leur historique. Le code du site est sous licence MIT. Les données reprises gardent leur licence&nbsp;: France-Vote (CC BY 4.0), textes de Wikipédia (CC BY-SA 4.0), photos (licence indiquée sur chaque fichier de Wikimedia Commons), chiffres de référence (Licence Ouverte 2.0 pour les sources françaises, CC BY 4.0 pour Eurostat).</p>`)}`;
 
   // Arrivée par un lien direct (…/methodo/#corrections) : la page vient d'être réécrite, on
   // ramène la section visée à l'écran. Saut immédiat (sans le défilement doux du CSS), refait une fois
@@ -1926,15 +2040,17 @@ async function init() {
   if (!app.children.length) app.innerHTML = '<p class="chargement">Chargement des programmes…</p>';
   try {
     const optionnel = (u) => fetch(u, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
-    const [data, veille, parrainages, listeOfficielle, fv, complements] = await Promise.all([
+    const [data, veille, parrainages, listeOfficielle, fv, complements, reference] = await Promise.all([
       fetch(lien('data/candidats.json'), { cache: 'no-cache' }).then((r) => r.json()),
       optionnel(lien('data/veille.json')),
       optionnel(lien('data/parrainages.json')),
       optionnel(lien('data/liste-officielle.json')),
       optionnel(lien('data/francevote.json')),
       optionnel(lien('data/positions-complementaires.json')),
+      optionnel(lien('data/reference.json')),
     ]);
     state.fv = fv;
+    state.reference = Array.isArray(reference?.indicateurs) ? reference : null;
     state.complements = complements;
     state.listeOfficielle = listeOfficielle?.statut === 'publiee' ? listeOfficielle : null;
     // Un candidat « retiré » reste dans les données (historique) mais n'apparaît plus que dans « Ils se sont retirés ».
