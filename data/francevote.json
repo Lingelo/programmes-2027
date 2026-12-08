@@ -3,7 +3,7 @@
  "licence": "CC BY 4.0",
  "page": "https://www.france-vote.fr/donnees",
  "avertissement": "Lecture éditoriale et indicative des positions connues de chaque mouvement. Les candidatures et les programmes de 2027 ne sont pas arrêtés.",
- "recupereLe": "2026-12-07",
+ "recupereLe": "2026-12-08",
  "echelle": {
   "0": "Position nuancée, non tranchée ou absente",
   "1": "Plutôt favorable",
@@ -520,7 +520,12 @@
      "editeur": "Lutte ouvrière",
      "date": "2022-02-15"
     },
-    "san3": null,
+    "san3": {
+     "url": "https://audio.lutte-ouvriere.org/medias/presentation/fichiers/2022/03/Mourir-dans-la-dignite.pdf",
+     "titre": "Mourir dans la dignité – lettre de Nathalie Arthaud à l’ADMD",
+     "editeur": "Lutte ouvrière",
+     "date": "2021-12-11"
+    },
     "san4": null,
     "edu1": null,
     "edu2": null,
@@ -2497,10 +2502,10 @@
      "date": "2024-04-11"
     },
     "san3": {
-     "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/2107",
-     "titre": "Analyse du scrutin public n° 2107 sur l’ensemble de la proposition de loi relative au droit à l’aide à mourir",
-     "editeur": "Assemblée nationale",
-     "date": "2025-05-27"
+     "url": "https://attalpresident.fr/actualites/gabriel-attal-fin-de-vie-l-aboutissement-d-un-long-chemin-et-la-consecration-d-un-droit-nouveau",
+     "titre": "Fin de vie : Gabriel Attal salue la consécration d’un nouveau droit et d’une liberté",
+     "editeur": "Attal Président (site officiel de campagne)",
+     "date": "2026-07-15"
     },
     "san4": {
      "url": "https://attalpresident.fr/actualites/gabriel-attal-dans-politico-europe-ukraine-ia-et-finances-publiques-quatre-priorites-pour-preparer-la-france-de-demain",
@@ -3789,7 +3794,12 @@
      "date": "2022-02-25"
     },
     "san2": null,
-    "san3": null,
+    "san3": {
+     "url": "https://www.debout-la-france.fr/actualite/le-projet-de-loi-sur-la-fin-de-vie-un-risque-majeur-de-derive-anthropologique/",
+     "titre": "Le projet de loi sur la fin de vie : un risque majeur de dérive anthropologique",
+     "editeur": "Debout la France",
+     "date": "2026-01-09"
+    },
     "san4": {
      "url": "https://www.debout-la-france.fr/projet/sante/",
      "titre": "Santé — projet de Debout la France",
@@ -4379,10 +4389,10 @@
      "date": "2022-03-25"
     },
     "san3": {
-     "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/2107",
-     "titre": "Analyse du scrutin public n° 2107 sur l’ensemble de la proposition de loi relative au droit à l’aide à mourir",
-     "editeur": "Assemblée nationale",
-     "date": "2025-05-27"
+     "url": "https://www.sudradio.fr/societe/fin-de-vie-ce-que-les-partis-politiques-pensent-de-laide-a-mourir",
+     "titre": "Fin de vie : ce que les partis politiques pensent de l’aide à mourir",
+     "editeur": "Sud Radio",
+     "date": "2025-05-16"
     },
     "san4": {
      "url": "https://www.publicsenat.fr/actualites/politique/le-programme-fillon-sur-la-sante-donne-la-nausee-a-marine-le-pen-51200",
