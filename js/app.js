@@ -1607,7 +1607,7 @@ function vueMethodo() {
         <li>Un cran d'écart en moyenne&nbsp;: 75&nbsp;%.</li>
         <li>Toujours opposés (soutien net contre opposition nette)&nbsp;: 0&nbsp;%.</li>
       </ul>
-      <p>Une position ${g('nuancé')} compte comme une position. Aucun pourcentage n'est affiché en dessous de ${MIN_COMMUNES} propositions évaluées en commun. Sur une fiche, le site affiche les quatre candidats les plus proches et les trois plus éloignés. Dans le comparateur, avec deux candidats, le pourcentage apparaît dans le titre de la grille&nbsp;; avec trois ou quatre, la proximité de chaque paire apparaît sous ${g('En chiffres')}.</p>`)}
+      <p>Une position ${g('nuancé')} compte comme une position. Or France-Vote définit ce niveau 0 comme ${g('nuancée, non tranchée ou absente')}&nbsp;: deux candidats qui ont beaucoup de niveaux 0 en commun peuvent donc paraître proches en partie à cause de positions absentes. La proximité ne fait pas la différence. Aucun pourcentage n'est affiché en dessous de ${MIN_COMMUNES} propositions évaluées en commun. Sur une fiche, le site affiche les quatre candidats les plus proches et les trois plus éloignés. Dans le comparateur, avec deux candidats, le pourcentage apparaît dans le titre de la grille&nbsp;; avec trois ou quatre, la proximité de chaque paire apparaît sous ${g('En chiffres')}.</p>`)}
 
     ${section('statistiques', `
       ${titre('statistiques', 'Les statistiques')}
@@ -1622,7 +1622,7 @@ function vueMethodo() {
         <li>Positions ${g('relevées')} par le site&nbsp;: une position n'est notée qu'avec sa source. Elles ont donc toutes une source. ${g('Pour ou contre')} est compté parmi ces positions relevées.</li>
       </ul>
       <h3 id="stat-proche">Le plus proche</h3>
-      <p>Le premier des candidats ${g('les plus proches')} de la fiche, avec sa <a href="#proximite">proximité</a>. À égalité, l'ordre du site départage.</p>
+      <p>Le premier des candidats ${g('les plus proches')} de la fiche, avec sa <a href="#proximite">proximité</a>. À égalité, l'ordre du site départage. Même limite que la proximité&nbsp;: les niveaux 0 communs comptent comme un accord.</p>
       <h3 id="stat-desaccords">Désaccords avec ses plus proches</h3>
       <p>Les propositions où le candidat est pour (ou contre), alors qu'au moins 3 de ses 4 candidats les plus proches sont dans le sens inverse.</p>
       <p class="formule">pour = soutien net ou plutôt favorable&nbsp;; contre = opposition nette ou plutôt opposé<br>désaccord = le candidat est pour (ou contre) et au moins 3 de ses 4 plus proches sont contre (ou pour)</p>
