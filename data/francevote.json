@@ -3,7 +3,7 @@
  "licence": "CC BY 4.0",
  "page": "https://www.france-vote.fr/donnees",
  "avertissement": "Lecture éditoriale et indicative des positions connues de chaque mouvement. Les candidatures et les programmes de 2027 ne sont pas arrêtés.",
- "recupereLe": "2026-12-08",
+ "recupereLe": "2026-12-09",
  "echelle": {
   "0": "Position nuancée, non tranchée ou absente",
   "1": "Plutôt favorable",
@@ -1254,7 +1254,12 @@
      "editeur": "Parti communiste français (site officiel)",
      "date": "2025-10-22"
     },
-    "int3": null,
+    "int3": {
+     "url": "https://lcp.fr/actualites/presidentielle-a-la-fete-de-l-huma-fabien-roussel-au-defi-de-prouver-l-utilite-d-une",
+     "titre": "Présidentielle : à la Fête de l'Huma, Fabien Roussel au défi de prouver l'utilité d'une candidature communiste",
+     "editeur": "LCP",
+     "date": "2026-09-11"
+    },
     "int4": {
      "url": "https://www.assemblee-nationale.fr/dyn/16/amendements/1943/AN/2386.pdf",
      "titre": "Amendement nº 2386 à l’article 14 A du projet de loi « Contrôler l’immigration, améliorer l’intégration »",
@@ -1500,7 +1505,7 @@
     "eur4": 2,
     "int1": 2,
     "int2": 1,
-    "int3": 0,
+    "int3": 1,
     "int4": -2
    },
    "sources": {
@@ -1605,7 +1610,12 @@
      "editeur": "franceinfo",
      "date": "2026-12-02"
     },
-    "int3": null,
+    "int3": {
+     "url": "https://www.publicsenat.fr/actualites/politique/augmentation-du-budget-de-la-defense-quand-on-a-des-defis-pareils-cest-la-solidarite-nationale-qui-doit-jouer-affirme-marine-tondelier",
+     "titre": "Augmentation du budget de la défense : « Quand on a des défis pareils, c’est la solidarité nationale qui doit jouer », affirme Marine Tondelier",
+     "editeur": "Public Sénat",
+     "date": "2025-03-14"
+    },
     "int4": null,
     "ins1": null,
     "ins2": null,
@@ -1678,7 +1688,7 @@
     "eur4": 2,
     "int1": 1,
     "int2": 0,
-    "int3": 0,
+    "int3": 1,
     "int4": -1
    },
    "sources": {
@@ -1728,7 +1738,12 @@
     "eur4": null,
     "int1": null,
     "int2": null,
-    "int3": null,
+    "int3": {
+     "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/7905",
+     "titre": "Scrutin public nº 7905 sur l’ensemble du projet de loi actualisant la programmation militaire pour les années 2024 à 2030 (texte de la commission mixte paritaire)",
+     "editeur": "Assemblée nationale",
+     "date": "2026-07-01"
+    },
     "int4": null,
     "ins1": null,
     "ins2": null,
@@ -2368,7 +2383,7 @@
     "eur4": 1,
     "int1": 2,
     "int2": -2,
-    "int3": 2,
+    "int3": 1,
     "int4": 1
    },
    "sources": {
@@ -2483,7 +2498,12 @@
     },
     "int1": null,
     "int2": null,
-    "int3": null,
+    "int3": {
+     "url": "https://attalpresident.fr/programme/mesures/sanctuariser-budgets-regaliens",
+     "titre": "Sanctuariser les budgets et les effectifs du régalien et de l’éducation",
+     "editeur": "Attal Président (site officiel de campagne)",
+     "date": "2026-07-03"
+    },
     "int4": null,
     "ins1": null,
     "ins2": null,
@@ -2909,7 +2929,12 @@
     },
     "int1": null,
     "int2": null,
-    "int3": null,
+    "int3": {
+     "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-6.html",
+     "titre": "Réussir à nouveau — Projet France 2027, chapitre 6 : La République courageuse",
+     "editeur": "La France humaniste (site officiel de campagne)",
+     "date": "2026-11-20"
+    },
     "int4": null,
     "ins1": null,
     "ins2": null,
@@ -3543,7 +3568,12 @@
      "date": "2024-03-13"
     },
     "int2": null,
-    "int3": null,
+    "int3": {
+     "url": "https://www.senat.fr/seances/s202606/s20260602/s20260602021.html",
+     "titre": "Séance du 2 juin 2026 — Programmation militaire pour les années 2024 à 2030 (explication de vote de Bruno Retailleau)",
+     "editeur": "Sénat (compte rendu intégral)",
+     "date": "2026-06-02"
+    },
     "int4": {
      "url": "https://www.cnews.fr/france/2024-10-15/oqtf-visa-subventions-droits-de-douane-voici-les-leviers-que-le-gouvernement",
      "titre": "OQTF : visa, subventions, droits de douane… Voici les leviers que le gouvernement souhaite actionner pour les faire respecter",
@@ -4341,10 +4371,10 @@
      "date": "2023-05-17"
     },
     "int3": {
-     "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/7905",
-     "titre": "Scrutin public nº 7905 sur l’ensemble du projet de loi actualisant la programmation militaire pour les années 2024 à 2030 (texte de la commission mixte paritaire)",
-     "editeur": "Assemblée nationale",
-     "date": "2026-07-01"
+     "url": "https://lcp.fr/actualites/a-euronaval-marine-le-pen-plaide-pour-davantage-de-fregates-dans-la-flotte-francaise",
+     "titre": "A Euronaval, Marine Le Pen plaide pour davantage de frégates dans la flotte française",
+     "editeur": "LCP",
+     "date": "2026-11-05"
     },
     "int4": {
      "url": "https://www.assemblee-nationale.fr/dyn/16/amendements/0273C/AN/2274.pdf",
