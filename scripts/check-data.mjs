@@ -134,6 +134,69 @@ try {
   }
 } catch (e) { if (e.code !== 'ENOENT') erreurs.push(`données France-Vote illisibles : ${e.message}`); }
 
+// Calculs sur les seules positions SOURCÉES (décision du propriétaire, 8 décembre 2026 ; voir fvDe dans js/app.js).
+// Les valeurs contrôlées sont celles que le site calcule et affiche : js/app.js est exécuté dans un DOM simulé
+// (scripts/lib-calculs.mjs), comme lors de la génération des pages.
+//  1) recalcul indépendant : boussole (seuil compris) et proximité de chaque paire, à partir des seules positions sourcées ;
+//  2) contre-épreuve : on change TOUTES les positions France-Vote non sourcées (et la boussole stockée dans
+//     francevote.json) ; aucun calcul du site (boussole, proximités, statistiques, répartition) ne doit bouger.
+try {
+  const lireJson = async (p) => JSON.parse(await readFile(new URL(`../${p}`, import.meta.url), 'utf8').catch(() => 'null'));
+  const fv = await lireJson('data/francevote.json');
+  const comp = await lireJson('data/positions-complementaires.json');
+  if (fv) {
+    const { valeursCalculees } = await import('./lib-calculs.mjs');
+    const reel = await valeursCalculees();
+    const SEUIL = reel.seuilBoussole, MIN = reel.minCommunes;
+    if (!Number.isInteger(SEUIL) || SEUIL < 1 || SEUIL > fv.propositions.length) erreurs.push(`js/app.js : SEUIL_BOUSSOLE invalide (${SEUIL})`);
+    const propsFV = new Map(fv.propositions.map((p) => [p.id, p]));
+    // Positions sourcées, recalculées ici indépendamment de js/app.js
+    const sourcees = (id) => {
+      const src = fv.candidats[id] || comp?.candidats?.[id];
+      if (!src) return null;
+      return Object.fromEntries(Object.entries(src.positions || {}).filter(([k, v]) => propsFV.has(k) && typeof v === 'number' && src.sources?.[k]));
+    };
+    const axe = (pos, a) => {
+      let num = 0, den = 0;
+      for (const [k, v] of Object.entries(pos)) { const w = propsFV.get(k)?.axes?.[a]; if (w == null) continue; num += v * w; den += 2 * Math.abs(w); }
+      return den ? Math.round((100 * num) / den) : null;
+    };
+    const proxi = (a, b) => {
+      const pa = sourcees(a), pb = sourcees(b);
+      if (!pa || !pb) return null;
+      const ks = Object.keys(pa).filter((k) => k in pb && !(pa[k] === 0 && pb[k] === 0));
+      return ks.length < MIN ? null : Math.round(100 - (ks.reduce((s, k) => s + Math.abs(pa[k] - pb[k]), 0) / ks.length) * 25);
+    };
+    const ids = Object.keys(reel.candidats);
+    for (const id of ids) {
+      const r = reel.candidats[id], pos = sourcees(id) || {};
+      const n = Object.keys(pos).length;
+      if (r.nbSourcees !== n) erreurs.push(`calculs ${id} : ${r.nbSourcees} positions sourcées comptées par le site, ${n} attendues`);
+      const e = axe(pos, 'eco'), s = axe(pos, 'soc');
+      const attendu = n >= SEUIL && e != null && s != null ? { eco: e, soc: s } : null;
+      if (JSON.stringify(r.boussole) !== JSON.stringify(attendu)) erreurs.push(`calculs ${id} : boussole ${JSON.stringify(r.boussole)}, attendue ${JSON.stringify(attendu)} (${n} positions sourcées, seuil ${SEUIL})`);
+      const proches = new Map(r.proches);
+      for (const autre of ids) {
+        if (autre === id) continue;
+        const p = proxi(id, autre);
+        if ((proches.get(autre) ?? null) !== p) erreurs.push(`calculs ${id}–${autre} : proximité ${proches.get(autre) ?? 'absente'}, attendue ${p ?? 'non calculée'} (positions sourcées)`);
+      }
+    }
+    // Contre-épreuve : positions non sourcées toutes changées (0 → +2, sinon signe inversé), boussole stockée faussée
+    const fausse = structuredClone(fv);
+    let changees = 0;
+    for (const c of Object.values(fausse.candidats)) {
+      for (const [k, v] of Object.entries(c.positions || {})) if (typeof v === 'number' && !c.sources?.[k]) { c.positions[k] = v === 0 ? 2 : -v; changees++; }
+      c.boussole = { eco: 100, soc: -100 };
+    }
+    const apres = await valeursCalculees({ donnees: { 'data/francevote.json': fausse } });
+    if (JSON.stringify(apres) !== JSON.stringify(reel)) {
+      const diff = ids.filter((id) => JSON.stringify(apres.candidats[id]) !== JSON.stringify(reel.candidats[id]));
+      erreurs.push(`calculs : un calcul du site utilise des positions non sourcées (${changees} modifiées pour le test) : ${diff.length ? `candidats touchés : ${diff.join(', ')}` : 'répartition des propositions modifiée'}`);
+    }
+  }
+} catch (e) { erreurs.push(`calculs du site (js/app.js) impossibles à contrôler : ${e.message}`); }
+
 // Chiffres de référence (data/reference.json) : schéma, sources, rattachements, fraîcheur.
 // Les URL officielles contiennent parfois « 2012 », « 2017 » ou « 2022 » (identifiants de séries, de textes) :
 // on n'y applique pas le filtre « élection passée » de sourceValide, seulement le refus des pages d'accueil.

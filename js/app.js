@@ -297,7 +297,7 @@ function vueAccueil() {
     <section class="section carte" id="boussole-accueil" aria-labelledby="titre-bq-accueil">
       <h2 class="section-titre" id="titre-bq-accueil">La boussole des candidats ${aide('grille', 'Comment est calculée la boussole ?')}</h2>
       ${bq}
-      <p class="mono small credit">${nonPlaces.length ? `${plur(nonPlaces.length, 'candidat')} sans boussole (pas couvert${nonPlaces.length > 1 ? 's' : ''} par France-Vote). ` : ''}<a href="${URLS.statistiques()}">Coordonnées et statistiques →</a> · ${aideTexte('grille')}</p>
+      <p class="mono small credit">Positions sourcées uniquement. ${nonPlaces.length ? `${plur(nonPlaces.length, 'candidat')} sans boussole, faute de ${SEUIL_BOUSSOLE} positions sourcées sur ${nbPropsGrille()}. ` : ''}<a href="${URLS.statistiques()}">Coordonnées et statistiques →</a> · ${aideTexte('grille')}</p>
     </section>` : ''}
     ${blocDuelsPopulaires()}
     ${blocRetires()}`;
@@ -462,21 +462,22 @@ function blocChiffresFiche(c) {
   const tuile = (titre, ancre, question, valeur, detail = '') =>
     `<div class="chiffre"><dt>${titre} ${aide(ancre, question)}</dt><dd><b>${valeur}</b>${detail ? ` <span class="small">${detail}</span>` : ''}</dd></div>`;
   const g = s.grille;
-  const grille = !g ? ['Aucune', 'aucune position relevée pour l\'instant']
-    : g.origine === 'francevote' ? [`${g.pourContre}/${g.total}`, `pour ou contre (France-Vote) ; ${g.nuance} « nuancée, non tranchée ou absente » ; ${g.sourcees} avec une source publiée`]
-      : [`${g.pourContre}/${g.total}`, `pour ou contre, sur ${plur(g.connues, 'position relevée', 'positions relevées')} par le site, toutes sourcées`];
-  const bq = s.boussole ? [`${coord(s.boussole.eco)} · ${coord(s.boussole.soc)}`, `économie · société, <a href="#boussole">voir la boussole ↓</a>`]
-    : ['Non placé', g ? 'positions relevées par le site, pas de boussole' : 'aucune position connue'];
-  const proche = s.plusProche ? [`${esc(s.plusProche.x.nom)} · ${s.plusProche.p}&nbsp;%`, 'de proximité sur les 40 propositions'] : ['—', 'pas calculé sans grille France-Vote'];
+  const nbG = g?.total || nbPropsGrille();
+  const grille = !g || !g.sourcees ? ['Aucune', `aucune position sourcée sur ${nbG}${g?.indicatives ? ` (${plur(g.indicatives, 'lecture indicative', 'lectures indicatives')} de France-Vote, sans source, non comptée${g.indicatives > 1 ? 's' : ''})` : ''}`]
+    : [`${g.sourcees}/${nbG}`, `positions sourcées : ${g.pourContre} pour ou contre, ${g.nuance} « nuancée, non tranchée ou absente »${g.indicatives ? ` ; ${plur(g.indicatives, 'lecture indicative', 'lectures indicatives')} de France-Vote, sans source, non comptée${g.indicatives > 1 ? 's' : ''}` : ''}`];
+  const bq = s.boussole ? [`${coord(s.boussole.eco)} · ${coord(s.boussole.soc)}`, `économie · société, sur ${texteSourcees(g.sourcees)}, <a href="#boussole">voir la boussole ↓</a>`]
+    : ['Non placé', esc(raisonSansBoussole(c))];
+  const sansProche = `aucun candidat avec ${MIN_COMMUNES} positions sourcées en commun`;
+  const proche = s.plusProche ? [`${esc(s.plusProche.x.nom)} · ${s.plusProche.p}&nbsp;%`, 'de proximité, sur leurs positions sourcées communes'] : ['—', sansProche];
   const d = s.desaccords;
-  const desacc = d == null ? ['—', 'pas calculé sans grille France-Vote'] : [d.length ? plur(d.length, 'proposition') : 'Aucune', `à l'inverse d'au moins 3 de ses ${NB_VOISINS} plus proches`];
+  const desacc = d == null ? ['—', `il faut ${NB_VOISINS + 3} proximités calculables (${MIN_COMMUNES} positions sourcées en commun avec chaque candidat)`] : [d.length ? plur(d.length, 'proposition') : 'Aucune', `à l'inverse d'au moins 3 de ses ${NB_VOISINS} plus proches (positions sourcées)`];
   return `
       <section class="section carte" id="chiffres">
         <h2 class="section-titre">En chiffres ${aide('statistiques', 'Comment sont calculées ces statistiques ?')}</h2>
         <dl class="chiffres">
           ${tuile('Mesures relevées', 'stat-mesures', 'Que comptent les mesures relevées ?', s.mesures, `${s.mesures > 1 ? 'mesures sourcées' : 'mesure sourcée'} sur ce site, ${plur(s.themes, 'thème')} sur ${s.nbThemes}`)}
           ${tuile('Programme', 'statut-programme', 'Que veut dire le statut du programme ?', tagProgramme(c))}
-          ${tuile(`Grille des ${g?.total || FV()?.propositions.length || 40} propositions`, 'stat-grille', 'D\'où viennent les positions de la grille ?', ...grille)}
+          ${tuile(`Positions sourcées (grille des ${nbG})`, 'stat-grille', 'D\'où viennent les positions de la grille ?', ...grille)}
           ${tuile('Boussole', 'grille', 'Comment est calculée la boussole ?', ...bq)}
           ${tuile('Le plus proche', 'proximite', 'Comment est calculée la proximité ?', ...proche)}
           ${tuile('Désaccords avec ses plus proches', 'stat-desaccords', 'Que sont les désaccords avec ses plus proches ?', ...desacc)}
@@ -486,7 +487,7 @@ function blocChiffresFiche(c) {
           <summary>Voir ${d.length > 1 ? `les ${d.length} propositions` : 'la proposition'}</summary>
           <ul class="liste-simple">${d.map(({ p, v, contre }) => `<li><strong>${esc(p.court)}</strong> : ${esc(nom)} ${chip(v)}, à l'inverse de ${contre.map((x) => esc(x.nom)).join(', ')}.</li>`).join('')}</ul>
         </details>` : ''}
-        <p class="mono small credit">Des chiffres qui décrivent les données du site, pas une note du programme. <a href="${URLS.statistiques()}">Tous les candidats en chiffres →</a></p>
+        <p class="mono small credit">Des chiffres qui décrivent les données du site, pas une note du programme. Grille, boussole et proximités : positions sourcées uniquement. <a href="${URLS.statistiques()}">Tous les candidats en chiffres →</a></p>
       </section>`;
 }
 
@@ -494,16 +495,39 @@ function blocBoussoleFiche(c) {
   if (!FV()) return '';
   const f = fvDe(c);
   const nom = `${c.prenom} ${c.nom}`;
-  if (!f?.boussole || f.boussole.eco == null) {
-    const raison = f ? 'France-Vote ne couvre pas ce candidat, et le site ne calcule pas de boussole à partir des positions qu\'il relève lui-même' : 'aucune position connue sur les propositions de la grille';
-    return `<section class="section alerte" id="boussole"><b>BOUSSOLE</b> — ${esc(nom)} n'est pas placé${/e$/.test(c.statut) ? 'e' : ''} sur la boussole : ${raison}. ${aideTexte('grille', 'Comment est calculée la boussole ?')}</section>`;
-  }
-  const autres = parProximite(c);
+  // Proximités : indépendantes de la boussole (au moins MIN_COMMUNES positions sourcées en commun).
+  // Les plus éloignés ne reprennent jamais un des plus proches (liste courte quand peu de proximités sont calculables).
+  const autres = f ? parProximite(c) : [];
   const lienAvec = (x) => (estPrincipal(c) && estPrincipal(x) ? lienDuel(c, x) : URLS.comparer([c.id, x.id]));
-  const ligneProche = ({ x, p }) => `<a class="proche" href="${lienAvec(x)}" style="${styleCouleur(x)}">${avatar(x, 'sm')}<span>${esc(x.prenom)} ${esc(x.nom)}</span><b>${p}&nbsp;%</b></a>`;
+  const ligneProche = ({ x, p }) => `<a class="proche" href="${lienAvec(x)}" style="${styleCouleur(x)}" data-proche="${x.id}" data-p="${p}">${avatar(x, 'sm')}<span>${esc(x.prenom)} ${esc(x.nom)}</span><b>${p}&nbsp;%</b></a>`;
+  const eloignes = autres.slice(Math.max(NB_VOISINS, autres.length - 3)).reverse();
+  // Peu de proximités calculables (moins de 4 + 3) : « les plus proches » serait trompeur (un candidat à 30 % y figurerait).
+  // On montre alors toutes les proximités calculées, de la plus forte à la plus faible.
+  const peu = autres.length < NB_VOISINS + 3;
+  const proches = autres.length && peu ? `
+            <h3 class="sous-titre" style="margin-top:0">${autres.length > 1 ? `Les ${autres.length} proximités calculables` : 'La seule proximité calculable'} ${aide('proximite', 'Comment est calculée la proximité ?')}</h3>
+            <div class="proches">${autres.map(ligneProche).join('')}</div>
+            <p class="small" style="margin:8px 0 0">De la plus forte à la plus faible. Une proximité n'est calculée qu'avec un candidat qui a au moins ${MIN_COMMUNES} positions sourcées en commun&nbsp;: les autres ne sont pas comparables.</p>`
+    : autres.length ? `
+            <h3 class="sous-titre" style="margin-top:0">Les plus proches ${aide('proximite', 'Comment est calculée la proximité ?')}</h3>
+            <div class="proches">${autres.slice(0, NB_VOISINS).map(ligneProche).join('')}</div>
+            ${eloignes.length ? `<h3 class="sous-titre">Les plus éloignés</h3>
+            <div class="proches">${eloignes.map(ligneProche).join('')}</div>` : ''}
+            <p class="small" style="margin:8px 0 0">Sur les positions sourcées des deux candidats (au moins ${MIN_COMMUNES} en commun).</p>` : '';
+  if (!f?.boussole) {
+    const message = `<b>Pas encore de boussole&nbsp;:</b> ${esc(raisonSansBoussole(c))}. ${aideTexte('grille', 'Pourquoi ?')}`;
+    if (!proches) return `<section class="section alerte" id="boussole" data-sourcees="${f?.nbSourcees || 0}">${message}</section>`;
+    return `
+      <section class="section carte" id="boussole" style="${styleCouleur(c)}" data-sourcees="${f.nbSourcees}">
+        <h2 class="section-titre">Sa boussole politique ${aide('grille', 'Comment est calculée la boussole ?')}</h2>
+        <p style="margin:0 0 14px">${message}</p>
+        ${proches}
+        ${creditFV()}
+      </section>`;
+  }
   const b = f.boussole;
   return `
-      <section class="section carte" id="boussole" style="${styleCouleur(c)}">
+      <section class="section carte" id="boussole" style="${styleCouleur(c)}" data-sourcees="${f.nbSourcees}">
         <h2 class="section-titre">Sa boussole politique ${aide('grille', 'Comment est calculée la boussole ?')}</h2>
         <div class="boussole-bloc">
           ${blocBoussole('fiche', { focus: [c.id], contexte: c.id })}
@@ -512,12 +536,9 @@ function blocBoussoleFiche(c) {
               <div><span>Économie</span><b>${coord(b.eco)}</b><small>${sens(b.eco, 'interventionniste', 'libérale', 'au centre')}</small></div>
               <div><span>Société</span><b>${coord(b.soc)}</b><small>${sens(b.soc, 'progressiste', 'conservatrice', 'modérée')}</small></div>
             </div>
-            <p class="small" style="margin:8px 0 12px">De −100 à +100. ${aideTexte('grille')}</p>
+            <p class="small" style="margin:8px 0 12px">De −100 à +100. Calculée sur <b>${texteSourcees(f.nbSourcees)}</b> (${f.axes.nEco} pour l'économie, ${f.axes.nSoc} pour la société). ${aideTexte('grille')}</p>
             ${f.famille ? `<p class="small" style="margin:0 0 12px">Famille politique (France-Vote) : <b>${esc(f.famille)}</b></p>` : ''}
-            <h3 class="sous-titre" style="margin-top:0">Les plus proches ${aide('proximite', 'Comment est calculée la proximité ?')}</h3>
-            <div class="proches">${autres.slice(0, NB_VOISINS).map(ligneProche).join('')}</div>
-            <h3 class="sous-titre">Les plus éloignés</h3>
-            <div class="proches">${autres.slice(-3).reverse().map(ligneProche).join('')}</div>
+            ${proches}
           </div>
         </div>
         ${creditFV()}
@@ -558,19 +579,82 @@ const ENJEU_VERS_PROP = { retraite: 'soc1', smic: 'soc2', fortune: 'eco1', nucle
 function celluleEnjeu(c, e) {
   const p = c.positions?.[e.id];
   if (p) return `${esc(p.valeur)} <a class="source" href="${esc(p.source)}" target="_blank" rel="noopener" aria-label="source">↗</a>`;
-  const f = fvDe(c), pid = ENJEU_VERS_PROP[e.id], v = f?.positions?.[pid];
+  const f = fvDe(c), pid = ENJEU_VERS_PROP[e.id], v = f?.brutes?.[pid];
   const prop = FV()?.propositions.find((x) => x.id === pid);
   if (typeof v !== 'number' || !prop) return '<span class="inconnu">non précisé</span>';
   const src = f.sources?.[pid];
-  return `${chip(v)}<br><span class="small" title="${esc(prop.texte)}">${esc(prop.court)}</span> <span class="mono small">(${f.origine === 'francevote' ? 'France-Vote' : 'relevé'}${src ? `, <a class="source" href="${esc(src.url)}" target="_blank" rel="noopener">source</a>` : ''})</span>`;
+  // Lecture indicative de France-Vote (sans source publiée) : affichée telle quelle, mais grisée et nommée comme telle
+  if (!estSourcee(f, pid)) return `<span class="indicatif">${chip(v)}<br><span class="small" title="${esc(prop.texte)}">${esc(prop.court)}</span> <span class="mono small">(France-Vote, lecture indicative sans source)</span></span>`;
+  return `${chip(v)}<br><span class="small" title="${esc(prop.texte)}">${esc(prop.court)}</span> <span class="mono small">(${f.origine === 'francevote' ? 'France-Vote' : 'relevé'}, <a class="source" href="${esc(src.url)}" target="_blank" rel="noopener">source</a>)</span>`;
 }
-const MIN_COMMUNES = 10; // propositions évaluées en commun pour afficher une proximité
+
+// ---------- Positions sourcées : la seule base des calculs ----------
+// Règle du site (décision du propriétaire, 8 décembre 2026) : la boussole, les proximités et toutes les
+// statistiques (fiche, comparateur, page Stats) sont calculées sur les seules positions SOURCÉES :
+//  - position France-Vote dont France-Vote publie la source (sources[proposition] non nul) ;
+//  - position « relevée » par le site (data/positions-complementaires.json), toujours sourcée.
+// Les autres positions de France-Vote (« lectures indicatives, sans source publiée ») restent affichées,
+// sans aucune modification, mais à part et grisées : elles n'entrent dans AUCUN calcul.
+// scripts/check-data.mjs le vérifie : il modifie toutes les positions non sourcées et exige des calculs identiques.
+//
+// SEUIL_BOUSSOLE : nombre minimal de positions sourcées (sur les 40) pour placer un candidat sur la boussole.
+// Valeur unique pour tout le site : les scripts Node la lisent ici (scripts/lib-calculs.mjs), la Méthodo l'affiche.
+const SEUIL_BOUSSOLE = 15;
+const MIN_COMMUNES = 10; // propositions comparées (sourcées des deux côtés) pour afficher une proximité
+// Une position compte-t-elle dans les calculs ? (f : résultat de fvDe)
+const estSourcee = (f, pid) => typeof f?.brutes?.[pid] === 'number' && !!f.sources?.[pid];
+// Boussole, méthode de France-Vote (comme scripts/sync-francevote.mjs) : par axe,
+// 100 × somme(position × poids) ÷ somme(2 × |poids|), sur les positions données. n : propositions qui comptent sur l'axe.
+function boussoleDe(positions) {
+  const props = new Map((FV()?.propositions || []).map((p) => [p.id, p]));
+  const axe = (a) => {
+    let num = 0, den = 0, n = 0;
+    for (const [id, v] of Object.entries(positions)) {
+      const w = props.get(id)?.axes?.[a];
+      if (w == null || typeof v !== 'number') continue;
+      num += v * w; den += 2 * Math.abs(w); n++;
+    }
+    return { v: den ? Math.round((100 * num) / den) : null, n };
+  };
+  const e = axe('eco'), s = axe('soc');
+  return { eco: e.v, soc: s.v, nEco: e.n, nSoc: s.n };
+}
+// Positions d'un candidat sur les propositions de la grille :
+//   brutes   : toutes les valeurs publiées, sans modification (affichage seulement) ;
+//   positions: les seules positions sourcées (TOUS les calculs) ; nbSourcees : leur nombre ;
+//   axes     : la boussole calculée sur ces positions, avec le nombre de propositions par axe ;
+//   boussole : { eco, soc } si au moins SEUIL_BOUSSOLE positions sourcées et les deux axes calculables, sinon null.
+const CACHE_FV = new Map(); // les données ne changent pas après le chargement
 function fvDe(c) {
+  if (!c?.id) return null;
+  if (!CACHE_FV.has(c.id)) CACHE_FV.set(c.id, positionsDe(c));
+  return CACHE_FV.get(c.id);
+}
+function positionsDe(c) {
   const f = FV()?.candidats?.[c.id];
-  if (f) return { ...f, origine: 'francevote' };
   const comp = state.complements?.candidats?.[c.id];
-  if (comp && Object.keys(comp.positions || {}).length) return { positions: comp.positions, sources: comp.sources || {}, boussole: null, famille: null, origine: 'site' };
-  return null;
+  let base = null;
+  if (f) base = { brutes: f.positions || {}, sources: f.sources || {}, famille: f.famille || null, origine: 'francevote', url: f.url };
+  else if (comp && Object.keys(comp.positions || {}).length) base = { brutes: comp.positions, sources: comp.sources || {}, famille: null, origine: 'site' };
+  if (!base) return null;
+  const ids = new Set((FV()?.propositions || []).map((p) => p.id));
+  const positions = Object.fromEntries(Object.entries(base.brutes).filter(([k]) => (!ids.size || ids.has(k)) && estSourcee(base, k)));
+  const nbSourcees = Object.keys(positions).length;
+  const axes = boussoleDe(positions);
+  const boussole = nbSourcees >= SEUIL_BOUSSOLE && axes.eco != null && axes.soc != null ? { eco: axes.eco, soc: axes.soc } : null;
+  return { ...base, positions, nbSourcees, axes, boussole };
+}
+const nbPropsGrille = () => FV()?.propositions?.length || 40;
+// « 14 positions sourcées sur 40 », « 1 position sourcée sur 40 »
+const texteSourcees = (n) => `${n} position${n > 1 ? 's' : ''} sourcée${n > 1 ? 's' : ''} sur ${nbPropsGrille()}`;
+const nbSourceesDe = (c) => fvDe(c)?.nbSourcees || 0;
+// Pourquoi un candidat n'est pas sur la boussole (texte court, sans point final)
+function raisonSansBoussole(c) {
+  const f = fvDe(c);
+  const n = f?.nbSourcees || 0;
+  if (n < SEUIL_BOUSSOLE) return `${texteSourcees(n)} (il en faut ${SEUIL_BOUSSOLE})`;
+  const manque = f.axes.eco == null ? 'l\'économie' : 'la société';
+  return `${texteSourcees(n)}, mais aucune sur l'axe de ${manque}`;
 }
 const NIVEAUX = { '-2': 'Opposition nette', '-1': 'Plutôt opposé', 0: 'Nuancé', 1: 'Plutôt favorable', 2: 'Soutien net' };
 const chip = (v) => (typeof v === 'number' ? `<span class="niveau niveau--${v < 0 ? 'm' + -v : v}">${NIVEAUX[v]}</span>` : '<span class="niveau niveau--ne">Non évalué</span>');
@@ -580,16 +664,17 @@ const lireBoussole = (b) => `Économie <b>${sens(b.eco, 'interventionniste', 'li
 const legendeNiveaux = () => `<p class="legende small"><span>Échelle :</span> ${[-2, -1, 0, 1, 2].map(chip).join(' ')} ${chip(undefined)} ${aide('echelle', 'Que veulent dire ces niveaux ?')}</p>`;
 
 // Proximité : 100 % = mêmes positions sur toutes les propositions comparées.
-// Une proposition est comparée si les deux candidats y ont une position, SAUF si tous deux sont au niveau 0
-// (« nuancée, non tranchée ou absente » pour France-Vote) : deux absences ne font pas un accord.
+// Une proposition est comparée si les deux candidats y ont une position SOURCÉE, SAUF si tous deux sont au
+// niveau 0 (« nuancée, non tranchée ou absente » pour France-Vote) : deux absences ne font pas un accord.
 // Le seuil MIN_COMMUNES s'applique aux propositions comparées (décision du propriétaire, décembre 2026).
-function proximite(a, b) {
+function proximiteDetail(a, b) {
   const pa = fvDe(a)?.positions, pb = fvDe(b)?.positions;
-  if (!pa || !pb) return null;
+  if (!pa || !pb) return { p: null, n: 0 };
   const ids = Object.keys(pa).filter((k) => typeof pa[k] === 'number' && typeof pb[k] === 'number' && !(pa[k] === 0 && pb[k] === 0));
-  if (ids.length < MIN_COMMUNES) return null;
-  return Math.round(100 - (ids.reduce((s, k) => s + Math.abs(pa[k] - pb[k]), 0) / ids.length) * 25);
+  if (ids.length < MIN_COMMUNES) return { p: null, n: ids.length };
+  return { p: Math.round(100 - (ids.reduce((s, k) => s + Math.abs(pa[k] - pb[k]), 0) / ids.length) * 25), n: ids.length };
 }
+const proximite = (a, b) => proximiteDetail(a, b).p;
 // Les autres candidats, du plus proche au plus éloigné (à égalité : ordre du site). Même liste que sur la fiche.
 const parProximite = (c) => candidatsTries().filter((x) => x.id !== c.id && fvDe(x))
   .map((x) => ({ x, p: proximite(c, x) })).filter((o) => o.p != null).sort((a, b) => b.p - a.p);
@@ -598,20 +683,26 @@ const parProximite = (c) => candidatsTries().filter((x) => x.id !== c.id && fvDe
 // Toutes les statistiques du site sont calculées ici, une seule fois, à partir des données publiées
 // (candidats.json, francevote.json, positions-complementaires.json). Les définitions de la Méthodo
 // (#statistiques) décrivent exactement ces formules : modifier l'une impose de modifier l'autre.
+// Grille des propositions : uniquement les positions sourcées (fvDe(c).positions), voir plus haut.
 const NB_VOISINS = 4; // « ses plus proches » : les 4 premiers de parProximite (comme sur la fiche)
 const signe = (v) => (v > 0 ? 1 : v < 0 ? -1 : 0);
-// Population des comparaisons globales : candidats couverts par France-Vote (grille complète des 40 propositions).
-// Les positions « relevées » par le site sont partielles : les mélanger fausserait les décomptes.
-const populationFV = () => candidatsTries().filter((c) => fvDe(c)?.origine === 'francevote');
+// Population des comparaisons globales : tous les candidats qui ont au moins une position sourcée
+// (France-Vote ou relevée par le site). Chaque proposition compte les seuls candidats qui y ont une position sourcée.
+const populationSourcee = () => candidatsTries().filter((c) => fvDe(c)?.nbSourcees > 0);
 
 function statsCandidat(c) {
   const f = fvDe(c);
   const props = FV()?.propositions || [];
   const connues = f ? props.filter((p) => typeof f.positions[p.id] === 'number') : [];
-  const voisins = f?.origine === 'francevote' ? parProximite(c).slice(0, NB_VOISINS) : [];
+  const toutes = f ? parProximite(c) : [];
+  const voisins = toutes.slice(0, NB_VOISINS);
+  // « Ses plus proches » n'a de sens que s'il reste des candidats plus éloignés : comme sur la fiche,
+  // il faut au moins NB_VOISINS + 3 proximités calculables (sinon les 4 premiers peuvent être à 30 %).
+  const prochesSignificatifs = toutes.length >= NB_VOISINS + 3;
   // Désaccords avec ses plus proches : propositions où le candidat est pour (ou contre) et où au moins
   // 3 de ses 4 plus proches sont dans le sens inverse. « Nuancé » (0) ne compte ni pour ni contre.
-  const desaccords = voisins.length === NB_VOISINS ? props.filter((p) => {
+  // Positions sourcées des deux côtés uniquement : une position non sourcée ne compte ni pour ni contre.
+  const desaccords = prochesSignificatifs ? props.filter((p) => {
     const s = signe(f.positions[p.id]);
     return s !== 0 && voisins.filter((o) => signe(fvDe(o.x).positions[p.id]) === -s).length >= 3;
   }).map((p) => ({ p, v: f.positions[p.id], contre: voisins.filter((o) => signe(fvDe(o.x).positions[p.id]) === -signe(f.positions[p.id])).map((o) => o.x) })) : null;
@@ -620,24 +711,25 @@ function statsCandidat(c) {
     themes: state.data.themes.filter((t) => c.propositions?.[t.id]?.length).length,
     nbThemes: state.data.themes.length,
     programme: c.programme,
-    // « pourContre » : positions de soutien ou d'opposition. Le niveau 0 de France-Vote veut dire
-    // « nuancée, non tranchée ou absente » : il est compté à part, jamais comme une position connue.
+    // Sur les positions sourcées. « pourContre » : positions de soutien ou d'opposition. Le niveau 0 de
+    // France-Vote veut dire « nuancée, non tranchée ou absente » : il est compté à part, jamais comme pour ou contre.
+    // « indicatives » : lectures de France-Vote sans source publiée, comptées pour information, jamais utilisées.
     grille: f ? {
-      origine: f.origine, total: props.length, connues: connues.length,
+      origine: f.origine, total: props.length, sourcees: connues.length,
       pourContre: connues.filter((p) => signe(f.positions[p.id]) !== 0).length,
       nuance: connues.filter((p) => f.positions[p.id] === 0).length,
-      sourcees: connues.filter((p) => f.sources?.[p.id]?.url).length,
+      indicatives: props.filter((p) => typeof f.brutes[p.id] === 'number' && !estSourcee(f, p.id)).length,
     } : null,
-    boussole: f?.boussole?.eco != null ? f.boussole : null,
+    boussole: f?.boussole || null,
     plusProche: voisins[0] || null,
     voisins,
     desaccords,
   };
 }
 
-// Pour chaque proposition : combien de candidats (population France-Vote) sont pour, contre, ou « nuancé ».
+// Pour chaque proposition : combien de candidats sont pour, contre, ou « nuancé », parmi ceux qui y ont une position sourcée.
 function repartitionPropositions() {
-  const pop = populationFV();
+  const pop = populationSourcee();
   return (FV()?.propositions || []).map((p) => {
     const v = pop.map((c) => fvDe(c).positions[p.id]).filter((x) => typeof x === 'number');
     const pour = v.filter((x) => x > 0).length, contre = v.filter((x) => x < 0).length;
@@ -761,7 +853,7 @@ function svgBoussole({ focus = [], etiquettes = false, fenetre = null, estomper 
   // (un seul chemin, pas 22 liens dans le dessin). Sans JavaScript, chaque point reste un lien vers la fiche.
   const point = (o) => {
     const c = o.c, b = fvDe(c).boussole;
-    return `<a href="${URLS.candidat(c.id)}" class="bp${classe(c)}" data-bp="${c.id}" tabindex="-1"><title>${esc(c.prenom)} ${esc(c.nom)} : économie ${coord(b.eco)}, société ${coord(b.soc)}</title>
+    return `<a href="${URLS.candidat(c.id)}" class="bp${classe(c)}" data-bp="${c.id}" tabindex="-1"><title>${esc(c.prenom)} ${esc(c.nom)} : économie ${coord(b.eco)}, société ${coord(b.soc)} (${texteSourcees(nbSourceesDe(c))})</title>
       <circle cx="${r2(o.x)}" cy="${r2(o.y)}" r="${o.r + 5}" class="bp__cible"/>
       <circle cx="${r2(o.x)}" cy="${r2(o.y)}" r="${o.r}" fill="${c.couleur}" class="bp__point"/></a>`;
   };
@@ -832,17 +924,17 @@ function blocBoussole(id, { focus = [], contexte = null, etiquettes = false, lis
       <div class="bq__info" aria-live="polite">${infoBoussole(cfg)}</div>
       ${liste !== 'aucune' ? `
       <details class="bq__liste"${liste === 'ouverte' ? ' open' : ''}>
-        <summary>Les ${places.length} candidats placés, de la gauche à la droite</summary>
-        <ul>${places.map((c) => { const b = fvDe(c).boussole; return `<li><button type="button" data-bq-sel="${c.id}" aria-pressed="false"><span class="pastille" style="background:${c.couleur}"></span><span class="bq__nom">${esc(c.prenom)} ${esc(c.nom)}</span><span class="mono small">${coord(b.eco)} · ${coord(b.soc)}</span></button></li>`; }).join('')}</ul>
+        <summary>Les ${places.length} candidats placés, de la gauche à la droite <span class="small">(économie · société · positions sourcées)</span></summary>
+        <ul>${places.map((c) => { const b = fvDe(c).boussole; return `<li><button type="button" data-bq-sel="${c.id}" aria-pressed="false"><span class="pastille" style="background:${c.couleur}"></span><span class="bq__nom">${esc(c.prenom)} ${esc(c.nom)}</span><span class="mono small" title="${esc(texteSourcees(nbSourceesDe(c)))}">${coord(b.eco)} · ${coord(b.soc)} <span class="bq__nb">${nbSourceesDe(c)}/${nbPropsGrille()}</span></span></button></li>`; }).join('')}</ul>
       </details>` : ''}
     </div>
     ${table ? `
     <details class="bq__table">
       <summary>Tableau des coordonnées</summary>
       <div class="matrice-wrap"><table class="matrice">
-        <caption class="vh">Coordonnées sur la boussole, de −100 à +100</caption>
-        <thead><tr><th scope="col">Candidat</th><th scope="col">Économie</th><th scope="col">Société</th></tr></thead>
-        <tbody>${places.map((c) => { const b = fvDe(c).boussole; return `<tr><th scope="row"><a href="${URLS.candidat(c.id)}">${esc(c.prenom)} ${esc(c.nom)}</a></th><td class="mono">${coord(b.eco)} <span class="small">${sens(b.eco, 'interventionniste', 'libérale', 'au centre')}</span></td><td class="mono">${coord(b.soc)} <span class="small">${sens(b.soc, 'progressiste', 'conservatrice', 'modérée')}</span></td></tr>`; }).join('')}</tbody>
+        <caption class="vh">Coordonnées sur la boussole, de −100 à +100, et nombre de positions sourcées sur lesquelles elles sont calculées</caption>
+        <thead><tr><th scope="col">Candidat</th><th scope="col">Économie</th><th scope="col">Société</th><th scope="col">Positions sourcées</th></tr></thead>
+        <tbody>${places.map((c) => { const b = fvDe(c).boussole; return `<tr><th scope="row"><a href="${URLS.candidat(c.id)}">${esc(c.prenom)} ${esc(c.nom)}</a></th><td class="mono">${coord(b.eco)} <span class="small">${sens(b.eco, 'interventionniste', 'libérale', 'au centre')}</span></td><td class="mono">${coord(b.soc)} <span class="small">${sens(b.soc, 'progressiste', 'conservatrice', 'modérée')}</span></td><td class="mono">${nbSourceesDe(c)}<span class="small">/${nbPropsGrille()}</span></td></tr>`; }).join('')}</tbody>
       </table></div>
     </details>` : ''}
   </div>`;
@@ -892,9 +984,10 @@ function infoBoussole(cfg) {
   const lienCmp = ctx && (estPrincipal(ctx) && estPrincipal(c) ? lienDuel(ctx, c) : URLS.comparer([ctx.id, c.id]));
   return `<p class="bq__titre"><span class="pastille" style="background:${c.couleur}"></span><b>${esc(c.prenom)} ${esc(c.nom)}</b> ${pastilleParti(c)}</p>
     <p class="small">${lireBoussole(b)}</p>
+    <p class="small">Calculée sur ${texteSourcees(nbSourceesDe(c))}.</p>
     ${voisins.length ? `<p class="small">Tout près sur la boussole : </p><div class="bq__choix-liste">${voisins.map(boutonBq).join('')}</div>` : ''}
     ${!cfg.loupe && zoneDe(c.id) ? `<p><button type="button" class="bq__zone" data-bq-loupe="cand:${c.id}">${ICONE_LOUPE}<span>Agrandir autour ${esc(de(c.nom))}</span></button></p>` : ''}
-    ${px != null ? `<p class="small">Proximité avec ${esc(ctx.nom)} sur les ${FV().propositions.length} propositions : <b>${px}&nbsp;%</b> ${aide('proximite', 'Comment est calculée la proximité ?')}</p>` : ''}
+    ${px != null ? `<p class="small">Proximité avec ${esc(ctx.nom)}, sur leurs positions sourcées communes : <b>${px}&nbsp;%</b> ${aide('proximite', 'Comment est calculée la proximité ?')}</p>` : ''}
     <p class="bq__liens"><a href="${URLS.candidat(c.id)}">Voir la fiche →</a>${lienCmp ? ` <a href="${lienCmp}">Comparer avec ${esc(ctx.nom)} →</a>` : ''}</p>`;
 }
 
@@ -982,7 +1075,7 @@ function activerBoussoles(root = app) {
       const o = cfg.pts.find((p) => p.c.id === id);
       if (!o || !bulle) return;
       const b = fvDe(o.c).boussole;
-      bulle.innerHTML = `<rect class="bp__bulle-fond" rx="5" height="18"/><text class="bp__bulle-texte">${esc(o.c.nom)} ${coord(b.eco)} · ${coord(b.soc)}</text>`;
+      bulle.innerHTML = `<rect class="bp__bulle-fond" rx="5" height="18"/><text class="bp__bulle-texte">${esc(o.c.nom)} ${coord(b.eco)} · ${coord(b.soc)} · ${nbSourceesDe(o.c)}/${nbPropsGrille()}</text>`;
       const t = bulle.querySelector('text'), rect = bulle.querySelector('rect');
       const larg = (typeof t.getComputedTextLength === 'function' ? t.getComputedTextLength() : 80) + 10;
       const gauche = o.x + o.r + 6 + larg > BQ.W - 2 ? o.x - o.r - 6 - larg : o.x + o.r + 6;
@@ -1001,43 +1094,54 @@ function activerBoussoles(root = app) {
   });
 }
 
-const creditFV = (avecSite = false) => FV() ? `<p class="mono small credit">Positions : <a href="${esc(FV().page)}" target="_blank" rel="noopener">France-Vote</a>, lecture éditoriale indicative, licence ${esc(FV().licence)} — données du ${esc(dateFr(FV().recupereLe))}. Boussole et proximités calculées par Programmes 2027 à partir de ces données.${avecSite ? ' Pour les candidats que France-Vote n\'évalue pas, positions relevées par Programmes 2027, uniquement quand une prise de position sourcée existe.' : ''}</p>` : '';
+const creditFV = (avecSite = false) => FV() ? `<p class="mono small credit">Positions : <a href="${esc(FV().page)}" target="_blank" rel="noopener">France-Vote</a>, lecture éditoriale indicative, licence ${esc(FV().licence)} — données du ${esc(dateFr(FV().recupereLe))}. Boussole, proximités et statistiques calculées par Programmes 2027 sur les seules positions dont la source est publiée ; les lectures indicatives, sans source, ne comptent pas.${avecSite ? ' Pour les candidats que France-Vote n\'évalue pas, positions relevées par Programmes 2027, uniquement quand une prise de position sourcée existe.' : ''}</p>` : '';
 
+// Une ligne de la grille sur la fiche. Lecture indicative (sans source publiée) : même valeur, présentée à part et grisée.
 function lignePosition(p, f) {
-  const v = f.positions[p.id], src = f.sources?.[p.id];
-  return `<div class="pos">
+  const v = f.brutes[p.id], src = f.sources?.[p.id];
+  const sourcee = estSourcee(f, p.id);
+  return `<div class="pos${sourcee ? '' : ' pos--indicatif'}" data-pos="${p.id}"${sourcee ? '' : ' data-indicatif=""'}>
     <div class="pos__texte"><strong>${esc(p.court)}</strong><span>${esc(p.texte)}</span>
-      ${src ? `<a class="source" href="${esc(src.url)}" target="_blank" rel="noopener">source : ${esc(src.editeur || new URL(src.url).hostname)}${src.date ? `, ${esc(dateFr(src.date))}` : ''} ↗</a>` : '<span class="pos__indicatif">lecture indicative, sans source publiée</span>'}</div>
+      ${sourcee ? `<a class="source" href="${esc(src.url)}" target="_blank" rel="noopener">source : ${esc(src.editeur || new URL(src.url).hostname)}${src.date ? `, ${esc(dateFr(src.date))}` : ''} ↗</a>` : '<span class="pos__indicatif">lecture indicative, sans source publiée</span>'}</div>
     ${chip(v)}
   </div>`;
 }
+// Bloc replié des lectures indicatives de France-Vote (fiche et comparateur) : valeurs inchangées, hors calculs.
+const titreIndicatives = (n) => `Lectures indicatives de France-Vote, sans source publiée (${n})`;
+const noteIndicatives = () => `<p class="small bloc-indicatif__note">Reprises telles quelles de France-Vote, qui ne publie pas de source pour ces positions. Elles n'entrent dans aucun calcul du site&nbsp;: ni boussole, ni proximité, ni statistique. ${aideTexte('lectures-indicatives', 'Pourquoi ?')}</p>`;
 
 function blocPositionsFiche(c) {
   if (!FV()) return '';
   const f = fvDe(c);
   const nbProp = FV().propositions.length;
   if (!f) return `<section class="section alerte"><b>${nbProp} PROPOSITIONS</b> — Aucune prise de position ${esc(de(`${c.prenom} ${c.nom}`))} n'a encore été relevée sur les ${nbProp} propositions du comparateur (retraites, SMIC, immigration, nucléaire, Europe…). Elles apparaîtront ici dès qu'une position sourcée sera publiée. ${aideTexte('grille', 'Comment sont relevées les positions ?')}</section>`;
-  if (f.origine === 'site' || !f.boussole) {
-    const connues = FV().propositions.filter((p) => typeof f.positions[p.id] === 'number');
-    return `
-      <section class="section carte" style="${styleCouleur(c)}">
-        <h2 class="section-titre">Ses positions sur ${nbProp} propositions ${aide('grille', 'D\'où viennent ces positions ?')}</h2>
-        <p style="margin:0 0 12px"><strong>${connues.length} position${connues.length > 1 ? 's' : ''} connue${connues.length > 1 ? 's' : ''} sur ${nbProp}.</strong> Les autres propositions ne sont pas encore évaluées, faute de prise de position publique. Pas assez de positions pour placer ${esc(c.prenom)} ${esc(c.nom)} sur la boussole ou calculer ses candidats les plus proches.</p>
-        ${legendeNiveaux()}
-        <div class="theme-bloc">${connues.map((p) => lignePosition(p, f)).join('')}</div>
-        ${creditFV(true)}
-      </section>`;
-  }
-  const themes = Object.entries(FV().themes);
+  const props = FV().propositions;
+  const sourcees = props.filter((p) => estSourcee(f, p.id));
+  const indicatives = props.filter((p) => typeof f.brutes[p.id] === 'number' && !estSourcee(f, p.id));
+  const nonEval = nbProp - sourcees.length - indicatives.length;
+  const resume = [
+    `<strong>${texteSourcees(sourcees.length)}</strong>`,
+    indicatives.length ? `${plur(indicatives.length, 'lecture indicative', 'lectures indicatives')} de France-Vote, sans source` : '',
+    nonEval ? `${nonEval} non évaluée${nonEval > 1 ? 's' : ''}, faute de prise de position publique sourcée` : '',
+  ].filter(Boolean).join(' · ');
+  // Positions sourcées : par thème quand elles sont nombreuses, sinon en une seule liste
+  const themes = Object.entries(FV().themes).map(([tid, tlib]) => [tlib, sourcees.filter((p) => p.theme === tid)]).filter(([, ps]) => ps.length);
+  const blocSourcees = !sourcees.length ? '<p class="small">Aucune position sourcée pour l\'instant.</p>'
+    : sourcees.length <= 10 ? `<div class="theme-bloc">${sourcees.map((p) => lignePosition(p, f)).join('')}</div>`
+      : themes.map(([tlib, ps], i) => `<details class="theme-bloc" ${i === 0 ? 'open' : ''}><summary>${esc(tlib)} <span class="compte">${ps.length}</span></summary>${ps.map((p) => lignePosition(p, f)).join('')}</details>`).join('');
   return `
-      <section class="section carte" style="${styleCouleur(c)}">
+      <section class="section carte" style="${styleCouleur(c)}" id="positions">
         <h2 class="section-titre">Ses positions sur ${nbProp} propositions ${aide('grille', 'D\'où viennent ces positions ?')}</h2>
+        <p style="margin:0 0 12px">${resume}. Seules les positions sourcées comptent pour la boussole, les proximités et les statistiques.</p>
         ${legendeNiveaux()}
-        ${themes.map(([tid, tlib], i) => {
-          const ps = FV().propositions.filter((p) => p.theme === tid);
-          return `<details class="theme-bloc" ${i === 0 ? 'open' : ''}><summary>${esc(tlib)} <span class="compte">${ps.length}</span></summary>${ps.map((p) => lignePosition(p, f)).join('')}</details>`;
-        }).join('')}
-        ${creditFV()}
+        ${blocSourcees}
+        ${indicatives.length ? `
+        <details class="theme-bloc bloc-indicatif">
+          <summary>${titreIndicatives(indicatives.length)}</summary>
+          ${noteIndicatives()}
+          ${indicatives.map((p) => lignePosition(p, f)).join('')}
+        </details>` : ''}
+        ${creditFV(f.origine === 'site')}
       </section>`;
 }
 
@@ -1046,27 +1150,55 @@ function blocPositionsComparees(choisis) {
   const avec = choisis.filter(fvDe);
   const nb = FV().propositions.length;
   if (!avec.length) return `<section class="section alerte"><b>${nb} PROPOSITIONS</b> — Aucun des candidats choisis n'a encore de position relevée sur les ${nb} propositions.</section>`;
-  const proxi = choisis.length === 2 ? proximite(choisis[0], choisis[1]) : null;
-  const partiels = choisis.filter((c) => fvDe(c)?.origine === 'site' || !fvDe(c));
+  const proxi = choisis.length === 2 ? proximiteDetail(choisis[0], choisis[1]) : null;
+  const avecSite = choisis.some((c) => fvDe(c)?.origine === 'site');
+  // Une case : position sourcée (lien vers la source), lecture indicative (grisée, en pointillés, hors calculs) ou non évaluée
+  const cellule = (c, p) => {
+    const f = fvDe(c), v = f?.brutes?.[p.id];
+    if (typeof v !== 'number') return `<td>${chip(undefined)}</td>`;
+    if (!estSourcee(f, p.id)) return `<td class="case-indicative" data-indicatif=""><span class="indicatif" title="Lecture indicative de France-Vote, sans source publiée : hors calculs">${chip(v)}</span><span class="vh"> (lecture indicative, sans source)</span></td>`;
+    return `<td>${chip(v)} <a class="source" href="${esc(f.sources[p.id].url)}" target="_blank" rel="noopener" aria-label="source">↗</a></td>`;
+  };
+  // Les propositions où au moins un des candidats choisis a une position sourcée d'abord ;
+  // celles où aucun n'en a sont regroupées dans un bloc replié (lectures indicatives seulement, ou rien).
+  const auMoinsUne = (p) => choisis.some((c) => estSourcee(fvDe(c), p.id));
+  const tete = `<thead><tr><th scope="col">Proposition</th>${choisis.map((c) => `<th scope="col"><span class="th-cand">${avatar(c, 'sm')}${esc(c.nom)}</span><span class="th-nb small">${nbSourceesDe(c)}/${nb} sourcées</span></th>`).join('')}</tr></thead>`;
+  const corps = (filtre) => Object.entries(FV().themes).map(([tid, tlib]) => {
+    const ps = FV().propositions.filter((p) => p.theme === tid && filtre(p));
+    if (!ps.length) return '';
+    return `
+            <tr class="ligne-theme"><th scope="rowgroup" colspan="${choisis.length + 1}">${esc(tlib)}</th></tr>
+            ${ps.map((p) => `<tr data-prop="${p.id}"><th scope="row" title="${esc(p.texte)}">${esc(p.court)}</th>${choisis.map((c) => cellule(c, p)).join('')}</tr>`).join('')}`;
+  }).join('');
+  const nbPrincipal = FV().propositions.filter(auMoinsUne).length;
+  const nbReste = nb - nbPrincipal;
+  const resteIndicatif = FV().propositions.filter((p) => !auMoinsUne(p) && choisis.some((c) => typeof fvDe(c)?.brutes?.[p.id] === 'number')).length;
   return `
     <section class="section">
-      <h2 class="section-titre">Les ${nb} propositions face à face ${aide('grille', 'D\'où viennent ces positions ?')}${proxi != null ? ` · proximité ${proxi}&nbsp;% ${aide('proximite', 'Comment est calculée la proximité ?')}` : ''}</h2>
+      <h2 class="section-titre">Les ${nb} propositions face à face ${aide('grille', 'D\'où viennent ces positions ?')}${proxi?.p != null ? ` · proximité ${proxi.p}&nbsp;% ${aide('proximite', 'Comment est calculée la proximité ?')}` : ''}</h2>
       ${legendeNiveaux()}
-      ${partiels.length ? `<p class="small" style="margin:0 0 10px">Peu ou pas de positions connues pour ${partiels.map((c) => esc(c.nom)).join(', ')} : les cases « non évalué » ne sont pas comptées${choisis.length === 2 ? ', et la proximité n\'est affichée qu\'à partir de ' + MIN_COMMUNES + ' propositions évaluées en commun' : ''}.</p>` : ''}
+      <p class="small" style="margin:0 0 10px">Positions sourcées en clair, avec leur source (↗). <span class="indicatif-cle">Grisé, en pointillés</span>&nbsp;: lecture indicative de France-Vote, sans source publiée, qui n'entre dans aucun calcul. ${choisis.length === 2 ? (proxi.p != null ? `Proximité calculée sur ${plur(proxi.n, 'proposition')} où les deux ont une position sourcée.` : `Proximité non calculée&nbsp;: ${plur(proxi.n, 'proposition')} avec une position sourcée des deux côtés (il en faut ${MIN_COMMUNES}).`) : ''}</p>
+      ${nbPrincipal ? `
       <div class="matrice-wrap">
         <table class="matrice matrice--pos">
-          <thead><tr><th scope="col">Proposition</th>${choisis.map((c) => `<th scope="col"><span class="th-cand">${avatar(c, 'sm')}${esc(c.nom)}</span></th>`).join('')}</tr></thead>
-          <tbody>${Object.entries(FV().themes).map(([tid, tlib]) => `
-            <tr class="ligne-theme"><th scope="rowgroup" colspan="${choisis.length + 1}">${esc(tlib)}</th></tr>
-            ${FV().propositions.filter((p) => p.theme === tid).map((p) => `<tr><th scope="row" title="${esc(p.texte)}">${esc(p.court)}</th>${choisis.map((c) => {
-              const f = fvDe(c); if (!f) return `<td>${chip(undefined)}</td>`;
-              const src = f.sources?.[p.id];
-              return `<td>${chip(f.positions[p.id])}${src ? ` <a class="source" href="${esc(src.url)}" target="_blank" rel="noopener" aria-label="source">↗</a>` : ''}</td>`;
-            }).join('')}</tr>`).join('')}`).join('')}
+          ${tete}
+          <tbody>${corps(auMoinsUne)}
           </tbody>
         </table>
-      </div>
-      ${creditFV(partiels.length > 0)}
+      </div>` : `<p class="small">Aucune position sourcée pour ces candidats sur les ${nb} propositions.</p>`}
+      ${nbReste ? `
+      <details class="theme-bloc bloc-indicatif">
+        <summary>${resteIndicatif ? titreIndicatives(nbReste) : `Propositions sans position sourcée (${nbReste})`}</summary>
+        ${resteIndicatif ? noteIndicatives() : ''}
+        <div class="matrice-wrap">
+          <table class="matrice matrice--pos">
+            ${tete}
+            <tbody>${corps((p) => !auMoinsUne(p))}
+            </tbody>
+          </table>
+        </div>
+      </details>` : ''}
+      ${creditFV(avecSite)}
     </section>`;
 }
 
@@ -1373,20 +1505,21 @@ function blocChiffresCompare(choisis) {
           <tbody>
             ${ligne('Programme', 'statut-programme', 'Que veut dire le statut du programme ?', (s, c) => tagProgramme(c))}
             ${ligne('Mesures relevées', 'stat-mesures', 'Que comptent les mesures relevées ?', (s) => `<b>${s.mesures}</b> <span class="small">sur ${plur(s.themes, 'thème')}</span>`)}
-            ${ligne('Grille des propositions', 'stat-grille', 'D\'où viennent les positions de la grille ?', (s) => !s.grille ? non('aucune position') : `<b>${s.grille.pourContre}/${s.grille.total}</b> <span class="small">${s.grille.origine === 'francevote' ? `pour ou contre (France-Vote), ${s.grille.nuance} « nuancée, non tranchée ou absente », ${s.grille.sourcees} avec source publiée` : `pour ou contre, sur ${s.grille.connues} relevée${s.grille.connues > 1 ? 's' : ''} par le site`}</span>`)}
-            ${ligne('Boussole', 'grille', 'Comment est calculée la boussole ?', (s) => s.boussole ? `<span class="mono">${coord(s.boussole.eco)} · ${coord(s.boussole.soc)}</span><br><span class="small">économie · société</span>` : non('non placé'))}
-            ${ligne('Le plus proche', 'proximite', 'Comment est calculée la proximité ?', (s) => s.plusProche ? `${esc(s.plusProche.x.nom)} <b>${s.plusProche.p}&nbsp;%</b>` : non())}
-            ${ligne('Désaccords avec ses plus proches', 'stat-desaccords', 'Que sont les désaccords avec ses plus proches ?', (s) => s.desaccords == null ? non() : s.desaccords.length ? `<b>${s.desaccords.length}</b> <span class="small">${s.desaccords.map((x) => esc(x.p.court)).join(', ')}</span>` : 'Aucune')}
+            ${ligne('Positions sourcées', 'stat-grille', 'D\'où viennent les positions de la grille ?', (s) => !s.grille?.sourcees ? non(`0/${nbPropsGrille()}`) : `<b>${s.grille.sourcees}/${s.grille.total}</b> <span class="small">dont ${s.grille.pourContre} pour ou contre, ${s.grille.nuance} « nuancée, non tranchée ou absente »${s.grille.indicatives ? ` ; ${plur(s.grille.indicatives, 'lecture indicative', 'lectures indicatives')} sans source, non comptée${s.grille.indicatives > 1 ? 's' : ''}` : ''}</span>`)}
+            ${ligne('Boussole (sur le sourcé)', 'grille', 'Comment est calculée la boussole ?', (s, c) => s.boussole ? `<span class="mono">${coord(s.boussole.eco)} · ${coord(s.boussole.soc)}</span><br><span class="small">économie · société, sur ${texteSourcees(s.grille.sourcees)}</span>` : `${non('non placé')}<br><span class="small">${esc(raisonSansBoussole(c))}</span>`)}
+            ${ligne('Le plus proche (sur le sourcé)', 'proximite', 'Comment est calculée la proximité ?', (s) => s.plusProche ? `${esc(s.plusProche.x.nom)} <b>${s.plusProche.p}&nbsp;%</b>` : non())}
+            ${ligne('Désaccords avec ses plus proches (sur le sourcé)', 'stat-desaccords', 'Que sont les désaccords avec ses plus proches ?', (s) => s.desaccords == null ? non() : s.desaccords.length ? `<b>${s.desaccords.length}</b> <span class="small">${s.desaccords.map((x) => esc(x.p.court)).join(', ')}</span>` : 'Aucune')}
           </tbody>
         </table>
       </div>
-      ${paires.length > 1 ? `<p class="small" style="margin:10px 0 0">Proximité deux à deux ${aide('proximite', 'Comment est calculée la proximité ?')} : ${paires.map(([a, b, p]) => `${esc(a.nom)}–${esc(b.nom)} <b>${p != null ? `${p}&nbsp;%` : 'non calculée'}</b>`).join(' · ')}</p>` : ''}
+      ${paires.length > 1 ? `<p class="small" style="margin:10px 0 0">Proximité deux à deux, sur les positions sourcées ${aide('proximite', 'Comment est calculée la proximité ?')} : ${paires.map(([a, b, p]) => `${esc(a.nom)}–${esc(b.nom)} <b>${p != null ? `${p}&nbsp;%` : 'non calculée'}</b>`).join(' · ')}</p>` : ''}
     </section>
     ${FV() && avecBoussole().length ? `
     <section class="section carte">
       <h2 class="section-titre">Sur la boussole ${aide('grille', 'Comment est calculée la boussole ?')}</h2>
       ${places.length ? blocBoussole('comparer', { focus: places.map((c) => c.id), large: true, table: false }) : ''}
-      ${nonPlaces.length ? `<p class="small" style="margin:12px 0 0">${nonPlaces.map((c) => esc(`${c.prenom} ${c.nom}`)).join(', ')} : pas de place sur la boussole, faute de positions France-Vote. ${aideTexte('grille', 'Pourquoi ?')}</p>` : ''}
+      ${places.length ? `<p class="small" style="margin:12px 0 0">${places.map((c) => `${esc(c.nom)}&nbsp;: ${esc(texteSourcees(nbSourceesDe(c)))}`).join(' · ')}.</p>` : ''}
+      ${nonPlaces.length ? `<p class="small" style="margin:12px 0 0">Pas encore de boussole&nbsp;: ${nonPlaces.map((c) => `${esc(`${c.prenom} ${c.nom}`)} (${esc(raisonSansBoussole(c))})`).join(', ')}. ${aideTexte('grille', 'Pourquoi ?')}</p>` : ''}
     </section>` : ''}`;
 }
 
@@ -1468,7 +1601,7 @@ function vueCandidatures() {
 
     ${FV() ? `<section class="section carte">
       <h2 class="section-titre">La boussole des candidats ${aide('grille', 'Comment est calculée la boussole ?')}</h2>
-      <p class="small" style="margin:0 0 12px">Chaque point est un candidat, calculé à partir de ses positions sur ${FV().propositions.length} propositions : à gauche une économie plus interventionniste, à droite plus libérale ; en haut des positions de société plus conservatrices, en bas plus progressistes. Les coordonnées figurent aussi dans le tableau ci-dessous.</p>
+      <p class="small" style="margin:0 0 12px">Chaque point est un candidat, calculé à partir de ses seules positions sourcées sur ${FV().propositions.length} propositions (au moins ${SEUIL_BOUSSOLE}) : à gauche une économie plus interventionniste, à droite plus libérale ; en haut des positions de société plus conservatrices, en bas plus progressistes. Les coordonnées figurent aussi dans le tableau ci-dessous.</p>
       ${blocBoussole('candidats', { etiquettes: true, table: false, large: true })}
       ${creditFV()}
     </section>` : ''}
@@ -1477,14 +1610,14 @@ function vueCandidatures() {
       <h2 class="section-titre">Toutes les candidatures déclarées</h2>
       <div class="matrice-wrap">
         <table class="matrice candidatures">
-          <thead><tr><th scope="col">Candidat</th><th scope="col">Parti</th><th scope="col">Bord</th><th scope="col">Annonce</th><th scope="col">Programme</th>${FV() ? '<th scope="col">Boussole (éco · société)</th>' : ''}</tr></thead>
+          <thead><tr><th scope="col">Candidat</th><th scope="col">Parti</th><th scope="col">Bord</th><th scope="col">Annonce</th><th scope="col">Programme</th>${FV() ? '<th scope="col">Boussole (éco · société) et positions sourcées</th>' : ''}</tr></thead>
           <tbody>${parDate.map((c) => `<tr style="${styleCouleur(c)}">
             <th scope="row"><a class="th-cand" href="${URLS.candidat(c.id)}">${avatar(c, 'sm')}<span>${esc(c.prenom)} ${esc(c.nom)}</span></a></th>
             <td>${pastilleParti(c)}<br><span class="small">${esc(c.parti)}</span></td>
             <td>${esc(bordDe(c)?.label)}</td>
             <td>${c.declaration ? esc(dateFr(c.declaration)) : '<span class="inconnu">—</span>'}<br><span class="small">${esc(c.statut)}</span></td>
             <td>${tagProgramme(c)}${tagOfficiel(c) ? '<br>' + tagOfficiel(c) : ''}</td>
-            ${FV() ? `<td class="mono">${fvDe(c)?.boussole ? `${fvDe(c).boussole.eco} · ${fvDe(c).boussole.soc}` : '<span class="inconnu">—</span>'}</td>` : ''}
+            ${FV() ? `<td class="mono">${fvDe(c)?.boussole ? `${coord(fvDe(c).boussole.eco)} · ${coord(fvDe(c).boussole.soc)}` : '<span class="inconnu">—</span>'}<br><span class="small">${nbSourceesDe(c)}/${nbPropsGrille()} sourcées</span></td>` : ''}
           </tr>`).join('')}</tbody>
         </table>
       </div>
@@ -1511,13 +1644,14 @@ function vueCandidatures() {
 const COLONNES_STATS = [
   { id: 'mesures', lib: 'Mesures relevées', ancre: 'stat-mesures', q: 'Que comptent les mesures relevées ?', val: (s) => s.mesures },
   { id: 'themes', lib: 'Thèmes couverts', ancre: 'stat-mesures', q: 'Que comptent les thèmes couverts ?', val: (s) => s.themes },
-  { id: 'grille', lib: 'Pour ou contre', ancre: 'stat-grille', q: 'Que compte « pour ou contre » ?', val: (s) => s.grille?.pourContre ?? null },
-  { id: 'nuance', lib: 'Nuancée, non tranchée ou absente', ancre: 'stat-grille', q: 'Que veut dire « nuancée, non tranchée ou absente » ?', val: (s) => (s.grille?.origine === 'francevote' ? s.grille.nuance : null) },
-  { id: 'sourcees', lib: 'Dont source publiée', ancre: 'stat-grille', q: 'Que veut dire « source publiée » ?', val: (s) => (s.grille ? s.grille.sourcees : null) },
-  { id: 'eco', lib: 'Économie', ancre: 'grille', q: 'Comment est calculée la boussole ?', val: (s) => s.boussole?.eco ?? null },
-  { id: 'soc', lib: 'Société', ancre: 'grille', q: 'Comment est calculée la boussole ?', val: (s) => s.boussole?.soc ?? null },
-  { id: 'proche', lib: 'Le plus proche', ancre: 'proximite', q: 'Comment est calculée la proximité ?', val: (s) => s.plusProche?.p ?? null },
-  { id: 'desaccords', lib: 'Désaccords avec ses plus proches', ancre: 'stat-desaccords', q: 'Que sont les désaccords avec ses plus proches ?', val: (s) => s.desaccords?.length ?? null },
+  // Grille des propositions : tout est compté sur les seules positions sourcées (voir fvDe)
+  { id: 'sourcees', lib: 'Positions sourcées', ancre: 'stat-grille', q: 'Que compte « positions sourcées » ?', val: (s) => s.grille?.sourcees ?? 0 },
+  { id: 'grille', lib: 'Pour ou contre (sourcées)', ancre: 'stat-grille', q: 'Que compte « pour ou contre » ?', val: (s) => (s.grille?.sourcees ? s.grille.pourContre : null) },
+  { id: 'nuance', lib: 'Nuancées, non tranchées ou absentes (sourcées)', ancre: 'stat-grille', q: 'Que veut dire « nuancée, non tranchée ou absente » ?', val: (s) => (s.grille?.sourcees ? s.grille.nuance : null) },
+  { id: 'eco', lib: 'Économie (sur le sourcé)', ancre: 'grille', q: 'Comment est calculée la boussole ?', val: (s) => s.boussole?.eco ?? null },
+  { id: 'soc', lib: 'Société (sur le sourcé)', ancre: 'grille', q: 'Comment est calculée la boussole ?', val: (s) => s.boussole?.soc ?? null },
+  { id: 'proche', lib: 'Le plus proche (sur le sourcé)', ancre: 'proximite', q: 'Comment est calculée la proximité ?', val: (s) => s.plusProche?.p ?? null },
+  { id: 'desaccords', lib: 'Désaccords avec ses plus proches (sur le sourcé)', ancre: 'stat-desaccords', q: 'Que sont les désaccords avec ses plus proches ?', val: (s) => s.desaccords?.length ?? null },
 ];
 const triStats = { col: null, sens: -1 };
 
@@ -1525,12 +1659,12 @@ function vueStatistiques() {
   const d = state.data;
   const fv = FV();
   const rep = fv ? repartitionPropositions() : [];
-  const nbPop = populationFV().length;
+  const nbPop = populationSourcee().length;
   const barre = (r) => {
     const pc = (n) => (r.n ? (100 * n) / r.n : 0);
-    return `<span class="repartition" role="img" aria-label="${r.pour} pour, ${r.nuance} nuancé ou sans position tranchée, ${r.contre} contre"><span class="rep--pour" style="width:${pc(r.pour)}%"></span><span class="rep--nuance" style="width:${pc(r.nuance)}%"></span><span class="rep--contre" style="width:${pc(r.contre)}%"></span></span>`;
+    return `<span class="repartition" role="img" aria-label="${r.pour} pour, ${r.nuance} nuancé ou sans position tranchée, ${r.contre} contre, sur ${r.n} positions sourcées"><span class="rep--pour" style="width:${pc(r.pour)}%"></span><span class="rep--nuance" style="width:${pc(r.nuance)}%"></span><span class="rep--contre" style="width:${pc(r.contre)}%"></span></span>`;
   };
-  const lignePropo = (r) => `<li><div class="rep__tete"><strong title="${esc(r.p.texte)}">${esc(r.p.court)}</strong><span class="mono small">${r.pour} pour · ${r.contre} contre · ${r.nuance} nuancé${r.nuance > 1 ? 's' : ''}</span></div>${barre(r)}</li>`;
+  const lignePropo = (r) => `<li data-prop="${r.p.id}" data-pour="${r.pour}" data-contre="${r.contre}" data-nuance="${r.nuance}"><div class="rep__tete"><strong title="${esc(r.p.texte)}">${esc(r.p.court)}</strong><span class="mono small">${r.pour} pour · ${r.contre} contre · ${r.nuance} nuancé${r.nuance > 1 ? 's' : ''} <span class="rep__n">(${r.n} sourcée${r.n > 1 ? 's' : ''})</span></span></div>${barre(r)}</li>`;
 
   app.innerHTML = `
     <section class="hero">
@@ -1541,15 +1675,16 @@ function vueStatistiques() {
 
     ${fv && avecBoussole().length ? `
     <section class="section carte" id="boussole">
-      <h2 class="section-titre">La boussole ${aide('grille', 'Comment est calculée la boussole ?')}</h2>
+      <h2 class="section-titre">La boussole, sur les positions sourcées ${aide('grille', 'Comment est calculée la boussole ?')}</h2>
+      <p class="small" style="margin:0 0 12px">Un candidat est placé à partir de ${SEUIL_BOUSSOLE} positions sourcées sur ${nbPropsGrille()}. Les lectures indicatives de France-Vote, sans source publiée, ne comptent pas.</p>
       ${blocBoussole('stats', { etiquettes: true, liste: 'ouverte', large: true })}
-      ${sansBoussole().length ? `<p class="small" style="margin:12px 0 0">Sans boussole, faute de positions France-Vote : ${sansBoussole().map((c) => `<a href="${URLS.candidat(c.id)}">${esc(c.prenom)} ${esc(c.nom)}</a>`).join(', ')}. ${aideTexte('grille', 'Pourquoi ?')}</p>` : ''}
+      ${sansBoussole().length ? `<p class="small" style="margin:12px 0 0">Pas encore de boussole&nbsp;: ${sansBoussole().map((c) => `<a href="${URLS.candidat(c.id)}">${esc(c.prenom)} ${esc(c.nom)}</a> <span class="mono">(${nbSourceesDe(c)}/${nbPropsGrille()})</span>`).join(', ')}. ${aideTexte('grille', 'Pourquoi ?')}</p>` : ''}
       ${creditFV()}
     </section>` : ''}
 
     <section class="section" id="tableau">
       <h2 class="section-titre">Candidat par candidat ${aide('statistiques', 'Comment sont calculées ces statistiques ?')}</h2>
-      <p class="small" style="margin:0 0 10px">Classés de la gauche vers la droite, comme partout sur le site. Touchez un titre de colonne pour trier vous-même. <button type="button" class="lien-bouton" id="tri-reset"${triStats.col ? '' : ' hidden'}>Revenir à l'ordre du site</button></p>
+      <p class="small" style="margin:0 0 10px">Classés de la gauche vers la droite, comme partout sur le site. Grille, boussole, proximités et désaccords&nbsp;: positions sourcées uniquement. Touchez un titre de colonne pour trier vous-même. <button type="button" class="lien-bouton" id="tri-reset"${triStats.col ? '' : ' hidden'}>Revenir à l'ordre du site</button></p>
       <div class="matrice-wrap">
         <table class="matrice matrice--stats">
           <caption class="vh">Statistiques descriptives par candidat</caption>
@@ -1561,13 +1696,13 @@ function vueStatistiques() {
           <tbody id="stats-corps"></tbody>
         </table>
       </div>
-      <p class="mono small credit">« — » : pas de donnée, ou statistique non calculable pour ce candidat (voir la Méthodo).</p>
+      <p class="mono small credit">« — » : pas de donnée, ou statistique non calculable pour ce candidat (moins de ${SEUIL_BOUSSOLE} positions sourcées pour la boussole, moins de ${MIN_COMMUNES} en commun pour une proximité : voir la Méthodo).</p>
     </section>
 
     ${fv ? `
     <section class="section carte" id="consensus">
-      <h2 class="section-titre">Ce qui rassemble, ce qui divise ${aide('stat-consensus', 'Comment sont choisies ces propositions ?')}</h2>
-      <p class="small" style="margin:0 0 12px">Parmi les ${plur(nbPop, 'candidat')} dont France-Vote publie la grille complète. Ces chiffres comptent des candidats, pas des électeurs : ils ne disent rien de l'opinion publique ni de la valeur d'une proposition.</p>
+      <h2 class="section-titre">Ce qui rassemble, ce qui divise, sur les positions sourcées ${aide('stat-consensus', 'Comment sont choisies ces propositions ?')}</h2>
+      <p class="small" style="margin:0 0 12px">Pour chaque proposition, les candidats qui y ont une position sourcée (${plur(nbPop, 'candidat')} en ont au moins une)&nbsp;: leur nombre varie d'une proposition à l'autre et figure entre parenthèses. Ces chiffres comptent des candidats, pas des électeurs : ils ne disent rien de l'opinion publique ni de la valeur d'une proposition.</p>
       <div class="consensus">
         <div><h3 class="sous-titre">Le plus de candidats dans le même sens</h3><ol class="rep-liste">${lesPlusRassembleuses(rep).map(lignePropo).join('')}</ol></div>
         <div><h3 class="sous-titre">Les plus partagées entre pour et contre</h3><ol class="rep-liste">${lesPlusDivisees(rep).map(lignePropo).join('')}</ol></div>
@@ -1583,7 +1718,7 @@ function vueStatistiques() {
     ${blocChiffresReference()}
 
     <section class="section alerte">
-      <b>CE QUE CES CHIFFRES NE DISENT PAS</b> — Une mesure de plus ne fait pas un meilleur programme : le site relève ce qui est annoncé et sourcé, et certains candidats publient plus tôt ou plus en détail que d'autres. La boussole et la grille reposent sur la lecture éditoriale de France-Vote. ${aideTexte('stat-limites', 'Toutes les limites')}
+      <b>CE QUE CES CHIFFRES NE DISENT PAS</b> — Une mesure de plus ne fait pas un meilleur programme : le site relève ce qui est annoncé et sourcé, et certains candidats publient plus tôt ou plus en détail que d'autres. La boussole et la grille reposent sur la lecture éditoriale de France-Vote, limitée aux positions dont elle publie la source&nbsp;: un candidat peu documenté a peu de positions comptées. ${aideTexte('stat-limites', 'Toutes les limites')}
     </section>`;
 
   renderTableauStats();
@@ -1634,14 +1769,15 @@ function renderTableauStats() {
   if (col) lignes.sort((a, b) => { const va = col.val(a.s), vb = col.val(b.s); return va == null ? (vb == null ? 0 : 1) : vb == null ? -1 : (va - vb) * triStats.sens; });
   const non = '<span class="inconnu">—</span>';
   const n = (v) => (v == null ? non : `<b>${v}</b>`);
-  corps.innerHTML = lignes.map(({ c, s }) => `<tr style="${styleCouleur(c)}">
+  const nbG = nbPropsGrille();
+  corps.innerHTML = lignes.map(({ c, s }) => `<tr style="${styleCouleur(c)}" data-cand="${c.id}" data-sourcees="${s.grille?.sourcees || 0}" data-eco="${s.boussole?.eco ?? ''}" data-soc="${s.boussole?.soc ?? ''}" data-proche="${s.plusProche ? `${s.plusProche.x.id}:${s.plusProche.p}` : ''}">
     <th scope="row"><a class="th-cand" href="${URLS.candidat(c.id)}">${avatar(c, 'sm')}<span>${esc(c.prenom)} ${esc(c.nom)}</span></a></th>
     <td>${tagProgramme(c)}</td>
     <td>${n(s.mesures)}</td>
     <td>${n(s.themes)}<span class="small">/${s.nbThemes}</span></td>
-    <td>${s.grille ? `${n(s.grille.pourContre)}<span class="small">/${s.grille.total}${s.grille.origine === 'site' ? ` (sur ${s.grille.connues} relevée${s.grille.connues > 1 ? 's' : ''})` : ''}</span>` : non}</td>
-    <td>${s.grille?.origine === 'francevote' ? n(s.grille.nuance) : non}</td>
-    <td>${s.grille ? `${n(s.grille.sourcees)}<span class="small">${s.grille.origine === 'site' ? ' (toutes)' : ''}</span>` : non}</td>
+    <td${s.grille?.indicatives ? ` title="${s.grille.indicatives} lecture${s.grille.indicatives > 1 ? 's' : ''} indicative${s.grille.indicatives > 1 ? 's' : ''} de France-Vote, sans source, non comptée${s.grille.indicatives > 1 ? 's' : ''}"` : ''}>${n(s.grille?.sourcees || 0)}<span class="small">/${nbG}</span></td>
+    <td>${s.grille?.sourcees ? n(s.grille.pourContre) : non}</td>
+    <td>${s.grille?.sourcees ? n(s.grille.nuance) : non}</td>
     <td class="mono">${s.boussole ? coord(s.boussole.eco) : non}</td>
     <td class="mono">${s.boussole ? coord(s.boussole.soc) : non}</td>
     <td>${s.plusProche ? `${esc(s.plusProche.x.nom)} <b>${s.plusProche.p}&nbsp;%</b>` : non}</td>
@@ -1663,7 +1799,7 @@ function renderTableauStats() {
 // ⚠ ANCRES STABLES — les id des sections (inclusion, sources, campagne-2027, fiche, grille,
 // mise-a-jour, corrections, neutralite, avertissement, statistiques) et des sous-parties citées par les
 // liens « ? » du site (phares, coup-d-oeil, statut-programme, echelle, boussole, proximite, stat-mesures,
-// stat-grille, stat-desaccords, stat-consensus, stat-limites, chiffres-reference) ne doivent JAMAIS changer ni disparaître :
+// stat-grille, stat-desaccords, stat-consensus, stat-limites, chiffres-reference, lectures-indicatives) ne doivent JAMAIS changer ni disparaître :
 // des liens envoyés aux campagnes et les liens contextuels du site en dépendent. On peut en ajouter, pas en renommer.
 // scripts/build-site.mjs échoue si l'une d'elles manque dans la page générée.
 // Chaque affirmation de cette page décrit le fonctionnement réel du code (scripts/, .github/workflows/) :
@@ -1690,6 +1826,9 @@ function vueMethodo() {
   const nbProp = fv?.propositions?.length || 40;
   const regles = p?.regles || { seuil: 500, minDepartements: 30, maxParDepartement: 50 };
   const nbComplements = Object.keys(state.complements?.candidats || {}).length;
+  // Nombre de lectures indicatives (sans source) par candidat couvert par France-Vote
+  const nbIndic = candidatsTries().map(fvDe).filter((f) => f?.origine === 'francevote')
+    .map((f) => (fv?.propositions || []).filter((q) => typeof f.brutes[q.id] === 'number' && !estSourcee(f, q.id)).length);
   const ext = (url, texte) => `<a href="${esc(url)}" target="_blank" rel="noopener">${texte}</a>`;
   const g = (s) => `«&nbsp;${s}&nbsp;»`;
   const titre = (id, texte) => `<h2 id="titre-${id}">${texte}</h2>`;
@@ -1754,7 +1893,7 @@ function vueMethodo() {
       <p>Une à trois mesures, choisies parmi celles que le candidat met lui-même le plus en avant. Chacune reprend une mesure du programme détaillé de la fiche, avec sa source. Sans mesure sourcée, pas de mesure phare. Un contrôle automatique signale tout écart avant publication.</p>
       <h3 id="coup-d-oeil">${g('En un coup d\'œil')}</h3>
       <p>Quelques mots par enjeu (${d.enjeux.map((e) => esc(/^\p{Lu}\p{Ll}/u.test(e.label) ? e.label[0].toLowerCase() + e.label.slice(1) : e.label)).join(', ')}). Chaque résumé vient d'une mesure sourcée qui tranche la question, avec un lien vers sa source. Il n'est jamais déduit de la ligne du parti.</p>
-      <p>Dans le comparateur, quand ce résumé manque pour un candidat, la case affiche sa position sur la proposition équivalente de la <a href="#grille">grille des ${nbProp} propositions</a>, avec la mention ${g('France-Vote')} ou ${g('relevé')}. Sinon, elle affiche ${g('non précisé')}.</p>
+      <p>Dans le comparateur, quand ce résumé manque pour un candidat, la case affiche sa position sur la proposition équivalente de la <a href="#grille">grille des ${nbProp} propositions</a>, avec la mention ${g('France-Vote')} ou ${g('relevé')}. Une <a href="#lectures-indicatives">lecture indicative</a>, sans source publiée, y est grisée et nommée comme telle. Sinon, la case affiche ${g('non précisé')}.</p>
       <h3 id="statut-programme">Programme publié, partiel ou à venir</h3>
       <ul>
         <li>${tagProgramme({ programme: 'complet' })}&nbsp;: le candidat a présenté un document comme son programme.</li>
@@ -1772,55 +1911,65 @@ function vueMethodo() {
       ${titre('grille', `Les ${nbProp} propositions et la boussole`)}
       <h3>D'où viennent les positions</h3>
       <p>Pour les candidats qu'il couvre, le site reprend les ${ext('https://www.france-vote.fr/donnees', 'données ouvertes de France-Vote')}, publiées sous licence ${esc(fv?.licence || 'CC BY 4.0')}. Elles sont <strong>copiées sans modification</strong>&nbsp;: le site ne change aucune position.${fv?.avertissement ? ` France-Vote précise&nbsp;: ${g(esc(fv.avertissement))}` : ''} Quand France-Vote ne publie pas de source pour une position, le site l'indique&nbsp;: ${g('lecture indicative, sans source publiée')}.</p>
+      <h3 id="lectures-indicatives">Seules les positions sourcées comptent</h3>
+      <p>La boussole, les proximités et toutes les statistiques sont calculées sur les seules <strong>positions sourcées</strong>&nbsp;:</p>
+      <ul>
+        <li>une position de France-Vote pour laquelle France-Vote publie une source&nbsp;;</li>
+        <li>une position ${g('relevée')} par le site (voir plus bas), qui a toujours sa source.</li>
+      </ul>
+      <p>Les autres positions de France-Vote sont des <strong>lectures indicatives</strong>&nbsp;: France-Vote les note sans publier de source. ${nbIndic.length ? `Aujourd'hui, selon les candidats, elles vont de ${Math.min(...nbIndic)} à ${Math.max(...nbIndic)} positions sur ${nbProp}.` : ''} Le site les affiche telles quelles, sans en changer la valeur, mais à part&nbsp;: sur une fiche, dans un bloc replié et grisé, ${g('Lectures indicatives de France-Vote, sans source publiée')}&nbsp;; dans le comparateur, grisées et en pointillés. Elles n'entrent dans <strong>aucun calcul</strong>.</p>
+      <p>Pourquoi&nbsp;? Les règles du site sont ${g('une mesure, une source')} et ${g('jamais déduit de la ligne du parti')}. Une lecture sans source peut refléter l'histoire d'un mouvement plutôt qu'une prise de position pour 2027&nbsp;: la faire entrer dans un calcul reviendrait à placer un candidat sur ce que le site ne peut pas vérifier. Un contrôle automatique vérifie, avant chaque publication, que modifier toutes les lectures indicatives ne change aucun calcul.</p>
       <h3 id="echelle">L'échelle</h3>
       <ul class="echelle">
         ${[-2, -1, 0, 1, 2].map((v) => `<li>${chip(v)}${v === 0 ? `<span class="small">${esc(fv?.echelle?.['0'] || 'Position nuancée, non tranchée ou absente')} (définition de France-Vote)</span>` : ''}</li>`).join('')}
         <li>${chip(undefined)}<span class="small">aucune position connue</span></li>
       </ul>
       <h3>Candidats que France-Vote ne couvre pas</h3>
-      <p>Pour eux${nbComplements ? ` (${plur(nbComplements, 'candidat')} aujourd'hui)` : ''}, le site relève lui-même des positions sur les mêmes propositions, lors des mises à jour des programmes. Une position n'est notée que si le candidat a pris publiquement position pour 2027, avec une source datée qui correspond clairement au texte de la proposition. Les autres propositions restent ${g('non évaluées')}. Ces positions portent la mention ${g('relevé')} et chacune a sa source. Le site ne calcule pas de boussole pour ces candidats. Dès que France-Vote couvre un candidat, ses données remplacent celles du site.</p>
+      <p>Pour eux${nbComplements ? ` (${plur(nbComplements, 'candidat')} aujourd'hui)` : ''}, le site relève lui-même des positions sur les mêmes propositions, lors des mises à jour des programmes. Une position n'est notée que si le candidat a pris publiquement position pour 2027, avec une source datée qui correspond clairement au texte de la proposition. Les autres propositions restent ${g('non évaluées')}. Ces positions portent la mention ${g('relevé')} et chacune a sa source. Elles suivent les mêmes règles de calcul que les positions sourcées de France-Vote&nbsp;: boussole à partir de ${SEUIL_BOUSSOLE} positions, proximités, statistiques. Dès que France-Vote couvre un candidat, ses données remplacent celles du site.</p>
       <h3 id="boussole">La boussole</h3>
-      <p>Deux axes, de −100 à +100&nbsp;: l'économie (de interventionniste à libérale) et la société (de progressiste à conservatrice). Pour chaque proposition, France-Vote indique combien elle compte sur chaque axe et dans quel sens&nbsp;: c'est son ${g('poids')}. Le site calcule la position de chaque candidat avec la méthode de France-Vote&nbsp;:</p>
-      <p class="formule">score d'un axe = 100 × somme(position × poids) ÷ somme(2 × poids sans signe)</p>
-      <p>Seules les propositions où le candidat a une position comptent. Entre −15 et +15, le site écrit ${g('au centre')} (économie) ou ${g('modérée')} (société).</p>
+      <p>Deux axes, de −100 à +100&nbsp;: l'économie (de interventionniste à libérale) et la société (de progressiste à conservatrice). Pour chaque proposition, France-Vote indique combien elle compte sur chaque axe et dans quel sens&nbsp;: c'est son ${g('poids')}. Le site calcule la position de chaque candidat avec la méthode de France-Vote, sur ses seules positions sourcées&nbsp;:</p>
+      <p class="formule">score d'un axe = 100 × somme(position × poids) ÷ somme(2 × poids sans signe), sur les positions sourcées</p>
+      <p>Seules les propositions où le candidat a une position sourcée comptent (le niveau 0 compris). Entre −15 et +15, le site écrit ${g('au centre')} (économie) ou ${g('modérée')} (société).</p>
+      <p><strong>Seuil&nbsp;: ${SEUIL_BOUSSOLE} positions sourcées sur ${nbProp}.</strong> En dessous, le candidat n'a pas de point sur la boussole&nbsp;: sa fiche indique ${g(`Pas encore de boussole : X positions sourcées sur ${nbProp} (il en faut ${SEUIL_BOUSSOLE})`)}. Avec trop peu de positions, un score bascule à −100 ou +100 sur une ou deux propositions. Il faut aussi au moins une position sourcée sur chacun des deux axes. Le nombre de positions sourcées est affiché à côté de chaque boussole (fiche, comparateur, liste des noms, tableau des coordonnées, page Statistiques). Ce seuil ne garantit pas que chaque axe repose sur beaucoup de propositions&nbsp;: la fiche donne le détail par axe.</p>
       <p>Quand des points se touchent sur le dessin, ils sont un peu écartés les uns des autres, avec un trait vers leur vraie position (petit point noir). Ce déplacement est seulement visuel&nbsp;: l'infobulle, le panneau de détail, la liste des noms et le tableau des coordonnées donnent toujours la vraie position. Toucher ou cliquer une zone serrée l'agrandit à la loupe, avec le nom de chaque candidat. Sous la boussole, un bouton par zone serrée ouvre la même loupe, y compris au clavier. Dans la loupe aussi, les coordonnées lues sont les vraies.</p>
       <h3 id="proximite">La proximité entre deux candidats</h3>
-      <p>Le pourcentage compare deux candidats proposition par proposition, sur les seules propositions où les deux ont une position. Une proposition n'est pas comparée quand les deux candidats y sont au niveau 0&nbsp;: France-Vote définit ce niveau comme ${g('nuancée, non tranchée ou absente')}, et deux absences ne font pas un accord. Quand un seul des deux est au niveau 0, la proposition est comparée. L'écart entre deux positions va de 0 à 4 crans sur l'échelle ci-dessus.</p>
-      <p class="formule">propositions comparées = propositions où les deux ont une position, sauf celles où les deux sont au niveau 0<br>proximité = 100 − (écart moyen sur les propositions comparées × 25)</p>
+      <p>Le pourcentage compare deux candidats proposition par proposition, sur les seules propositions où les deux ont une position <strong>sourcée</strong>. Une proposition n'est pas comparée quand les deux candidats y sont au niveau 0&nbsp;: France-Vote définit ce niveau comme ${g('nuancée, non tranchée ou absente')}, et deux absences ne font pas un accord. Quand un seul des deux est au niveau 0, la proposition est comparée. L'écart entre deux positions va de 0 à 4 crans sur l'échelle ci-dessus.</p>
+      <p class="formule">propositions comparées = propositions où les deux ont une position sourcée, sauf celles où les deux sont au niveau 0<br>proximité = 100 − (écart moyen sur les propositions comparées × 25)</p>
       <ul>
         <li>Mêmes positions partout&nbsp;: 100&nbsp;%.</li>
         <li>Un cran d'écart en moyenne&nbsp;: 75&nbsp;%.</li>
         <li>Toujours opposés (soutien net contre opposition nette)&nbsp;: 0&nbsp;%.</li>
       </ul>
-      <p>Aucun pourcentage n'est affiché en dessous de ${MIN_COMMUNES} propositions comparées. Sur une fiche, le site affiche les quatre candidats les plus proches et les trois plus éloignés. Dans le comparateur, avec deux candidats, le pourcentage apparaît dans le titre de la grille&nbsp;; avec trois ou quatre, la proximité de chaque paire apparaît sous ${g('En chiffres')}.</p>`)}
+      <p>Aucun pourcentage n'est affiché en dessous de ${MIN_COMMUNES} propositions comparées. La proximité ne dépend pas de la boussole&nbsp;: un candidat sans boussole peut avoir des candidats proches. Sur une fiche, le site affiche les quatre candidats les plus proches et les trois plus éloignés. Quand moins de sept proximités sont calculables, il les affiche toutes, de la plus forte à la plus faible, sans parler de ${g('plus proches')}. Dans le comparateur, avec deux candidats, le pourcentage apparaît dans le titre de la grille&nbsp;; avec trois ou quatre, la proximité de chaque paire apparaît sous ${g('En chiffres')}.</p>`)}
 
     ${section('statistiques', `
       ${titre('statistiques', 'Les statistiques')}
-      <p>La page <a href="${URLS.statistiques()}">Statistiques</a>, le bloc ${g('En chiffres')} des fiches et celui du comparateur affichent les mêmes chiffres. Le site les calcule à partir des données qu'il publie déjà&nbsp;: les mesures de chaque fiche et la grille des ${nbProp} propositions. Ils décrivent ces données. Ils ne notent pas les programmes et ne les classent pas. Le site n'utilise ni sondage ni chiffrage financier.</p>
+      <p>La page <a href="${URLS.statistiques()}">Statistiques</a>, le bloc ${g('En chiffres')} des fiches et celui du comparateur affichent les mêmes chiffres. Le site les calcule à partir des données qu'il publie déjà&nbsp;: les mesures de chaque fiche et la grille des ${nbProp} propositions, dont il ne retient que les <a href="#lectures-indicatives">positions sourcées</a>. Ils décrivent ces données. Ils ne notent pas les programmes et ne les classent pas. Le site n'utilise ni sondage ni chiffrage financier.</p>
       <h3 id="stat-mesures">Mesures relevées et thèmes couverts</h3>
       <p class="formule">mesures relevées = nombre de mesures sourcées de la fiche<br>thèmes couverts = nombre de thèmes (sur ${d.themes.length}) avec au moins une mesure</p>
       <p>C'est ce que le site a relevé, pas la taille ni la qualité d'un programme. Un candidat qui publie tôt, ou en détail, a plus de mesures. Une annonce peut donner une ou plusieurs mesures selon sa forme.</p>
-      <h3 id="stat-grille">Pour ou contre, nuancé, sources publiées</h3>
-      <p class="formule">pour ou contre = propositions où le candidat est noté soutien net, plutôt favorable, plutôt opposé ou opposition nette (sur ${nbProp})<br>nuancée, non tranchée ou absente = propositions notées au niveau 0 par France-Vote<br>avec source publiée = positions pour lesquelles une source est publiée</p>
+      <h3 id="stat-grille">Positions sourcées, pour ou contre, nuancé</h3>
+      <p class="formule">positions sourcées = positions avec une source publiée (sur ${nbProp})<br>pour ou contre = positions sourcées notées soutien net, plutôt favorable, plutôt opposé ou opposition nette<br>nuancée, non tranchée ou absente = positions sourcées notées au niveau 0</p>
       <ul>
-        <li>Candidats couverts par France-Vote&nbsp;: France-Vote note chaque proposition. Son niveau 0 veut dire ${g('nuancée, non tranchée ou absente')}&nbsp;: le site ne peut pas distinguer une position nuancée d'une absence de position, il le compte donc à part et ne le présente pas comme une position connue. Le nombre de sources publiées décrit la documentation de France-Vote, pas le candidat.</li>
-        <li>Positions ${g('relevées')} par le site&nbsp;: une position n'est notée qu'avec sa source. Elles ont donc toutes une source. ${g('Pour ou contre')} est compté parmi ces positions relevées.</li>
+        <li>Le niveau 0 de France-Vote veut dire ${g('nuancée, non tranchée ou absente')}&nbsp;: le site ne peut pas distinguer une position nuancée d'une absence de position, il le compte donc à part et ne le présente pas comme pour ou contre.</li>
+        <li>Les <a href="#lectures-indicatives">lectures indicatives</a> de France-Vote (sans source publiée) sont affichées à côté, pour information, et ne sont comptées nulle part. Leur nombre décrit la documentation de France-Vote, pas le candidat.</li>
+        <li>Positions ${g('relevées')} par le site&nbsp;: une position n'est notée qu'avec sa source. Elles sont donc toutes sourcées.</li>
       </ul>
       <h3 id="stat-proche">Le plus proche</h3>
-      <p>Le premier des candidats ${g('les plus proches')} de la fiche, avec sa <a href="#proximite">proximité</a>. À égalité, l'ordre du site départage. Comme pour la proximité, les propositions où les deux candidats sont au niveau 0 ne sont pas comparées.</p>
+      <p>Le candidat avec la plus forte <a href="#proximite">proximité</a>, la première de la liste de la fiche. À égalité, l'ordre du site départage. Comme pour la proximité, seules les positions sourcées comptent, et les propositions où les deux candidats sont au niveau 0 ne sont pas comparées.</p>
       <h3 id="stat-desaccords">Désaccords avec ses plus proches</h3>
       <p>Les propositions où le candidat est pour (ou contre), alors qu'au moins 3 de ses 4 candidats les plus proches sont dans le sens inverse.</p>
       <p class="formule">pour = soutien net ou plutôt favorable&nbsp;; contre = opposition nette ou plutôt opposé<br>désaccord = le candidat est pour (ou contre) et au moins 3 de ses 4 plus proches sont contre (ou pour)</p>
-      <p>${g('Nuancé')} ne compte ni pour ni contre. Calculé seulement pour les candidats couverts par France-Vote, dont la grille est complète.</p>
+      <p>${g('Nuancé')} ne compte ni pour ni contre. Seules les positions sourcées comptent, celles du candidat comme celles de ses plus proches&nbsp;: une proposition où un proche n'a pas de position sourcée ne le compte pas dans le sens inverse. Calculé seulement pour les candidats qui ont au moins ${NB_VOISINS + 3} proximités calculables (${MIN_COMMUNES} positions sourcées en commun avec chaque candidat)&nbsp;: en dessous, les quatre premiers ne sont pas forcément proches, et la fiche affiche toutes les proximités calculées sans parler de ${g('plus proches')}.</p>
       <h3 id="stat-consensus">Ce qui rassemble, ce qui divise</h3>
-      <p>Pour chaque proposition, le site compte les candidats couverts par France-Vote qui sont pour, contre, ou ${g('nuancé')} (France-Vote&nbsp;: ${g('nuancée, non tranchée ou absente')}).</p>
+      <p>Pour chaque proposition, le site compte les candidats qui y ont une position sourcée et qui sont pour, contre, ou ${g('nuancé')} (France-Vote&nbsp;: ${g('nuancée, non tranchée ou absente')}). Les positions ${g('relevées')} par le site comptent comme celles de France-Vote. Le nombre de candidats comptés varie donc d'une proposition à l'autre&nbsp;: il est affiché entre parenthèses.</p>
       <p class="formule">le plus de candidats dans le même sens = le plus grand max(pour, contre)&nbsp;; à égalité, le moins de candidats dans l'autre sens<br>les plus partagées = le plus grand min(pour, contre)&nbsp;; à égalité, le plus petit écart entre pour et contre</p>
-      <p>La page montre les cinq premières propositions de chaque liste, puis la répartition des ${nbProp} propositions. Les candidats aux positions ${g('relevées')} par le site ne sont pas comptés&nbsp;: leur grille est incomplète. Ces chiffres comptent des candidats, pas des électeurs.</p>
+      <p>La page montre les cinq premières propositions de chaque liste, puis la répartition des ${nbProp} propositions. Une proposition sur laquelle peu de candidats ont une position sourcée a moins de chances d'apparaître en tête. Ces chiffres comptent des candidats, pas des électeurs.</p>
       <h3 id="stat-limites">Limites et choix</h3>
       <ul>
         <li>Le site n'enregistre pas la date de chaque mesure. Il ne mesure donc pas la fraîcheur d'un programme.</li>
         <li>Pas de score global ni de classement. Les tableaux suivent l'ordre du site&nbsp;; vous pouvez les trier vous-même, colonne par colonne.</li>
-        <li>La boussole, les proximités, les désaccords et la répartition des propositions reposent sur la grille de France-Vote, une lecture éditoriale et indicative.</li>
+        <li>La boussole, les proximités, les désaccords et la répartition des propositions reposent sur la grille de France-Vote, une lecture éditoriale, limitée aux positions dont elle publie la source (et aux positions relevées par le site). Un candidat peu documenté a peu de positions comptées, voire pas de boussole&nbsp;: cela décrit la documentation disponible, pas le candidat.</li>
         <li>Les chiffres changent à chaque mise à jour des données.</li>
       </ul>`)}
 
