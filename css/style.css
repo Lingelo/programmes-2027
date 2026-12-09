@@ -478,8 +478,6 @@ main { display: block; max-width: 1100px; margin: 0 auto; padding: 22px 16px 120
 .case-indicative { background: #f6f4ee; }
 .th-nb { display: block; font-family: var(--mono); font-weight: 400; text-transform: none; letter-spacing: 0; margin-top: 2px; }
 .bq__nb { opacity: .75; margin-left: 4px; white-space: nowrap; }
-/* Colonne étroite (tablette) : les coordonnées et le nombre de positions sourcées passent à la ligne plutôt que de déborder */
-.bq__liste button .mono { white-space: normal; text-align: right; }
 .rep__n { opacity: .75; }
 .boussole-bloc { display: grid; gap: 18px; }
 @media (min-width: 720px) { .boussole-bloc { grid-template-columns: 300px 1fr; align-items: start; } .boussole-bloc--large { grid-template-columns: minmax(300px, 460px) 1fr; } }
@@ -586,6 +584,9 @@ main { display: block; max-width: 1100px; margin: 0 auto; padding: 22px 16px 120
 @media (min-width: 1000px) { .bq--large .bq__liste ul { grid-template-columns: 1fr 1fr; } }
 .bq__liste button { width: 100%; display: flex; align-items: center; gap: 8px; text-align: left; min-height: 36px; padding: 4px 10px; border: 2px solid var(--encre); border-radius: 10px; background: var(--blanc); font-size: .86rem; font-weight: 700; }
 .bq__liste button .mono { margin-left: auto; font-weight: 400; white-space: nowrap; }
+/* Colonne étroite (tablette) : coordonnées et nombre de positions sourcées passent à la ligne plutôt que de déborder */
+.bq__liste ul { grid-template-columns: minmax(0, 1fr); }
+.bq__liste button .mono { white-space: normal; text-align: right; flex: none; max-width: 60%; }
 .bq__liste button.survol { background: var(--creme); }
 .bq__liste button[aria-pressed="true"] { background: var(--encre); color: var(--jaune); }
 .bq__table .matrice-wrap { margin-top: 8px; box-shadow: var(--ombre-sm); }
