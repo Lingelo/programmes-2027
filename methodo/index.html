@@ -31,7 +31,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/programmes-2027/css/style.css?v=268a268d">
+  <link rel="stylesheet" href="/programmes-2027/css/style.css?v=72485b13">
 </head>
 <body>
   <a class="skip" href="#app">Aller au contenu</a>
@@ -110,7 +110,7 @@
       <p>Une à trois mesures, choisies parmi celles que le candidat met lui-même le plus en avant. Chacune reprend une mesure du programme détaillé de la fiche, avec sa source. Sans mesure sourcée, pas de mesure phare. Un contrôle automatique signale tout écart avant publication.</p>
       <h3 id="coup-d-oeil">«&nbsp;En un coup d'œil&nbsp;»</h3>
       <p>Quelques mots par enjeu (âge de départ à la retraite, SMIC, taxer les grandes fortunes, nucléaire, immigration, rapport à l'UE). Chaque résumé vient d'une mesure sourcée qui tranche la question, avec un lien vers sa source. Il n'est jamais déduit de la ligne du parti.</p>
-      <p>Dans le comparateur, quand ce résumé manque pour un candidat, la case affiche sa position sur la proposition équivalente de la <a href="#grille">grille des 40 propositions</a>, avec la mention «&nbsp;France-Vote&nbsp;» ou «&nbsp;relevé&nbsp;». Sinon, elle affiche «&nbsp;non précisé&nbsp;».</p>
+      <p>Dans le comparateur, quand ce résumé manque pour un candidat, la case affiche sa position sur la proposition équivalente de la <a href="#grille">grille des 40 propositions</a>, avec la mention «&nbsp;France-Vote&nbsp;» ou «&nbsp;relevé&nbsp;». Une <a href="#lectures-indicatives">lecture indicative</a>, sans source publiée, y est grisée et nommée comme telle. Sinon, la case affiche «&nbsp;non précisé&nbsp;».</p>
       <h3 id="statut-programme">Programme publié, partiel ou à venir</h3>
       <ul>
         <li><span class="tag tag--complet">Programme publié</span>&nbsp;: le candidat a présenté un document comme son programme.</li>
@@ -128,55 +128,65 @@
       <h2 id="titre-grille">Les 40 propositions et la boussole</h2>
       <h3>D'où viennent les positions</h3>
       <p>Pour les candidats qu'il couvre, le site reprend les <a href="https://www.france-vote.fr/donnees" target="_blank" rel="noopener">données ouvertes de France-Vote</a>, publiées sous licence CC BY 4.0. Elles sont <strong>copiées sans modification</strong>&nbsp;: le site ne change aucune position. France-Vote précise&nbsp;: «&nbsp;Lecture éditoriale et indicative des positions connues de chaque mouvement. Les candidatures et les programmes de 2027 ne sont pas arrêtés.&nbsp;» Quand France-Vote ne publie pas de source pour une position, le site l'indique&nbsp;: «&nbsp;lecture indicative, sans source publiée&nbsp;».</p>
+      <h3 id="lectures-indicatives">Seules les positions sourcées comptent</h3>
+      <p>La boussole, les proximités et toutes les statistiques sont calculées sur les seules <strong>positions sourcées</strong>&nbsp;:</p>
+      <ul>
+        <li>une position de France-Vote pour laquelle France-Vote publie une source&nbsp;;</li>
+        <li>une position «&nbsp;relevée&nbsp;» par le site (voir plus bas), qui a toujours sa source.</li>
+      </ul>
+      <p>Les autres positions de France-Vote sont des <strong>lectures indicatives</strong>&nbsp;: France-Vote les note sans publier de source. Aujourd'hui, selon les candidats, elles vont de 1 à 39 positions sur 40. Le site les affiche telles quelles, sans en changer la valeur, mais à part&nbsp;: sur une fiche, dans un bloc replié et grisé, «&nbsp;Lectures indicatives de France-Vote, sans source publiée&nbsp;»&nbsp;; dans le comparateur, grisées et en pointillés. Elles n'entrent dans <strong>aucun calcul</strong>.</p>
+      <p>Pourquoi&nbsp;? Les règles du site sont «&nbsp;une mesure, une source&nbsp;» et «&nbsp;jamais déduit de la ligne du parti&nbsp;». Une lecture sans source peut refléter l'histoire d'un mouvement plutôt qu'une prise de position pour 2027&nbsp;: la faire entrer dans un calcul reviendrait à placer un candidat sur ce que le site ne peut pas vérifier. Un contrôle automatique vérifie, avant chaque publication, que modifier toutes les lectures indicatives ne change aucun calcul.</p>
       <h3 id="echelle">L'échelle</h3>
       <ul class="echelle">
         <li><span class="niveau niveau--m2">Opposition nette</span></li><li><span class="niveau niveau--m1">Plutôt opposé</span></li><li><span class="niveau niveau--0">Nuancé</span><span class="small">Position nuancée, non tranchée ou absente (définition de France-Vote)</span></li><li><span class="niveau niveau--1">Plutôt favorable</span></li><li><span class="niveau niveau--2">Soutien net</span></li>
         <li><span class="niveau niveau--ne">Non évalué</span><span class="small">aucune position connue</span></li>
       </ul>
       <h3>Candidats que France-Vote ne couvre pas</h3>
-      <p>Pour eux (5 candidats aujourd'hui), le site relève lui-même des positions sur les mêmes propositions, lors des mises à jour des programmes. Une position n'est notée que si le candidat a pris publiquement position pour 2027, avec une source datée qui correspond clairement au texte de la proposition. Les autres propositions restent «&nbsp;non évaluées&nbsp;». Ces positions portent la mention «&nbsp;relevé&nbsp;» et chacune a sa source. Le site ne calcule pas de boussole pour ces candidats. Dès que France-Vote couvre un candidat, ses données remplacent celles du site.</p>
+      <p>Pour eux (5 candidats aujourd'hui), le site relève lui-même des positions sur les mêmes propositions, lors des mises à jour des programmes. Une position n'est notée que si le candidat a pris publiquement position pour 2027, avec une source datée qui correspond clairement au texte de la proposition. Les autres propositions restent «&nbsp;non évaluées&nbsp;». Ces positions portent la mention «&nbsp;relevé&nbsp;» et chacune a sa source. Elles suivent les mêmes règles de calcul que les positions sourcées de France-Vote&nbsp;: boussole à partir de 15 positions, proximités, statistiques. Dès que France-Vote couvre un candidat, ses données remplacent celles du site.</p>
       <h3 id="boussole">La boussole</h3>
-      <p>Deux axes, de −100 à +100&nbsp;: l'économie (de interventionniste à libérale) et la société (de progressiste à conservatrice). Pour chaque proposition, France-Vote indique combien elle compte sur chaque axe et dans quel sens&nbsp;: c'est son «&nbsp;poids&nbsp;». Le site calcule la position de chaque candidat avec la méthode de France-Vote&nbsp;:</p>
-      <p class="formule">score d'un axe = 100 × somme(position × poids) ÷ somme(2 × poids sans signe)</p>
-      <p>Seules les propositions où le candidat a une position comptent. Entre −15 et +15, le site écrit «&nbsp;au centre&nbsp;» (économie) ou «&nbsp;modérée&nbsp;» (société).</p>
+      <p>Deux axes, de −100 à +100&nbsp;: l'économie (de interventionniste à libérale) et la société (de progressiste à conservatrice). Pour chaque proposition, France-Vote indique combien elle compte sur chaque axe et dans quel sens&nbsp;: c'est son «&nbsp;poids&nbsp;». Le site calcule la position de chaque candidat avec la méthode de France-Vote, sur ses seules positions sourcées&nbsp;:</p>
+      <p class="formule">score d'un axe = 100 × somme(position × poids) ÷ somme(2 × poids sans signe), sur les positions sourcées</p>
+      <p>Seules les propositions où le candidat a une position sourcée comptent (le niveau 0 compris). Entre −15 et +15, le site écrit «&nbsp;au centre&nbsp;» (économie) ou «&nbsp;modérée&nbsp;» (société).</p>
+      <p><strong>Seuil&nbsp;: 15 positions sourcées sur 40.</strong> En dessous, le candidat n'a pas de point sur la boussole&nbsp;: sa fiche indique «&nbsp;Pas encore de boussole : X positions sourcées sur 40 (il en faut 15)&nbsp;». Avec trop peu de positions, un score bascule à −100 ou +100 sur une ou deux propositions. Il faut aussi au moins une position sourcée sur chacun des deux axes. Le nombre de positions sourcées est affiché à côté de chaque boussole (fiche, comparateur, liste des noms, tableau des coordonnées, page Statistiques). Ce seuil ne garantit pas que chaque axe repose sur beaucoup de propositions&nbsp;: la fiche donne le détail par axe.</p>
       <p>Quand des points se touchent sur le dessin, ils sont un peu écartés les uns des autres, avec un trait vers leur vraie position (petit point noir). Ce déplacement est seulement visuel&nbsp;: l'infobulle, le panneau de détail, la liste des noms et le tableau des coordonnées donnent toujours la vraie position. Toucher ou cliquer une zone serrée l'agrandit à la loupe, avec le nom de chaque candidat. Sous la boussole, un bouton par zone serrée ouvre la même loupe, y compris au clavier. Dans la loupe aussi, les coordonnées lues sont les vraies.</p>
       <h3 id="proximite">La proximité entre deux candidats</h3>
-      <p>Le pourcentage compare deux candidats proposition par proposition, sur les seules propositions où les deux ont une position. Une proposition n'est pas comparée quand les deux candidats y sont au niveau 0&nbsp;: France-Vote définit ce niveau comme «&nbsp;nuancée, non tranchée ou absente&nbsp;», et deux absences ne font pas un accord. Quand un seul des deux est au niveau 0, la proposition est comparée. L'écart entre deux positions va de 0 à 4 crans sur l'échelle ci-dessus.</p>
-      <p class="formule">propositions comparées = propositions où les deux ont une position, sauf celles où les deux sont au niveau 0<br>proximité = 100 − (écart moyen sur les propositions comparées × 25)</p>
+      <p>Le pourcentage compare deux candidats proposition par proposition, sur les seules propositions où les deux ont une position <strong>sourcée</strong>. Une proposition n'est pas comparée quand les deux candidats y sont au niveau 0&nbsp;: France-Vote définit ce niveau comme «&nbsp;nuancée, non tranchée ou absente&nbsp;», et deux absences ne font pas un accord. Quand un seul des deux est au niveau 0, la proposition est comparée. L'écart entre deux positions va de 0 à 4 crans sur l'échelle ci-dessus.</p>
+      <p class="formule">propositions comparées = propositions où les deux ont une position sourcée, sauf celles où les deux sont au niveau 0<br>proximité = 100 − (écart moyen sur les propositions comparées × 25)</p>
       <ul>
         <li>Mêmes positions partout&nbsp;: 100&nbsp;%.</li>
         <li>Un cran d'écart en moyenne&nbsp;: 75&nbsp;%.</li>
         <li>Toujours opposés (soutien net contre opposition nette)&nbsp;: 0&nbsp;%.</li>
       </ul>
-      <p>Aucun pourcentage n'est affiché en dessous de 10 propositions comparées. Sur une fiche, le site affiche les quatre candidats les plus proches et les trois plus éloignés. Dans le comparateur, avec deux candidats, le pourcentage apparaît dans le titre de la grille&nbsp;; avec trois ou quatre, la proximité de chaque paire apparaît sous «&nbsp;En chiffres&nbsp;».</p></section>
+      <p>Aucun pourcentage n'est affiché en dessous de 10 propositions comparées. La proximité ne dépend pas de la boussole&nbsp;: un candidat sans boussole peut avoir des candidats proches. Sur une fiche, le site affiche les quatre candidats les plus proches et les trois plus éloignés. Quand moins de sept proximités sont calculables, il les affiche toutes, de la plus forte à la plus faible, sans parler de «&nbsp;plus proches&nbsp;». Dans le comparateur, avec deux candidats, le pourcentage apparaît dans le titre de la grille&nbsp;; avec trois ou quatre, la proximité de chaque paire apparaît sous «&nbsp;En chiffres&nbsp;».</p></section>
 
     <section class="section carte prose methodo-bloc" id="statistiques" aria-labelledby="titre-statistiques">
       <h2 id="titre-statistiques">Les statistiques</h2>
-      <p>La page <a href="/programmes-2027/statistiques/">Statistiques</a>, le bloc «&nbsp;En chiffres&nbsp;» des fiches et celui du comparateur affichent les mêmes chiffres. Le site les calcule à partir des données qu'il publie déjà&nbsp;: les mesures de chaque fiche et la grille des 40 propositions. Ils décrivent ces données. Ils ne notent pas les programmes et ne les classent pas. Le site n'utilise ni sondage ni chiffrage financier.</p>
+      <p>La page <a href="/programmes-2027/statistiques/">Statistiques</a>, le bloc «&nbsp;En chiffres&nbsp;» des fiches et celui du comparateur affichent les mêmes chiffres. Le site les calcule à partir des données qu'il publie déjà&nbsp;: les mesures de chaque fiche et la grille des 40 propositions, dont il ne retient que les <a href="#lectures-indicatives">positions sourcées</a>. Ils décrivent ces données. Ils ne notent pas les programmes et ne les classent pas. Le site n'utilise ni sondage ni chiffrage financier.</p>
       <h3 id="stat-mesures">Mesures relevées et thèmes couverts</h3>
       <p class="formule">mesures relevées = nombre de mesures sourcées de la fiche<br>thèmes couverts = nombre de thèmes (sur 10) avec au moins une mesure</p>
       <p>C'est ce que le site a relevé, pas la taille ni la qualité d'un programme. Un candidat qui publie tôt, ou en détail, a plus de mesures. Une annonce peut donner une ou plusieurs mesures selon sa forme.</p>
-      <h3 id="stat-grille">Pour ou contre, nuancé, sources publiées</h3>
-      <p class="formule">pour ou contre = propositions où le candidat est noté soutien net, plutôt favorable, plutôt opposé ou opposition nette (sur 40)<br>nuancée, non tranchée ou absente = propositions notées au niveau 0 par France-Vote<br>avec source publiée = positions pour lesquelles une source est publiée</p>
+      <h3 id="stat-grille">Positions sourcées, pour ou contre, nuancé</h3>
+      <p class="formule">positions sourcées = positions avec une source publiée (sur 40)<br>pour ou contre = positions sourcées notées soutien net, plutôt favorable, plutôt opposé ou opposition nette<br>nuancée, non tranchée ou absente = positions sourcées notées au niveau 0</p>
       <ul>
-        <li>Candidats couverts par France-Vote&nbsp;: France-Vote note chaque proposition. Son niveau 0 veut dire «&nbsp;nuancée, non tranchée ou absente&nbsp;»&nbsp;: le site ne peut pas distinguer une position nuancée d'une absence de position, il le compte donc à part et ne le présente pas comme une position connue. Le nombre de sources publiées décrit la documentation de France-Vote, pas le candidat.</li>
-        <li>Positions «&nbsp;relevées&nbsp;» par le site&nbsp;: une position n'est notée qu'avec sa source. Elles ont donc toutes une source. «&nbsp;Pour ou contre&nbsp;» est compté parmi ces positions relevées.</li>
+        <li>Le niveau 0 de France-Vote veut dire «&nbsp;nuancée, non tranchée ou absente&nbsp;»&nbsp;: le site ne peut pas distinguer une position nuancée d'une absence de position, il le compte donc à part et ne le présente pas comme pour ou contre.</li>
+        <li>Les <a href="#lectures-indicatives">lectures indicatives</a> de France-Vote (sans source publiée) sont affichées à côté, pour information, et ne sont comptées nulle part. Leur nombre décrit la documentation de France-Vote, pas le candidat.</li>
+        <li>Positions «&nbsp;relevées&nbsp;» par le site&nbsp;: une position n'est notée qu'avec sa source. Elles sont donc toutes sourcées.</li>
       </ul>
       <h3 id="stat-proche">Le plus proche</h3>
-      <p>Le premier des candidats «&nbsp;les plus proches&nbsp;» de la fiche, avec sa <a href="#proximite">proximité</a>. À égalité, l'ordre du site départage. Comme pour la proximité, les propositions où les deux candidats sont au niveau 0 ne sont pas comparées.</p>
+      <p>Le candidat avec la plus forte <a href="#proximite">proximité</a>, la première de la liste de la fiche. À égalité, l'ordre du site départage. Comme pour la proximité, seules les positions sourcées comptent, et les propositions où les deux candidats sont au niveau 0 ne sont pas comparées.</p>
       <h3 id="stat-desaccords">Désaccords avec ses plus proches</h3>
       <p>Les propositions où le candidat est pour (ou contre), alors qu'au moins 3 de ses 4 candidats les plus proches sont dans le sens inverse.</p>
       <p class="formule">pour = soutien net ou plutôt favorable&nbsp;; contre = opposition nette ou plutôt opposé<br>désaccord = le candidat est pour (ou contre) et au moins 3 de ses 4 plus proches sont contre (ou pour)</p>
-      <p>«&nbsp;Nuancé&nbsp;» ne compte ni pour ni contre. Calculé seulement pour les candidats couverts par France-Vote, dont la grille est complète.</p>
+      <p>«&nbsp;Nuancé&nbsp;» ne compte ni pour ni contre. Seules les positions sourcées comptent, celles du candidat comme celles de ses plus proches&nbsp;: une proposition où un proche n'a pas de position sourcée ne le compte pas dans le sens inverse. Calculé seulement pour les candidats qui ont au moins 7 proximités calculables (10 positions sourcées en commun avec chaque candidat)&nbsp;: en dessous, les quatre premiers ne sont pas forcément proches, et la fiche affiche toutes les proximités calculées sans parler de «&nbsp;plus proches&nbsp;».</p>
       <h3 id="stat-consensus">Ce qui rassemble, ce qui divise</h3>
-      <p>Pour chaque proposition, le site compte les candidats couverts par France-Vote qui sont pour, contre, ou «&nbsp;nuancé&nbsp;» (France-Vote&nbsp;: «&nbsp;nuancée, non tranchée ou absente&nbsp;»).</p>
+      <p>Pour chaque proposition, le site compte les candidats qui y ont une position sourcée et qui sont pour, contre, ou «&nbsp;nuancé&nbsp;» (France-Vote&nbsp;: «&nbsp;nuancée, non tranchée ou absente&nbsp;»). Les positions «&nbsp;relevées&nbsp;» par le site comptent comme celles de France-Vote. Le nombre de candidats comptés varie donc d'une proposition à l'autre&nbsp;: il est affiché entre parenthèses.</p>
       <p class="formule">le plus de candidats dans le même sens = le plus grand max(pour, contre)&nbsp;; à égalité, le moins de candidats dans l'autre sens<br>les plus partagées = le plus grand min(pour, contre)&nbsp;; à égalité, le plus petit écart entre pour et contre</p>
-      <p>La page montre les cinq premières propositions de chaque liste, puis la répartition des 40 propositions. Les candidats aux positions «&nbsp;relevées&nbsp;» par le site ne sont pas comptés&nbsp;: leur grille est incomplète. Ces chiffres comptent des candidats, pas des électeurs.</p>
+      <p>La page montre les cinq premières propositions de chaque liste, puis la répartition des 40 propositions. Une proposition sur laquelle peu de candidats ont une position sourcée a moins de chances d'apparaître en tête. Ces chiffres comptent des candidats, pas des électeurs.</p>
       <h3 id="stat-limites">Limites et choix</h3>
       <ul>
         <li>Le site n'enregistre pas la date de chaque mesure. Il ne mesure donc pas la fraîcheur d'un programme.</li>
         <li>Pas de score global ni de classement. Les tableaux suivent l'ordre du site&nbsp;; vous pouvez les trier vous-même, colonne par colonne.</li>
-        <li>La boussole, les proximités, les désaccords et la répartition des propositions reposent sur la grille de France-Vote, une lecture éditoriale et indicative.</li>
+        <li>La boussole, les proximités, les désaccords et la répartition des propositions reposent sur la grille de France-Vote, une lecture éditoriale, limitée aux positions dont elle publie la source (et aux positions relevées par le site). Un candidat peu documenté a peu de positions comptées, voire pas de boussole&nbsp;: cela décrit la documentation disponible, pas le candidat.</li>
         <li>Les chiffres changent à chaque mise à jour des données.</li>
       </ul></section>
 
@@ -284,7 +294,7 @@
     <p class="small"><a href="/programmes-2027/methodo/">Méthodo &amp; sources</a> · Photos : Wikimedia Commons · <a href="https://github.com/Lingelo/programmes-2027">Données ouvertes sur GitHub</a></p>
   </footer>
 
-  <script type="module" src="/programmes-2027/js/app.js?v=268a268d"></script>
+  <script type="module" src="/programmes-2027/js/app.js?v=72485b13"></script>
 
 
 </body></html>
