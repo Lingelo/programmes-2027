@@ -463,6 +463,22 @@ main { display: block; max-width: 1100px; margin: 0 auto; padding: 22px 16px 120
 .pos__texte { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .pos__texte span { font-size: .92rem; }
 .pos__indicatif { font-family: var(--mono); font-size: .72rem; color: var(--gris); }
+/* Lectures indicatives de France-Vote (sans source publiée) : même libellé de niveau, mais grisé et en pointillés,
+   pour qu'on ne les confonde pas avec une position sourcée. Elles n'entrent dans aucun calcul. */
+.indicatif .niveau, .pos--indicatif .niveau, .indicatif-cle { background: #f1efe8; color: #4a4a4a; border-style: dashed; border-color: #7a7a7a; }
+.indicatif-cle { display: inline-block; border-width: 2px; border-radius: 6px; padding: 0 5px; font-family: var(--mono); font-size: .72rem; }
+.pos--indicatif { background: #faf8f2; }
+.pos--indicatif .pos__texte strong, .pos--indicatif .pos__texte > span:not(.pos__indicatif) { color: #4a4a4a; }
+.bloc-indicatif { margin-top: 14px; border-style: dashed; border-color: #7a7a7a; background: #faf8f2; }
+@media (min-width: 720px) { .bloc-indicatif { margin-left: 18px; } }
+.bloc-indicatif > summary { color: #4a4a4a; font-size: .92rem; }
+.bloc-indicatif[open] > summary { border-bottom-color: #7a7a7a; }
+.bloc-indicatif__note { margin: 0; padding: 10px 14px; border-bottom: 1.5px solid #eee3bd; }
+.bloc-indicatif .matrice-wrap { margin: 10px; }
+.case-indicative { background: #f6f4ee; }
+.th-nb { display: block; font-family: var(--mono); font-weight: 400; text-transform: none; letter-spacing: 0; margin-top: 2px; }
+.bq__nb { opacity: .75; margin-left: 4px; white-space: nowrap; }
+.rep__n { opacity: .75; }
 .boussole-bloc { display: grid; gap: 18px; }
 @media (min-width: 720px) { .boussole-bloc { grid-template-columns: 300px 1fr; align-items: start; } .boussole-bloc--large { grid-template-columns: minmax(300px, 460px) 1fr; } }
 .boussole { width: 100%; max-width: 460px; height: auto; display: block; }
@@ -568,6 +584,9 @@ main { display: block; max-width: 1100px; margin: 0 auto; padding: 22px 16px 120
 @media (min-width: 1000px) { .bq--large .bq__liste ul { grid-template-columns: 1fr 1fr; } }
 .bq__liste button { width: 100%; display: flex; align-items: center; gap: 8px; text-align: left; min-height: 36px; padding: 4px 10px; border: 2px solid var(--encre); border-radius: 10px; background: var(--blanc); font-size: .86rem; font-weight: 700; }
 .bq__liste button .mono { margin-left: auto; font-weight: 400; white-space: nowrap; }
+/* Colonne étroite (tablette) : coordonnées et nombre de positions sourcées passent à la ligne plutôt que de déborder */
+.bq__liste ul { grid-template-columns: minmax(0, 1fr); }
+.bq__liste button .mono { white-space: normal; text-align: right; flex: none; max-width: 60%; }
 .bq__liste button.survol { background: var(--creme); }
 .bq__liste button[aria-pressed="true"] { background: var(--encre); color: var(--jaune); }
 .bq__table .matrice-wrap { margin-top: 8px; box-shadow: var(--ombre-sm); }

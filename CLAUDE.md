@@ -22,7 +22,11 @@ Langue : tout (code, commentaires, commits, PR, textes du site) est en **frança
    réutilisables. Ne jamais recopier les textes rédigés de leurs fiches (« tous droits réservés »).
 7. **Photos** : uniquement libres de droits (Wikimedia Commons), créditées. Attention aux homonymes
    (`photoRecherche: false`, `photoExclus` dans `data/candidats.json`).
-8. Typographie : élision (« d'Édouard Philippe »), espaces avant `:` `?` `!`, guillemets « ».
+8. **Calculs sur le sourcé uniquement** : boussole, proximités et statistiques n'utilisent que les positions
+   sourcées (source France-Vote publiée, ou position « relevée »). Les « lectures indicatives » de France-Vote
+   restent affichées telles quelles, à part. Seuil de la boussole : `SEUIL_BOUSSOLE` dans `js/app.js` (seule valeur).
+   `check-data` le vérifie en exécutant `js/app.js` (`scripts/lib-calculs.mjs`).
+9. Typographie : élision (« d'Édouard Philippe »), espaces avant `:` `?` `!`, guillemets « ».
 
 ## Fichiers
 

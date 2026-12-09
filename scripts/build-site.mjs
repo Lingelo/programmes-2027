@@ -10,6 +10,7 @@
 import { readFile, writeFile, mkdir, access, rm } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { JSDOM, VirtualConsole } from 'jsdom';
+import { valeursCalculees } from './lib-calculs.mjs';
 
 const RACINE = new URL('../', import.meta.url);
 const fichier = (p) => new URL(p, RACINE);
@@ -21,6 +22,8 @@ const data = JSON.parse(await lire('data/candidats.json'));
 data.candidats = data.candidats.filter((c) => c.statut !== 'retiré');
 const parrainages = JSON.parse(await lire('data/parrainages.json').catch(() => 'null'));
 const francevote = JSON.parse(await lire('data/francevote.json').catch(() => 'null'));
+// Boussole et positions sourcées telles que js/app.js les calcule (une seule implémentation, voir lib-calculs.mjs)
+const calculs = await valeursCalculees();
 const SITE = (data.meta.site || 'https://lingelo.github.io/programmes-2027/').replace(/\/?$/, '/');
 const BASE = new URL(SITE).pathname;
 const absolu = (chemin = '') => SITE + chemin.replace(/^\//, '');
@@ -79,7 +82,7 @@ for (const c of data.candidats) {
     chemin: `candidat/${c.id}/`,
     titre: `${nomComplet(c)} : programme présidentielle 2027 (${c.partiCourt})`,
     description: couper(n
-      ? `Programme 2027 ${de(nomComplet(c))} (${c.parti}) : ${phares || 'les mesures'}. ${n} mesures sourcées${francevote?.candidats?.[c.id] ? ', boussole politique, positions sur 40 propositions' : ''}, comparaison, parcours.`
+      ? `Programme 2027 ${de(nomComplet(c))} (${c.parti}) : ${phares || 'les mesures'}. ${n} mesures sourcées${calculs.candidats[c.id]?.boussole ? ', boussole politique' : ''}${calculs.candidats[c.id]?.nbSourcees ? `, positions sourcées sur ${francevote?.propositions?.length || 40} propositions` : ''}, comparaison, parcours.`
       : `${nomComplet(c)}, candidat${c.statut.endsWith('e') ? 'e' : ''} ${c.parti} à la présidentielle 2027${c.slogan ? ` (« ${c.slogan} »)` : ''} : programme, parcours, parrainages.`, 158),
     image: (await existe(`img/og/${c.id}.png`)) ? `img/og/${c.id}.png` : null,
     type: 'profile',
@@ -280,7 +283,9 @@ const ANCRES_METHODO = ['inclusion', 'sources', 'campagne-2027', 'fiche', 'grill
   'statistiques', 'phares', 'coup-d-oeil', 'statut-programme', 'echelle', 'boussole', 'proximite',
   'stat-mesures', 'stat-grille', 'stat-proche', 'stat-desaccords', 'stat-consensus', 'stat-limites',
   // Ajoutée avec les chiffres de référence (lignes « Aujourd'hui : … ») :
-  'chiffres-reference'];
+  'chiffres-reference',
+  // Ajoutée avec la règle « calculs sur les seules positions sourcées » (lectures indicatives de France-Vote) :
+  'lectures-indicatives'];
 
 for (const p of pages) {
   const html = await rendre(p);
