@@ -3,7 +3,7 @@
  "licence": "CC BY 4.0",
  "page": "https://www.france-vote.fr/donnees",
  "avertissement": "Lecture éditoriale et indicative des positions connues de chaque mouvement. Les candidatures et les programmes de 2027 ne sont pas arrêtés.",
- "recupereLe": "2026-12-09",
+ "recupereLe": "2026-12-10",
  "echelle": {
   "0": "Position nuancée, non tranchée ou absente",
   "1": "Plutôt favorable",
@@ -2505,7 +2505,12 @@
      "date": "2026-07-03"
     },
     "int4": null,
-    "ins1": null,
+    "ins1": {
+     "url": "https://attalpresident.fr/programme/mesures/journee-referendaire-annuelle",
+     "titre": "Instaurer une journée référendaire par an pour que les Français tranchent les grandes orientations du pays",
+     "editeur": "Attal Président (site officiel de campagne)",
+     "date": "2026-08-02"
+    },
     "ins2": null,
     "ins3": {
      "url": "https://www.cnews.fr/france/2026-08-02/decentralisation-justice-immigration-gabriel-attal-promet-la-plus-grande-reforme",
@@ -2840,7 +2845,7 @@
     "sec2": 0,
     "sec3": 1,
     "sec4": 0,
-    "ins1": 0,
+    "ins1": 1,
     "ins2": 1,
     "ins3": -1,
     "ins4": -1,
@@ -2936,7 +2941,12 @@
      "date": "2026-11-20"
     },
     "int4": null,
-    "ins1": null,
+    "ins1": {
+     "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-8.html",
+     "titre": "Réussir à nouveau — Projet France 2027, chapitre 8 : La démocratie de consentement",
+     "editeur": "La France humaniste (site officiel de campagne)",
+     "date": "2026-11-20"
+    },
     "ins2": null,
     "ins3": null,
     "ins4": null,
@@ -3409,7 +3419,7 @@
     "sec2": -2,
     "sec3": -2,
     "sec4": 2,
-    "ins1": -2,
+    "ins1": 1,
     "ins2": -2,
     "ins3": -2,
     "ins4": 2,
@@ -3580,7 +3590,12 @@
      "editeur": "CNews",
      "date": "2024-10-15"
     },
-    "ins1": null,
+    "ins1": {
+     "url": "https://www.avecretailleau.fr/projet/mesure/abaisser-le-seuil-du-referendum-d-initiative-partagee",
+     "titre": "Abaisser le seuil du référendum d'initiative partagée (mesure 12 du projet)",
+     "editeur": "Bruno Retailleau 2027 (site officiel de campagne)",
+     "date": "2026-09-22"
+    },
     "ins2": {
      "url": "https://www.publicsenat.fr/actualites/politique/hostile-a-la-proportionnelle-bruno-retailleau-necarte-pas-une-demission-du-gouvernement",
      "titre": "Hostile à la proportionnelle, Bruno Retailleau n’écarte pas une démission du gouvernement",
@@ -3966,7 +3981,12 @@
      "date": "2022"
     },
     "int4": null,
-    "ins1": null,
+    "ins1": {
+     "url": "https://upr.fr/notre-programme/programme-2022",
+     "titre": "Programme 2022",
+     "editeur": "Union populaire républicaine",
+     "date": "2022"
+    },
     "ins2": {
      "url": "https://upr.fr/notre-programme/programme-2022",
      "titre": "Programme 2022",
