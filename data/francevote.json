@@ -3,7 +3,7 @@
  "licence": "CC BY 4.0",
  "page": "https://www.france-vote.fr/donnees",
  "avertissement": "Lecture éditoriale et indicative des positions connues de chaque mouvement. Les candidatures et les programmes de 2027 ne sont pas arrêtés.",
- "recupereLe": "2026-12-10",
+ "recupereLe": "2026-12-11",
  "echelle": {
   "0": "Position nuancée, non tranchée ou absente",
   "1": "Plutôt favorable",
@@ -2519,7 +2519,12 @@
      "date": "2026-08-02"
     },
     "ins4": null,
-    "san1": null,
+    "san1": {
+     "url": "https://attalpresident.fr/programme/mesures/financement-sante-cinq-ans",
+     "titre": "Fixer pour cinq ans les règles de financement de la santé",
+     "editeur": "Attal Président (site officiel de campagne)",
+     "date": "2026-11-24"
+    },
     "san2": {
      "url": "https://www.assemblee-nationale.fr/dyn/16/questions/QANR5L16QG1791",
      "titre": "Question au Gouvernement nº 1791 : lutte contre les déserts médicaux (réponse du Premier ministre)",
@@ -2581,7 +2586,7 @@
     "soc2": -2,
     "soc3": 2,
     "soc4": -2,
-    "san1": -1,
+    "san1": 1,
     "san2": -1,
     "san3": 0,
     "san4": -2,
@@ -2787,7 +2792,12 @@
      "editeur": "Le Figaro (avec AFP)",
      "date": "2026-09-08"
     },
-    "san1": null,
+    "san1": {
+     "url": "https://www.edouardphilippe.fr/programme/sante",
+     "titre": "Le programme — Santé",
+     "editeur": "Édouard Philippe 2027 (site officiel de campagne)",
+     "date": "2026-11-30"
+    },
     "san2": {
      "url": "https://www.egora.fr/actus-pro/acces-aux-soins/regulation-linstallation-edouard-philippe-lance-un-ultimatum-aux-medecins",
      "titre": "Régulation à l’installation : Edouard Philippe lance un ultimatum aux médecins",
@@ -2812,7 +2822,7 @@
     }
    },
    "boussole": {
-    "eco": 88,
+    "eco": 79,
     "soc": 5
    }
   },
