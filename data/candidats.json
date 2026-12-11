@@ -5925,7 +5925,7 @@
         "wikidata": "Q111050069",
         "genre": "m",
         "naissance": "1969-08-23",
-        "lieuNaissance": "Nantua",
+        "lieuNaissance": "Tlemcen",
         "professions": [
           "vidéaste",
           "théoricien du complot",
@@ -5934,7 +5934,7 @@
         ],
         "formation": [],
         "fonctions": [],
-        "majLe": "2026-12-09"
+        "majLe": "2026-12-11"
       }
     },
     {
@@ -5986,7 +5986,7 @@
       "bord": "autre",
       "couleur": "#6C7A89",
       "wiki": null,
-      "photo": null,
+      "photo": "img/candidats/mlekuz.png",
       "slogan": null,
       "statut": "déclaré",
       "declaration": null,
@@ -6016,7 +6016,7 @@
         "https://trajectoire2027.fr/equipe",
         "https://trajectoire2027.fr/programme"
       ],
-      "photoCredit": null
+      "photoCredit": "https://commons.wikimedia.org/wiki/File%3APortrait_de_Manolo_Mlekuz_03.png"
     }
   ],
   "retires": [
