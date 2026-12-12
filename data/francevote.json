@@ -3,7 +3,7 @@
  "licence": "CC BY 4.0",
  "page": "https://www.france-vote.fr/donnees",
  "avertissement": "Lecture éditoriale et indicative des positions connues de chaque mouvement. Les candidatures et les programmes de 2027 ne sont pas arrêtés.",
- "recupereLe": "2026-12-11",
+ "recupereLe": "2026-12-12",
  "echelle": {
   "0": "Position nuancée, non tranchée ou absente",
   "1": "Plutôt favorable",
@@ -1792,7 +1792,7 @@
     "san4": 0,
     "edu1": -1,
     "edu2": -1,
-    "edu3": 0,
+    "edu3": 1,
     "edu4": -1,
     "imm1": -1,
     "imm2": -2,
@@ -1949,15 +1949,15 @@
     "edu1": null,
     "edu2": null,
     "edu3": {
-     "url": "https://lcp.fr/actualites/presidentielle-raphael-glucksmann-devoile-les-premieres-lignes-de-son-possible-programme",
-     "titre": "Présidentielle: Raphaël Glucksmann dévoile les premières lignes de son possible programme",
-     "editeur": "LCP",
-     "date": "2026-05-26"
+     "url": "https://www.franceinfo.fr/elections/presidentielle/presidentielle-2027-je-ne-veux-pas-d-une-societe-ou-les-grands-medias-sont-controles-par-quelques-oligarques-assure-raphael-glucksmann_8279636.html",
+     "titre": "Présidentielle 2027 : « Je ne veux pas d'une société où les grands médias sont contrôlés par quelques oligarques », assure Raphaël Glucksmann",
+     "editeur": "franceinfo (entretien de l’opération « Nos services publics », Radio France)",
+     "date": "2026-11-12"
     },
     "edu4": null
    },
    "boussole": {
-    "eco": -58,
+    "eco": -62,
     "soc": -70
    }
   },
