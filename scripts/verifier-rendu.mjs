@@ -38,7 +38,9 @@ const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '
 const serveur = createServer(async (req, res) => {
   const chemin = decodeURIComponent(new URL(req.url, 'http://x').pathname);
   if (!chemin.startsWith(BASE)) { res.writeHead(404).end(); return; }
-  let rel = normalize(chemin.slice(BASE.length)).replace(/^(\.\.[/\\])+/, '');
+  // (normalize('') vaut « . » : la racine du site servait 404.html, rattrapé ensuite par le JavaScript)
+  let rel = chemin.slice(BASE.length);
+  rel = rel ? normalize(rel).replace(/^(\.\.[/\\])+/, '') : '';
   if (rel === '' || rel.endsWith('/')) rel += 'index.html';
   try {
     const contenu = await readFile(join(RACINE, rel));
@@ -58,6 +60,75 @@ if (!rapide) {
   pages = [...principales, ...data.candidats.map((c) => `candidat/${c.id}/`), ...duels.map((d) => `comparer/${d}/`)];
 }
 const largeurs = rapide ? [390, 1280] : [360, 390, 768, 1280];
+
+// ---------- Accueil : moment de défilement (frise jusqu'au 1er tour, candidats par bord) ----------
+// La home s'ouvre sur la liste des candidats : le moment au-dessus doit rester court et la liste atteignable d'emblée.
+const MAX_ECRANS_AVANT_LISTE = { ordinateur: 1.8, telephone: 2.6 }; // haut de #candidats, en hauteurs d'écran (900 px)
+
+// Exécutée dans la page : la frise est entièrement dessinée et les pastilles en place (état final).
+function etatFinalAccueil() {
+  const out = [];
+  const echelle = (el) => {
+    const t = getComputedStyle(el).transform;
+    if (t === 'none') return 1;
+    const m = t.match(/matrix\(([^)]+)\)/);
+    if (!m) return 1;
+    const [a, , , d] = m[1].split(',').map(Number);
+    return Math.min(a, d);
+  };
+  const troncons = [...document.querySelectorAll('.frise__troncon')];
+  if (!document.querySelector('.frise')) out.push(`frise absente (« ${document.title} »)`);
+  const partiels = troncons.filter((t) => echelle(t) < 0.99).length;
+  if (partiels) out.push(`frise : ${partiels} tronçon(s) non dessiné(s)`);
+  const cachees = [...document.querySelectorAll('.bloc__pastilles .pastille')].filter((p) => echelle(p) < 0.99).length;
+  if (cachees) out.push(`blocs : ${cachees} pastille(s) pas en place`);
+  return out;
+}
+
+async function controlerAccueil(page, w) {
+  const out = await page.evaluate(({ max, w }) => {
+    const res = [];
+    const inter = (a, b) => a.left < b.right - 0.5 && b.left < a.right - 0.5 && a.top < b.bottom - 0.5 && b.top < a.bottom - 0.5;
+    // 1. Lien « Aller aux candidats » visible dès l'arrivée, liste pas trop loin
+    const aller = document.querySelector('a.hero__aller[href="#candidats"]');
+    if (!aller) res.push('lien « Aller aux candidats » absent');
+    else if (aller.getBoundingClientRect().bottom > innerHeight) res.push('lien « Aller aux candidats » hors du premier écran');
+    const liste = document.getElementById('candidats');
+    const ecrans = liste ? (liste.getBoundingClientRect().top + scrollY) / innerHeight : Infinity;
+    const plafond = w >= 720 ? max.ordinateur : max.telephone;
+    if (ecrans > plafond) res.push(`liste des candidats à ${ecrans.toFixed(2)} écrans du haut (max ${plafond})`);
+    // 2. Frise : étiquettes sans chevauchement, dans le panneau ; J-N identique à celui de l'en-tête
+    const frise = document.querySelector('.frise');
+    if (frise) {
+      const cadre = frise.getBoundingClientRect();
+      const textes = [...frise.querySelectorAll('.frise__texte')].map((t) => ({ t: t.textContent.trim().replace(/\s+/g, ' '), r: t.getBoundingClientRect() }));
+      for (let i = 0; i < textes.length; i++) for (let j = i + 1; j < textes.length; j++)
+        if (inter(textes[i].r, textes[j].r)) res.push(`frise : « ${textes[i].t} » chevauche « ${textes[j].t} »`);
+      textes.forEach(({ t, r }) => { if (r.left < cadre.left || r.right > cadre.right) res.push(`frise : « ${t} » sort du panneau`); });
+      const jFrise = frise.querySelector('.panneau__gros')?.textContent.match(/J-(\d+)/)?.[1];
+      const jEntete = document.querySelector('#countdown b')?.textContent.match(/\d+/)?.[0];
+      if (jFrise && jEntete && jFrise !== jEntete) res.push(`frise J-${jFrise} ≠ en-tête ${jEntete} jours`);
+    }
+    // 3. Blocs : chaque candidat de la liste compté une fois (hors liste officielle, qui restreint les blocs)
+    const blocs = document.querySelector('.blocs');
+    if (blocs && !/officiels/.test(blocs.querySelector('h2')?.textContent || '')) {
+      const somme = [...blocs.querySelectorAll('.bloc__nb b')].reduce((n, b) => n + +b.textContent, 0);
+      const noms = blocs.querySelectorAll('.bloc__cands li').length;
+      const cartes = document.querySelectorAll('#grille .cand').length;
+      if (somme !== noms || somme !== cartes) res.push(`blocs : ${somme} comptés, ${noms} noms, ${cartes} cartes dans la liste`);
+    }
+    return res;
+  }, { max: MAX_ECRANS_AVANT_LISTE, w });
+  // 4. Après défilement jusqu'à la liste, la frise est entièrement dessinée et les blocs en place
+  await page.evaluate(async () => {
+    const cible = document.getElementById('candidats').getBoundingClientRect().top + scrollY;
+    for (let y = 0; y <= cible; y += innerHeight / 3) { scrollTo(0, y); await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))); }
+  });
+  await page.waitForTimeout(800); // transitions CSS (0,5 s)
+  out.push(...(await page.evaluate(etatFinalAccueil)).map((x) => `après défilement : ${x}`));
+  await page.evaluate(() => scrollTo(0, 0));
+  return out;
+}
 
 const { chromium } = await chargerPlaywright();
 const navigateur = await chromium.launch();
@@ -110,9 +181,23 @@ for (const w of largeurs) {
       document.querySelectorAll('.niveau').forEach((el) => { if (el.getBoundingClientRect().height > 26) out.push(`pastille sur 2 lignes : « ${el.textContent} »`); });
       return out;
     });
+    if (u === '') trouves.push(...await controlerAccueil(page, w));
     for (const x of [...new Set([...erreursJs.map((e) => `erreur JS : ${e}`), ...trouves])]) problemes.push(`${String(w).padEnd(5)} /${u.padEnd(44)} ${x}`);
   }
   await page.close();
+}
+
+// Accueil sans animation (prefers-reduced-motion) et sans JavaScript : la frise doit être entièrement dessinée
+// et les blocs en place dès l'arrivée, sans défiler.
+for (const w of [390, 1280]) {
+  for (const [mode, options] of [['reduced-motion', { reducedMotion: 'reduce' }], ['sans JavaScript', { javaScriptEnabled: false }]]) {
+    const ctx = await navigateur.newContext({ viewport: { width: w, height: 900 }, ...options });
+    const page = await ctx.newPage();
+    await page.goto(ORIGINE, { waitUntil: 'load' });
+    if (options.reducedMotion) await page.waitForFunction(() => document.documentElement.dataset.rendu, null, { timeout: 5000 }).catch(() => problemes.push(`${String(w).padEnd(5)} /  ${mode} : rendu jamais terminé`));
+    for (const x of await page.evaluate(etatFinalAccueil)) problemes.push(`${String(w).padEnd(5)} /  ${mode} : ${x}`);
+    await ctx.close();
+  }
 }
 await navigateur.close();
 serveur.close();
