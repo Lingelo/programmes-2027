@@ -551,6 +551,119 @@ main { display: block; max-width: 1100px; margin: 0 auto; padding: 22px 16px 120
 .hero__raccourcis { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; }
 .hero__raccourcis a { font-family: var(--mono); font-weight: 700; font-size: .82rem; text-decoration: none; background: var(--blanc); border: 2.5px solid var(--encre); border-radius: 999px; padding: 5px 12px; box-shadow: 2px 2px 0 var(--encre); }
 .panneau__lien { display: inline-block; color: var(--jaune); font-weight: 700; font-size: .9rem; }
+.hero__raccourcis a.hero__aller { background: var(--encre); color: var(--jaune); font-size: .88rem; padding: 6px 13px; border-width: 3px; box-shadow: var(--ombre-sm); }
+@media (min-width: 720px) { .hero__raccourcis a.hero__aller { font-size: .95rem; padding: 8px 16px; } }
+
+/* ---------- Accueil : frise jusqu'au 1er tour (se dessine au défilement) ----------
+   Le HTML généré est l'état final (tout dessiné). L'état « à dessiner » n'existe qu'avec la classe « js »
+   (posée par templates/page.html) et sans prefers-reduced-motion ; js/app.js écrit --k (0 → 1) par tronçon
+   et --tete (position du repère, en % de l'axe). */
+.frise__titre { font: inherit; letter-spacing: inherit; margin: 0; }
+.frise__axe { position: relative; margin: 18px 0 4px; }
+.frise__jalons { list-style: none; margin: 0; padding: 0; }
+.frise__point {
+  position: absolute; width: 18px; height: 18px; border-radius: 50%;
+  background: var(--jaune); border: 3px solid var(--encre); box-shadow: 0 0 0 2px var(--jaune);
+  transition: background-color .3s cubic-bezier(.16, 1, .3, 1);
+}
+.frise__jalon--auj .frise__point { background: var(--vert); box-shadow: 0 0 0 2px var(--vert); }
+.frise__troncon { position: absolute; background: var(--jaune); border-radius: 2px; }
+.frise__fantome { position: absolute; border: 0 dashed #6b5a12; }
+.frise__texte { display: block; font-size: .82rem; line-height: 1.3; color: var(--creme); }
+.frise__libelle { display: block; color: var(--jaune); font-size: .92rem; }
+.frise__texte time { white-space: nowrap; }
+.frise__j { color: var(--rose); font-weight: 700; white-space: nowrap; }
+.frise__jalon--passe .frise__libelle { color: var(--creme); }
+.frise__tete { display: none; }
+.frise__sources { font-size: .75rem; color: #c9b77a; margin: 10px 0 0; }
+.frise__sources a { color: var(--creme); }
+.frise .panneau__gros { font-size: clamp(2.4rem, 11vw, 3.2rem); }
+.frise__chiffres { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 16px; margin: 0; font-size: .85rem; color: #c9b77a; }
+.frise__chiffres b { color: var(--jaune); }
+.frise__chiffres .panneau__lien { margin-left: auto; }
+
+/* Téléphone : frise verticale, jalons à intervalles réguliers */
+@media (max-width: 719px) {
+  .frise__jalons { display: grid; grid-auto-rows: 1fr; }
+  .frise__jalon { position: relative; padding: 0 0 10px 32px; min-height: 40px; }
+  .frise__point { left: 0; top: 1px; }
+  .frise__troncon, .frise__fantome { left: 7px; top: 10px; width: 4px; height: 100%; transform-origin: 50% 0; }
+  .frise__fantome { width: 0; left: 8px; border-left-width: 2px; }
+  .frise__libelle { display: inline; }
+  .frise__libelle::after { content: " ·"; color: var(--creme); font-weight: 400; }
+  /* Moment plus court sur téléphone : les compteurs restent sur la page Statistiques (lien conservé) */
+  .frise .live, .frise__chiffres > span { display: none; }
+}
+/* Ordinateur : frise horizontale, à l'échelle du temps */
+@media (min-width: 720px) {
+  .frise__axe { height: 150px; margin: 8px 10px 4px; container-type: inline-size; }
+  .frise__jalon { position: absolute; top: 50%; left: calc(var(--x) * 1%); width: 0; height: 0; }
+  .frise__point { left: -9px; top: -9px; }
+  .frise__troncon, .frise__fantome { left: 0; top: -2px; height: 4px; width: calc(var(--l) * 1cqw); transform-origin: 0 50%; }
+  .frise__fantome { height: 0; top: -1px; border-top-width: 2px; }
+  .frise__texte { position: absolute; bottom: 18px; left: 0; width: max-content; max-width: 24ch; text-align: center; transform: translateX(-50%); }
+  .frise__jalon--bas .frise__texte { bottom: auto; top: 18px; }
+  .frise__jalon--debut .frise__texte { left: -9px; text-align: left; transform: none; }
+  .frise__jalon--fin .frise__texte { left: auto; right: -9px; text-align: right; transform: none; }
+  .anime .frise__tete {
+    display: block; position: absolute; top: 50%; left: calc(var(--tete, 0) * 1%);
+    width: 30px; height: 30px; margin: -15px 0 0 -15px; border-radius: 50%;
+    background: rgba(255, 210, 63, .28); pointer-events: none;
+    transition: left .45s cubic-bezier(.16, 1, .3, 1);
+  }
+}
+/* État « à dessiner » (JavaScript présent, mouvement permis) */
+@media (prefers-reduced-motion: no-preference) {
+  .js .frise__troncon { transform: scaleX(var(--k, 0)); transition: transform .45s cubic-bezier(.16, 1, .3, 1); }
+  .js .frise__jalon:not(.atteint) .frise__point { background: var(--encre); }
+  .js .blocs .bloc { transform: translateY(calc((1 - var(--k, 0)) * 18px)); transition: transform .5s cubic-bezier(.16, 1, .3, 1); }
+  .js .blocs .bloc__pastilles .pastille { transform: scale(var(--k, 0)); transition: transform .5s cubic-bezier(.34, 1.56, .64, 1); }
+  .anime--pose .frise__troncon, .anime--pose .frise__tete, .anime--pose .bloc, .anime--pose .pastille { transition: none !important; }
+}
+@media (prefers-reduced-motion: no-preference) and (max-width: 719px) {
+  .js .frise__troncon { transform: scaleY(var(--k, 0)); }
+}
+
+/* ---------- Accueil : les candidats par bord politique ---------- */
+.blocs__sens { display: flex; justify-content: space-between; font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; margin: 0 0 8px; }
+.blocs__axe, .blocs__hors { list-style: none; margin: 0; padding: 0; display: grid; }
+.blocs__hors { margin-top: 10px; }
+/* Téléphone : deux colonnes serrées (nom du bord, nombre et pastilles, puis les noms) */
+.blocs__axe { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; }
+.bloc { display: flex; flex-wrap: wrap; align-items: center; align-content: start; gap: 0 6px; padding: 6px 0 7px; border-top: 2px dashed var(--encre); }
+.blocs__axe .bloc:nth-child(-n+2) { border-top: 0; padding-top: 0; }
+.bloc__nom { flex: 1 0 100%; font-family: var(--mono); font-size: .68rem; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; line-height: 1.25; hyphens: auto; overflow-wrap: break-word; }
+.bloc__nb { margin: 0; font-family: var(--mono); font-size: .72rem; }
+.bloc__nb b { font-size: 1rem; }
+.bloc__unite { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.bloc__pastilles { display: flex; flex-wrap: wrap; gap: 3px; }
+.bloc__pastilles .pastille { width: 13px; height: 13px; border-radius: 50%; border: 2px solid var(--encre); }
+.bloc__cands { flex: 1 0 100%; list-style: none; margin: 1px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 4px; font-size: .86rem; font-weight: 500; line-height: 1.3; }
+.bloc__cands li:not(:last-child)::after { content: " ·"; }
+.blocs__hors { margin-top: 0; }
+.bloc--hors .bloc__nom { flex-basis: auto; }
+@media (min-width: 720px) {
+  .blocs__hors { margin-top: 10px; }
+  .bloc__unite { position: static; width: auto; height: auto; overflow: visible; clip: auto; }
+  .bloc__nom { flex: none; }
+  .blocs__axe { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .bloc { display: grid; grid-template-columns: 1fr; align-content: start; gap: 0; background: var(--creme); border: 2.5px solid var(--encre); border-radius: var(--radius-sm); padding: 8px 10px; }
+  .blocs__axe .bloc:nth-child(-n+2) { border-top: 2.5px solid var(--encre); padding-top: 8px; }
+  .bloc__nb { margin-top: 2px; }
+  .bloc__nb b { font-size: 1.2rem; }
+  .bloc__pastilles { margin: 6px 0 0; }
+  .bloc__cands { margin-top: 4px; }
+  .bloc--hors { grid-template-columns: 11rem 1fr; gap: 0 10px; border-top: 2.5px solid var(--encre); padding: 8px 10px; }
+  .bloc--hors .bloc__nom, .bloc--hors .bloc__nb { grid-column: 1; }
+  .bloc--hors .bloc__pastilles { grid-column: 2; grid-row: 1; margin-top: 2px; }
+  .bloc--hors .bloc__cands { grid-column: 2; grid-row: 2 / span 2; }
+}
+@media (min-width: 1000px) {
+  .blocs__axe { grid-template-columns: repeat(var(--nb, 9), minmax(0, 1fr)); gap: 6px; }
+  .blocs__axe .bloc__cands { flex-direction: column; font-size: .86rem; }
+  .blocs__axe .bloc__cands li::after { content: none; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 /* ---------- Boussole interactive ---------- */
 .bq { display: grid; gap: 12px; }

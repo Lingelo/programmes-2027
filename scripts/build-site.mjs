@@ -267,6 +267,17 @@ async function rendre(p) {
   const doc = w.document;
   delete doc.documentElement.dataset.rendu;
   doc.querySelectorAll('[data-ok]').forEach((e) => e.removeAttribute('data-ok'));
+  // Accueil : la page générée doit être l'état final du défilement (frise dessinée, blocs en place),
+  // pour la lecture sans JavaScript et prefers-reduced-motion. Le DOM simulé n'anime rien (pas de matchMedia),
+  // mais on retire par sécurité tout état d'animation qui s'y serait glissé.
+  doc.querySelectorAll('[data-defile]').forEach((e) => {
+    e.classList.remove('anime', 'anime--pose');
+    e.removeAttribute('data-p');
+    e.style.removeProperty('--k');
+    e.style.removeProperty('--tete');
+    if (!e.getAttribute('style')) e.removeAttribute('style');
+    e.querySelectorAll('.frise__jalon').forEach((li) => { li.classList.remove('atteint'); li.style.removeProperty('--k'); });
+  });
   const sortie = '<!doctype html>\n' + doc.documentElement.outerHTML + '\n';
   w.close();
   return sortie;
