@@ -3,6 +3,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="site-base" content="/programmes-2027/">
+  <script>document.documentElement.classList.add('js')</script>
   <title>Programmes présidentielle 2027 : le comparatif des candidats</title>
   <meta name="description" content="Comparez les programmes des 32 candidats à l'élection présidentielle 2027 : retraites, SMIC, impôts, nucléaire, immigration, Europe. Mesures sourcées, mises à jour chaque semaine.">
   <link rel="canonical" href="https://lingelo.github.io/programmes-2027/">
@@ -31,7 +32,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/programmes-2027/css/style.css?v=9dd8f453">
+  <link rel="stylesheet" href="/programmes-2027/css/style.css?v=fd73c0d5">
 </head>
 <body>
   <a class="skip" href="#app">Aller au contenu</a>
@@ -56,37 +57,102 @@
       <span class="pill"><span class="dot-live"></span><span>1er tour · 18 avril</span></span>
       <h1>Alors comme ça, vous savez <span class="surligne-rose">pour qui voter</span>&nbsp;? <span class="surligne-noir">Comparons.</span></h1>
       <p class="chapo">Les programmes des candidats à l'élection présidentielle 2027, mesure par mesure, <strong>avec les sources</strong>. Choisissez <span class="chip-inline">2 à 4 candidats</span> et mettez-les face à face.</p>
-      <p class="hero__raccourcis"><a href="#candidats">Les candidats ↓</a> <a href="#boussole-accueil">La boussole des candidats ↓</a></p>
+      <p class="hero__raccourcis"><a class="hero__aller" href="#candidats">Aller aux candidats ↓</a> <a href="#boussole-accueil">La boussole ↓</a></p>
     </section>
 
-    <section class="section">
-      <div class="panneau" aria-label="Compteurs">
-        <div class="panneau__titre"><span>LE COMPTE À REBOURS</span><span class="live">● LIVE</span></div>
-        <div class="panneau__gros">J-126</div><div class="panneau__sous">avant le 1er tour · 18 avril 2027</div>
-        <hr>
-        <div class="panneau__stats">
-          <div><b>32</b> <span>candidats</span></div>
-          <div><b>30</b> <span>avec propositions</span></div>
-          <div><b>471</b> <span>mesures sourcées</span></div>
-          <div><b>10</b> <span>thèmes</span></div>
+    
+    <section class="section moment" aria-labelledby="titre-frise">
+      <div class="panneau frise" data-defile="frise">
+        <div class="panneau__titre"><h2 class="frise__titre" id="titre-frise">Calendrier jusqu'au 18 avril</h2><span class="live" aria-hidden="true">● LIVE</span></div>
+        <div class="panneau__gros">J-126</div><div class="panneau__sous">avant le 1<sup>er</sup> tour · 18 avril 2027</div>
+        <div class="frise__axe">
+          <ol class="frise__jalons"><li class="frise__jalon frise__jalon--auj frise__jalon--debut" style="--x:0;--l:63.57" data-x="0" data-l="63.57">
+        <span class="frise__fantome" aria-hidden="true"></span><span class="frise__troncon" aria-hidden="true"></span>
+        <span class="frise__point" aria-hidden="true"></span>
+        <span class="frise__texte"><b class="frise__libelle">Aujourd'hui</b> <time datetime="2026-12-13">13 décembre 2026</time></span>
+      </li><li class="frise__jalon frise__jalon--bas" style="--x:63.57;--l:26.43" data-x="63.57" data-l="26.43">
+        <span class="frise__fantome" aria-hidden="true"></span><span class="frise__troncon" aria-hidden="true"></span>
+        <span class="frise__point" aria-hidden="true"></span>
+        <span class="frise__texte"><b class="frise__libelle">Clôture des parrainages</b> <time datetime="2027-03-12">12 mars 2027</time> <span class="frise__j">J-89</span></span>
+      </li><li class="frise__jalon frise__jalon--fin" style="--x:90;--l:10" data-x="90" data-l="10">
+        <span class="frise__fantome" aria-hidden="true"></span><span class="frise__troncon" aria-hidden="true"></span>
+        <span class="frise__point" aria-hidden="true"></span>
+        <span class="frise__texte"><b class="frise__libelle">1<sup>er</sup> tour</b> <time datetime="2027-04-18">18 avril 2027</time> <span class="frise__j">J-126</span></span>
+      </li><li class="frise__jalon frise__jalon--bas frise__jalon--fin" style="--x:100;--l:0" data-x="100" data-l="0">
+        
+        <span class="frise__point" aria-hidden="true"></span>
+        <span class="frise__texte"><b class="frise__libelle">2<sup>nd</sup> tour</b> <time datetime="2027-05-02">2 mai 2027</time> <span class="frise__j">J-140</span></span>
+      </li></ol>
+          <span class="frise__tete" aria-hidden="true"></span>
         </div>
+        <p class="frise__sources">Dates officielles. Tours&nbsp;: <a href="https://www.service-public.gouv.fr/particuliers/actualites/A15053" target="_blank" rel="noopener">service-public.gouv.fr ↗</a> · parrainages&nbsp;: <a href="/programmes-2027/signatures/">calendrier des signatures</a></p>
         <hr>
-        <a class="panneau__lien" href="/programmes-2027/statistiques/">Les candidats en chiffres →</a>
+        <p class="frise__chiffres"><span><b>32</b> candidats</span> <span><b>30</b> avec propositions</span> <span><b>471</b> mesures sourcées</span> <span><b>10</b> thèmes</span> <a class="panneau__lien" href="/programmes-2027/statistiques/">Les candidats en chiffres →</a></p>
       </div>
+    </section>
+
+    
+    <section class="section carte blocs" aria-labelledby="titre-blocs" data-defile="blocs">
+      <h2 class="section-titre" id="titre-blocs">Les 32 candidats par bord politique</h2>
+      <p class="blocs__sens mono" aria-hidden="true"><span>← Gauche</span><span>Droite →</span></p>
+      <ol class="blocs__axe" style="--nb:9"><li class="bloc">
+      <h3 class="bloc__nom">Extrême gauche</h3>
+      <p class="bloc__nb"><b>3</b> <span class="bloc__unite">candidats</span></p>
+      <span class="bloc__pastilles" aria-hidden="true"><span class="pastille" style="background:#B5001B"></span><span class="pastille" style="background:#E4002B"></span><span class="pastille" style="background:#C8102E"></span></span>
+      <ul class="bloc__cands"><li>Arthaud</li><li>Kazib</li><li>Labib</li></ul>
+    </li><li class="bloc">
+      <h3 class="bloc__nom">Gauche radicale</h3>
+      <p class="bloc__nb"><b>3</b> <span class="bloc__unite">candidats</span></p>
+      <span class="bloc__pastilles" aria-hidden="true"><span class="pastille" style="background:#CC2443"></span><span class="pastille" style="background:#DD0000"></span><span class="pastille" style="background:#E8A317"></span></span>
+      <ul class="bloc__cands"><li>Mélenchon</li><li>Roussel</li><li>Branco</li></ul>
+    </li><li class="bloc">
+      <h3 class="bloc__nom">Gauche</h3>
+      <p class="bloc__nb"><b>2</b> <span class="bloc__unite">candidats</span></p>
+      <span class="bloc__pastilles" aria-hidden="true"><span class="pastille" style="background:#F0457E"></span><span class="pastille" style="background:#7BC043"></span></span>
+      <ul class="bloc__cands"><li>Glucksmann</li><li>Batho</li></ul>
+    </li><li class="bloc">
+      <h3 class="bloc__nom">Centre gauche</h3>
+      <p class="bloc__nb"><b>1</b> <span class="bloc__unite">candidat</span></p>
+      <span class="bloc__pastilles" aria-hidden="true"><span class="pastille" style="background:#C2185B"></span></span>
+      <ul class="bloc__cands"><li>Cazeneuve</li></ul>
+    </li><li class="bloc">
+      <h3 class="bloc__nom">Centre</h3>
+      <p class="bloc__nb"><b>2</b> <span class="bloc__unite">candidats</span></p>
+      <span class="bloc__pastilles" aria-hidden="true"><span class="pastille" style="background:#F2B705"></span><span class="pastille" style="background:#00A3E0"></span></span>
+      <ul class="bloc__cands"><li>Attal</li><li>Becht</li></ul>
+    </li><li class="bloc">
+      <h3 class="bloc__nom">Centre droit</h3>
+      <p class="bloc__nb"><b>1</b> <span class="bloc__unite">candidat</span></p>
+      <span class="bloc__pastilles" aria-hidden="true"><span class="pastille" style="background:#1D3E8F"></span></span>
+      <ul class="bloc__cands"><li>Philippe</li></ul>
+    </li><li class="bloc">
+      <h3 class="bloc__nom">Droite</h3>
+      <p class="bloc__nb"><b>4</b> <span class="bloc__unite">candidats</span></p>
+      <span class="bloc__pastilles" aria-hidden="true"><span class="pastille" style="background:#0066CC"></span><span class="pastille" style="background:#2E86DE"></span><span class="pastille" style="background:#3A5FCD"></span><span class="pastille" style="background:#5B7DB1"></span></span>
+      <ul class="bloc__cands"><li>Retailleau</li><li>Lisnard</li><li>Bertrand</li><li>Platret</li></ul>
+    </li><li class="bloc">
+      <h3 class="bloc__nom">Droite souverainiste</h3>
+      <p class="bloc__nb"><b>3</b> <span class="bloc__unite">candidats</span></p>
+      <span class="bloc__pastilles" aria-hidden="true"><span class="pastille" style="background:#0082C4"></span><span class="pastille" style="background:#1E3A8A"></span><span class="pastille" style="background:#009B9F"></span></span>
+      <ul class="bloc__cands"><li>Dupont-Aignan</li><li>Philippot</li><li>Asselineau</li></ul>
+    </li><li class="bloc">
+      <h3 class="bloc__nom">Extrême droite</h3>
+      <p class="bloc__nb"><b>2</b> <span class="bloc__unite">candidats</span></p>
+      <span class="bloc__pastilles" aria-hidden="true"><span class="pastille" style="background:#0D2F6E"></span><span class="pastille" style="background:#2B2D42"></span></span>
+      <ul class="bloc__cands"><li>Le Pen</li><li>Zemmour</li></ul>
+    </li></ol>
+      <ul class="blocs__hors"><li class="bloc bloc--hors">
+      <h3 class="bloc__nom">Hors clivage / divers</h3>
+      <p class="bloc__nb"><b>11</b> <span class="bloc__unite">candidats</span></p>
+      <span class="bloc__pastilles" aria-hidden="true"><span class="pastille" style="background:#7A5C99"></span><span class="pastille" style="background:#1F5F99"></span><span class="pastille" style="background:#8E44AD"></span><span class="pastille" style="background:#0F1822"></span><span class="pastille" style="background:#3E8E41"></span><span class="pastille" style="background:#16A085"></span><span class="pastille" style="background:#F39C12"></span><span class="pastille" style="background:#95A5A6"></span><span class="pastille" style="background:#BDC3C7"></span><span class="pastille" style="background:#A0A0A0"></span><span class="pastille" style="background:#6C7A89"></span></span>
+      <ul class="bloc__cands"><li>Polony</li><li>Riner</li><li>Egger</li><li>de Villepin</li><li>Rohou</li><li>Markovic</li><li>Mikolajczak</li><li>Lalanne</li><li>Durif</li><li>Mathieu</li><li>Mlekuz</li></ul>
+    </li></ul>
+      <p class="mono small credit">De la gauche vers la droite, selon le bord de chaque candidat. Ni sondage ni classement&nbsp;: un candidat, une pastille. <a class="aide-texte" href="/programmes-2027/methodo/#neutralite">Pourquoi cet ordre ?</a></p>
     </section>
 
     
 
     
-
-    <section class="section carte">
-      <h2 class="section-titre">En trois lignes</h2>
-      <div class="etapes">
-        <div class="etape"><span class="etape__num">1</span><div>Parcourez les candidats, classés de la <strong>gauche à la droite</strong>, avec la couleur de leur parti.</div></div>
-        <div class="etape"><span class="etape__num">2</span><div>Ouvrez une fiche pour lire le <strong>programme détaillé</strong>, thème par thème, chaque mesure avec sa source.</div></div>
-        <div class="etape"><span class="etape__num">3</span><div>Ajoutez-en jusqu'à 4 au comparateur et voyez <strong>qui propose quoi</strong>, côte à côte.</div></div>
-      </div>
-    </section>
 
     <section class="section" id="candidats">
       <h2 class="section-titre">Les candidats (32) · <a href="/programmes-2027/candidats/">la liste complète des candidatures →</a></h2>
@@ -710,6 +776,15 @@
       <h2 class="section-titre">Les duels</h2>
       <div class="duels"><a class="duel" href="/programmes-2027/comparer/melenchon-vs-attal/"><span class="duel__avatars"><span class="avatar avatar--sm" style="--c:#CC2443;--ct:#ffffff" role="img" aria-label="Photo de Jean-Luc Mélenchon"><img src="/programmes-2027/img/candidats/melenchon.jpg" alt="Jean-Luc Mélenchon" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="avatar avatar--sm" style="--c:#F2B705;--ct:#121212" role="img" aria-label="Photo de Gabriel Attal"><img src="/programmes-2027/img/candidats/attal.jpg" alt="Gabriel Attal" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span></span><span>Mélenchon <b>ou</b> Attal</span></a><a class="duel" href="/programmes-2027/comparer/melenchon-vs-philippe/"><span class="duel__avatars"><span class="avatar avatar--sm" style="--c:#CC2443;--ct:#ffffff" role="img" aria-label="Photo de Jean-Luc Mélenchon"><img src="/programmes-2027/img/candidats/melenchon.jpg" alt="Jean-Luc Mélenchon" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="avatar avatar--sm" style="--c:#1D3E8F;--ct:#ffffff" role="img" aria-label="Photo de Édouard Philippe"><img src="/programmes-2027/img/candidats/philippe.jpg" alt="Édouard Philippe" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span></span><span>Mélenchon <b>ou</b> Philippe</span></a><a class="duel" href="/programmes-2027/comparer/attal-vs-philippe/"><span class="duel__avatars"><span class="avatar avatar--sm" style="--c:#F2B705;--ct:#121212" role="img" aria-label="Photo de Gabriel Attal"><img src="/programmes-2027/img/candidats/attal.jpg" alt="Gabriel Attal" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="avatar avatar--sm" style="--c:#1D3E8F;--ct:#ffffff" role="img" aria-label="Photo de Édouard Philippe"><img src="/programmes-2027/img/candidats/philippe.jpg" alt="Édouard Philippe" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span></span><span>Attal <b>ou</b> Philippe</span></a><a class="duel" href="/programmes-2027/comparer/melenchon-vs-villepin/"><span class="duel__avatars"><span class="avatar avatar--sm" style="--c:#CC2443;--ct:#ffffff" role="img" aria-label="Photo de Jean-Luc Mélenchon"><img src="/programmes-2027/img/candidats/melenchon.jpg" alt="Jean-Luc Mélenchon" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="avatar avatar--sm" style="--c:#0F1822;--ct:#ffffff" role="img" aria-label="Photo de Dominique de Villepin"><img src="/programmes-2027/img/candidats/villepin.jpg" alt="Dominique de Villepin" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span></span><span>Mélenchon <b>ou</b> de Villepin</span></a><a class="duel" href="/programmes-2027/comparer/melenchon-vs-glucksmann/"><span class="duel__avatars"><span class="avatar avatar--sm" style="--c:#CC2443;--ct:#ffffff" role="img" aria-label="Photo de Jean-Luc Mélenchon"><img src="/programmes-2027/img/candidats/melenchon.jpg" alt="Jean-Luc Mélenchon" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="avatar avatar--sm" style="--c:#F0457E;--ct:#ffffff" role="img" aria-label="Photo de Raphaël Glucksmann"><img src="/programmes-2027/img/candidats/glucksmann.jpg" alt="Raphaël Glucksmann" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span></span><span>Mélenchon <b>ou</b> Glucksmann</span></a><a class="duel" href="/programmes-2027/comparer/attal-vs-villepin/"><span class="duel__avatars"><span class="avatar avatar--sm" style="--c:#F2B705;--ct:#121212" role="img" aria-label="Photo de Gabriel Attal"><img src="/programmes-2027/img/candidats/attal.jpg" alt="Gabriel Attal" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="avatar avatar--sm" style="--c:#0F1822;--ct:#ffffff" role="img" aria-label="Photo de Dominique de Villepin"><img src="/programmes-2027/img/candidats/villepin.jpg" alt="Dominique de Villepin" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span></span><span>Attal <b>ou</b> de Villepin</span></a><a class="duel" href="/programmes-2027/comparer/melenchon-vs-retailleau/"><span class="duel__avatars"><span class="avatar avatar--sm" style="--c:#CC2443;--ct:#ffffff" role="img" aria-label="Photo de Jean-Luc Mélenchon"><img src="/programmes-2027/img/candidats/melenchon.jpg" alt="Jean-Luc Mélenchon" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="avatar avatar--sm" style="--c:#0066CC;--ct:#ffffff" role="img" aria-label="Photo de Bruno Retailleau"><img src="/programmes-2027/img/candidats/retailleau.jpg" alt="Bruno Retailleau" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span></span><span>Mélenchon <b>ou</b> Retailleau</span></a><a class="duel" href="/programmes-2027/comparer/melenchon-vs-cazeneuve/"><span class="duel__avatars"><span class="avatar avatar--sm" style="--c:#CC2443;--ct:#ffffff" role="img" aria-label="Photo de Jean-Luc Mélenchon"><img src="/programmes-2027/img/candidats/melenchon.jpg" alt="Jean-Luc Mélenchon" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="avatar avatar--sm" style="--c:#C2185B;--ct:#ffffff" role="img" aria-label="Photo de Bernard Cazeneuve"><img src="/programmes-2027/img/candidats/cazeneuve.jpg" alt="Bernard Cazeneuve" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span></span><span>Mélenchon <b>ou</b> Cazeneuve</span></a></div>
     </section>
+
+    <section class="section carte">
+      <h2 class="section-titre">En trois lignes</h2>
+      <div class="etapes">
+        <div class="etape"><span class="etape__num">1</span><div>Parcourez les candidats, classés de la <strong>gauche à la droite</strong>, avec la couleur de leur parti.</div></div>
+        <div class="etape"><span class="etape__num">2</span><div>Ouvrez une fiche pour lire le <strong>programme détaillé</strong>, thème par thème, chaque mesure avec sa source.</div></div>
+        <div class="etape"><span class="etape__num">3</span><div>Ajoutez-en jusqu'à 4 au comparateur et voyez <strong>qui propose quoi</strong>, côte à côte.</div></div>
+      </div>
+    </section>
     
     <section class="section carte carte--creme">
       
@@ -732,7 +807,7 @@
     <p class="small"><a href="/programmes-2027/methodo/">Méthodo &amp; sources</a> · Photos : Wikimedia Commons · <a href="https://github.com/Lingelo/programmes-2027">Données ouvertes sur GitHub</a></p>
   </footer>
 
-  <script type="module" src="/programmes-2027/js/app.js?v=9dd8f453"></script>
+  <script type="module" src="/programmes-2027/js/app.js?v=fd73c0d5"></script>
 
 
 </body></html>
