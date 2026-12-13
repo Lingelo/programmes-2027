@@ -274,13 +274,16 @@ async function rendre(p) {
   doc.querySelectorAll('[data-defile]').forEach((e) => {
     e.classList.remove('anime', 'anime--pose');
     e.removeAttribute('data-p');
-    e.style.removeProperty('--k');
-    e.style.removeProperty('--tete');
+    for (const v of ['--k', '--tete', '--rang', '--pe']) e.style.removeProperty(v);
     if (!e.getAttribute('style')) e.removeAttribute('style');
     e.querySelectorAll('.frise__jalon').forEach((li) => { li.classList.remove('atteint'); li.style.removeProperty('--k'); });
     e.querySelectorAll('.bloc').forEach((b) => b.style.removeProperty('--kb'));
+    e.querySelectorAll('.compte').forEach((c) => { c.classList.remove('compte--parti', 'compte--fini'); c.style.removeProperty('--nv'); if (!c.getAttribute('style')) c.removeAttribute('style'); });
+    e.querySelectorAll('.cand--entree').forEach((c) => { c.classList.remove('cand--entree'); c.style.removeProperty('--retard'); });
   });
-  doc.querySelectorAll('.moment__fond').forEach((f) => { f.replaceChildren(); f.className = 'moment__fond'; delete f.dataset.fond; });
+  doc.querySelectorAll('.hero__aller').forEach((a) => a.classList.remove('appel'));
+  doc.querySelectorAll('.moment').forEach((m) => m.classList.remove('moment--gl'));
+  doc.querySelectorAll('.moment__fond').forEach((f) => { f.replaceChildren(); f.className = 'moment__fond'; for (const k of ['fond', 'raison', 'intervalle', 'palier', 'extremes']) delete f.dataset[k]; });
   const sortie = '<!doctype html>\n' + doc.documentElement.outerHTML + '\n';
   w.close();
   return sortie;

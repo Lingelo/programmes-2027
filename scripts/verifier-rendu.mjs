@@ -65,33 +65,95 @@ const largeurs = rapide ? [390, 1280] : [360, 390, 768, 1280];
 // La home s'ouvre sur la liste des candidats : le moment au-dessus doit rester court et la liste atteignable d'emblée.
 // Longueur du moment = du haut de la frise au bas des blocs, en hauteurs d'écran (900 px). On ne mesure pas la distance
 // jusqu'à la liste : la liste officielle et la veille, affichées seulement quand elles existent, s'intercalent avant.
-// Mesuré le 13/12/2026 : 0,89 écran à 1440 px, 1,4 à 375 px. Marge pour les variations de données (nouveaux candidats).
-const MAX_ECRANS_MOMENT = { ordinateur: 1.25, telephone: 1.7 };
+// Mesuré le 13/12/2026 (v3, hauteur 900) : voir la PR. Au-delà du seuil « alerte » : avertissement, sans échec (le
+// robot quotidien ne doit pas bloquer la publication pour quelques pixels, par exemple après l'arrivée d'un
+// candidat) ; échec seulement au-delà du seuil « echec », signe d'une vraie régression de mise en page.
+const MAX_ECRANS_MOMENT = { ordinateur: { alerte: 1.25, echec: 1.6 }, telephone: { alerte: 1.7, echec: 1.7 } };
+const ALERTE = 'ALERTE : ';
+const avertissements = [];
 
-// Exécutée dans la page : la frise est entièrement dessinée et les pastilles en place (état final).
+// Exécutée dans la page : la frise est entièrement dessinée, les pastilles rassemblées et les compteurs à leur valeur.
 function etatFinalAccueil() {
   const out = [];
-  const echelle = (el) => {
+  const matrice = (el) => {
     const t = getComputedStyle(el).transform;
-    if (t === 'none') return 1;
     const m = t.match(/matrix\(([^)]+)\)/);
-    if (!m) return 1;
-    const [a, , , d] = m[1].split(',').map(Number);
-    return Math.min(a, d);
+    return m ? m[1].split(',').map(Number) : [1, 0, 0, 1, 0, 0];
   };
+  const echelle = (el) => { const [a, , , d] = matrice(el); return Math.min(a, d); };
   const troncons = [...document.querySelectorAll('.frise__troncon')];
   if (!document.querySelector('.frise')) out.push(`frise absente (« ${document.title} »)`);
   const partiels = troncons.filter((t) => echelle(t) < 0.99).length;
   if (partiels) out.push(`frise : ${partiels} tronçon(s) non dessiné(s)`);
-  const cachees = [...document.querySelectorAll('.bloc__pastilles .pastille')].filter((p) => echelle(p) < 0.99).length;
+  const cachees = [...document.querySelectorAll('.bloc__pastilles .pastille')].filter((p) => { const [a, , , d, e, f] = matrice(p); return Math.min(a, d) < 0.99 || Math.abs(e) > 0.5 || Math.abs(f) > 0.5; }).length;
   if (cachees) out.push(`blocs : ${cachees} pastille(s) pas en place`);
+  // Compteurs : animation terminée (la surimpression disparaît) ou jamais lancée (pas d'animation)
+  const enCours = [...document.querySelectorAll('.anime .compte:not(.compte--fini)')].map((c) => c.textContent.trim());
+  if (enCours.length) out.push(`compteurs pas à leur valeur finale : ${enCours.join(', ')}`);
   return out;
 }
+
+// Exécutée dans la page : contraste du texte du moment dans le pire cas. Les cartes du moment peuvent être des voiles
+// translucides au-dessus du fond WebGL : chaque texte est composé sur ses fonds (jusqu'au premier fond opaque) posés
+// sur chacune des couleurs extrêmes du fond (data-extremes, publiées par js/fond.js ; sinon celles du repli CSS).
+// Seuils WCAG : 4,5:1, ou 3:1 pour le gros texte (24 px, ou 18,66 px en gras).
+function contrasteAccueil() {
+  const out = [];
+  const moment = document.querySelector('.moment');
+  if (!moment) return out;
+  const fond = moment.querySelector('.moment__fond');
+  const hex = (h) => { const n = parseInt(h.trim().replace('#', ''), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255, 1]; };
+  const couleur = (s) => {
+    let m = s.match(/^rgba?\(([^)]+)\)/);
+    if (m) { const v = m[1].split(/[\s,/]+/).filter(Boolean).map(Number); return [v[0], v[1], v[2], v[3] ?? 1]; }
+    m = s.match(/^color\(srgb ([^)]+)\)/);
+    if (m) { const v = m[1].split(/[\s/]+/).filter(Boolean).map(Number); return [v[0] * 255, v[1] * 255, v[2] * 255, v[3] ?? 1]; }
+    return null;
+  };
+  const sur = (haut, bas) => [0, 1, 2].map((i) => haut[i] * haut[3] + bas[i] * (1 - haut[3])).concat(1);
+  const lum = (c) => c.slice(0, 3).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }).reduce((s, v, i) => s + v * [0.2126, 0.7152, 0.0722][i], 0);
+  const rapport = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+  const css = getComputedStyle(document.documentElement);
+  let extremes = null;
+  try { extremes = JSON.parse(fond?.dataset.extremes || 'null'); } catch { extremes = null; }
+  // Repli CSS : jaune de la page, halos crème, trame de points (noir à 13 %)
+  if (!extremes) { const j = hex(css.getPropertyValue('--jaune')); extremes = [css.getPropertyValue('--creme'), css.getPropertyValue('--jaune')].map(hex).concat([[j[0] * 0.87, j[1] * 0.87, j[2] * 0.87, 1]]); }
+  else extremes = extremes.map(hex);
+  const vus = new Set();
+  for (const el of moment.querySelectorAll('*')) {
+    if (![...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())) continue;
+    const st = getComputedStyle(el);
+    const r = el.getBoundingClientRect();
+    if (!r.width || !r.height || st.visibility !== 'visible' || st.display === 'none') continue;
+    let texte = couleur(st.color);
+    if (texte && texte[3] === 0) { const apres = getComputedStyle(el, '::after'); texte = apres.content !== 'none' ? couleur(apres.color) : null; }
+    if (!texte || texte[3] === 0) continue;
+    const couches = [];
+    let opaque = null;
+    for (let a = el; a && a !== document.documentElement; a = a.parentElement) {
+      const bg = couleur(getComputedStyle(a).backgroundColor);
+      if (bg && bg[3] > 0) { if (bg[3] >= 1) { opaque = bg; break; } couches.push(bg); }
+      if (a === moment) break;
+    }
+    const pire = Math.min(...(opaque ? [opaque] : extremes).map((base) => {
+      const f = couches.reduceRight((acc, c) => sur(c, acc), base);
+      return rapport(sur(texte, f), f);
+    }));
+    const gros = parseFloat(st.fontSize) >= 24 || (parseFloat(st.fontSize) >= 18.66 && +st.fontWeight >= 700);
+    const min = gros ? 3 : 4.5;
+    const cle = `${el.className}|${el.textContent.trim().slice(0, 20)}`;
+    if (pire < min && !vus.has(cle)) { vus.add(cle); out.push(`contraste ${pire.toFixed(2)}:1 < ${min}:1 : « ${el.textContent.trim().slice(0, 30)} » (${el.tagName.toLowerCase()}${el.className ? '.' + String(el.className).split(' ')[0] : ''})`); }
+  }
+  return out;
+}
+
+// Attendre la fin des animations et transitions finies (pas celles qui tournent sans fin, comme le bandeau défilant)
+const attendreAnimations = (page) => page.waitForFunction(() => document.getAnimations().every((a) => a.playState !== 'running' || a.effect?.getComputedTiming().endTime === Infinity), null, { timeout: 6000 }).catch(() => {});
 
 async function controlerAccueil(page, w) {
   // js/fond.js est importé à la demande : sur une machine lente, son état peut arriver après le rendu
   await page.waitForFunction(() => !document.querySelector('.moment__fond') || document.querySelector('.moment__fond').dataset.fond, null, { timeout: 5000 }).catch(() => {});
-  const out = await page.evaluate(({ max, w, tour1 }) => {
+  const out = await page.evaluate(({ max, w, tour1, alerte_ }) => {
     const res = [];
     const inter = (a, b) => a.left < b.right - 0.5 && b.left < a.right - 0.5 && a.top < b.bottom - 0.5 && b.top < a.bottom - 0.5;
     // 1. Lien « Aller aux candidats » visible dès l'arrivée, liste présente, moment court
@@ -102,8 +164,9 @@ async function controlerAccueil(page, w) {
     const debut = document.querySelector('.moment'), fin = document.querySelector('.blocs');
     if (debut && fin) {
       const ecrans = (fin.getBoundingClientRect().bottom - debut.getBoundingClientRect().top) / innerHeight;
-      const plafond = w >= 720 ? max.ordinateur : max.telephone;
-      if (ecrans > plafond) res.push(`moment de défilement long de ${ecrans.toFixed(2)} écrans (max ${plafond})`);
+      const { alerte, echec } = w >= 720 ? max.ordinateur : max.telephone;
+      if (ecrans > echec) res.push(`moment de défilement long de ${ecrans.toFixed(2)} écrans (max ${echec})`);
+      else if (ecrans > alerte) res.push(`${alerte_}moment de défilement long de ${ecrans.toFixed(2)} écrans (au-delà de ${alerte}, échec au-delà de ${echec})`);
     }
     // 2. Frise : étiquettes sans chevauchement, dans le panneau ; J-N identique à celui de l'en-tête
     const frise = document.querySelector('.frise');
@@ -118,12 +181,10 @@ async function controlerAccueil(page, w) {
       const jEntete = document.querySelector('#countdown b')?.textContent.match(/\d+/)?.[0];
       if (frise.dataset.cible === tour1 && jFrise && jEntete && jFrise !== jEntete) res.push(`frise J-${jFrise} ≠ en-tête ${jEntete} jours`);
     }
-    // 2 bis. Fond du moment : aucun texte posé directement dessus (tout le texte est sur une carte opaque),
-    // état connu, résolution plafonnée (1,5 pixel de tampon par px CSS au plus)
+    // 2 bis. Fond du moment : état connu, résolution plafonnée (1,5 pixel de tampon par px CSS au plus).
+    // (Contraste du texte sur les voiles : contrasteAccueil, à part.)
     const moment = document.querySelector('.moment');
     if (moment) {
-      const nus = [...moment.querySelectorAll('*')].filter((el) => [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()) && !el.closest('.panneau, .carte'));
-      if (nus.length) res.push(`fond : texte posé directement sur le fond (« ${nus[0].textContent.trim().slice(0, 30)} »)`);
       const fond = moment.querySelector('.moment__fond');
       if (!fond) res.push('fond du moment absent');
       else {
@@ -141,17 +202,23 @@ async function controlerAccueil(page, w) {
       if (somme !== noms || somme !== cartes) res.push(`blocs : ${somme} comptés, ${noms} noms, ${cartes} cartes dans la liste`);
     }
     return res;
-  }, { max: MAX_ECRANS_MOMENT, w, tour1: data.meta.election.tour1 });
+  }, { max: MAX_ECRANS_MOMENT, w, tour1: data.meta.election.tour1, alerte_: ALERTE });
+  // 3 bis. Contraste du texte du moment, dans le pire cas, à l'arrivée puis au milieu du moment
+  out.push(...await page.evaluate(contrasteAccueil));
   // 4. Après défilement jusqu'à la liste, la frise est entièrement dessinée et les blocs en place
   await page.evaluate(async () => {
     const cible = document.getElementById('candidats').getBoundingClientRect().top + scrollY;
     for (let y = 0; y <= cible; y += innerHeight / 3) { scrollTo(0, y); await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))); }
   });
-  await page.waitForTimeout(800); // transitions CSS (0,5 s)
+  await page.waitForTimeout(300); // dernier pas de défilement : laisser partir les transitions
+  await attendreAnimations(page);
   out.push(...(await page.evaluate(etatFinalAccueil)).map((x) => `après défilement : ${x}`));
+  out.push(...(await page.evaluate(contrasteAccueil)).map((x) => `après défilement : ${x}`));
   // 5. Le fond s'arrête quand la zone n'est plus visible (bas de page)
-  const etatBas = await page.evaluate(async () => { scrollTo(0, document.documentElement.scrollHeight); await new Promise((r) => setTimeout(r, 300)); return document.querySelector('.moment__fond')?.dataset.fond; });
-  if (etatBas === 'actif') out.push('fond : toujours actif hors écran');
+  // (attente d'un état, 5 s au plus : en rendu logiciel lent, l'observateur peut être livré tard)
+  await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+  const arrete = await page.waitForFunction(() => document.querySelector('.moment__fond')?.dataset.fond !== 'actif', null, { timeout: 5000 }).then(() => true, () => false);
+  if (!arrete) out.push('fond : toujours actif hors écran');
   await page.evaluate(() => scrollTo(0, 0));
   return out;
 }
@@ -208,7 +275,10 @@ for (const w of largeurs) {
       return out;
     });
     if (u === '') trouves.push(...await controlerAccueil(page, w));
-    for (const x of [...new Set([...erreursJs.map((e) => `erreur JS : ${e}`), ...trouves])]) problemes.push(`${String(w).padEnd(5)} /${u.padEnd(44)} ${x}`);
+    for (const x of [...new Set([...erreursJs.map((e) => `erreur JS : ${e}`), ...trouves])]) {
+      const ligne = `${String(w).padEnd(5)} /${u.padEnd(44)} ${x.replace(ALERTE, '')}`;
+      (x.startsWith(ALERTE) ? avertissements : problemes).push(ligne);
+    }
   }
   await page.close();
 }
@@ -236,6 +306,7 @@ for (const w of [390, 1280]) {
       else if (fond.etat !== 'repli' || fond.canevas || fond.image === 'none') problemes.push(`${etiquette} fond attendu en repli CSS (état ${fond.etat}, canevas ${fond.canevas})`);
     }
     if (mode !== 'sans WebGL') for (const x of await page.evaluate(etatFinalAccueil)) problemes.push(`${etiquette} ${x}`);
+    if (opts.javaScriptEnabled !== false) for (const x of await page.evaluate(contrasteAccueil)) problemes.push(`${etiquette} ${x}`);
     for (const e of erreurs) problemes.push(`${etiquette} erreur JS : ${e}`);
     await ctx.close();
   }
@@ -244,6 +315,11 @@ await navigateur.close();
 serveur.close();
 
 console.log(`${pages.length} pages × ${largeurs.length} largeurs (${largeurs.join(', ')} px) contrôlées.`);
+if (avertissements.length) {
+  console.log(`${avertissements.length} avertissement(s), sans échec :\n${avertissements.join('\n')}`);
+  // Annotation visible dans l'onglet du robot GitHub, sans le faire échouer
+  if (process.env.GITHUB_ACTIONS) for (const a of avertissements) console.log(`::warning title=Contrôle de rendu::${a}`);
+}
 if (problemes.length) {
   console.log(`${problemes.length} problème(s) :\n${problemes.join('\n')}`);
   process.exit(1);

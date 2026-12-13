@@ -256,7 +256,7 @@ function vueAccueil() {
 
     ${blocVeille()}
 
-    <section class="section" id="candidats">
+    <section class="section" id="candidats" data-defile="entete">
       <h2 class="section-titre">Les candidats (${cands.length}) · <a href="${URLS.candidats()}">la liste complète des candidatures →</a></h2>
       <div class="spectre" aria-hidden="true">
         <div class="spectre__barre"></div>
@@ -340,9 +340,11 @@ function blocFrise() {
   const pos = jalons.map((j) => +(joursEntre(debut, j.date) / total * 100).toFixed(2));
   // Date visée par le grand compte à rebours (lue par le contrôle de rendu, qui le compare à l'en-tête)
   const cible = auj < e.tour1 ? e.tour1 : auj <= e.tour2 ? e.tour2 : '';
-  const enTete = auj < e.tour1 ? `<div class="panneau__gros">J-${joursAvant(e.tour1)}</div><div class="panneau__sous">avant le 1<sup>er</sup> tour · ${esc(dateFr(e.tour1))}</div>`
+  // J-N : le texte reste la vraie valeur (lecteurs d'écran, contrôles) ; l'animation 0 → N est une surimpression CSS
+  const compte = (n) => `<span class="compte" data-n="${n}" data-prefixe="J-">J-${n}</span>`;
+  const enTete = auj < e.tour1 ? `<div class="panneau__gros">${compte(joursAvant(e.tour1))}</div><div class="panneau__sous">avant le 1<sup>er</sup> tour · ${esc(dateFr(e.tour1))}</div>`
     : auj === e.tour1 ? `<div class="panneau__gros">Jour J</div><div class="panneau__sous">1<sup>er</sup> tour aujourd'hui · ${esc(dateFr(e.tour1))}</div>`
-    : auj < e.tour2 ? `<div class="panneau__gros">J-${joursAvant(e.tour2)}</div><div class="panneau__sous">avant le 2<sup>nd</sup> tour · ${esc(dateFr(e.tour2))}</div>`
+    : auj < e.tour2 ? `<div class="panneau__gros">${compte(joursAvant(e.tour2))}</div><div class="panneau__sous">avant le 2<sup>nd</sup> tour · ${esc(dateFr(e.tour2))}</div>`
     : auj === e.tour2 ? `<div class="panneau__gros">Jour J</div><div class="panneau__sous">2<sup>nd</sup> tour aujourd'hui · ${esc(dateFr(e.tour2))}</div>`
     : `<div class="panneau__gros">2027</div><div class="panneau__sous">L'élection présidentielle a eu lieu les ${esc(dateFr(e.tour1, { day: 'numeric', month: 'long' }))} et ${esc(dateFr(e.tour2))}.</div>`;
   const items = jalons.map((j, i) => {
@@ -363,7 +365,7 @@ function blocFrise() {
         ${enTete}
         <div class="frise__axe">
           <ol class="frise__jalons">${items}</ol>
-          <span class="frise__tete" aria-hidden="true"></span>
+          <span class="frise__curseur" aria-hidden="true"></span>
         </div>
         <p class="frise__sources">Sources&nbsp;: <a href="${esc(e.source)}" target="_blank" rel="noopener">service-public.gouv.fr ↗</a> (tours), <a href="${URLS.signatures()}">page Signatures</a> (parrainages)</p>
         <hr>
@@ -377,18 +379,25 @@ function blocFrise() {
 // tel que défini dans data/candidats.json (gauche → droite). « Hors clivage / divers » est rangé à part,
 // hors de l'axe. Noms en texte simple (pas de lien) : la liste juste en dessous reste à une tabulation.
 const BORD_HORS_AXE = 'autre';
+// Couleur d'un bord : celle de son premier candidat dans l'ordre du fichier (data/candidats.json ne donne pas de
+// couleur aux bords). Seule définition, utilisée par les filtres, les blocs, le survol des cartes et le fond WebGL
+// (qui la lit dans --cb) : une même couleur partout, même après la publication de la liste officielle.
+const couleurBord = (id) => state.data.candidats.find((c) => c.bord === id)?.couleur || '#cccccc';
+// Pastilles des blocs : chacune arrive d'une direction différente (angle d'or), toutes de la même distance
+// et au même rythme. Le mouvement ne dépend ni du bord, ni du rang, ni du nombre de candidats.
+const RAYON_RASSEMBLEMENT = 46; // px
 function blocBlocs() {
   const actifs = LO() ? candidatsTries().filter(officiel) : candidatsTries();
   const groupes = state.data.bords.map((b) => ({ b, cs: actifs.filter((c) => c.bord === b.id) })).filter((g) => g.cs.length);
   const axe = groupes.filter((g) => g.b.id !== BORD_HORS_AXE);
   const hors = groupes.filter((g) => g.b.id === BORD_HORS_AXE);
-  // Couleur d'un bord : celle de son premier candidat dans l'ordre du fichier, comme les pastilles des filtres
-  // de la liste (data/candidats.json ne donne pas de couleur aux bords). Même traitement pour tous les bords.
-  const bloc = ({ b, cs }, classe = '') => `<li class="bloc${classe}" style="--cb:${esc(cs[0].couleur)}">
+  let g = 0;
+  const depart = () => { const a = g++ * 2.399963; return `--dx:${(Math.cos(a) * RAYON_RASSEMBLEMENT).toFixed(1)}px;--dy:${(Math.sin(a) * RAYON_RASSEMBLEMENT).toFixed(1)}px`; };
+  const bloc = ({ b, cs }, classe = '') => `<li class="bloc${classe}" style="--cb:${esc(couleurBord(b.id))}">
       <span class="bloc__bande" aria-hidden="true"></span>
       <h3 class="bloc__nom">${esc(b.label)}</h3>
-      <p class="bloc__nb"><b>${cs.length}</b> <span class="bloc__unite">${cs.length > 1 ? 'candidats' : 'candidat'}</span></p>
-      <span class="bloc__pastilles" aria-hidden="true">${cs.map((c) => `<span class="pastille" style="background:${esc(c.couleur)}"></span>`).join('')}</span>
+      <p class="bloc__nb"><b class="compte" data-n="${cs.length}">${cs.length}</b> <span class="bloc__unite">${cs.length > 1 ? 'candidats' : 'candidat'}</span></p>
+      <span class="bloc__pastilles" aria-hidden="true">${cs.map((c) => `<span class="pastille" style="background:${esc(c.couleur)};${depart()}"></span>`).join('')}</span>
       <ul class="bloc__cands">${cs.map((c) => `<li>${esc(c.nom)}</li>`).join('')}</ul>
     </li>`;
   return `
@@ -409,7 +418,9 @@ function blocBlocs() {
 // de variables CSS). Le HTML généré est l'état final : sans JavaScript ou avec prefers-reduced-motion,
 // tout est dessiné et à sa place (voir css/style.css, classe « js » posée par templates/page.html).
 // Fenêtres : haut de l'élément en fraction de la hauteur d'écran au début et à la fin du mouvement.
-const FENETRES = { frise: [0.62, 0.12], blocs: [0.95, 0.4] };
+const FENETRES = { frise: [0.62, 0.12], blocs: [0.95, 0.4], entete: [1, 0.55] };
+const SEUIL_COMPTE = 0.8; // un compteur démarre quand le haut de son élément passe à 80 % de la hauteur d'écran
+const DUREE_COMPTE = 900; // ms
 const clamp01 = (v) => Math.min(1, Math.max(0, v));
 const easeOutCubic = (t) => 1 - (1 - t) ** 3;
 const mouvementPermis = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: no-preference)').matches;
@@ -420,15 +431,19 @@ function dessinerFrise(el, p) {
   const jalons = [...el.querySelectorAll('.frise__jalon')];
   const n = jalons.length - 1;
   const u = p * Math.max(1, n);
-  let tete = 0;
+  let tete = 0, rang = 0;
   jalons.forEach((li, i) => {
-    li.classList.toggle('atteint', u >= i);
+    // Un jalon s'allume quand le tracé l'atteint à l'écran (98 % du tronçon qui y mène, après lissage)
+    li.classList.toggle('atteint', i === 0 || easeOutCubic(clamp01(u - (i - 1))) >= 0.98);
     if (i >= n) return;
     const k = easeOutCubic(clamp01(u - i));
     li.style.setProperty('--k', k.toFixed(4));
-    if (u >= i) tete = +li.dataset.x + +li.dataset.l * k;
+    if (u >= i) { tete = +li.dataset.x + +li.dataset.l * k; rang = i + k; }
   });
+  // --tete : position à l'échelle du temps (frise horizontale) ; --rang : position par jalon (frise verticale du
+  // téléphone, où les jalons sont à intervalles réguliers), en fraction de la hauteur de la liste des jalons.
   el.style.setProperty('--tete', tete.toFixed(2));
+  el.style.setProperty('--rang', (rang / (n + 1)).toFixed(4));
 }
 
 function majDefilement() {
@@ -437,22 +452,68 @@ function majDefilement() {
   const els = [...document.querySelectorAll('.anime[data-defile]')];
   const hauts = els.map((el) => el.getBoundingClientRect().top); // toutes les lectures, puis toutes les écritures
   els.forEach((el, i) => {
+    if (hauts[i] < vh * SEUIL_COMPTE) compter(el);
     const [debut, fin] = FENETRES[el.dataset.defile] || FENETRES.blocs;
     const p = clamp01((debut * vh - hauts[i]) / ((debut - fin) * vh));
     if (el.dataset.p === p.toFixed(3)) return;
     el.dataset.p = p.toFixed(3);
     if (el.dataset.defile === 'frise') dessinerFrise(el, p);
+    else if (el.dataset.defile === 'entete') el.style.setProperty('--pe', easeOutCubic(p).toFixed(4));
     else placerBlocs(el, p);
   });
 }
 
-// Blocs : même mouvement pour tous, avec un léger décalage dans l'ordre de lecture (gauche → droite, puis
-// « Hors clivage ») ; chacun finit à la même progression (p = 1), quel que soit son rang.
-const DECALAGE_BLOC = 0.04;
+// Blocs : même mouvement, au même moment, pour tous les blocs (pas de décalage : l'ordre gauche → droite ne doit
+// pas devenir un ordre d'apparition). Les pastilles se rassemblent dans leur bloc (css/style.css, --dx/--dy).
 function placerBlocs(el, p) {
-  const blocs = [...el.querySelectorAll('.bloc')];
-  const etire = 1 + DECALAGE_BLOC * Math.max(0, blocs.length - 1);
-  blocs.forEach((b, i) => b.style.setProperty('--kb', easeOutCubic(clamp01(p * etire - i * DECALAGE_BLOC)).toFixed(4)));
+  const k = easeOutCubic(p).toFixed(4);
+  el.querySelectorAll('.bloc').forEach((b) => b.style.setProperty('--kb', k));
+}
+
+// Compteurs (J-N de la frise, nombre de candidats par bloc) : 0 → N une seule fois, en moins d'une seconde, à
+// l'entrée dans l'écran. Pas piloté par le défilement : un défilement arrêté à mi-course n'affiche jamais un
+// nombre faux. Le texte du DOM garde la vraie valeur ; seule une surimpression CSS (--nv) est animée.
+function compter(el, { immediat = false } = {}) {
+  const cs = [...el.querySelectorAll('.compte:not(.compte--parti)')];
+  if (!cs.length) return;
+  cs.forEach((c) => c.classList.add('compte--parti'));
+  const fin = () => cs.forEach((c) => { c.classList.add('compte--fini'); c.style.removeProperty('--nv'); });
+  if (immediat) return fin();
+  const t0 = performance.now();
+  const pas = (t) => {
+    const k = easeOutCubic(clamp01((t - t0) / DUREE_COMPTE));
+    cs.forEach((c) => c.style.setProperty('--nv', Math.round(+c.dataset.n * k)));
+    if (k < 1) requestAnimationFrame(pas); else fin();
+  };
+  requestAnimationFrame(pas);
+}
+
+// Arrivée de la liste : les cartes visibles entrent en cascade légère, par rangée (pas par candidat), une seule
+// fois par visite, en 400 ms au plus. Par défaut les cartes sont visibles : rien n'attend l'observateur.
+let cascadeFaite = false;
+let ioCascade = null;
+const PAS_CASCADE = 45; // ms entre deux rangées
+const RANGEES_CASCADE = 3;
+function activerCascade() {
+  const grille = document.getElementById('grille');
+  if (cascadeFaite || !grille || typeof IntersectionObserver !== 'function') return;
+  ioCascade?.disconnect(); // la home peut être re-rendue (réhydratation) : un seul observateur, sur la grille actuelle
+  const io = ioCascade = new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) return;
+    io.disconnect();
+    cascadeFaite = true;
+    const vh = innerHeight;
+    const cartes = [...grille.querySelectorAll('.cand')].map((c) => ({ c, r: c.getBoundingClientRect() })).filter(({ r }) => r.top < vh && r.bottom > 0);
+    const rangees = [...new Set(cartes.map(({ r }) => Math.round(r.top)))].sort((a, b) => a - b);
+    cartes.forEach(({ c, r }) => {
+      const n = rangees.indexOf(Math.round(r.top));
+      if (n >= RANGEES_CASCADE) return;
+      c.style.setProperty('--retard', `${n * PAS_CASCADE}ms`);
+      c.classList.add('cand--entree');
+      c.addEventListener('animationend', () => { c.classList.remove('cand--entree'); c.style.removeProperty('--retard'); }, { once: true });
+    });
+  }, { rootMargin: '0px 0px -12% 0px' });
+  io.observe(grille);
 }
 
 // Fond WebGL du moment (js/fond.js) : chargé à la demande, seulement sur la home, si le mouvement est permis.
@@ -472,13 +533,24 @@ function activerFond() {
 function activerDefilement() {
   const els = document.querySelectorAll('[data-defile]');
   if (!els.length || !mouvementPermis()) return;
-  // Première pose sans transition (sinon le trait repartirait de zéro après la réhydratation de la page)
-  els.forEach((el) => el.classList.add('anime', 'anime--pose'));
+  // Première pose sans transition (sinon le trait repartirait de zéro après la réhydratation de la page).
+  // Un élément déjà dépassé à l'arrivée (lien direct vers #candidats, rechargement) affiche ses compteurs finaux.
+  els.forEach((el) => {
+    el.classList.add('anime', 'anime--pose');
+    if (el.getBoundingClientRect().bottom < 0) compter(el, { immediat: true });
+  });
   majDefilement();
   requestAnimationFrame(() => requestAnimationFrame(() => els.forEach((el) => el.classList.remove('anime--pose'))));
+  activerCascade();
+  // « Aller aux candidats » pulse 3 fois au plus (moins de 5 s) et s'arrête au premier défilement
+  const aller = document.querySelector('.hero__aller');
+  aller?.classList.add('appel');
   if (ecouteDefilement) return;
   ecouteDefilement = true;
-  const planifier = () => { if (!demandeDefilement) demandeDefilement = requestAnimationFrame(majDefilement); };
+  const planifier = () => {
+    document.querySelector('.hero__aller.appel')?.classList.remove('appel');
+    if (!demandeDefilement) demandeDefilement = requestAnimationFrame(majDefilement);
+  };
   addEventListener('scroll', planifier, { passive: true });
   addEventListener('resize', planifier);
 }
@@ -495,9 +567,8 @@ function renderFiltres() {
   const el = document.getElementById('filtres');
   const presents = new Set(state.data.candidats.map((c) => c.bord));
   const bords = state.data.bords.filter((b) => presents.has(b.id));
-  const couleurBord = (b) => state.data.candidats.find((c) => c.bord === b.id)?.couleur || '#ccc';
   el.innerHTML = `<button class="filtre" type="button" data-bord="" aria-pressed="${!state.filtreBord}">Tous</button>` +
-    bords.map((b) => `<button class="filtre" type="button" data-bord="${b.id}" aria-pressed="${state.filtreBord === b.id}"><span class="pastille" style="background:${couleurBord(b)}"></span>${esc(b.label)}</button>`).join('');
+    bords.map((b) => `<button class="filtre" type="button" data-bord="${b.id}" aria-pressed="${state.filtreBord === b.id}"><span class="pastille" style="background:${esc(couleurBord(b.id))}"></span>${esc(b.label)}</button>`).join('');
   el.querySelectorAll('[data-bord]').forEach((btn) => btn.addEventListener('click', () => {
     state.filtreBord = btn.dataset.bord || null;
     el.querySelectorAll('[data-bord]').forEach((x) => x.setAttribute('aria-pressed', x === btn));
@@ -522,7 +593,7 @@ function renderGrille() {
 function carteCandidat(c) {
   const on = state.compare.includes(c.id);
   const n = nbProps(c);
-  return `<article class="cand" style="${styleCouleur(c)}">
+  return `<article class="cand" style="${styleCouleur(c)};--cb:${esc(couleurBord(c.bord))}">
     <div class="cand__bande"></div>
     <div class="cand__corps">
       ${avatar(c)}
