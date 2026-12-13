@@ -6,7 +6,7 @@
       "tour2": "2027-05-02",
       "source": "https://www.service-public.gouv.fr/particuliers/actualites/A15053"
     },
-    "contenuMisAJour": "2026-12-08",
+    "contenuMisAJour": "2026-12-13",
     "avertissement": "Les programmes 2027 sont encore en construction : la plupart des candidats publient leurs propositions par étapes. Chaque mesure renvoie vers sa source. Signalez une erreur via le formulaire de la page Méthodo (rubrique « Signaler une erreur »).",
     "regle": "Seules les mesures et positions attribuées au candidat pour la campagne 2027 (sources datées de 2025-2026) figurent sur le site."
   },
@@ -510,7 +510,7 @@
       "declaration": "2026-05-03",
       "programme": "complet",
       "site": "https://melenchon2027.fr",
-      "bio": "Fondateur de La France insoumise, ancien ministre et député. Quatrième candidature consécutive (2012, 2017, 2022). Programme 2027 en cours de réécriture : nouvelle version annoncée les 6 et 7 novembre 2026.",
+      "bio": "Fondateur de La France insoumise, ancien ministre et député. Quatrième candidature consécutive (2012, 2017, 2022). Programme 2027 en cours de réécriture : nouvelle version annoncée les 6 et 7 novembre 2026. Soutenu par Les Écologistes : accord de coalition annoncé le 30 novembre 2026 et ratifié par leurs adhérents le 13 décembre 2026, sous la bannière « Union populaire pour la 6e République », avec un programme commun en 11 points et 95 circonscriptions législatives réservées aux écologistes.",
       "phares": [
         "Retraite à 60 ans avec 40 annuités",
         "SMIC à 1 700 € net",
@@ -890,7 +890,10 @@
         "https://fr.news.yahoo.com/programme-2027-jean-luc-m%C3%A9lenchon-110620899.html",
         "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-sante-justice-education-cultureque-retenir-du-grand-oral-des-candidats-sur-les-services-publics",
         "https://melenchon2027.fr/communique/plan-pauvrete/",
-        "https://melenchon2027.fr/communique/plan-enfance/"
+        "https://melenchon2027.fr/communique/plan-enfance/",
+        "https://lcp.fr/actualites/presidentielle-legislatives-ukraine-6e-republique-ce-que-contient-l-accord-entre-les",
+        "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-que-contient-laccord-historique-conclu-entre-les-ecologistes-et-lfi",
+        "https://fr.news.yahoo.com/sport/pr%C3%A9sidentielle-2027-quitte-course-marine-102114449.html"
       ],
       "photoCredit": "https://commons.wikimedia.org/wiki/File:Jean_Luc_Mélenchon_en_mai_2026-_55261894422_(cropped).jpg",
       "biographie": {
@@ -1570,7 +1573,7 @@
       "wiki": "Marine_Tondelier",
       "photo": "img/candidats/tondelier.jpg",
       "slogan": "Tenez bon, nous arrivons !",
-      "statut": "désignée",
+      "statut": "retiré",
       "declaration": "2026-09-21",
       "programme": "complet",
       "site": "https://lesecologistes.fr",
@@ -1811,7 +1814,9 @@
       "sources": [
         "https://lesecologistes.fr/document/3N4JsAEmq6vsx42IITGNZa/vdef-programme-1.pdf",
         "https://marine-oceans.com/actualites/presidentielle-tondelier-presente-ses-mesures-pour-travailler-mieux/",
-        "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-sante-justice-education-cultureque-retenir-du-grand-oral-des-candidats-sur-les-services-publics"
+        "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-sante-justice-education-cultureque-retenir-du-grand-oral-des-candidats-sur-les-services-publics",
+        "https://fr.news.yahoo.com/sport/pr%C3%A9sidentielle-2027-quitte-course-marine-102114449.html",
+        "https://www.lemonde.fr/politique/live/2026/12/13/en-direct-presidentielle-2027-les-militants-des-ecologistes-choisissent-de-soutenir-jean-luc-melenchon-avec-67-des-voix_6821351_823448.html"
       ],
       "photoCredit": "https://commons.wikimedia.org/wiki/File:20210819_tondelier.m-cr3.jpg",
       "biographie": {
@@ -2089,7 +2094,7 @@
       "wiki": "Karim_Bouamrane",
       "photo": "img/candidats/bouamrane.jpg",
       "slogan": "La France humaine et forte",
-      "statut": "déclaré",
+      "statut": "retiré",
       "declaration": "2026-06-09",
       "programme": "partiel",
       "site": "https://karimbouamrane2027.org",
@@ -2147,7 +2152,9 @@
       "sources": [
         "https://fr.wikipedia.org/wiki/Candidatures_%C3%A0_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027",
         "https://karimbouamrane2027.org/manifeste.html",
-        "https://www.sudradio.fr/linvite-politique/karim-bouamrane-je-nirai-pas-a-la-primaire-du-parti-socialiste"
+        "https://www.sudradio.fr/linvite-politique/karim-bouamrane-je-nirai-pas-a-la-primaire-du-parti-socialiste",
+        "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-karim-bouamrane-retire-sa-candidature-et-rallie-raphael-glucksmann",
+        "https://www.lemonde.fr/politique/article/2026/12/03/presidentielle-2027-le-ralliement-de-bouamrane-a-glucksmann-une-portee-plus-symbolique-qu-electorale_6817942_823448.html"
       ],
       "photoCredit": "https://commons.wikimedia.org/wiki/File:Karim_Bouamrane_en_2026.jpg",
       "biographie": {
@@ -6019,6 +6026,18 @@
     }
   ],
   "retires": [
+    {
+      "nom": "Marine Tondelier",
+      "parti": "Les Écologistes",
+      "retrait": "2026-12-13",
+      "note": "soutient Jean-Luc Mélenchon"
+    },
+    {
+      "nom": "Karim Bouamrane",
+      "parti": "Parti socialiste",
+      "retrait": "2026-12-03",
+      "note": "soutient Raphaël Glucksmann"
+    },
     {
       "nom": "François Ruffin",
       "parti": "Debout !",
