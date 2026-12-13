@@ -419,7 +419,6 @@ function blocBlocs() {
 // tout est dessiné et à sa place (voir css/style.css, classe « js » posée par templates/page.html).
 // Fenêtres : haut de l'élément en fraction de la hauteur d'écran au début et à la fin du mouvement.
 const FENETRES = { frise: [0.62, 0.12], blocs: [0.95, 0.4], entete: [1, 0.55] };
-const SEUIL_COMPTE = 0.8; // un compteur démarre quand le haut de son élément passe à 80 % de la hauteur d'écran
 const DUREE_COMPTE = 900; // ms
 const clamp01 = (v) => Math.min(1, Math.max(0, v));
 const easeOutCubic = (t) => 1 - (1 - t) ** 3;
@@ -451,8 +450,12 @@ function majDefilement() {
   const vh = window.innerHeight || 1;
   const els = [...document.querySelectorAll('.anime[data-defile]')];
   const hauts = els.map((el) => el.getBoundingClientRect().top); // toutes les lectures, puis toutes les écritures
+  // Compteurs : départ dès que le plus haut des compteurs pas encore lancés entre dans l'écran (compter() lance tous
+  // ceux de l'élément) : aucun compteur à 0 n'est jamais visible à l'arrêt. (Le plus haut n'est pas toujours le
+  // premier : un nom de bord sur deux lignes descend le chiffre de son bloc.)
+  const comptes = els.map((el) => Math.min(Infinity, ...[...el.querySelectorAll('.compte:not(.compte--parti)')].map((c) => c.getBoundingClientRect().top)));
   els.forEach((el, i) => {
-    if (hauts[i] < vh * SEUIL_COMPTE) compter(el);
+    if (comptes[i] < vh) compter(el);
     const [debut, fin] = FENETRES[el.dataset.defile] || FENETRES.blocs;
     const p = clamp01((debut * vh - hauts[i]) / ((debut - fin) * vh));
     if (el.dataset.p === p.toFixed(3)) return;
@@ -492,6 +495,7 @@ function compter(el, { immediat = false } = {}) {
 // fois par visite, en 400 ms au plus. Par défaut les cartes sont visibles : rien n'attend l'observateur.
 let cascadeFaite = false;
 let ioCascade = null;
+let ioCompteurs = null;
 const PAS_CASCADE = 45; // ms entre deux rangées
 const RANGEES_CASCADE = 3;
 function activerCascade() {
@@ -541,6 +545,19 @@ function activerDefilement() {
   });
   majDefilement();
   requestAnimationFrame(() => requestAnimationFrame(() => els.forEach((el) => el.classList.remove('anime--pose'))));
+  // Filet de sécurité des compteurs : un décalage de mise en page (polices, photos) peut amener un compteur dans
+  // l'écran sans événement de défilement. L'observateur le voit et lance le comptage.
+  if (typeof IntersectionObserver === 'function') {
+    ioCompteurs?.disconnect();
+    ioCompteurs = new IntersectionObserver((entrees) => entrees.forEach((e) => {
+      if (!e.isIntersecting) return;
+      const el = e.target.closest('[data-defile]');
+      if (!el) return;
+      el.querySelectorAll('.compte').forEach((c) => ioCompteurs.unobserve(c));
+      compter(el);
+    }));
+    els.forEach((el) => el.querySelectorAll('.compte:not(.compte--parti)').forEach((c) => ioCompteurs.observe(c)));
+  }
   activerCascade();
   // « Aller aux candidats » pulse 3 fois au plus (moins de 5 s) et s'arrête au premier défilement
   const aller = document.querySelector('.hero__aller');

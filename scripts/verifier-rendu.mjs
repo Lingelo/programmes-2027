@@ -205,11 +205,22 @@ async function controlerAccueil(page, w) {
   }, { max: MAX_ECRANS_MOMENT, w, tour1: data.meta.election.tour1, alerte_: ALERTE });
   // 3 bis. Contraste du texte du moment, dans le pire cas, à l'arrivée puis au milieu du moment
   out.push(...await page.evaluate(contrasteAccueil));
-  // 4. Après défilement jusqu'à la liste, la frise est entièrement dessinée et les blocs en place
-  await page.evaluate(async () => {
+  // 4. Après défilement jusqu'à la liste, la frise est entièrement dessinée et les blocs en place. Pendant le
+  // défilement (et à l'arrivée) : aucun compteur pas encore lancé (qui afficherait 0) n'est visible à l'écran.
+  const zeros = await page.evaluate(async () => {
+    const vus = new Set();
+    const relever = () => document.querySelectorAll('.anime .compte:not(.compte--parti)').forEach((c) => { const r = c.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) vus.add(`${c.textContent.trim()} (défilement ${Math.round(scrollY)} px)`); });
+    // Relevé après la fin d'une image (setTimeout après requestAnimationFrame) : on lit l'état tel qu'il est peint,
+    // pas un état intermédiaire de l'image en cours. Défilement instantané (sans le défilement doux du site).
+    const image = () => new Promise((r) => requestAnimationFrame(() => setTimeout(r, 0)));
+    await image(); await image();
+    relever();
     const cible = document.getElementById('candidats').getBoundingClientRect().top + scrollY;
-    for (let y = 0; y <= cible; y += innerHeight / 3) { scrollTo(0, y); await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))); }
+    // Pas de 50 px : la zone où un compteur mal déclenché serait visible ne fait que quelques dizaines de pixels
+    for (let y = 0; y <= cible + 50; y += 50) { scrollTo({ top: Math.min(y, cible), behavior: 'instant' }); await image(); await image(); relever(); }
+    return [...vus];
   });
+  if (zeros.length) out.push(`compteurs visibles à 0 avant leur animation : ${zeros.join(', ')}`);
   await page.waitForTimeout(300); // dernier pas de défilement : laisser partir les transitions
   await attendreAnimations(page);
   out.push(...(await page.evaluate(etatFinalAccueil)).map((x) => `après défilement : ${x}`));

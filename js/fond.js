@@ -218,12 +218,16 @@ export function demarrer(cadre) {
   let raf = 0, visible = false, arrete = false, precedent = 0, vues = 0, depuis = 0, mesureDepuis = 0;
   let intervalles = [];
   const remettreMesure = () => { precedent = 0; vues = 0; depuis = 0; mesureDepuis = 0; intervalles = []; };
+  const liberer = () => { canevas.remove(); gl.getExtension('WEBGL_lose_context')?.loseContext(); };
   const arreter = (raison) => {
     arrete = true; cancelAnimationFrame(raf); io.disconnect(); ro.disconnect();
     document.removeEventListener('visibilitychange', remettreMesure);
-    canevas.remove(); gl.getExtension('WEBGL_lose_context')?.loseContext();
-    if (raison) repli(raison);
-    else { cadre.classList.remove('moment__fond--gl'); moment?.classList.remove('moment--gl'); }
+    if (raison) {
+      // Repli en cours de visite : les classes partent d'abord (fondu CSS de 0,8 s du canevas et des voiles),
+      // le canevas et son contexte ensuite. Le fond ne change donc jamais d'un coup derrière le texte.
+      repli(raison);
+      setTimeout(liberer, 850);
+    } else { liberer(); cadre.classList.remove('moment__fond--gl'); moment?.classList.remove('moment--gl'); }
   };
   const boucle = (maintenant) => {
     if (arrete || !visible) return;
