@@ -1391,7 +1391,7 @@ function blocRetires() {
     <section class="section carte carte--creme">
       ${d.retires?.length ? `
       <h2 class="section-titre">Ils se sont retirés</h2>
-      <ul class="liste-simple">${d.retires.map((r) => `<li><strong>${esc(r.nom)}</strong> <span class="small">(${esc(r.parti)})</span> — <span class="small">${r.retrait ? `retrait le ${esc(dateFr(r.retrait))}` : esc(r.note || '')}</span></li>`).join('')}</ul>` : ''}
+      <ul class="liste-simple">${d.retires.map((r) => `<li><strong>${esc(r.nom)}</strong> <span class="small">(${esc(r.parti)})</span> — <span class="small">${[r.retrait ? `retrait le ${esc(dateFr(r.retrait))}` : '', esc(r.note || '')].filter(Boolean).join(', ')}</span></li>`).join('')}</ul>` : ''}
       ${d.pressentis?.length ? `
       <h2 class="section-titre" style="margin-top:18px">Pourraient se déclarer</h2>
       <p class="small" style="margin:0">${d.pressentis.map(esc).join(' · ')}</p>` : ''}
