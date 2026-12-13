@@ -32,7 +32,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/programmes-2027/css/style.css?v=da8618cf">
+  <link rel="stylesheet" href="/programmes-2027/css/style.css?v=9a48c8f6">
 </head>
 <body>
   <a class="skip" href="#app">Aller au contenu</a>
@@ -60,8 +60,10 @@
       <p class="hero__raccourcis"><a class="hero__aller" href="#candidats">Aller aux candidats ↓</a> <a href="#boussole-accueil">La boussole ↓</a></p>
     </section>
 
-    
-    <section class="section moment" aria-labelledby="titre-frise">
+    <div class="moment">
+      <div class="moment__fond" aria-hidden="true"></div>
+      
+    <section class="section" aria-labelledby="titre-frise">
       <div class="panneau frise" data-defile="frise" data-cible="2027-04-18">
         <div class="panneau__titre"><h2 class="frise__titre" id="titre-frise">Calendrier jusqu'au 18 avril</h2><span class="live" aria-hidden="true">● LIVE</span></div>
         <div class="panneau__gros">J-126</div><div class="panneau__sous">avant le 1<sup>er</sup> tour · 18 avril 2027</div>
@@ -90,58 +92,67 @@
         <p class="frise__chiffres"><span><b>32</b> candidats</span> <span><b>30</b> avec propositions</span> <span><b>471</b> mesures sourcées</span> <span><b>10</b> thèmes</span> <a class="panneau__lien" href="/programmes-2027/statistiques/">Les candidats en chiffres →</a></p>
       </div>
     </section>
-
-    
+      
     <section class="section carte blocs" aria-labelledby="titre-blocs" data-defile="blocs">
       <h2 class="section-titre" id="titre-blocs">Les 32 candidats par bord politique</h2>
       <p class="blocs__sens mono" aria-hidden="true"><span>← Gauche</span><span>Droite →</span></p>
-      <ol class="blocs__axe" style="--nb:9"><li class="bloc">
+      <ol class="blocs__axe" style="--nb:9"><li class="bloc" style="--cb:#B5001B">
+      <span class="bloc__bande" aria-hidden="true"></span>
       <h3 class="bloc__nom">Extrême gauche</h3>
       <p class="bloc__nb"><b>3</b> <span class="bloc__unite">candidats</span></p>
       <span class="bloc__pastilles" aria-hidden="true"><span class="pastille" style="background:#B5001B"></span><span class="pastille" style="background:#E4002B"></span><span class="pastille" style="background:#C8102E"></span></span>
       <ul class="bloc__cands"><li>Arthaud</li><li>Kazib</li><li>Labib</li></ul>
-    </li><li class="bloc">
+    </li><li class="bloc" style="--cb:#CC2443">
+      <span class="bloc__bande" aria-hidden="true"></span>
       <h3 class="bloc__nom">Gauche radicale</h3>
       <p class="bloc__nb"><b>3</b> <span class="bloc__unite">candidats</span></p>
       <span class="bloc__pastilles" aria-hidden="true"><span class="pastille" style="background:#CC2443"></span><span class="pastille" style="background:#DD0000"></span><span class="pastille" style="background:#E8A317"></span></span>
       <ul class="bloc__cands"><li>Mélenchon</li><li>Roussel</li><li>Branco</li></ul>
-    </li><li class="bloc">
+    </li><li class="bloc" style="--cb:#F0457E">
+      <span class="bloc__bande" aria-hidden="true"></span>
       <h3 class="bloc__nom">Gauche</h3>
       <p class="bloc__nb"><b>2</b> <span class="bloc__unite">candidats</span></p>
       <span class="bloc__pastilles" aria-hidden="true"><span class="pastille" style="background:#F0457E"></span><span class="pastille" style="background:#7BC043"></span></span>
       <ul class="bloc__cands"><li>Glucksmann</li><li>Batho</li></ul>
-    </li><li class="bloc">
+    </li><li class="bloc" style="--cb:#C2185B">
+      <span class="bloc__bande" aria-hidden="true"></span>
       <h3 class="bloc__nom">Centre gauche</h3>
       <p class="bloc__nb"><b>1</b> <span class="bloc__unite">candidat</span></p>
       <span class="bloc__pastilles" aria-hidden="true"><span class="pastille" style="background:#C2185B"></span></span>
       <ul class="bloc__cands"><li>Cazeneuve</li></ul>
-    </li><li class="bloc">
+    </li><li class="bloc" style="--cb:#F2B705">
+      <span class="bloc__bande" aria-hidden="true"></span>
       <h3 class="bloc__nom">Centre</h3>
       <p class="bloc__nb"><b>2</b> <span class="bloc__unite">candidats</span></p>
       <span class="bloc__pastilles" aria-hidden="true"><span class="pastille" style="background:#F2B705"></span><span class="pastille" style="background:#00A3E0"></span></span>
       <ul class="bloc__cands"><li>Attal</li><li>Becht</li></ul>
-    </li><li class="bloc">
+    </li><li class="bloc" style="--cb:#1D3E8F">
+      <span class="bloc__bande" aria-hidden="true"></span>
       <h3 class="bloc__nom">Centre droit</h3>
       <p class="bloc__nb"><b>1</b> <span class="bloc__unite">candidat</span></p>
       <span class="bloc__pastilles" aria-hidden="true"><span class="pastille" style="background:#1D3E8F"></span></span>
       <ul class="bloc__cands"><li>Philippe</li></ul>
-    </li><li class="bloc">
+    </li><li class="bloc" style="--cb:#0066CC">
+      <span class="bloc__bande" aria-hidden="true"></span>
       <h3 class="bloc__nom">Droite</h3>
       <p class="bloc__nb"><b>4</b> <span class="bloc__unite">candidats</span></p>
       <span class="bloc__pastilles" aria-hidden="true"><span class="pastille" style="background:#0066CC"></span><span class="pastille" style="background:#2E86DE"></span><span class="pastille" style="background:#3A5FCD"></span><span class="pastille" style="background:#5B7DB1"></span></span>
       <ul class="bloc__cands"><li>Retailleau</li><li>Lisnard</li><li>Bertrand</li><li>Platret</li></ul>
-    </li><li class="bloc">
+    </li><li class="bloc" style="--cb:#0082C4">
+      <span class="bloc__bande" aria-hidden="true"></span>
       <h3 class="bloc__nom">Droite souverainiste</h3>
       <p class="bloc__nb"><b>3</b> <span class="bloc__unite">candidats</span></p>
       <span class="bloc__pastilles" aria-hidden="true"><span class="pastille" style="background:#0082C4"></span><span class="pastille" style="background:#1E3A8A"></span><span class="pastille" style="background:#009B9F"></span></span>
       <ul class="bloc__cands"><li>Dupont-Aignan</li><li>Philippot</li><li>Asselineau</li></ul>
-    </li><li class="bloc">
+    </li><li class="bloc" style="--cb:#0D2F6E">
+      <span class="bloc__bande" aria-hidden="true"></span>
       <h3 class="bloc__nom">Extrême droite</h3>
       <p class="bloc__nb"><b>2</b> <span class="bloc__unite">candidats</span></p>
       <span class="bloc__pastilles" aria-hidden="true"><span class="pastille" style="background:#0D2F6E"></span><span class="pastille" style="background:#2B2D42"></span></span>
       <ul class="bloc__cands"><li>Le Pen</li><li>Zemmour</li></ul>
     </li></ol>
-      <ul class="blocs__hors"><li class="bloc bloc--hors">
+      <ul class="blocs__hors"><li class="bloc bloc--hors" style="--cb:#7A5C99">
+      <span class="bloc__bande" aria-hidden="true"></span>
       <h3 class="bloc__nom">Hors clivage / divers</h3>
       <p class="bloc__nb"><b>11</b> <span class="bloc__unite">candidats</span></p>
       <span class="bloc__pastilles" aria-hidden="true"><span class="pastille" style="background:#7A5C99"></span><span class="pastille" style="background:#1F5F99"></span><span class="pastille" style="background:#8E44AD"></span><span class="pastille" style="background:#0F1822"></span><span class="pastille" style="background:#3E8E41"></span><span class="pastille" style="background:#16A085"></span><span class="pastille" style="background:#F39C12"></span><span class="pastille" style="background:#95A5A6"></span><span class="pastille" style="background:#BDC3C7"></span><span class="pastille" style="background:#A0A0A0"></span><span class="pastille" style="background:#6C7A89"></span></span>
@@ -149,6 +160,7 @@
     </li></ul>
       <p class="mono small credit">Bords de la gauche vers la droite. Ni sondage ni classement&nbsp;: un candidat, une pastille. <a class="aide-texte" href="/programmes-2027/methodo/#neutralite">Pourquoi cet ordre ?</a></p>
     </section>
+    </div>
 
     
 
@@ -807,7 +819,7 @@
     <p class="small"><a href="/programmes-2027/methodo/">Méthodo &amp; sources</a> · Photos : Wikimedia Commons · <a href="https://github.com/Lingelo/programmes-2027">Données ouvertes sur GitHub</a></p>
   </footer>
 
-  <script type="module" src="/programmes-2027/js/app.js?v=da8618cf"></script>
+  <script type="module" src="/programmes-2027/js/app.js?v=9a48c8f6"></script>
 
 
 </body></html>
