@@ -234,50 +234,29 @@ function refEnTete(enjeu) {
 function vueAccueil() {
   const d = state.data;
   const cands = d.candidats;
-  const detailles = cands.filter((c) => nbProps(c) > 0).length;
-  const totalProps = cands.reduce((n, c) => n + nbProps(c), 0);
-  const j = joursAvant(d.meta.election.tour1);
-
   const bq = blocBoussole('accueil', { etiquettes: true, table: false, large: true });
   const nonPlaces = sansBoussole();
+  // Ordre de la page : la home s'ouvre sur la liste des candidats. Au-dessus, un moment de défilement court
+  // (frise jusqu'au 1er tour, puis les candidats par bord), rendu en HTML complet à la génération.
   app.innerHTML = `
     <section class="hero">
       <span class="pill"><span class="dot-live"></span><span>1er tour · ${esc(dateFr(d.meta.election.tour1, { day: 'numeric', month: 'long' }))}</span></span>
       <h1>Alors comme ça, vous savez <span class="surligne-rose">pour qui voter</span>&nbsp;? <span class="surligne-noir">Comparons.</span></h1>
       <p class="chapo">Les programmes des candidats à l'élection présidentielle 2027, mesure par mesure, <strong>avec les sources</strong>. Choisissez <span class="chip-inline">2 à 4 candidats</span> et mettez-les face à face.</p>
-      ${bq ? '<p class="hero__raccourcis"><a href="#candidats">Les candidats ↓</a> <a href="#boussole-accueil">La boussole des candidats ↓</a></p>' : ''}
+      <p class="hero__raccourcis"><a class="hero__aller" href="#candidats">Aller aux candidats ↓</a>${bq ? ' <a href="#boussole-accueil">La boussole ↓</a>' : ''}</p>
     </section>
 
-    <section class="section">
-      <div class="panneau" aria-label="Compteurs">
-        <div class="panneau__titre"><span>LE COMPTE À REBOURS</span><span class="live">● LIVE</span></div>
-        <div class="panneau__gros">J-${j}</div><div class="panneau__sous">avant le 1er tour · ${esc(dateFr(d.meta.election.tour1))}</div>
-        <hr>
-        <div class="panneau__stats">
-          <div><b>${cands.length}</b> <span>candidats</span></div>
-          <div><b>${detailles}</b> <span>avec propositions</span></div>
-          <div><b>${totalProps}</b> <span>mesures sourcées</span></div>
-          <div><b>${d.themes.length}</b> <span>thèmes</span></div>
-        </div>
-        <hr>
-        <a class="panneau__lien" href="${URLS.statistiques()}">Les candidats en chiffres →</a>
-      </div>
-    </section>
+    <div class="moment">
+      <div class="moment__fond" aria-hidden="true"></div>
+      ${blocFrise()}
+      ${blocBlocs()}
+    </div>
 
     ${blocListeOfficielle()}
 
     ${blocVeille()}
 
-    <section class="section carte">
-      <h2 class="section-titre">En trois lignes</h2>
-      <div class="etapes">
-        <div class="etape"><span class="etape__num">1</span><div>Parcourez les candidats, classés de la <strong>gauche à la droite</strong>, avec la couleur de leur parti.</div></div>
-        <div class="etape"><span class="etape__num">2</span><div>Ouvrez une fiche pour lire le <strong>programme détaillé</strong>, thème par thème, chaque mesure avec sa source.</div></div>
-        <div class="etape"><span class="etape__num">3</span><div>Ajoutez-en jusqu'à 4 au comparateur et voyez <strong>qui propose quoi</strong>, côte à côte.</div></div>
-      </div>
-    </section>
-
-    <section class="section" id="candidats">
+    <section class="section" id="candidats" data-defile="entete">
       <h2 class="section-titre">Les candidats (${cands.length}) · <a href="${URLS.candidats()}">la liste complète des candidatures →</a></h2>
       <div class="spectre" aria-hidden="true">
         <div class="spectre__barre"></div>
@@ -300,6 +279,15 @@ function vueAccueil() {
       <p class="mono small credit">Positions sourcées uniquement. ${nonPlaces.length ? `${plur(nonPlaces.length, 'candidat')} sans boussole, faute de ${SEUIL_BOUSSOLE} positions sourcées sur ${nbPropsGrille()}. ` : ''}<a href="${URLS.statistiques()}">Coordonnées et statistiques →</a> · ${aideTexte('grille')}</p>
     </section>` : ''}
     ${blocDuelsPopulaires()}
+
+    <section class="section carte">
+      <h2 class="section-titre">En trois lignes</h2>
+      <div class="etapes">
+        <div class="etape"><span class="etape__num">1</span><div>Parcourez les candidats, classés de la <strong>gauche à la droite</strong>, avec la couleur de leur parti.</div></div>
+        <div class="etape"><span class="etape__num">2</span><div>Ouvrez une fiche pour lire le <strong>programme détaillé</strong>, thème par thème, chaque mesure avec sa source.</div></div>
+        <div class="etape"><span class="etape__num">3</span><div>Ajoutez-en jusqu'à 4 au comparateur et voyez <strong>qui propose quoi</strong>, côte à côte.</div></div>
+      </div>
+    </section>
     ${blocRetires()}`;
 
   renderFiltres();
@@ -311,6 +299,277 @@ function vueAccueil() {
     renderGrille();
   }));
   activerBoussoles(app);
+  activerDefilement();
+  activerFond();
+}
+
+// ---------- Accueil : la frise jusqu'au 1er tour ----------
+// Jalons : uniquement des dates officielles présentes dans les données (tours : data/candidats.json,
+// meta.election, source service-public.gouv.fr ; clôture des parrainages : data/parrainages.json).
+// Aucun événement de parti. Les jalons passés sortent de la frise, qui part toujours d'aujourd'hui.
+const CLOTURE_PARRAINAGES = '2027-03-12'; // repli si data/parrainages.json est absent (même valeur que scripts/sync-parrainages.mjs)
+const isoLocal = (dt = new Date()) => `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+const joursEntre = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 86400000);
+
+function jalonsFrise(auj = isoLocal()) {
+  const e = state.data.meta.election;
+  const officiels = [
+    { id: 'cloture', date: P()?.calendrier?.cloture || CLOTURE_PARRAINAGES, libelle: 'Clôture des parrainages' },
+    { id: 'tour1', date: e.tour1, libelle: '1<sup>er</sup> tour' },
+    { id: 'tour2', date: e.tour2, libelle: '2<sup>nd</sup> tour' },
+  ].filter((j) => /^\d{4}-\d{2}-\d{2}$/.test(j.date || '')).sort((a, b) => a.date.localeCompare(b.date));
+  const avenir = officiels.filter((j) => j.date >= auj);
+  // Après le 2nd tour : la frise montre les deux tours, passés.
+  if (!avenir.length) return officiels.filter((j) => j.id !== 'cloture').map((j) => ({ ...j, passe: true }));
+  const jalons = avenir[0].date === auj
+    ? avenir.map((j, i) => (i ? j : { ...j, aujourdhui: true }))
+    : [{ id: 'aujourdhui', date: auj, libelle: 'Aujourd\'hui', aujourdhui: true }, ...avenir];
+  // Jour du 2nd tour : un seul jalon restant, on garde le précédent (passé) pour qu'il y ait un tracé
+  const precedent = officiels.filter((j) => j.date < auj).pop();
+  return jalons.length < 2 && precedent ? [{ ...precedent, passe: true }, ...jalons] : jalons;
+}
+
+function blocFrise() {
+  const d = state.data;
+  const e = d.meta.election;
+  const cands = d.candidats;
+  const auj = isoLocal();
+  const jalons = jalonsFrise(auj);
+  const debut = jalons[0].date;
+  const total = Math.max(1, joursEntre(debut, jalons[jalons.length - 1].date));
+  const pos = jalons.map((j) => +(joursEntre(debut, j.date) / total * 100).toFixed(2));
+  // Date visée par le grand compte à rebours (lue par le contrôle de rendu, qui le compare à l'en-tête)
+  const cible = auj < e.tour1 ? e.tour1 : auj <= e.tour2 ? e.tour2 : '';
+  // J-N : le texte reste la vraie valeur (lecteurs d'écran, contrôles) ; l'animation 0 → N est une surimpression CSS
+  const compte = (n) => `<span class="compte" data-n="${n}" data-prefixe="J-">J-${n}</span>`;
+  const enTete = auj < e.tour1 ? `<div class="panneau__gros">${compte(joursAvant(e.tour1))}</div><div class="panneau__sous">avant le 1<sup>er</sup> tour · ${esc(dateFr(e.tour1))}</div>`
+    : auj === e.tour1 ? `<div class="panneau__gros">Jour J</div><div class="panneau__sous">1<sup>er</sup> tour aujourd'hui · ${esc(dateFr(e.tour1))}</div>`
+    : auj < e.tour2 ? `<div class="panneau__gros">${compte(joursAvant(e.tour2))}</div><div class="panneau__sous">avant le 2<sup>nd</sup> tour · ${esc(dateFr(e.tour2))}</div>`
+    : auj === e.tour2 ? `<div class="panneau__gros">Jour J</div><div class="panneau__sous">2<sup>nd</sup> tour aujourd'hui · ${esc(dateFr(e.tour2))}</div>`
+    : `<div class="panneau__gros">2027</div><div class="panneau__sous">L'élection présidentielle a eu lieu les ${esc(dateFr(e.tour1, { day: 'numeric', month: 'long' }))} et ${esc(dateFr(e.tour2))}.</div>`;
+  const items = jalons.map((j, i) => {
+    const classes = ['frise__jalon', j.aujourdhui && 'frise__jalon--auj', j.passe && 'frise__jalon--passe', i % 2 && 'frise__jalon--bas',
+      pos[i] < 12 && 'frise__jalon--debut', pos[i] > 88 && 'frise__jalon--fin'].filter(Boolean).join(' ');
+    const l = i < jalons.length - 1 ? +(pos[i + 1] - pos[i]).toFixed(2) : 0;
+    const quand = j.aujourdhui ? (j.id === 'aujourdhui' ? '' : 'Aujourd\'hui') : j.passe ? '' : `J-${joursAvant(j.date)}`;
+    return `<li class="${classes}" style="--x:${pos[i]};--l:${l}" data-x="${pos[i]}" data-l="${l}">
+        ${l ? '<span class="frise__fantome" aria-hidden="true"></span><span class="frise__troncon" aria-hidden="true"></span>' : ''}
+        <span class="frise__point" aria-hidden="true"></span>
+        <span class="frise__texte"><b class="frise__libelle">${j.libelle}</b> <time datetime="${j.date}">${esc(dateFr(j.date))}</time>${quand ? ` <span class="frise__j">${quand}</span>` : ''}</span>
+      </li>`;
+  }).join('');
+  return `
+    <section class="section" aria-labelledby="titre-frise">
+      <div class="panneau frise" data-defile="frise" data-cible="${cible}">
+        <div class="panneau__titre"><h2 class="frise__titre" id="titre-frise">${cible ? `Calendrier jusqu'au ${esc(dateFr(cible, { day: 'numeric', month: 'long' }))}` : 'Calendrier de l\'élection'}</h2><span class="live" aria-hidden="true">● LIVE</span></div>
+        ${enTete}
+        <div class="frise__axe">
+          <ol class="frise__jalons">${items}</ol>
+          <span class="frise__curseur" aria-hidden="true"></span>
+        </div>
+        <p class="frise__sources">Sources&nbsp;: <a href="${esc(e.source)}" target="_blank" rel="noopener">service-public.gouv.fr ↗</a> (tours), <a href="${URLS.signatures()}">page Signatures</a> (parrainages)</p>
+        <hr>
+        <p class="frise__chiffres"><span><b>${cands.length}</b> candidats</span> <span><b>${cands.filter((c) => nbProps(c) > 0).length}</b> avec propositions</span> <span><b>${cands.reduce((n, c) => n + nbProps(c), 0)}</b> mesures sourcées</span> <span><b>${d.themes.length}</b> thèmes</span> <a class="panneau__lien" href="${URLS.statistiques()}">Les candidats en chiffres →</a></p>
+      </div>
+    </section>`;
+}
+
+// ---------- Accueil : les candidats par bord politique ----------
+// Neutralité : un candidat = une pastille de même taille, aucun sondage ni classement, ordre des bords
+// tel que défini dans data/candidats.json (gauche → droite). « Hors clivage / divers » est rangé à part,
+// hors de l'axe. Noms en texte simple (pas de lien) : la liste juste en dessous reste à une tabulation.
+const BORD_HORS_AXE = 'autre';
+// Couleur d'un bord : celle de son premier candidat dans l'ordre du fichier (data/candidats.json ne donne pas de
+// couleur aux bords). Seule définition, utilisée par les filtres, les blocs, le survol des cartes et le fond WebGL
+// (qui la lit dans --cb) : une même couleur partout, même après la publication de la liste officielle.
+const couleurBord = (id) => state.data.candidats.find((c) => c.bord === id)?.couleur || '#cccccc';
+// Pastilles des blocs : chacune arrive d'une direction différente (angle d'or), toutes de la même distance
+// et au même rythme. Le mouvement ne dépend ni du bord, ni du rang, ni du nombre de candidats.
+const RAYON_RASSEMBLEMENT = 46; // px
+function blocBlocs() {
+  const actifs = LO() ? candidatsTries().filter(officiel) : candidatsTries();
+  const groupes = state.data.bords.map((b) => ({ b, cs: actifs.filter((c) => c.bord === b.id) })).filter((g) => g.cs.length);
+  const axe = groupes.filter((g) => g.b.id !== BORD_HORS_AXE);
+  const hors = groupes.filter((g) => g.b.id === BORD_HORS_AXE);
+  let g = 0;
+  const depart = () => { const a = g++ * 2.399963; return `--dx:${(Math.cos(a) * RAYON_RASSEMBLEMENT).toFixed(1)}px;--dy:${(Math.sin(a) * RAYON_RASSEMBLEMENT).toFixed(1)}px`; };
+  const bloc = ({ b, cs }, classe = '') => `<li class="bloc${classe}" style="--cb:${esc(couleurBord(b.id))}">
+      <span class="bloc__bande" aria-hidden="true"></span>
+      <h3 class="bloc__nom">${esc(b.label)}</h3>
+      <p class="bloc__nb"><b class="compte" data-n="${cs.length}">${cs.length}</b> <span class="bloc__unite">${cs.length > 1 ? 'candidats' : 'candidat'}</span></p>
+      <span class="bloc__pastilles" aria-hidden="true">${cs.map((c) => `<span class="pastille" style="background:${esc(c.couleur)};${depart()}"></span>`).join('')}</span>
+      <ul class="bloc__cands">${cs.map((c) => `<li>${esc(c.nom)}</li>`).join('')}</ul>
+    </li>`;
+  return `
+    <section class="section carte blocs" aria-labelledby="titre-blocs" data-defile="blocs">
+      <h2 class="section-titre" id="titre-blocs">Les ${plur(actifs.length, 'candidat')}${LO() ? ' officiels' : ''} par bord politique</h2>
+      <p class="blocs__sens mono" aria-hidden="true"><span>← Gauche</span><span>Droite →</span></p>
+      <ol class="blocs__axe" style="--nb:${axe.length}">${axe.map((g) => bloc(g)).join('')}</ol>
+      ${hors.length ? `<ul class="blocs__hors">${hors.map((g) => bloc(g, ' bloc--hors')).join('')}</ul>` : ''}
+      <p class="mono small credit">Bords de la gauche vers la droite. Ni sondage ni classement&nbsp;: un candidat, une pastille. ${aideTexte('neutralite', 'Pourquoi cet ordre ?')}</p>
+    </section>`;
+}
+
+// ---------- Accueil : le défilement ----------
+// Porté de la trajectoire de SELENE (Scrolltide, motif « drawn path ») : la frise se dessine tronçon par
+// tronçon avec la progression du défilement, un repère sur la tête du trait, puis les blocs se mettent en place.
+// Différences avec le modèle : pas de Lenis (aucune dépendance), pas d'épinglage (la liste des candidats suit
+// sans scène à traverser), une seule boucle déclenchée par le défilement (lecture des positions, puis écriture
+// de variables CSS). Le HTML généré est l'état final : sans JavaScript ou avec prefers-reduced-motion,
+// tout est dessiné et à sa place (voir css/style.css, classe « js » posée par templates/page.html).
+// Fenêtres : haut de l'élément en fraction de la hauteur d'écran au début et à la fin du mouvement.
+const FENETRES = { frise: [0.62, 0.12], blocs: [0.95, 0.4], entete: [1, 0.55] };
+const DUREE_COMPTE = 900; // ms
+const clamp01 = (v) => Math.min(1, Math.max(0, v));
+const easeOutCubic = (t) => 1 - (1 - t) ** 3;
+const mouvementPermis = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: no-preference)').matches;
+let ecouteDefilement = false;
+let demandeDefilement = 0;
+
+function dessinerFrise(el, p) {
+  const jalons = [...el.querySelectorAll('.frise__jalon')];
+  const n = jalons.length - 1;
+  const u = p * Math.max(1, n);
+  let tete = 0, rang = 0;
+  jalons.forEach((li, i) => {
+    // Un jalon s'allume quand le tracé l'atteint à l'écran (98 % du tronçon qui y mène, après lissage)
+    li.classList.toggle('atteint', i === 0 || easeOutCubic(clamp01(u - (i - 1))) >= 0.98);
+    if (i >= n) return;
+    const k = easeOutCubic(clamp01(u - i));
+    li.style.setProperty('--k', k.toFixed(4));
+    if (u >= i) { tete = +li.dataset.x + +li.dataset.l * k; rang = i + k; }
+  });
+  // --tete : position à l'échelle du temps (frise horizontale) ; --rang : position par jalon (frise verticale du
+  // téléphone, où les jalons sont à intervalles réguliers), en fraction de la hauteur de la liste des jalons.
+  el.style.setProperty('--tete', tete.toFixed(2));
+  el.style.setProperty('--rang', (rang / (n + 1)).toFixed(4));
+}
+
+function majDefilement() {
+  demandeDefilement = 0;
+  const vh = window.innerHeight || 1;
+  const els = [...document.querySelectorAll('.anime[data-defile]')];
+  const hauts = els.map((el) => el.getBoundingClientRect().top); // toutes les lectures, puis toutes les écritures
+  // Compteurs : départ dès que le plus haut des compteurs pas encore lancés entre dans l'écran (compter() lance tous
+  // ceux de l'élément) : aucun compteur à 0 n'est jamais visible à l'arrêt. (Le plus haut n'est pas toujours le
+  // premier : un nom de bord sur deux lignes descend le chiffre de son bloc.)
+  const comptes = els.map((el) => Math.min(Infinity, ...[...el.querySelectorAll('.compte:not(.compte--parti)')].map((c) => c.getBoundingClientRect().top)));
+  els.forEach((el, i) => {
+    if (comptes[i] < vh) compter(el);
+    const [debut, fin] = FENETRES[el.dataset.defile] || FENETRES.blocs;
+    const p = clamp01((debut * vh - hauts[i]) / ((debut - fin) * vh));
+    if (el.dataset.p === p.toFixed(3)) return;
+    el.dataset.p = p.toFixed(3);
+    if (el.dataset.defile === 'frise') dessinerFrise(el, p);
+    else if (el.dataset.defile === 'entete') el.style.setProperty('--pe', easeOutCubic(p).toFixed(4));
+    else placerBlocs(el, p);
+  });
+}
+
+// Blocs : même mouvement, au même moment, pour tous les blocs (pas de décalage : l'ordre gauche → droite ne doit
+// pas devenir un ordre d'apparition). Les pastilles se rassemblent dans leur bloc (css/style.css, --dx/--dy).
+function placerBlocs(el, p) {
+  const k = easeOutCubic(p).toFixed(4);
+  el.querySelectorAll('.bloc').forEach((b) => b.style.setProperty('--kb', k));
+}
+
+// Compteurs (J-N de la frise, nombre de candidats par bloc) : 0 → N une seule fois, en moins d'une seconde, à
+// l'entrée dans l'écran. Pas piloté par le défilement : un défilement arrêté à mi-course n'affiche jamais un
+// nombre faux. Le texte du DOM garde la vraie valeur ; seule une surimpression CSS (--nv) est animée.
+function compter(el, { immediat = false } = {}) {
+  const cs = [...el.querySelectorAll('.compte:not(.compte--parti)')];
+  if (!cs.length) return;
+  cs.forEach((c) => c.classList.add('compte--parti'));
+  const fin = () => cs.forEach((c) => { c.classList.add('compte--fini'); c.style.removeProperty('--nv'); });
+  if (immediat) return fin();
+  const t0 = performance.now();
+  const pas = (t) => {
+    const k = easeOutCubic(clamp01((t - t0) / DUREE_COMPTE));
+    cs.forEach((c) => c.style.setProperty('--nv', Math.round(+c.dataset.n * k)));
+    if (k < 1) requestAnimationFrame(pas); else fin();
+  };
+  requestAnimationFrame(pas);
+}
+
+// Arrivée de la liste : les cartes visibles entrent en cascade légère, par rangée (pas par candidat), une seule
+// fois par visite, en 400 ms au plus. Par défaut les cartes sont visibles : rien n'attend l'observateur.
+let cascadeFaite = false;
+let ioCascade = null;
+let ioCompteurs = null;
+const PAS_CASCADE = 45; // ms entre deux rangées
+const RANGEES_CASCADE = 3;
+function activerCascade() {
+  const grille = document.getElementById('grille');
+  if (cascadeFaite || !grille || typeof IntersectionObserver !== 'function') return;
+  ioCascade?.disconnect(); // la home peut être re-rendue (réhydratation) : un seul observateur, sur la grille actuelle
+  const io = ioCascade = new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) return;
+    io.disconnect();
+    cascadeFaite = true;
+    const vh = innerHeight;
+    const cartes = [...grille.querySelectorAll('.cand')].map((c) => ({ c, r: c.getBoundingClientRect() })).filter(({ r }) => r.top < vh && r.bottom > 0);
+    const rangees = [...new Set(cartes.map(({ r }) => Math.round(r.top)))].sort((a, b) => a - b);
+    cartes.forEach(({ c, r }) => {
+      const n = rangees.indexOf(Math.round(r.top));
+      if (n >= RANGEES_CASCADE) return;
+      c.style.setProperty('--retard', `${n * PAS_CASCADE}ms`);
+      c.classList.add('cand--entree');
+      c.addEventListener('animationend', () => { c.classList.remove('cand--entree'); c.style.removeProperty('--retard'); }, { once: true });
+    });
+  }, { rootMargin: '0px 0px -12% 0px' });
+  io.observe(grille);
+}
+
+// Fond WebGL du moment (js/fond.js) : chargé à la demande, seulement sur la home, si le mouvement est permis.
+// Sans WebGL, appareil lent ou erreur : le fond CSS statique de .moment__fond reste en place.
+let arretFond = null;
+function activerFond() {
+  const cadre = document.querySelector('.moment__fond');
+  if (!cadre || typeof matchMedia !== 'function') return; // (DOM simulé de la génération : rien)
+  const raison = !mouvementPermis() ? 'mouvement-reduit' : typeof IntersectionObserver !== 'function' || typeof ResizeObserver !== 'function' ? 'navigateur' : '';
+  if (raison) { cadre.dataset.fond = 'repli'; cadre.dataset.raison = raison; return; }
+  const version = document.querySelector('script[src*="js/app.js"]')?.src.match(/[?&]v=([\w-]+)/)?.[1] || '';
+  import(lien(`js/fond.js${version ? `?v=${version}` : ''}`))
+    .then((m) => { arretFond?.(); arretFond = m.demarrer(cadre); })
+    .catch(() => { cadre.dataset.fond = 'repli'; cadre.dataset.raison = 'chargement'; });
+}
+
+function activerDefilement() {
+  const els = document.querySelectorAll('[data-defile]');
+  if (!els.length || !mouvementPermis()) return;
+  // Première pose sans transition (sinon le trait repartirait de zéro après la réhydratation de la page).
+  // Un élément déjà dépassé à l'arrivée (lien direct vers #candidats, rechargement) affiche ses compteurs finaux.
+  els.forEach((el) => {
+    el.classList.add('anime', 'anime--pose');
+    if (el.getBoundingClientRect().bottom < 0) compter(el, { immediat: true });
+  });
+  majDefilement();
+  requestAnimationFrame(() => requestAnimationFrame(() => els.forEach((el) => el.classList.remove('anime--pose'))));
+  // Filet de sécurité des compteurs : un décalage de mise en page (polices, photos) peut amener un compteur dans
+  // l'écran sans événement de défilement. L'observateur le voit et lance le comptage.
+  if (typeof IntersectionObserver === 'function') {
+    ioCompteurs?.disconnect();
+    ioCompteurs = new IntersectionObserver((entrees) => entrees.forEach((e) => {
+      if (!e.isIntersecting) return;
+      const el = e.target.closest('[data-defile]');
+      if (!el) return;
+      el.querySelectorAll('.compte').forEach((c) => ioCompteurs.unobserve(c));
+      compter(el);
+    }));
+    els.forEach((el) => el.querySelectorAll('.compte:not(.compte--parti)').forEach((c) => ioCompteurs.observe(c)));
+  }
+  activerCascade();
+  // « Aller aux candidats » pulse 3 fois au plus (moins de 5 s) et s'arrête au premier défilement
+  const aller = document.querySelector('.hero__aller');
+  aller?.classList.add('appel');
+  if (ecouteDefilement) return;
+  ecouteDefilement = true;
+  const planifier = () => {
+    document.querySelector('.hero__aller.appel')?.classList.remove('appel');
+    if (!demandeDefilement) demandeDefilement = requestAnimationFrame(majDefilement);
+  };
+  addEventListener('scroll', planifier, { passive: true });
+  addEventListener('resize', planifier);
 }
 
 function blocVeille() {
@@ -325,9 +584,8 @@ function renderFiltres() {
   const el = document.getElementById('filtres');
   const presents = new Set(state.data.candidats.map((c) => c.bord));
   const bords = state.data.bords.filter((b) => presents.has(b.id));
-  const couleurBord = (b) => state.data.candidats.find((c) => c.bord === b.id)?.couleur || '#ccc';
   el.innerHTML = `<button class="filtre" type="button" data-bord="" aria-pressed="${!state.filtreBord}">Tous</button>` +
-    bords.map((b) => `<button class="filtre" type="button" data-bord="${b.id}" aria-pressed="${state.filtreBord === b.id}"><span class="pastille" style="background:${couleurBord(b)}"></span>${esc(b.label)}</button>`).join('');
+    bords.map((b) => `<button class="filtre" type="button" data-bord="${b.id}" aria-pressed="${state.filtreBord === b.id}"><span class="pastille" style="background:${esc(couleurBord(b.id))}"></span>${esc(b.label)}</button>`).join('');
   el.querySelectorAll('[data-bord]').forEach((btn) => btn.addEventListener('click', () => {
     state.filtreBord = btn.dataset.bord || null;
     el.querySelectorAll('[data-bord]').forEach((x) => x.setAttribute('aria-pressed', x === btn));
@@ -352,7 +610,7 @@ function renderGrille() {
 function carteCandidat(c) {
   const on = state.compare.includes(c.id);
   const n = nbProps(c);
-  return `<article class="cand" style="${styleCouleur(c)}">
+  return `<article class="cand" style="${styleCouleur(c)};--cb:${esc(couleurBord(c.bord))}">
     <div class="cand__bande"></div>
     <div class="cand__corps">
       ${avatar(c)}
@@ -2216,4 +2474,6 @@ async function init() {
   }
 }
 
+// Accueil : la frise générée se dessine dès le premier défilement, sans attendre le chargement des données.
+activerDefilement();
 init();

@@ -551,6 +551,210 @@ main { display: block; max-width: 1100px; margin: 0 auto; padding: 22px 16px 120
 .hero__raccourcis { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; }
 .hero__raccourcis a { font-family: var(--mono); font-weight: 700; font-size: .82rem; text-decoration: none; background: var(--blanc); border: 2.5px solid var(--encre); border-radius: 999px; padding: 5px 12px; box-shadow: 2px 2px 0 var(--encre); }
 .panneau__lien { display: inline-block; color: var(--jaune); font-weight: 700; font-size: .9rem; }
+.hero__raccourcis a.hero__aller { background: var(--encre); color: var(--jaune); font-size: .88rem; padding: 6px 13px; border-width: 3px; box-shadow: var(--ombre-sm); }
+@media (min-width: 720px) { .hero__raccourcis a.hero__aller { font-size: .95rem; padding: 8px 16px; } }
+
+/* ---------- Accueil : frise jusqu'au 1er tour (se dessine au défilement) ----------
+   Le HTML généré est l'état final (tout dessiné). L'état « à dessiner » n'existe qu'avec la classe « js »
+   (posée par templates/page.html) et sans prefers-reduced-motion ; js/app.js écrit --k (0 → 1) par tronçon
+   et --tete (position du repère, en % de l'axe). */
+.frise__titre { font: inherit; letter-spacing: inherit; margin: 0; }
+.frise__axe { position: relative; margin: 18px 0 4px; }
+.frise__jalons { list-style: none; margin: 0; padding: 0; }
+.frise__point {
+  position: absolute; width: 18px; height: 18px; border-radius: 50%;
+  background: var(--jaune); border: 3px solid var(--encre); box-shadow: 0 0 0 2px var(--jaune);
+  transition: background-color .3s cubic-bezier(.16, 1, .3, 1);
+}
+.frise__jalon--auj .frise__point { background: var(--vert); box-shadow: 0 0 0 2px var(--vert); }
+.frise__troncon { position: absolute; background: var(--jaune); border-radius: 2px; }
+.frise__fantome { position: absolute; border: 0 dashed #6b5a12; }
+.frise__texte { display: block; font-size: .82rem; line-height: 1.3; color: var(--creme); }
+.frise__libelle { display: block; color: var(--jaune); font-size: .92rem; }
+.frise__texte time { white-space: nowrap; }
+.frise__j { color: var(--rose); font-weight: 700; white-space: nowrap; }
+.frise__jalon--passe .frise__libelle { color: var(--creme); }
+/* Curseur : un anneau qui glisse le long du tracé (sa tête), avec une traîne. Décoratif (aria-hidden), absent sans
+   animation. Anneau creux : les points des jalons restent visibles quand il passe dessus. */
+.frise__curseur { display: none; }
+.frise__sources { font-size: .75rem; color: #c9b77a; margin: 10px 0 0; }
+.frise__sources a { color: var(--creme); }
+.frise .panneau__gros { font-size: clamp(2.4rem, 11vw, 3.2rem); }
+.frise__chiffres { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 16px; margin: 0; font-size: .85rem; color: #c9b77a; }
+.frise__chiffres b { color: var(--jaune); }
+.frise__chiffres .panneau__lien { margin-left: auto; }
+
+/* Téléphone : frise verticale, jalons à intervalles réguliers */
+@media (max-width: 719px) {
+  .frise__jalons { display: grid; grid-auto-rows: 1fr; }
+  .frise__jalon { position: relative; padding: 0 0 10px 32px; min-height: 40px; }
+  .frise__point { left: 0; top: 1px; }
+  .frise__troncon, .frise__fantome { left: 7px; top: 10px; width: 4px; height: 100%; transform-origin: 50% 0; }
+  .frise__fantome { width: 0; left: 8px; border-left-width: 2px; }
+  .frise__libelle { display: inline; }
+  .frise__libelle::after { content: " ·"; color: var(--creme); font-weight: 400; }
+  /* Moment plus court sur téléphone : les compteurs restent sur la page Statistiques (lien conservé) */
+  .frise .live, .frise__chiffres > span { display: none; }
+  .frise .panneau__titre { letter-spacing: .06em; }
+  .hero__raccourcis a, .hero__raccourcis a.hero__aller { font-size: .8rem; padding: 5px 10px; }
+}
+/* Ordinateur : frise horizontale, à l'échelle du temps */
+@media (min-width: 720px) {
+  .frise__axe { height: 150px; margin: 8px 10px 4px; container-type: inline-size; }
+  .frise__jalon { position: absolute; top: 50%; left: calc(var(--x) * 1%); width: 0; height: 0; }
+  .frise__point { left: -9px; top: -9px; }
+  .frise__troncon, .frise__fantome { left: 0; top: -2px; height: 4px; width: calc(var(--l) * 1cqw); transform-origin: 0 50%; }
+  .frise__fantome { height: 0; top: -1px; border-top-width: 2px; }
+  .frise__texte { position: absolute; bottom: 18px; left: 0; width: max-content; max-width: 24ch; text-align: center; transform: translateX(-50%); }
+  .frise__jalon--bas .frise__texte { bottom: auto; top: 18px; }
+  .frise__jalon--debut .frise__texte { left: -9px; text-align: left; transform: none; }
+  .frise__jalon--fin .frise__texte { left: auto; right: -9px; text-align: right; transform: none; }
+}
+/* État « à dessiner » (JavaScript présent, mouvement permis) */
+@media (prefers-reduced-motion: no-preference) {
+  .js .frise__troncon { transform: scaleX(var(--k, 0)); transition: transform .45s cubic-bezier(.16, 1, .3, 1); }
+  .js .frise__jalon:not(.atteint) .frise__point { background: var(--encre); }
+  /* Pastilles : elles se rassemblent dans leur bloc depuis un cercle autour (même distance, même rythme pour
+     toutes ; --dx/--dy générés par js/app.js, angle d'or) */
+  .js .blocs .bloc__pastilles .pastille {
+    position: relative; z-index: 1;
+    transform: translate(calc((1 - var(--kb, 0)) * var(--dx, 0px)), calc((1 - var(--kb, 0)) * var(--dy, 0px))) scale(calc(.35 + .65 * var(--kb, 0)));
+    transition: transform .55s cubic-bezier(.34, 1.4, .64, 1);
+  }
+  /* Couleur du bord : passe du crème à la couleur du bord à mesure que le bloc se forme */
+  .js .blocs .bloc__bande { background: color-mix(in srgb, var(--cb) calc(var(--kb, 0) * 100%), var(--creme)); transition: background-color .5s cubic-bezier(.16, 1, .3, 1); }
+  .js .blocs .bloc { border-top-color: color-mix(in srgb, var(--cb) calc(var(--kb, 0) * 100%), var(--creme)); transition: border-top-color .5s cubic-bezier(.16, 1, .3, 1); }
+  /* Compteurs : surimpression 0 → N (le texte reste la vraie valeur, transparent pendant l'animation ; le contenu
+     généré a un texte alternatif vide, il n'est donc pas lu deux fois) */
+  .js .anime .compte:not(.compte--fini) { position: relative; color: transparent; }
+  .js .anime .compte:not(.compte--fini)::after {
+    content: attr(data-prefixe) counter(compte) / ""; counter-reset: compte var(--nv, 0);
+    position: absolute; left: 0; top: 0; color: var(--compte, var(--encre));
+  }
+  .frise .compte { --compte: var(--jaune); }
+  /* Jalons : quand le tracé les atteint, le texte se pose et le libellé passe du crème au jaune
+     (pas d'opacité réduite : le texte reste au contraste normal avant d'être atteint) */
+  .js .frise__texte { translate: 0 6px; transition: translate .5s cubic-bezier(.16, 1, .3, 1); }
+  .js .frise__libelle { transition: color .5s cubic-bezier(.16, 1, .3, 1); }
+  .js .frise__jalon:not(.atteint) .frise__libelle { color: var(--creme); }
+  .js .frise__jalon.atteint .frise__texte { translate: none; }
+  .anime--pose .frise__troncon, .anime--pose .frise__curseur, .anime--pose .frise__texte, .anime--pose .bloc, .anime--pose .bloc__bande, .anime--pose .pastille, .anime--pose > .section-titre, .anime--pose > .spectre { transition: none !important; }
+}
+@media (prefers-reduced-motion: no-preference) and (max-width: 719px) {
+  .js .frise__troncon { transform: scaleY(var(--k, 0)); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .js .anime .frise__curseur {
+    display: block; position: absolute; z-index: 1; width: 28px; height: 28px; margin: -14px 0 0 -14px; border-radius: 50%;
+    border: 3px solid var(--creme); box-shadow: 0 0 0 3px rgba(18, 18, 18, .9), 0 0 18px 6px rgba(255, 210, 63, .55);
+    pointer-events: none; transition: left .45s cubic-bezier(.16, 1, .3, 1), top .45s cubic-bezier(.16, 1, .3, 1);
+  }
+  .js .anime .frise__curseur::before { content: ""; position: absolute; border-radius: 4px; }
+  /* Jalon atteint : le point s'allume avec un halo bref */
+  .js .anime .frise__jalon.atteint .frise__point { animation: allume .9s cubic-bezier(.16, 1, .3, 1); }
+  .anime--pose .frise__jalon.atteint .frise__point { animation: none; }
+}
+@keyframes allume {
+  0% { box-shadow: 0 0 0 2px var(--jaune), 0 0 0 0 rgba(255, 210, 63, .8); }
+  100% { box-shadow: 0 0 0 2px var(--jaune), 0 0 0 16px rgba(255, 210, 63, 0); }
+}
+@media (prefers-reduced-motion: no-preference) and (min-width: 720px) {
+  .js .anime .frise__curseur { top: 50%; left: calc(var(--tete, 0) * 1%); }
+  .js .anime .frise__curseur::before { right: 100%; top: 9px; width: min(70px, calc(var(--tete, 0) * 1cqw)); height: 4px; background: linear-gradient(to right, rgba(255, 247, 214, 0), rgba(255, 247, 214, .75)); }
+}
+@media (prefers-reduced-motion: no-preference) and (max-width: 719px) {
+  .js .anime .frise__curseur { left: 9px; top: calc(var(--rang, 0) * 100% + 10px); }
+  .js .anime .frise__curseur::before { bottom: 100%; left: 9px; width: 4px; height: 50px; background: linear-gradient(to bottom, rgba(255, 247, 214, 0), rgba(255, 247, 214, .75)); }
+}
+
+/* ---------- Accueil : fond du moment (WebGL, js/fond.js ; repli CSS statique) ----------
+   Pleine largeur derrière la frise et les blocs (cartes opaques : le texte n'est jamais posé sur le fond).
+   Repli (sans WebGL, reduced-motion, appareil lent, sans JavaScript) : un halo crème fixe sur la trame habituelle. */
+.moment { position: relative; isolation: isolate; }
+.moment > .section + .section { margin-top: 18px; } /* frise et blocs forment un seul moment : écart resserré */
+.moment__fond {
+  position: absolute; z-index: -1; top: -30px; bottom: -30px; left: 50%; width: 100vw; transform: translateX(-50%);
+  pointer-events: none; overflow: hidden;
+  background:
+    radial-gradient(ellipse 55% 40% at 22% 28%, rgba(255, 247, 214, .5), transparent 70%),
+    radial-gradient(ellipse 50% 35% at 78% 78%, rgba(255, 247, 214, .35), transparent 70%);
+}
+.moment__fond canvas { display: block; width: 100%; height: 100%; opacity: 0; transition: opacity .8s cubic-bezier(.22, 1, .36, 1); }
+.moment__fond--gl { background: none; }
+.moment__fond--gl canvas { opacity: 1; }
+/* Shader actif (classe posée par js/fond.js) : les cartes du moment deviennent des voiles translucides, le fond se
+   voit à travers. Opacités réglées pour le contraste du texte dans le pire cas (couleurs extrêmes du shader, publiées
+   dans data-extremes et vérifiées par scripts/verifier-rendu.mjs). Sans shader : cartes opaques, comme ailleurs. */
+.moment--gl .frise { background: rgba(18, 18, 18, .85); transition: background-color .8s; }
+.moment--gl .blocs { background: rgba(255, 255, 255, .62); transition: background-color .8s; }
+.moment--gl .blocs .credit, .moment--gl .blocs .credit a { color: var(--encre); } /* gris trop clair sur le voile */
+@media (min-width: 720px) { .moment--gl .bloc { background: rgba(255, 247, 214, .78); } }
+
+/* ---------- Accueil : arrivée de la liste et micro-interactions ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  /* Cascade légère des cartes visibles, par rangée, une seule fois (js/app.js, activerCascade) */
+  .cand--entree { animation: entree-carte .32s cubic-bezier(.16, 1, .3, 1) var(--retard, 0ms) backwards; }
+  /* Parallaxe du titre de la liste : décalage nul en position de lecture (--pe = 1) */
+  .js .anime > .section-titre { translate: 0 calc((1 - var(--pe, 1)) * 26px); transition: translate .45s cubic-bezier(.16, 1, .3, 1); }
+  .js .anime > .spectre { translate: 0 calc((1 - var(--pe, 1)) * 12px); transition: translate .45s cubic-bezier(.16, 1, .3, 1); }
+  /* « Aller aux candidats » : 3 pulsations douces à l'arrivée (moins de 5 s), arrêtées au premier défilement */
+  .hero__aller.appel { animation: appel 1.4s ease-in-out .6s 3; }
+}
+@keyframes entree-carte { from { opacity: 0; translate: 0 14px; } }
+@keyframes appel {
+  0%, 100% { box-shadow: var(--ombre-sm), 0 0 0 0 rgba(18, 18, 18, .35); }
+  60% { box-shadow: var(--ombre-sm), 0 0 0 9px rgba(18, 18, 18, 0); }
+}
+/* Survol d'une carte : halo de la couleur de son bord (la même que dans les blocs et les filtres) */
+@media (hover: hover) {
+  .cand:hover { box-shadow: 7px 7px 0 var(--encre), 0 0 0 5px color-mix(in srgb, var(--cb, var(--c)) 45%, transparent); }
+  .cand:hover:active { box-shadow: 2px 2px 0 var(--encre); }
+}
+
+/* ---------- Accueil : les candidats par bord politique ---------- */
+.blocs__sens { display: flex; justify-content: space-between; font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; margin: 0 0 8px; }
+.blocs__axe, .blocs__hors { list-style: none; margin: 0; padding: 0; display: grid; }
+.blocs__hors { margin-top: 10px; }
+/* Téléphone : deux colonnes serrées (nom du bord, nombre et pastilles, puis les noms) */
+.blocs__axe { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; }
+/* Téléphone : la couleur du bord est une bordure haute pleine (plus compacte qu'une bande séparée) */
+.bloc { display: flex; flex-wrap: wrap; align-items: center; align-content: start; gap: 0 6px; padding: 5px 0 7px; border-top: 4px solid var(--cb); }
+.bloc__nom { flex: 1 0 100%; font-family: var(--mono); font-size: .68rem; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; line-height: 1.25; hyphens: auto; overflow-wrap: break-word; }
+.bloc__nb { margin: 0; font-family: var(--mono); font-size: .72rem; }
+.bloc__nb b { font-size: 1rem; }
+.bloc__unite { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.bloc__pastilles { display: flex; flex-wrap: wrap; gap: 3px; }
+.bloc__pastilles .pastille { width: 13px; height: 13px; border-radius: 50%; border: 2px solid var(--encre); }
+.bloc__cands { flex: 1 0 100%; list-style: none; margin: 1px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 4px; font-size: .86rem; font-weight: 500; line-height: 1.3; }
+.bloc__cands li:not(:last-child)::after { content: " ·"; }
+.bloc__bande { display: none; }
+.blocs__hors { margin-top: 0; }
+.bloc--hors .bloc__nom { flex-basis: auto; }
+@media (min-width: 720px) {
+  .blocs__hors { margin-top: 10px; }
+  .bloc__unite { position: static; width: auto; height: auto; overflow: visible; clip: auto; }
+  .bloc__nom { flex: none; }
+  .blocs__axe { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  /* Pas d'overflow: hidden (les pastilles arrivent de l'extérieur du bloc) : la bande est arrondie à la place */
+  .bloc { display: grid; grid-template-columns: 1fr; align-content: start; gap: 0; background: var(--creme); border: 2.5px solid var(--encre); border-radius: var(--radius-sm); padding: 7px 10px 8px; }
+  .js .blocs .bloc, .bloc { border-top-color: var(--encre); }
+  .bloc__bande { display: block; grid-column: 1 / -1; height: 8px; margin: -7px -10px 7px; background: var(--cb); border-bottom: 2.5px solid var(--encre); border-radius: calc(var(--radius-sm) - 3px) calc(var(--radius-sm) - 3px) 0 0; }
+  .bloc__nb { margin-top: 2px; }
+  .bloc__nb b { font-size: 1.2rem; }
+  .bloc__pastilles { margin: 6px 0 0; }
+  .bloc__cands { margin-top: 4px; }
+  .bloc--hors { grid-template-columns: 11rem 1fr; gap: 0 10px; border-top: 2.5px solid var(--encre); padding: 8px 10px; }
+  .bloc--hors .bloc__nom, .bloc--hors .bloc__nb { grid-column: 1; }
+  .bloc--hors .bloc__pastilles { grid-column: 2; grid-row: 2; margin-top: 2px; }
+  .bloc--hors .bloc__cands { grid-column: 2; grid-row: 3 / span 2; }
+}
+@media (max-width: 719px) { .blocs__sens { display: none; } }
+@media (min-width: 1000px) {
+  .blocs__axe { grid-template-columns: repeat(var(--nb, 9), minmax(0, 1fr)); gap: 6px; }
+  .blocs__axe .bloc__cands { flex-direction: column; font-size: .86rem; }
+  .blocs__axe .bloc__cands li::after { content: none; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 /* ---------- Boussole interactive ---------- */
 .bq { display: grid; gap: 12px; }

@@ -3,6 +3,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="site-base" content="/programmes-2027/">
+  <script>document.documentElement.classList.add('js');setTimeout(function(){if(!document.querySelector('.anime'))document.documentElement.classList.remove('js')},3000)</script>
   <title>Programmes présidentielle 2027 : le comparatif des candidats</title>
   <meta name="description" content="Comparez les programmes des 32 candidats à l'élection présidentielle 2027 : retraites, SMIC, impôts, nucléaire, immigration, Europe. Mesures sourcées, mises à jour chaque semaine.">
   <link rel="canonical" href="https://lingelo.github.io/programmes-2027/">
@@ -31,7 +32,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/programmes-2027/css/style.css?v=9dd8f453">
+  <link rel="stylesheet" href="/programmes-2027/css/style.css?v=dc874a4c">
 </head>
 <body>
   <a class="skip" href="#app">Aller au contenu</a>
@@ -56,39 +57,116 @@
       <span class="pill"><span class="dot-live"></span><span>1er tour · 18 avril</span></span>
       <h1>Alors comme ça, vous savez <span class="surligne-rose">pour qui voter</span>&nbsp;? <span class="surligne-noir">Comparons.</span></h1>
       <p class="chapo">Les programmes des candidats à l'élection présidentielle 2027, mesure par mesure, <strong>avec les sources</strong>. Choisissez <span class="chip-inline">2 à 4 candidats</span> et mettez-les face à face.</p>
-      <p class="hero__raccourcis"><a href="#candidats">Les candidats ↓</a> <a href="#boussole-accueil">La boussole des candidats ↓</a></p>
+      <p class="hero__raccourcis"><a class="hero__aller" href="#candidats">Aller aux candidats ↓</a> <a href="#boussole-accueil">La boussole ↓</a></p>
     </section>
 
-    <section class="section">
-      <div class="panneau" aria-label="Compteurs">
-        <div class="panneau__titre"><span>LE COMPTE À REBOURS</span><span class="live">● LIVE</span></div>
-        <div class="panneau__gros">J-126</div><div class="panneau__sous">avant le 1er tour · 18 avril 2027</div>
-        <hr>
-        <div class="panneau__stats">
-          <div><b>32</b> <span>candidats</span></div>
-          <div><b>30</b> <span>avec propositions</span></div>
-          <div><b>471</b> <span>mesures sourcées</span></div>
-          <div><b>10</b> <span>thèmes</span></div>
+    <div class="moment">
+      <div class="moment__fond" aria-hidden="true"></div>
+      
+    <section class="section" aria-labelledby="titre-frise">
+      <div class="panneau frise" data-defile="frise" data-cible="2027-04-18">
+        <div class="panneau__titre"><h2 class="frise__titre" id="titre-frise">Calendrier jusqu'au 18 avril</h2><span class="live" aria-hidden="true">● LIVE</span></div>
+        <div class="panneau__gros"><span class="compte" data-n="126" data-prefixe="J-">J-126</span></div><div class="panneau__sous">avant le 1<sup>er</sup> tour · 18 avril 2027</div>
+        <div class="frise__axe">
+          <ol class="frise__jalons"><li class="frise__jalon frise__jalon--auj frise__jalon--debut" style="--x:0;--l:63.57" data-x="0" data-l="63.57">
+        <span class="frise__fantome" aria-hidden="true"></span><span class="frise__troncon" aria-hidden="true"></span>
+        <span class="frise__point" aria-hidden="true"></span>
+        <span class="frise__texte"><b class="frise__libelle">Aujourd'hui</b> <time datetime="2026-12-13">13 décembre 2026</time></span>
+      </li><li class="frise__jalon frise__jalon--bas" style="--x:63.57;--l:26.43" data-x="63.57" data-l="26.43">
+        <span class="frise__fantome" aria-hidden="true"></span><span class="frise__troncon" aria-hidden="true"></span>
+        <span class="frise__point" aria-hidden="true"></span>
+        <span class="frise__texte"><b class="frise__libelle">Clôture des parrainages</b> <time datetime="2027-03-12">12 mars 2027</time> <span class="frise__j">J-89</span></span>
+      </li><li class="frise__jalon frise__jalon--fin" style="--x:90;--l:10" data-x="90" data-l="10">
+        <span class="frise__fantome" aria-hidden="true"></span><span class="frise__troncon" aria-hidden="true"></span>
+        <span class="frise__point" aria-hidden="true"></span>
+        <span class="frise__texte"><b class="frise__libelle">1<sup>er</sup> tour</b> <time datetime="2027-04-18">18 avril 2027</time> <span class="frise__j">J-126</span></span>
+      </li><li class="frise__jalon frise__jalon--bas frise__jalon--fin" style="--x:100;--l:0" data-x="100" data-l="0">
+        
+        <span class="frise__point" aria-hidden="true"></span>
+        <span class="frise__texte"><b class="frise__libelle">2<sup>nd</sup> tour</b> <time datetime="2027-05-02">2 mai 2027</time> <span class="frise__j">J-140</span></span>
+      </li></ol>
+          <span class="frise__curseur" aria-hidden="true"></span>
         </div>
+        <p class="frise__sources">Sources&nbsp;: <a href="https://www.service-public.gouv.fr/particuliers/actualites/A15053" target="_blank" rel="noopener">service-public.gouv.fr ↗</a> (tours), <a href="/programmes-2027/signatures/">page Signatures</a> (parrainages)</p>
         <hr>
-        <a class="panneau__lien" href="/programmes-2027/statistiques/">Les candidats en chiffres →</a>
+        <p class="frise__chiffres"><span><b>32</b> candidats</span> <span><b>30</b> avec propositions</span> <span><b>471</b> mesures sourcées</span> <span><b>10</b> thèmes</span> <a class="panneau__lien" href="/programmes-2027/statistiques/">Les candidats en chiffres →</a></p>
       </div>
     </section>
+      
+    <section class="section carte blocs" aria-labelledby="titre-blocs" data-defile="blocs">
+      <h2 class="section-titre" id="titre-blocs">Les 32 candidats par bord politique</h2>
+      <p class="blocs__sens mono" aria-hidden="true"><span>← Gauche</span><span>Droite →</span></p>
+      <ol class="blocs__axe" style="--nb:9"><li class="bloc" style="--cb:#B5001B">
+      <span class="bloc__bande" aria-hidden="true"></span>
+      <h3 class="bloc__nom">Extrême gauche</h3>
+      <p class="bloc__nb"><b class="compte" data-n="3">3</b> <span class="bloc__unite">candidats</span></p>
+      <span class="bloc__pastilles" aria-hidden="true"><span class="pastille" style="background:#B5001B;--dx:46.0px;--dy:0.0px"></span><span class="pastille" style="background:#E4002B;--dx:-33.9px;--dy:31.1px"></span><span class="pastille" style="background:#C8102E;--dx:4.0px;--dy:-45.8px"></span></span>
+      <ul class="bloc__cands"><li>Arthaud</li><li>Kazib</li><li>Labib</li></ul>
+    </li><li class="bloc" style="--cb:#CC2443">
+      <span class="bloc__bande" aria-hidden="true"></span>
+      <h3 class="bloc__nom">Gauche radicale</h3>
+      <p class="bloc__nb"><b class="compte" data-n="3">3</b> <span class="bloc__unite">candidats</span></p>
+      <span class="bloc__pastilles" aria-hidden="true"><span class="pastille" style="background:#CC2443;--dx:28.0px;--dy:36.5px"></span><span class="pastille" style="background:#DD0000;--dx:-45.3px;--dy:-8.0px"></span><span class="pastille" style="background:#E8A317;--dx:38.8px;--dy:-24.7px"></span></span>
+      <ul class="bloc__cands"><li>Mélenchon</li><li>Roussel</li><li>Branco</li></ul>
+    </li><li class="bloc" style="--cb:#F0457E">
+      <span class="bloc__bande" aria-hidden="true"></span>
+      <h3 class="bloc__nom">Gauche</h3>
+      <p class="bloc__nb"><b class="compte" data-n="2">2</b> <span class="bloc__unite">candidats</span></p>
+      <span class="bloc__pastilles" aria-hidden="true"><span class="pastille" style="background:#F0457E;--dx:-11.9px;--dy:44.4px"></span><span class="pastille" style="background:#7BC043;--dx:-21.2px;--dy:-40.8px"></span></span>
+      <ul class="bloc__cands"><li>Glucksmann</li><li>Batho</li></ul>
+    </li><li class="bloc" style="--cb:#C2185B">
+      <span class="bloc__bande" aria-hidden="true"></span>
+      <h3 class="bloc__nom">Centre gauche</h3>
+      <p class="bloc__nb"><b class="compte" data-n="1">1</b> <span class="bloc__unite">candidat</span></p>
+      <span class="bloc__pastilles" aria-hidden="true"><span class="pastille" style="background:#C2185B;--dx:43.2px;--dy:15.8px"></span></span>
+      <ul class="bloc__cands"><li>Cazeneuve</li></ul>
+    </li><li class="bloc" style="--cb:#F2B705">
+      <span class="bloc__bande" aria-hidden="true"></span>
+      <h3 class="bloc__nom">Centre</h3>
+      <p class="bloc__nb"><b class="compte" data-n="2">2</b> <span class="bloc__unite">candidats</span></p>
+      <span class="bloc__pastilles" aria-hidden="true"><span class="pastille" style="background:#F2B705;--dx:-42.5px;--dy:17.6px"></span><span class="pastille" style="background:#00A3E0;--dx:19.5px;--dy:-41.7px"></span></span>
+      <ul class="bloc__cands"><li>Attal</li><li>Becht</li></ul>
+    </li><li class="bloc" style="--cb:#1D3E8F">
+      <span class="bloc__bande" aria-hidden="true"></span>
+      <h3 class="bloc__nom">Centre droit</h3>
+      <p class="bloc__nb"><b class="compte" data-n="1">1</b> <span class="bloc__unite">candidat</span></p>
+      <span class="bloc__pastilles" aria-hidden="true"><span class="pastille" style="background:#1D3E8F;--dx:13.8px;--dy:43.9px"></span></span>
+      <ul class="bloc__cands"><li>Philippe</li></ul>
+    </li><li class="bloc" style="--cb:#0066CC">
+      <span class="bloc__bande" aria-hidden="true"></span>
+      <h3 class="bloc__nom">Droite</h3>
+      <p class="bloc__nb"><b class="compte" data-n="4">4</b> <span class="bloc__unite">candidats</span></p>
+      <span class="bloc__pastilles" aria-hidden="true"><span class="pastille" style="background:#0066CC;--dx:-39.8px;--dy:-23.1px"></span><span class="pastille" style="background:#2E86DE;--dx:44.9px;--dy:-9.9px"></span><span class="pastille" style="background:#3A5FCD;--dx:-26.5px;--dy:37.6px"></span><span class="pastille" style="background:#5B7DB1;--dx:-5.9px;--dy:-45.6px"></span></span>
+      <ul class="bloc__cands"><li>Retailleau</li><li>Lisnard</li><li>Bertrand</li><li>Platret</li></ul>
+    </li><li class="bloc" style="--cb:#0082C4">
+      <span class="bloc__bande" aria-hidden="true"></span>
+      <h3 class="bloc__nom">Droite souverainiste</h3>
+      <p class="bloc__nb"><b class="compte" data-n="3">3</b> <span class="bloc__unite">candidats</span></p>
+      <span class="bloc__pastilles" aria-hidden="true"><span class="pastille" style="background:#0082C4;--dx:35.2px;--dy:29.6px"></span><span class="pastille" style="background:#1E3A8A;--dx:-46.0px;--dy:1.9px"></span><span class="pastille" style="background:#009B9F;--dx:32.6px;--dy:-32.4px"></span></span>
+      <ul class="bloc__cands"><li>Dupont-Aignan</li><li>Philippot</li><li>Asselineau</li></ul>
+    </li><li class="bloc" style="--cb:#0D2F6E">
+      <span class="bloc__bande" aria-hidden="true"></span>
+      <h3 class="bloc__nom">Extrême droite</h3>
+      <p class="bloc__nb"><b class="compte" data-n="2">2</b> <span class="bloc__unite">candidats</span></p>
+      <span class="bloc__pastilles" aria-hidden="true"><span class="pastille" style="background:#0D2F6E;--dx:-2.1px;--dy:46.0px"></span><span class="pastille" style="background:#2B2D42;--dx:-29.5px;--dy:-35.3px"></span></span>
+      <ul class="bloc__cands"><li>Le Pen</li><li>Zemmour</li></ul>
+    </li></ol>
+      <ul class="blocs__hors"><li class="bloc bloc--hors" style="--cb:#7A5C99">
+      <span class="bloc__bande" aria-hidden="true"></span>
+      <h3 class="bloc__nom">Hors clivage / divers</h3>
+      <p class="bloc__nb"><b class="compte" data-n="11">11</b> <span class="bloc__unite">candidats</span></p>
+      <span class="bloc__pastilles" aria-hidden="true"><span class="pastille" style="background:#7A5C99;--dx:45.6px;--dy:6.1px"></span><span class="pastille" style="background:#1F5F99;--dx:-37.8px;--dy:26.3px"></span><span class="pastille" style="background:#8E44AD;--dx:10.1px;--dy:-44.9px"></span><span class="pastille" style="background:#0F1822;--dx:22.9px;--dy:39.9px"></span><span class="pastille" style="background:#3E8E41;--dx:-43.8px;--dy:-14.0px"></span><span class="pastille" style="background:#16A085;--dx:41.8px;--dy:-19.3px"></span><span class="pastille" style="background:#F39C12;--dx:-17.8px;--dy:42.4px"></span><span class="pastille" style="background:#95A5A6;--dx:-15.6px;--dy:-43.3px"></span><span class="pastille" style="background:#BDC3C7;--dx:40.7px;--dy:21.4px"></span><span class="pastille" style="background:#A0A0A0;--dx:-44.5px;--dy:11.7px"></span><span class="pastille" style="background:#6C7A89;--dx:24.9px;--dy:-38.7px"></span></span>
+      <ul class="bloc__cands"><li>Polony</li><li>Riner</li><li>Egger</li><li>de Villepin</li><li>Rohou</li><li>Markovic</li><li>Mikolajczak</li><li>Lalanne</li><li>Durif</li><li>Mathieu</li><li>Mlekuz</li></ul>
+    </li></ul>
+      <p class="mono small credit">Bords de la gauche vers la droite. Ni sondage ni classement&nbsp;: un candidat, une pastille. <a class="aide-texte" href="/programmes-2027/methodo/#neutralite">Pourquoi cet ordre ?</a></p>
+    </section>
+    </div>
 
     
 
     
 
-    <section class="section carte">
-      <h2 class="section-titre">En trois lignes</h2>
-      <div class="etapes">
-        <div class="etape"><span class="etape__num">1</span><div>Parcourez les candidats, classés de la <strong>gauche à la droite</strong>, avec la couleur de leur parti.</div></div>
-        <div class="etape"><span class="etape__num">2</span><div>Ouvrez une fiche pour lire le <strong>programme détaillé</strong>, thème par thème, chaque mesure avec sa source.</div></div>
-        <div class="etape"><span class="etape__num">3</span><div>Ajoutez-en jusqu'à 4 au comparateur et voyez <strong>qui propose quoi</strong>, côte à côte.</div></div>
-      </div>
-    </section>
-
-    <section class="section" id="candidats">
+    <section class="section" id="candidats" data-defile="entete">
       <h2 class="section-titre">Les candidats (32) · <a href="/programmes-2027/candidats/">la liste complète des candidatures →</a></h2>
       <div class="spectre" aria-hidden="true">
         <div class="spectre__barre"></div>
@@ -102,7 +180,7 @@
           <button type="button" data-prog="1" aria-pressed="false">Détaillés</button>
         </div>
       </div>
-      <div class="grille" id="grille"><article class="cand" style="--c:#B5001B;--ct:#ffffff">
+      <div class="grille" id="grille"><article class="cand" style="--c:#B5001B;--ct:#ffffff;--cb:#B5001B">
     <div class="cand__bande"></div>
     <div class="cand__corps">
       <span class="avatar " style="--c:#B5001B;--ct:#ffffff" role="img" aria-label="Photo de Nathalie Arthaud"><img src="/programmes-2027/img/candidats/arthaud.jpg" alt="Nathalie Arthaud" width="76" height="76" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
@@ -119,7 +197,7 @@
       <span class="tag">9 mesures</span>
       <button type="button" class="cand__ajout" data-compare="arthaud" data-libelle="" aria-pressed="false" aria-label="Ajouter Arthaud au comparateur">+ Comparer</button>
     </div>
-  </article><article class="cand" style="--c:#E4002B;--ct:#ffffff">
+  </article><article class="cand" style="--c:#E4002B;--ct:#ffffff;--cb:#B5001B">
     <div class="cand__bande"></div>
     <div class="cand__corps">
       <span class="avatar " style="--c:#E4002B;--ct:#ffffff" role="img" aria-label="Photo de Anasse Kazib"><img src="/programmes-2027/img/candidats/kazib.jpg" alt="Anasse Kazib" width="76" height="76" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
@@ -136,7 +214,7 @@
       <span class="tag">14 mesures</span>
       <button type="button" class="cand__ajout" data-compare="kazib" data-libelle="" aria-pressed="false" aria-label="Ajouter Kazib au comparateur">+ Comparer</button>
     </div>
-  </article><article class="cand" style="--c:#C8102E;--ct:#ffffff">
+  </article><article class="cand" style="--c:#C8102E;--ct:#ffffff;--cb:#B5001B">
     <div class="cand__bande"></div>
     <div class="cand__corps">
       <span class="avatar " style="--c:#C8102E;--ct:#ffffff" role="img" aria-label="Photo de Selma Labib"><svg class="avatar__silhouette" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="38" r="19"></circle><path d="M14 100c2-24 17-36 36-36s34 12 36 36z"></path></svg><span class="avatar__init avatar__init--petit">SL</span></span>
@@ -153,7 +231,7 @@
       <span class="tag">5 mesures</span>
       <button type="button" class="cand__ajout" data-compare="labib" data-libelle="" aria-pressed="false" aria-label="Ajouter Labib au comparateur">+ Comparer</button>
     </div>
-  </article><article class="cand" style="--c:#CC2443;--ct:#ffffff">
+  </article><article class="cand" style="--c:#CC2443;--ct:#ffffff;--cb:#CC2443">
     <div class="cand__bande"></div>
     <div class="cand__corps">
       <span class="avatar " style="--c:#CC2443;--ct:#ffffff" role="img" aria-label="Photo de Jean-Luc Mélenchon"><img src="/programmes-2027/img/candidats/melenchon.jpg" alt="Jean-Luc Mélenchon" width="76" height="76" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
@@ -170,7 +248,7 @@
       <span class="tag">62 mesures</span>
       <button type="button" class="cand__ajout" data-compare="melenchon" data-libelle="" aria-pressed="false" aria-label="Ajouter Mélenchon au comparateur">+ Comparer</button>
     </div>
-  </article><article class="cand" style="--c:#DD0000;--ct:#ffffff">
+  </article><article class="cand" style="--c:#DD0000;--ct:#ffffff;--cb:#CC2443">
     <div class="cand__bande"></div>
     <div class="cand__corps">
       <span class="avatar " style="--c:#DD0000;--ct:#ffffff" role="img" aria-label="Photo de Fabien Roussel"><img src="/programmes-2027/img/candidats/roussel.jpg" alt="Fabien Roussel" width="76" height="76" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
@@ -187,7 +265,7 @@
       <span class="tag">11 mesures</span>
       <button type="button" class="cand__ajout" data-compare="roussel" data-libelle="" aria-pressed="false" aria-label="Ajouter Roussel au comparateur">+ Comparer</button>
     </div>
-  </article><article class="cand" style="--c:#E8A317;--ct:#121212">
+  </article><article class="cand" style="--c:#E8A317;--ct:#121212;--cb:#CC2443">
     <div class="cand__bande"></div>
     <div class="cand__corps">
       <span class="avatar " style="--c:#E8A317;--ct:#121212" role="img" aria-label="Photo de Juan Branco"><img src="/programmes-2027/img/candidats/branco.jpg" alt="Juan Branco" width="76" height="76" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
@@ -204,7 +282,7 @@
       <span class="tag">13 mesures</span>
       <button type="button" class="cand__ajout" data-compare="branco" data-libelle="" aria-pressed="false" aria-label="Ajouter Branco au comparateur">+ Comparer</button>
     </div>
-  </article><article class="cand" style="--c:#F0457E;--ct:#ffffff">
+  </article><article class="cand" style="--c:#F0457E;--ct:#ffffff;--cb:#F0457E">
     <div class="cand__bande"></div>
     <div class="cand__corps">
       <span class="avatar " style="--c:#F0457E;--ct:#ffffff" role="img" aria-label="Photo de Raphaël Glucksmann"><img src="/programmes-2027/img/candidats/glucksmann.jpg" alt="Raphaël Glucksmann" width="76" height="76" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
@@ -221,7 +299,7 @@
       <span class="tag">24 mesures</span>
       <button type="button" class="cand__ajout" data-compare="glucksmann" data-libelle="" aria-pressed="false" aria-label="Ajouter Glucksmann au comparateur">+ Comparer</button>
     </div>
-  </article><article class="cand" style="--c:#7BC043;--ct:#121212">
+  </article><article class="cand" style="--c:#7BC043;--ct:#121212;--cb:#F0457E">
     <div class="cand__bande"></div>
     <div class="cand__corps">
       <span class="avatar " style="--c:#7BC043;--ct:#121212" role="img" aria-label="Photo de Delphine Batho"><img src="/programmes-2027/img/candidats/batho.jpg" alt="Delphine Batho" width="76" height="76" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
@@ -238,7 +316,7 @@
       <span class="tag">12 mesures</span>
       <button type="button" class="cand__ajout" data-compare="batho" data-libelle="" aria-pressed="false" aria-label="Ajouter Batho au comparateur">+ Comparer</button>
     </div>
-  </article><article class="cand" style="--c:#C2185B;--ct:#ffffff">
+  </article><article class="cand" style="--c:#C2185B;--ct:#ffffff;--cb:#C2185B">
     <div class="cand__bande"></div>
     <div class="cand__corps">
       <span class="avatar " style="--c:#C2185B;--ct:#ffffff" role="img" aria-label="Photo de Bernard Cazeneuve"><img src="/programmes-2027/img/candidats/cazeneuve.jpg" alt="Bernard Cazeneuve" width="76" height="76" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
@@ -255,7 +333,7 @@
       <span class="tag">20 mesures</span>
       <button type="button" class="cand__ajout" data-compare="cazeneuve" data-libelle="" aria-pressed="false" aria-label="Ajouter Cazeneuve au comparateur">+ Comparer</button>
     </div>
-  </article><article class="cand" style="--c:#F2B705;--ct:#121212">
+  </article><article class="cand" style="--c:#F2B705;--ct:#121212;--cb:#F2B705">
     <div class="cand__bande"></div>
     <div class="cand__corps">
       <span class="avatar " style="--c:#F2B705;--ct:#121212" role="img" aria-label="Photo de Gabriel Attal"><img src="/programmes-2027/img/candidats/attal.jpg" alt="Gabriel Attal" width="76" height="76" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
@@ -272,7 +350,7 @@
       <span class="tag">52 mesures</span>
       <button type="button" class="cand__ajout" data-compare="attal" data-libelle="" aria-pressed="false" aria-label="Ajouter Attal au comparateur">+ Comparer</button>
     </div>
-  </article><article class="cand" style="--c:#00A3E0;--ct:#ffffff">
+  </article><article class="cand" style="--c:#00A3E0;--ct:#ffffff;--cb:#F2B705">
     <div class="cand__bande"></div>
     <div class="cand__corps">
       <span class="avatar " style="--c:#00A3E0;--ct:#ffffff" role="img" aria-label="Photo de Olivier Becht"><img src="/programmes-2027/img/candidats/becht.jpg" alt="Olivier Becht" width="76" height="76" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
@@ -289,7 +367,7 @@
       <span class="tag">17 mesures</span>
       <button type="button" class="cand__ajout" data-compare="becht" data-libelle="" aria-pressed="false" aria-label="Ajouter Becht au comparateur">+ Comparer</button>
     </div>
-  </article><article class="cand" style="--c:#1D3E8F;--ct:#ffffff">
+  </article><article class="cand" style="--c:#1D3E8F;--ct:#ffffff;--cb:#1D3E8F">
     <div class="cand__bande"></div>
     <div class="cand__corps">
       <span class="avatar " style="--c:#1D3E8F;--ct:#ffffff" role="img" aria-label="Photo de Édouard Philippe"><img src="/programmes-2027/img/candidats/philippe.jpg" alt="Édouard Philippe" width="76" height="76" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
@@ -306,7 +384,7 @@
       <span class="tag">48 mesures</span>
       <button type="button" class="cand__ajout" data-compare="philippe" data-libelle="" aria-pressed="false" aria-label="Ajouter Philippe au comparateur">+ Comparer</button>
     </div>
-  </article><article class="cand" style="--c:#0066CC;--ct:#ffffff">
+  </article><article class="cand" style="--c:#0066CC;--ct:#ffffff;--cb:#0066CC">
     <div class="cand__bande"></div>
     <div class="cand__corps">
       <span class="avatar " style="--c:#0066CC;--ct:#ffffff" role="img" aria-label="Photo de Bruno Retailleau"><img src="/programmes-2027/img/candidats/retailleau.jpg" alt="Bruno Retailleau" width="76" height="76" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
@@ -323,7 +401,7 @@
       <span class="tag">22 mesures</span>
       <button type="button" class="cand__ajout" data-compare="retailleau" data-libelle="" aria-pressed="false" aria-label="Ajouter Retailleau au comparateur">+ Comparer</button>
     </div>
-  </article><article class="cand" style="--c:#2E86DE;--ct:#ffffff">
+  </article><article class="cand" style="--c:#2E86DE;--ct:#ffffff;--cb:#0066CC">
     <div class="cand__bande"></div>
     <div class="cand__corps">
       <span class="avatar " style="--c:#2E86DE;--ct:#ffffff" role="img" aria-label="Photo de David Lisnard"><img src="/programmes-2027/img/candidats/lisnard.jpg" alt="David Lisnard" width="76" height="76" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
@@ -340,7 +418,7 @@
       <span class="tag">19 mesures</span>
       <button type="button" class="cand__ajout" data-compare="lisnard" data-libelle="" aria-pressed="false" aria-label="Ajouter Lisnard au comparateur">+ Comparer</button>
     </div>
-  </article><article class="cand" style="--c:#3A5FCD;--ct:#ffffff">
+  </article><article class="cand" style="--c:#3A5FCD;--ct:#ffffff;--cb:#0066CC">
     <div class="cand__bande"></div>
     <div class="cand__corps">
       <span class="avatar " style="--c:#3A5FCD;--ct:#ffffff" role="img" aria-label="Photo de Xavier Bertrand"><img src="/programmes-2027/img/candidats/bertrand.jpg" alt="Xavier Bertrand" width="76" height="76" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
@@ -357,7 +435,7 @@
       <span class="tag">2 mesures</span>
       <button type="button" class="cand__ajout" data-compare="bertrand" data-libelle="" aria-pressed="false" aria-label="Ajouter Bertrand au comparateur">+ Comparer</button>
     </div>
-  </article><article class="cand" style="--c:#5B7DB1;--ct:#ffffff">
+  </article><article class="cand" style="--c:#5B7DB1;--ct:#ffffff;--cb:#0066CC">
     <div class="cand__bande"></div>
     <div class="cand__corps">
       <span class="avatar " style="--c:#5B7DB1;--ct:#ffffff" role="img" aria-label="Photo de Gilles Platret"><img src="/programmes-2027/img/candidats/platret.jpg" alt="Gilles Platret" width="76" height="76" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
@@ -374,7 +452,7 @@
       <span class="tag">9 mesures</span>
       <button type="button" class="cand__ajout" data-compare="platret" data-libelle="" aria-pressed="false" aria-label="Ajouter Platret au comparateur">+ Comparer</button>
     </div>
-  </article><article class="cand" style="--c:#0082C4;--ct:#ffffff">
+  </article><article class="cand" style="--c:#0082C4;--ct:#ffffff;--cb:#0082C4">
     <div class="cand__bande"></div>
     <div class="cand__corps">
       <span class="avatar " style="--c:#0082C4;--ct:#ffffff" role="img" aria-label="Photo de Nicolas Dupont-Aignan"><img src="/programmes-2027/img/candidats/dupont-aignan.jpg" alt="Nicolas Dupont-Aignan" width="76" height="76" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
@@ -391,7 +469,7 @@
       <span class="tag">9 mesures</span>
       <button type="button" class="cand__ajout" data-compare="dupont-aignan" data-libelle="" aria-pressed="false" aria-label="Ajouter Dupont-Aignan au comparateur">+ Comparer</button>
     </div>
-  </article><article class="cand" style="--c:#1E3A8A;--ct:#ffffff">
+  </article><article class="cand" style="--c:#1E3A8A;--ct:#ffffff;--cb:#0082C4">
     <div class="cand__bande"></div>
     <div class="cand__corps">
       <span class="avatar " style="--c:#1E3A8A;--ct:#ffffff" role="img" aria-label="Photo de Florian Philippot"><img src="/programmes-2027/img/candidats/philippot.jpg" alt="Florian Philippot" width="76" height="76" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
@@ -408,7 +486,7 @@
       <span class="tag">8 mesures</span>
       <button type="button" class="cand__ajout" data-compare="philippot" data-libelle="" aria-pressed="false" aria-label="Ajouter Philippot au comparateur">+ Comparer</button>
     </div>
-  </article><article class="cand" style="--c:#009B9F;--ct:#ffffff">
+  </article><article class="cand" style="--c:#009B9F;--ct:#ffffff;--cb:#0082C4">
     <div class="cand__bande"></div>
     <div class="cand__corps">
       <span class="avatar " style="--c:#009B9F;--ct:#ffffff" role="img" aria-label="Photo de François Asselineau"><img src="/programmes-2027/img/candidats/asselineau.jpg" alt="François Asselineau" width="76" height="76" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
@@ -425,7 +503,7 @@
       <span class="tag">6 mesures</span>
       <button type="button" class="cand__ajout" data-compare="asselineau" data-libelle="" aria-pressed="false" aria-label="Ajouter Asselineau au comparateur">+ Comparer</button>
     </div>
-  </article><article class="cand" style="--c:#0D2F6E;--ct:#ffffff">
+  </article><article class="cand" style="--c:#0D2F6E;--ct:#ffffff;--cb:#0D2F6E">
     <div class="cand__bande"></div>
     <div class="cand__corps">
       <span class="avatar " style="--c:#0D2F6E;--ct:#ffffff" role="img" aria-label="Photo de Marine Le Pen"><img src="/programmes-2027/img/candidats/le-pen.jpg" alt="Marine Le Pen" width="76" height="76" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
@@ -442,7 +520,7 @@
       <span class="tag">17 mesures</span>
       <button type="button" class="cand__ajout" data-compare="le-pen" data-libelle="" aria-pressed="false" aria-label="Ajouter Le Pen au comparateur">+ Comparer</button>
     </div>
-  </article><article class="cand" style="--c:#2B2D42;--ct:#ffffff">
+  </article><article class="cand" style="--c:#2B2D42;--ct:#ffffff;--cb:#0D2F6E">
     <div class="cand__bande"></div>
     <div class="cand__corps">
       <span class="avatar " style="--c:#2B2D42;--ct:#ffffff" role="img" aria-label="Photo de Éric Zemmour"><img src="/programmes-2027/img/candidats/zemmour.jpg" alt="Éric Zemmour" width="76" height="76" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
@@ -459,7 +537,7 @@
       <span class="tag">12 mesures</span>
       <button type="button" class="cand__ajout" data-compare="zemmour" data-libelle="" aria-pressed="false" aria-label="Ajouter Zemmour au comparateur">+ Comparer</button>
     </div>
-  </article><article class="cand" style="--c:#7A5C99;--ct:#ffffff">
+  </article><article class="cand" style="--c:#7A5C99;--ct:#ffffff;--cb:#7A5C99">
     <div class="cand__bande"></div>
     <div class="cand__corps">
       <span class="avatar " style="--c:#7A5C99;--ct:#ffffff" role="img" aria-label="Photo de Natacha Polony"><img src="/programmes-2027/img/candidats/polony.jpg" alt="Natacha Polony" width="76" height="76" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
@@ -476,7 +554,7 @@
       <span class="tag">9 mesures</span>
       <button type="button" class="cand__ajout" data-compare="polony" data-libelle="" aria-pressed="false" aria-label="Ajouter Polony au comparateur">+ Comparer</button>
     </div>
-  </article><article class="cand" style="--c:#1F5F99;--ct:#ffffff">
+  </article><article class="cand" style="--c:#1F5F99;--ct:#ffffff;--cb:#7A5C99">
     <div class="cand__bande"></div>
     <div class="cand__corps">
       <span class="avatar " style="--c:#1F5F99;--ct:#ffffff" role="img" aria-label="Photo de Teddy Riner"><img src="/programmes-2027/img/candidats/riner.jpg" alt="Teddy Riner" width="76" height="76" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
@@ -493,7 +571,7 @@
       <span class="tag">3 mesures</span>
       <button type="button" class="cand__ajout" data-compare="riner" data-libelle="" aria-pressed="false" aria-label="Ajouter Riner au comparateur">+ Comparer</button>
     </div>
-  </article><article class="cand" style="--c:#8E44AD;--ct:#ffffff">
+  </article><article class="cand" style="--c:#8E44AD;--ct:#ffffff;--cb:#7A5C99">
     <div class="cand__bande"></div>
     <div class="cand__corps">
       <span class="avatar " style="--c:#8E44AD;--ct:#ffffff" role="img" aria-label="Photo de Clara Egger"><img src="/programmes-2027/img/candidats/egger.jpg" alt="Clara Egger" width="76" height="76" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
@@ -510,7 +588,7 @@
       <span class="tag">9 mesures</span>
       <button type="button" class="cand__ajout" data-compare="egger" data-libelle="" aria-pressed="false" aria-label="Ajouter Egger au comparateur">+ Comparer</button>
     </div>
-  </article><article class="cand" style="--c:#0F1822;--ct:#ffffff">
+  </article><article class="cand" style="--c:#0F1822;--ct:#ffffff;--cb:#7A5C99">
     <div class="cand__bande"></div>
     <div class="cand__corps">
       <span class="avatar " style="--c:#0F1822;--ct:#ffffff" role="img" aria-label="Photo de Dominique de Villepin"><img src="/programmes-2027/img/candidats/villepin.jpg" alt="Dominique de Villepin" width="76" height="76" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
@@ -527,7 +605,7 @@
       <span class="tag">33 mesures</span>
       <button type="button" class="cand__ajout" data-compare="villepin" data-libelle="" aria-pressed="false" aria-label="Ajouter de Villepin au comparateur">+ Comparer</button>
     </div>
-  </article><article class="cand" style="--c:#3E8E41;--ct:#ffffff">
+  </article><article class="cand" style="--c:#3E8E41;--ct:#ffffff;--cb:#7A5C99">
     <div class="cand__bande"></div>
     <div class="cand__corps">
       <span class="avatar " style="--c:#3E8E41;--ct:#ffffff" role="img" aria-label="Photo de Erwan Rohou"><img src="/programmes-2027/img/candidats/rohou.jpg" alt="Erwan Rohou" width="76" height="76" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
@@ -544,7 +622,7 @@
       <span class="tag">3 mesures</span>
       <button type="button" class="cand__ajout" data-compare="rohou" data-libelle="" aria-pressed="false" aria-label="Ajouter Rohou au comparateur">+ Comparer</button>
     </div>
-  </article><article class="cand" style="--c:#16A085;--ct:#ffffff">
+  </article><article class="cand" style="--c:#16A085;--ct:#ffffff;--cb:#7A5C99">
     <div class="cand__bande"></div>
     <div class="cand__corps">
       <span class="avatar " style="--c:#16A085;--ct:#ffffff" role="img" aria-label="Photo de Mira Markovic"><svg class="avatar__silhouette" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="38" r="19"></circle><path d="M14 100c2-24 17-36 36-36s34 12 36 36z"></path></svg><span class="avatar__init avatar__init--petit">MM</span></span>
@@ -561,7 +639,7 @@
       
       <button type="button" class="cand__ajout" data-compare="markovic" data-libelle="" aria-pressed="false" aria-label="Ajouter Markovic au comparateur">+ Comparer</button>
     </div>
-  </article><article class="cand" style="--c:#F39C12;--ct:#121212">
+  </article><article class="cand" style="--c:#F39C12;--ct:#121212;--cb:#7A5C99">
     <div class="cand__bande"></div>
     <div class="cand__corps">
       <span class="avatar " style="--c:#F39C12;--ct:#121212" role="img" aria-label="Photo de Antoine Mikolajczak"><img src="/programmes-2027/img/candidats/mikolajczak.png" alt="Antoine Mikolajczak" width="76" height="76" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
@@ -578,7 +656,7 @@
       <span class="tag">9 mesures</span>
       <button type="button" class="cand__ajout" data-compare="mikolajczak" data-libelle="" aria-pressed="false" aria-label="Ajouter Mikolajczak au comparateur">+ Comparer</button>
     </div>
-  </article><article class="cand" style="--c:#95A5A6;--ct:#121212">
+  </article><article class="cand" style="--c:#95A5A6;--ct:#121212;--cb:#7A5C99">
     <div class="cand__bande"></div>
     <div class="cand__corps">
       <span class="avatar " style="--c:#95A5A6;--ct:#121212" role="img" aria-label="Photo de Francis Lalanne"><img src="/programmes-2027/img/candidats/lalanne.jpg" alt="Francis Lalanne" width="76" height="76" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
@@ -595,7 +673,7 @@
       <span class="tag">10 mesures</span>
       <button type="button" class="cand__ajout" data-compare="lalanne" data-libelle="" aria-pressed="false" aria-label="Ajouter Lalanne au comparateur">+ Comparer</button>
     </div>
-  </article><article class="cand" style="--c:#BDC3C7;--ct:#121212">
+  </article><article class="cand" style="--c:#BDC3C7;--ct:#121212;--cb:#7A5C99">
     <div class="cand__bande"></div>
     <div class="cand__corps">
       <span class="avatar " style="--c:#BDC3C7;--ct:#121212" role="img" aria-label="Photo de Sylvain Durif"><img src="/programmes-2027/img/candidats/durif.jpg" alt="Sylvain Durif" width="76" height="76" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
@@ -612,7 +690,7 @@
       
       <button type="button" class="cand__ajout" data-compare="durif" data-libelle="" aria-pressed="false" aria-label="Ajouter Durif au comparateur">+ Comparer</button>
     </div>
-  </article><article class="cand" style="--c:#A0A0A0;--ct:#ffffff">
+  </article><article class="cand" style="--c:#A0A0A0;--ct:#ffffff;--cb:#7A5C99">
     <div class="cand__bande"></div>
     <div class="cand__corps">
       <span class="avatar " style="--c:#A0A0A0;--ct:#ffffff" role="img" aria-label="Photo de Benoît Mathieu"><svg class="avatar__silhouette" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="38" r="19"></circle><path d="M14 100c2-24 17-36 36-36s34 12 36 36z"></path></svg><span class="avatar__init avatar__init--petit">BM</span></span>
@@ -629,7 +707,7 @@
       <span class="tag">2 mesures</span>
       <button type="button" class="cand__ajout" data-compare="mathieu" data-libelle="" aria-pressed="false" aria-label="Ajouter Mathieu au comparateur">+ Comparer</button>
     </div>
-  </article><article class="cand" style="--c:#6C7A89;--ct:#ffffff">
+  </article><article class="cand" style="--c:#6C7A89;--ct:#ffffff;--cb:#7A5C99">
     <div class="cand__bande"></div>
     <div class="cand__corps">
       <span class="avatar " style="--c:#6C7A89;--ct:#ffffff" role="img" aria-label="Photo de Manolo Mlekuz"><img src="/programmes-2027/img/candidats/mlekuz.png" alt="Manolo Mlekuz" width="76" height="76" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
@@ -710,6 +788,15 @@
       <h2 class="section-titre">Les duels</h2>
       <div class="duels"><a class="duel" href="/programmes-2027/comparer/melenchon-vs-attal/"><span class="duel__avatars"><span class="avatar avatar--sm" style="--c:#CC2443;--ct:#ffffff" role="img" aria-label="Photo de Jean-Luc Mélenchon"><img src="/programmes-2027/img/candidats/melenchon.jpg" alt="Jean-Luc Mélenchon" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="avatar avatar--sm" style="--c:#F2B705;--ct:#121212" role="img" aria-label="Photo de Gabriel Attal"><img src="/programmes-2027/img/candidats/attal.jpg" alt="Gabriel Attal" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span></span><span>Mélenchon <b>ou</b> Attal</span></a><a class="duel" href="/programmes-2027/comparer/melenchon-vs-philippe/"><span class="duel__avatars"><span class="avatar avatar--sm" style="--c:#CC2443;--ct:#ffffff" role="img" aria-label="Photo de Jean-Luc Mélenchon"><img src="/programmes-2027/img/candidats/melenchon.jpg" alt="Jean-Luc Mélenchon" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="avatar avatar--sm" style="--c:#1D3E8F;--ct:#ffffff" role="img" aria-label="Photo de Édouard Philippe"><img src="/programmes-2027/img/candidats/philippe.jpg" alt="Édouard Philippe" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span></span><span>Mélenchon <b>ou</b> Philippe</span></a><a class="duel" href="/programmes-2027/comparer/attal-vs-philippe/"><span class="duel__avatars"><span class="avatar avatar--sm" style="--c:#F2B705;--ct:#121212" role="img" aria-label="Photo de Gabriel Attal"><img src="/programmes-2027/img/candidats/attal.jpg" alt="Gabriel Attal" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="avatar avatar--sm" style="--c:#1D3E8F;--ct:#ffffff" role="img" aria-label="Photo de Édouard Philippe"><img src="/programmes-2027/img/candidats/philippe.jpg" alt="Édouard Philippe" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span></span><span>Attal <b>ou</b> Philippe</span></a><a class="duel" href="/programmes-2027/comparer/melenchon-vs-villepin/"><span class="duel__avatars"><span class="avatar avatar--sm" style="--c:#CC2443;--ct:#ffffff" role="img" aria-label="Photo de Jean-Luc Mélenchon"><img src="/programmes-2027/img/candidats/melenchon.jpg" alt="Jean-Luc Mélenchon" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="avatar avatar--sm" style="--c:#0F1822;--ct:#ffffff" role="img" aria-label="Photo de Dominique de Villepin"><img src="/programmes-2027/img/candidats/villepin.jpg" alt="Dominique de Villepin" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span></span><span>Mélenchon <b>ou</b> de Villepin</span></a><a class="duel" href="/programmes-2027/comparer/melenchon-vs-glucksmann/"><span class="duel__avatars"><span class="avatar avatar--sm" style="--c:#CC2443;--ct:#ffffff" role="img" aria-label="Photo de Jean-Luc Mélenchon"><img src="/programmes-2027/img/candidats/melenchon.jpg" alt="Jean-Luc Mélenchon" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="avatar avatar--sm" style="--c:#F0457E;--ct:#ffffff" role="img" aria-label="Photo de Raphaël Glucksmann"><img src="/programmes-2027/img/candidats/glucksmann.jpg" alt="Raphaël Glucksmann" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span></span><span>Mélenchon <b>ou</b> Glucksmann</span></a><a class="duel" href="/programmes-2027/comparer/attal-vs-villepin/"><span class="duel__avatars"><span class="avatar avatar--sm" style="--c:#F2B705;--ct:#121212" role="img" aria-label="Photo de Gabriel Attal"><img src="/programmes-2027/img/candidats/attal.jpg" alt="Gabriel Attal" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="avatar avatar--sm" style="--c:#0F1822;--ct:#ffffff" role="img" aria-label="Photo de Dominique de Villepin"><img src="/programmes-2027/img/candidats/villepin.jpg" alt="Dominique de Villepin" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span></span><span>Attal <b>ou</b> de Villepin</span></a><a class="duel" href="/programmes-2027/comparer/melenchon-vs-retailleau/"><span class="duel__avatars"><span class="avatar avatar--sm" style="--c:#CC2443;--ct:#ffffff" role="img" aria-label="Photo de Jean-Luc Mélenchon"><img src="/programmes-2027/img/candidats/melenchon.jpg" alt="Jean-Luc Mélenchon" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="avatar avatar--sm" style="--c:#0066CC;--ct:#ffffff" role="img" aria-label="Photo de Bruno Retailleau"><img src="/programmes-2027/img/candidats/retailleau.jpg" alt="Bruno Retailleau" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span></span><span>Mélenchon <b>ou</b> Retailleau</span></a><a class="duel" href="/programmes-2027/comparer/melenchon-vs-cazeneuve/"><span class="duel__avatars"><span class="avatar avatar--sm" style="--c:#CC2443;--ct:#ffffff" role="img" aria-label="Photo de Jean-Luc Mélenchon"><img src="/programmes-2027/img/candidats/melenchon.jpg" alt="Jean-Luc Mélenchon" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="avatar avatar--sm" style="--c:#C2185B;--ct:#ffffff" role="img" aria-label="Photo de Bernard Cazeneuve"><img src="/programmes-2027/img/candidats/cazeneuve.jpg" alt="Bernard Cazeneuve" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span></span><span>Mélenchon <b>ou</b> Cazeneuve</span></a></div>
     </section>
+
+    <section class="section carte">
+      <h2 class="section-titre">En trois lignes</h2>
+      <div class="etapes">
+        <div class="etape"><span class="etape__num">1</span><div>Parcourez les candidats, classés de la <strong>gauche à la droite</strong>, avec la couleur de leur parti.</div></div>
+        <div class="etape"><span class="etape__num">2</span><div>Ouvrez une fiche pour lire le <strong>programme détaillé</strong>, thème par thème, chaque mesure avec sa source.</div></div>
+        <div class="etape"><span class="etape__num">3</span><div>Ajoutez-en jusqu'à 4 au comparateur et voyez <strong>qui propose quoi</strong>, côte à côte.</div></div>
+      </div>
+    </section>
     
     <section class="section carte carte--creme">
       
@@ -732,7 +819,7 @@
     <p class="small"><a href="/programmes-2027/methodo/">Méthodo &amp; sources</a> · Photos : Wikimedia Commons · <a href="https://github.com/Lingelo/programmes-2027">Données ouvertes sur GitHub</a></p>
   </footer>
 
-  <script type="module" src="/programmes-2027/js/app.js?v=9dd8f453"></script>
+  <script type="module" src="/programmes-2027/js/app.js?v=dc874a4c"></script>
 
 
 </body></html>

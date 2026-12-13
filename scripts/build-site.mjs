@@ -29,7 +29,8 @@ const BASE = new URL(SITE).pathname;
 const absolu = (chemin = '') => SITE + chemin.replace(/^\//, '');
 const gabarit = await lire('templates/page.html');
 const code = await lire('js/app.js');
-const VERSION = createHash('sha1').update(code + await lire('css/style.css')).digest('hex').slice(0, 8);
+// js/fond.js (fond WebGL de la home) est chargé par app.js avec le même numéro de version
+const VERSION = createHash('sha1').update(code + await lire('css/style.css') + await lire('js/fond.js')).digest('hex').slice(0, 8);
 const aujourdhui = new Date().toISOString().slice(0, 10);
 
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -267,6 +268,22 @@ async function rendre(p) {
   const doc = w.document;
   delete doc.documentElement.dataset.rendu;
   doc.querySelectorAll('[data-ok]').forEach((e) => e.removeAttribute('data-ok'));
+  // Accueil : la page générée doit être l'état final du défilement (frise dessinée, blocs en place),
+  // pour la lecture sans JavaScript et prefers-reduced-motion. Le DOM simulé n'anime rien (pas de matchMedia),
+  // mais on retire par sécurité tout état d'animation qui s'y serait glissé.
+  doc.querySelectorAll('[data-defile]').forEach((e) => {
+    e.classList.remove('anime', 'anime--pose');
+    e.removeAttribute('data-p');
+    for (const v of ['--k', '--tete', '--rang', '--pe']) e.style.removeProperty(v);
+    if (!e.getAttribute('style')) e.removeAttribute('style');
+    e.querySelectorAll('.frise__jalon').forEach((li) => { li.classList.remove('atteint'); li.style.removeProperty('--k'); });
+    e.querySelectorAll('.bloc').forEach((b) => b.style.removeProperty('--kb'));
+    e.querySelectorAll('.compte').forEach((c) => { c.classList.remove('compte--parti', 'compte--fini'); c.style.removeProperty('--nv'); if (!c.getAttribute('style')) c.removeAttribute('style'); });
+    e.querySelectorAll('.cand--entree').forEach((c) => { c.classList.remove('cand--entree'); c.style.removeProperty('--retard'); });
+  });
+  doc.querySelectorAll('.hero__aller').forEach((a) => a.classList.remove('appel'));
+  doc.querySelectorAll('.moment').forEach((m) => m.classList.remove('moment--gl'));
+  doc.querySelectorAll('.moment__fond').forEach((f) => { f.replaceChildren(); f.className = 'moment__fond'; for (const k of ['fond', 'raison', 'intervalle', 'palier', 'extremes']) delete f.dataset[k]; });
   const sortie = '<!doctype html>\n' + doc.documentElement.outerHTML + '\n';
   w.close();
   return sortie;
