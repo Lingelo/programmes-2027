@@ -3,7 +3,7 @@
  "licence": "CC BY 4.0",
  "page": "https://www.france-vote.fr/donnees",
  "avertissement": "Lecture éditoriale et indicative des positions connues de chaque mouvement. Les candidatures et les programmes de 2027 ne sont pas arrêtés.",
- "recupereLe": "2026-12-12",
+ "recupereLe": "2026-12-13",
  "echelle": {
   "0": "Position nuancée, non tranchée ou absente",
   "1": "Plutôt favorable",
@@ -1095,10 +1095,10 @@
      "date": "2025-02-13"
     },
     "san3": {
-     "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/2107",
-     "titre": "Analyse du scrutin public n° 2107 sur l’ensemble de la proposition de loi relative au droit à l’aide à mourir",
-     "editeur": "Assemblée nationale",
-     "date": "2025-05-27"
+     "url": "https://www.franceinfo.fr/societe/euthanasie/fin-de-vie-le-texte-adopte-a-l-assemblee-nationale-est-equilibre-salue-francois-ruffin_7830914.html",
+     "titre": "Fin de vie : le texte adopté à l'Assemblée nationale est « équilibré », salue François Ruffin",
+     "editeur": "franceinfo",
+     "date": "2026-02-26"
     },
     "san4": null,
     "edu1": null,
@@ -1292,7 +1292,12 @@
      "editeur": "LCP",
      "date": "2022-03-25"
     },
-    "san3": null,
+    "san3": {
+     "url": "https://www.franceinfo.fr/societe/euthanasie/fabien-roussel-souhaite-que-les-futures-propositions-de-la-convention-citoyenne-sur-la-fin-de-vie-puissent-etre-traduites-dans-la-loi_5536551.html",
+     "titre": "Fabien Roussel souhaite que les futures propositions de la Convention citoyenne sur la fin de vie « puissent être traduites dans la loi »",
+     "editeur": "franceinfo",
+     "date": "2022-12-10"
+    },
     "san4": {
      "url": "https://www.lequotidiendumedecin.fr/actus-medicales/politique-de-sante/fabien-roussel-je-veux-creer-un-service-public-du-grand-age",
      "titre": "Fabien Roussel : « Je veux créer un service public du grand âge »",
@@ -1633,7 +1638,12 @@
      "date": "2025-01-04"
     },
     "san2": null,
-    "san3": null,
+    "san3": {
+     "url": "https://www.franceinfo.fr/replay-radio/19h20-politique/droit-a-l-aide-a-mourir-je-suis-tres-emue-c-est-enfin-une-bonne-nouvelle-reagit-marine-tondelier_7259172.html",
+     "titre": "Droit à l'aide à mourir : « Je suis très émue, c'est enfin une bonne nouvelle », réagit Marine Tondelier",
+     "editeur": "franceinfo",
+     "date": "2025-05-27"
+    },
     "san4": null,
     "edu1": null,
     "edu2": null,
@@ -3192,7 +3202,7 @@
     "soc4": -2,
     "san1": -1,
     "san2": -1,
-    "san3": 0,
+    "san3": -1,
     "san4": -2,
     "edu1": 1,
     "edu2": 2,
@@ -3368,7 +3378,12 @@
      "editeur": "Nouvelle Énergie (parti de David Lisnard)",
      "date": "2026-10-16"
     },
-    "san3": null,
+    "san3": {
+     "url": "https://www.tahitinews.co/presidentielle-david-lisnard-detaille-certains-points-de-son-programme/",
+     "titre": "Présidentielle : David Lisnard détaille certains points de son programme",
+     "editeur": "AFP (reprise par Tahiti Infos) ; franceinfo, direct de « L'Heure de vérité » (France 2), même soir",
+     "date": "2026-12-11"
+    },
     "san4": {
      "url": "https://www.unenouvelleenergie.fr/questions/david-lisnard-veut-il-supprimer-la-securite-sociale/",
      "titre": "David Lisnard veut-il supprimer la Sécurité sociale ?",
@@ -3397,7 +3412,7 @@
    },
    "boussole": {
     "eco": 92,
-    "soc": 55
+    "soc": 57
    }
   },
   "retailleau": {
@@ -4449,10 +4464,10 @@
      "date": "2022-03-25"
     },
     "san3": {
-     "url": "https://www.sudradio.fr/societe/fin-de-vie-ce-que-les-partis-politiques-pensent-de-laide-a-mourir",
-     "titre": "Fin de vie : ce que les partis politiques pensent de l’aide à mourir",
-     "editeur": "Sud Radio",
-     "date": "2025-05-16"
+     "url": "https://www.franceinfo.fr/societe/euthanasie/presidentielle-2027-les-candidats-hostiles-a-la-loi-sur-la-fin-de-vie-vont-ils-promettre-de-l-abroger_8108582.html",
+     "titre": "Présidentielle 2027 : les candidats hostiles à la loi sur la fin de vie vont-ils promettre de l'abroger ?",
+     "editeur": "franceinfo",
+     "date": "2026-07-17"
     },
     "san4": {
      "url": "https://www.publicsenat.fr/actualites/politique/le-programme-fillon-sur-la-sante-donne-la-nausee-a-marine-le-pen-51200",
@@ -4676,7 +4691,12 @@
      "date": "2022-03-16"
     },
     "san2": null,
-    "san3": null,
+    "san3": {
+     "url": "https://www.franceinfo.fr/societe/euthanasie/presidentielle-2027-les-candidats-hostiles-a-la-loi-sur-la-fin-de-vie-vont-ils-promettre-de-l-abroger_8108582.html",
+     "titre": "Présidentielle 2027 : les candidats hostiles à la loi sur la fin de vie vont-ils promettre de l'abroger ?",
+     "editeur": "franceinfo",
+     "date": "2026-07-17"
+    },
     "san4": null,
     "edu1": {
      "url": "https://www.publicsenat.fr/actualites/politique/presidentielle-eric-zemmour-egratigne-les-journalistes-et-promet-une-revolution",
