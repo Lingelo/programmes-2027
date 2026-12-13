@@ -116,6 +116,20 @@ async function controlerAccueil(page, w) {
       const jEntete = document.querySelector('#countdown b')?.textContent.match(/\d+/)?.[0];
       if (frise.dataset.cible === tour1 && jFrise && jEntete && jFrise !== jEntete) res.push(`frise J-${jFrise} ≠ en-tête ${jEntete} jours`);
     }
+    // 2 bis. Fond du moment : aucun texte posé directement dessus (tout le texte est sur une carte opaque),
+    // état connu, résolution plafonnée (1,5 pixel de tampon par px CSS au plus)
+    const moment = document.querySelector('.moment');
+    if (moment) {
+      const nus = [...moment.querySelectorAll('*')].filter((el) => [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()) && !el.closest('.panneau, .carte'));
+      if (nus.length) res.push(`fond : texte posé directement sur le fond (« ${nus[0].textContent.trim().slice(0, 30)} »)`);
+      const fond = moment.querySelector('.moment__fond');
+      if (!fond) res.push('fond du moment absent');
+      else {
+        if (!['actif', 'pause', 'repli'].includes(fond.dataset.fond)) res.push(`fond : état inattendu « ${fond.dataset.fond} »`);
+        const c = fond.querySelector('canvas');
+        if (c && c.width / Math.max(1, c.getBoundingClientRect().width) > 1.51) res.push(`fond : densité ${(c.width / c.getBoundingClientRect().width).toFixed(2)} > 1,5`);
+      }
+    }
     // 3. Blocs : chaque candidat de la liste compté une fois (hors liste officielle, qui restreint les blocs)
     const blocs = document.querySelector('.blocs');
     if (blocs && !/officiels/.test(blocs.querySelector('h2')?.textContent || '')) {
@@ -133,6 +147,9 @@ async function controlerAccueil(page, w) {
   });
   await page.waitForTimeout(800); // transitions CSS (0,5 s)
   out.push(...(await page.evaluate(etatFinalAccueil)).map((x) => `après défilement : ${x}`));
+  // 5. Le fond s'arrête quand la zone n'est plus visible (bas de page)
+  const etatBas = await page.evaluate(async () => { scrollTo(0, document.documentElement.scrollHeight); await new Promise((r) => setTimeout(r, 300)); return document.querySelector('.moment__fond')?.dataset.fond; });
+  if (etatBas === 'actif') out.push('fond : toujours actif hors écran');
   await page.evaluate(() => scrollTo(0, 0));
   return out;
 }
@@ -195,14 +212,28 @@ for (const w of largeurs) {
 }
 
 // Accueil sans animation (prefers-reduced-motion) et sans JavaScript : la frise doit être entièrement dessinée
-// et les blocs en place dès l'arrivée, sans défiler.
+// et les blocs en place dès l'arrivée, sans défiler. Sans WebGL (ou reduced-motion) : fond CSS statique, sans erreur.
+const sansWebgl = () => { const orig = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (t, ...r) { return /webgl/.test(t) ? null : orig.call(this, t, ...r); }; };
 for (const w of [390, 1280]) {
-  for (const [mode, options] of [['reduced-motion', { reducedMotion: 'reduce' }], ['sans JavaScript', { javaScriptEnabled: false }]]) {
-    const ctx = await navigateur.newContext({ viewport: { width: w, height: 900 }, ...options });
+  for (const [mode, options] of [['reduced-motion', { reducedMotion: 'reduce' }], ['sans JavaScript', { javaScriptEnabled: false }], ['sans WebGL', { init: sansWebgl }]]) {
+    const { init, ...opts } = options;
+    const ctx = await navigateur.newContext({ viewport: { width: w, height: 900 }, ...opts });
     const page = await ctx.newPage();
+    if (init) await page.addInitScript(init);
+    const erreurs = [];
+    page.on('pageerror', (e) => erreurs.push(e.message));
+    page.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) erreurs.push(m.text()); });
     await page.goto(ORIGINE, { waitUntil: 'load' });
-    if (options.reducedMotion) await page.waitForFunction(() => document.documentElement.dataset.rendu, null, { timeout: 5000 }).catch(() => problemes.push(`${String(w).padEnd(5)} /  ${mode} : rendu jamais terminé`));
-    for (const x of await page.evaluate(etatFinalAccueil)) problemes.push(`${String(w).padEnd(5)} /  ${mode} : ${x}`);
+    const etiquette = `${String(w).padEnd(5)} /  ${mode} :`;
+    if (opts.javaScriptEnabled !== false) {
+      await page.waitForFunction(() => document.documentElement.dataset.rendu, null, { timeout: 5000 }).catch(() => problemes.push(`${etiquette} rendu jamais terminé`));
+      await page.waitForTimeout(500); // chargement de js/fond.js
+      const fond = await page.evaluate(() => { const f = document.querySelector('.moment__fond'); return f && { etat: f.dataset.fond, canevas: !!f.querySelector('canvas'), image: getComputedStyle(f).backgroundImage }; });
+      if (!fond) problemes.push(`${etiquette} fond du moment absent`);
+      else if (fond.etat !== 'repli' || fond.canevas || fond.image === 'none') problemes.push(`${etiquette} fond attendu en repli CSS (état ${fond.etat}, canevas ${fond.canevas})`);
+    }
+    if (mode !== 'sans WebGL') for (const x of await page.evaluate(etatFinalAccueil)) problemes.push(`${etiquette} ${x}`);
+    for (const e of erreurs) problemes.push(`${etiquette} erreur JS : ${e}`);
     await ctx.close();
   }
 }

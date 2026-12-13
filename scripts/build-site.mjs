@@ -29,7 +29,8 @@ const BASE = new URL(SITE).pathname;
 const absolu = (chemin = '') => SITE + chemin.replace(/^\//, '');
 const gabarit = await lire('templates/page.html');
 const code = await lire('js/app.js');
-const VERSION = createHash('sha1').update(code + await lire('css/style.css')).digest('hex').slice(0, 8);
+// js/fond.js (fond WebGL de la home) est chargé par app.js avec le même numéro de version
+const VERSION = createHash('sha1').update(code + await lire('css/style.css') + await lire('js/fond.js')).digest('hex').slice(0, 8);
 const aujourdhui = new Date().toISOString().slice(0, 10);
 
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -277,7 +278,9 @@ async function rendre(p) {
     e.style.removeProperty('--tete');
     if (!e.getAttribute('style')) e.removeAttribute('style');
     e.querySelectorAll('.frise__jalon').forEach((li) => { li.classList.remove('atteint'); li.style.removeProperty('--k'); });
+    e.querySelectorAll('.bloc').forEach((b) => b.style.removeProperty('--kb'));
   });
+  doc.querySelectorAll('.moment__fond').forEach((f) => { f.replaceChildren(); f.className = 'moment__fond'; delete f.dataset.fond; });
   const sortie = '<!doctype html>\n' + doc.documentElement.outerHTML + '\n';
   w.close();
   return sortie;

@@ -246,9 +246,11 @@ function vueAccueil() {
       <p class="hero__raccourcis"><a class="hero__aller" href="#candidats">Aller aux candidats ↓</a>${bq ? ' <a href="#boussole-accueil">La boussole ↓</a>' : ''}</p>
     </section>
 
-    ${blocFrise()}
-
-    ${blocBlocs()}
+    <div class="moment">
+      <div class="moment__fond" aria-hidden="true"></div>
+      ${blocFrise()}
+      ${blocBlocs()}
+    </div>
 
     ${blocListeOfficielle()}
 
@@ -298,6 +300,7 @@ function vueAccueil() {
   }));
   activerBoussoles(app);
   activerDefilement();
+  activerFond();
 }
 
 // ---------- Accueil : la frise jusqu'au 1er tour ----------
@@ -354,7 +357,7 @@ function blocFrise() {
       </li>`;
   }).join('');
   return `
-    <section class="section moment" aria-labelledby="titre-frise">
+    <section class="section" aria-labelledby="titre-frise">
       <div class="panneau frise" data-defile="frise" data-cible="${cible}">
         <div class="panneau__titre"><h2 class="frise__titre" id="titre-frise">${cible ? `Calendrier jusqu'au ${esc(dateFr(cible, { day: 'numeric', month: 'long' }))}` : 'Calendrier de l\'élection'}</h2><span class="live" aria-hidden="true">● LIVE</span></div>
         ${enTete}
@@ -379,7 +382,10 @@ function blocBlocs() {
   const groupes = state.data.bords.map((b) => ({ b, cs: actifs.filter((c) => c.bord === b.id) })).filter((g) => g.cs.length);
   const axe = groupes.filter((g) => g.b.id !== BORD_HORS_AXE);
   const hors = groupes.filter((g) => g.b.id === BORD_HORS_AXE);
-  const bloc = ({ b, cs }, classe = '') => `<li class="bloc${classe}">
+  // Couleur d'un bord : celle de son premier candidat dans l'ordre du fichier, comme les pastilles des filtres
+  // de la liste (data/candidats.json ne donne pas de couleur aux bords). Même traitement pour tous les bords.
+  const bloc = ({ b, cs }, classe = '') => `<li class="bloc${classe}" style="--cb:${esc(cs[0].couleur)}">
+      <span class="bloc__bande" aria-hidden="true"></span>
       <h3 class="bloc__nom">${esc(b.label)}</h3>
       <p class="bloc__nb"><b>${cs.length}</b> <span class="bloc__unite">${cs.length > 1 ? 'candidats' : 'candidat'}</span></p>
       <span class="bloc__pastilles" aria-hidden="true">${cs.map((c) => `<span class="pastille" style="background:${esc(c.couleur)}"></span>`).join('')}</span>
@@ -436,8 +442,31 @@ function majDefilement() {
     if (el.dataset.p === p.toFixed(3)) return;
     el.dataset.p = p.toFixed(3);
     if (el.dataset.defile === 'frise') dessinerFrise(el, p);
-    else el.style.setProperty('--k', easeOutCubic(p).toFixed(4));
+    else placerBlocs(el, p);
   });
+}
+
+// Blocs : même mouvement pour tous, avec un léger décalage dans l'ordre de lecture (gauche → droite, puis
+// « Hors clivage ») ; chacun finit à la même progression (p = 1), quel que soit son rang.
+const DECALAGE_BLOC = 0.04;
+function placerBlocs(el, p) {
+  const blocs = [...el.querySelectorAll('.bloc')];
+  const etire = 1 + DECALAGE_BLOC * Math.max(0, blocs.length - 1);
+  blocs.forEach((b, i) => b.style.setProperty('--kb', easeOutCubic(clamp01(p * etire - i * DECALAGE_BLOC)).toFixed(4)));
+}
+
+// Fond WebGL du moment (js/fond.js) : chargé à la demande, seulement sur la home, si le mouvement est permis.
+// Sans WebGL, appareil lent ou erreur : le fond CSS statique de .moment__fond reste en place.
+let arretFond = null;
+function activerFond() {
+  const cadre = document.querySelector('.moment__fond');
+  if (!cadre || typeof matchMedia !== 'function') return; // (DOM simulé de la génération : rien)
+  const raison = !mouvementPermis() ? 'mouvement-reduit' : typeof IntersectionObserver !== 'function' || typeof ResizeObserver !== 'function' ? 'navigateur' : '';
+  if (raison) { cadre.dataset.fond = 'repli'; cadre.dataset.raison = raison; return; }
+  const version = document.querySelector('script[src*="js/app.js"]')?.src.match(/[?&]v=([\w-]+)/)?.[1] || '';
+  import(lien(`js/fond.js${version ? `?v=${version}` : ''}`))
+    .then((m) => { arretFond?.(); arretFond = m.demarrer(cadre); })
+    .catch(() => { cadre.dataset.fond = 'repli'; cadre.dataset.raison = 'chargement'; });
 }
 
 function activerDefilement() {

@@ -618,13 +618,36 @@ main { display: block; max-width: 1100px; margin: 0 auto; padding: 22px 16px 120
 @media (prefers-reduced-motion: no-preference) {
   .js .frise__troncon { transform: scaleX(var(--k, 0)); transition: transform .45s cubic-bezier(.16, 1, .3, 1); }
   .js .frise__jalon:not(.atteint) .frise__point { background: var(--encre); }
-  .js .blocs .bloc { transform: translateY(calc((1 - var(--k, 0)) * 18px)); transition: transform .5s cubic-bezier(.16, 1, .3, 1); }
-  .js .blocs .bloc__pastilles .pastille { transform: scale(var(--k, 0)); transition: transform .5s cubic-bezier(.34, 1.56, .64, 1); }
-  .anime--pose .frise__troncon, .anime--pose .frise__tete, .anime--pose .bloc, .anime--pose .pastille { transition: none !important; }
+  .js .blocs .bloc { transform: translateY(calc((1 - var(--kb, 0)) * 18px)); transition: transform .5s cubic-bezier(.16, 1, .3, 1); }
+  .js .blocs .bloc__pastilles .pastille { transform: scale(var(--kb, 0)); transition: transform .5s cubic-bezier(.34, 1.56, .64, 1); }
+  /* Bande du bloc : passe du crème à la couleur du bord à mesure qu'il se met en place */
+  .js .blocs .bloc__bande { background: color-mix(in srgb, var(--cb) calc(var(--kb, 0) * 100%), var(--creme)); transition: background-color .5s cubic-bezier(.16, 1, .3, 1); }
+  /* Jalons : quand le tracé les atteint, le texte se pose et le libellé passe du crème au jaune
+     (pas d'opacité réduite : le texte reste au contraste normal avant d'être atteint) */
+  .js .frise__texte { translate: 0 6px; transition: translate .5s cubic-bezier(.16, 1, .3, 1); }
+  .js .frise__libelle { transition: color .5s cubic-bezier(.16, 1, .3, 1); }
+  .js .frise__jalon:not(.atteint) .frise__libelle { color: var(--creme); }
+  .js .frise__jalon.atteint .frise__texte { translate: none; }
+  .anime--pose .frise__troncon, .anime--pose .frise__tete, .anime--pose .frise__texte, .anime--pose .bloc, .anime--pose .bloc__bande, .anime--pose .pastille { transition: none !important; }
 }
 @media (prefers-reduced-motion: no-preference) and (max-width: 719px) {
   .js .frise__troncon { transform: scaleY(var(--k, 0)); }
 }
+
+/* ---------- Accueil : fond du moment (WebGL, js/fond.js ; repli CSS statique) ----------
+   Pleine largeur derrière la frise et les blocs (cartes opaques : le texte n'est jamais posé sur le fond).
+   Repli (sans WebGL, reduced-motion, appareil lent, sans JavaScript) : un halo crème fixe sur la trame habituelle. */
+.moment { position: relative; isolation: isolate; }
+.moment__fond {
+  position: absolute; z-index: -1; top: -30px; bottom: -30px; left: 50%; width: 100vw; transform: translateX(-50%);
+  pointer-events: none; overflow: hidden;
+  background:
+    radial-gradient(ellipse 55% 40% at 22% 28%, rgba(255, 247, 214, .5), transparent 70%),
+    radial-gradient(ellipse 50% 35% at 78% 78%, rgba(255, 247, 214, .35), transparent 70%);
+}
+.moment__fond canvas { display: block; width: 100%; height: 100%; opacity: 0; transition: opacity .8s cubic-bezier(.22, 1, .36, 1); }
+.moment__fond--gl { background: none; }
+.moment__fond--gl canvas { opacity: 1; }
 
 /* ---------- Accueil : les candidats par bord politique ---------- */
 .blocs__sens { display: flex; justify-content: space-between; font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; margin: 0 0 8px; }
@@ -642,6 +665,7 @@ main { display: block; max-width: 1100px; margin: 0 auto; padding: 22px 16px 120
 .bloc__pastilles .pastille { width: 13px; height: 13px; border-radius: 50%; border: 2px solid var(--encre); }
 .bloc__cands { flex: 1 0 100%; list-style: none; margin: 1px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 4px; font-size: .86rem; font-weight: 500; line-height: 1.3; }
 .bloc__cands li:not(:last-child)::after { content: " ·"; }
+.bloc__bande { flex: 1 0 100%; height: 6px; margin: 0 0 5px; border: 1.5px solid var(--encre); border-radius: 4px; background: var(--cb); }
 .blocs__hors { margin-top: 0; }
 .bloc--hors .bloc__nom { flex-basis: auto; }
 @media (min-width: 720px) {
@@ -649,7 +673,8 @@ main { display: block; max-width: 1100px; margin: 0 auto; padding: 22px 16px 120
   .bloc__unite { position: static; width: auto; height: auto; overflow: visible; clip: auto; }
   .bloc__nom { flex: none; }
   .blocs__axe { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-  .bloc { display: grid; grid-template-columns: 1fr; align-content: start; gap: 0; background: var(--creme); border: 2.5px solid var(--encre); border-radius: var(--radius-sm); padding: 8px 10px; }
+  .bloc { display: grid; grid-template-columns: 1fr; align-content: start; gap: 0; background: var(--creme); border: 2.5px solid var(--encre); border-radius: var(--radius-sm); padding: 8px 10px; overflow: hidden; }
+  .bloc__bande { grid-column: 1 / -1; height: 9px; margin: -8px -10px 8px; border: 0; border-bottom: 2.5px solid var(--encre); border-radius: 0; }
   .blocs__axe .bloc:nth-child(-n+2) { border-top: 2.5px solid var(--encre); padding-top: 8px; }
   .bloc__nb { margin-top: 2px; }
   .bloc__nb b { font-size: 1.2rem; }
@@ -657,8 +682,8 @@ main { display: block; max-width: 1100px; margin: 0 auto; padding: 22px 16px 120
   .bloc__cands { margin-top: 4px; }
   .bloc--hors { grid-template-columns: 11rem 1fr; gap: 0 10px; border-top: 2.5px solid var(--encre); padding: 8px 10px; }
   .bloc--hors .bloc__nom, .bloc--hors .bloc__nb { grid-column: 1; }
-  .bloc--hors .bloc__pastilles { grid-column: 2; grid-row: 1; margin-top: 2px; }
-  .bloc--hors .bloc__cands { grid-column: 2; grid-row: 2 / span 2; }
+  .bloc--hors .bloc__pastilles { grid-column: 2; grid-row: 2; margin-top: 2px; }
+  .bloc--hors .bloc__cands { grid-column: 2; grid-row: 3 / span 2; }
 }
 @media (max-width: 719px) { .blocs__sens { display: none; } }
 @media (min-width: 1000px) {
