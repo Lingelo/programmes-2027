@@ -89,6 +89,8 @@ function etatFinalAccueil() {
 }
 
 async function controlerAccueil(page, w) {
+  // js/fond.js est importé à la demande : sur une machine lente, son état peut arriver après le rendu
+  await page.waitForFunction(() => !document.querySelector('.moment__fond') || document.querySelector('.moment__fond').dataset.fond, null, { timeout: 5000 }).catch(() => {});
   const out = await page.evaluate(({ max, w, tour1 }) => {
     const res = [];
     const inter = (a, b) => a.left < b.right - 0.5 && b.left < a.right - 0.5 && a.top < b.bottom - 0.5 && b.top < a.bottom - 0.5;
@@ -227,7 +229,8 @@ for (const w of [390, 1280]) {
     const etiquette = `${String(w).padEnd(5)} /  ${mode} :`;
     if (opts.javaScriptEnabled !== false) {
       await page.waitForFunction(() => document.documentElement.dataset.rendu, null, { timeout: 5000 }).catch(() => problemes.push(`${etiquette} rendu jamais terminé`));
-      await page.waitForTimeout(500); // chargement de js/fond.js
+      // chargement de js/fond.js (import dynamique) : attendre un état plutôt qu'une durée fixe
+      await page.waitForFunction(() => document.querySelector('.moment__fond')?.dataset.fond, null, { timeout: 5000 }).catch(() => {});
       const fond = await page.evaluate(() => { const f = document.querySelector('.moment__fond'); return f && { etat: f.dataset.fond, canevas: !!f.querySelector('canvas'), image: getComputedStyle(f).backgroundImage }; });
       if (!fond) problemes.push(`${etiquette} fond du moment absent`);
       else if (fond.etat !== 'repli' || fond.canevas || fond.image === 'none') problemes.push(`${etiquette} fond attendu en repli CSS (état ${fond.etat}, canevas ${fond.canevas})`);
