@@ -318,9 +318,12 @@ function jalonsFrise(auj = isoLocal()) {
   const avenir = officiels.filter((j) => j.date >= auj);
   // Après le 2nd tour : la frise montre les deux tours, passés.
   if (!avenir.length) return officiels.filter((j) => j.id !== 'cloture').map((j) => ({ ...j, passe: true }));
-  return avenir[0].date === auj
+  const jalons = avenir[0].date === auj
     ? avenir.map((j, i) => (i ? j : { ...j, aujourdhui: true }))
     : [{ id: 'aujourdhui', date: auj, libelle: 'Aujourd\'hui', aujourdhui: true }, ...avenir];
+  // Jour du 2nd tour : un seul jalon restant, on garde le précédent (passé) pour qu'il y ait un tracé
+  const precedent = officiels.filter((j) => j.date < auj).pop();
+  return jalons.length < 2 && precedent ? [{ ...precedent, passe: true }, ...jalons] : jalons;
 }
 
 function blocFrise() {
@@ -332,6 +335,8 @@ function blocFrise() {
   const debut = jalons[0].date;
   const total = Math.max(1, joursEntre(debut, jalons[jalons.length - 1].date));
   const pos = jalons.map((j) => +(joursEntre(debut, j.date) / total * 100).toFixed(2));
+  // Date visée par le grand compte à rebours (lue par le contrôle de rendu, qui le compare à l'en-tête)
+  const cible = auj < e.tour1 ? e.tour1 : auj <= e.tour2 ? e.tour2 : '';
   const enTete = auj < e.tour1 ? `<div class="panneau__gros">J-${joursAvant(e.tour1)}</div><div class="panneau__sous">avant le 1<sup>er</sup> tour · ${esc(dateFr(e.tour1))}</div>`
     : auj === e.tour1 ? `<div class="panneau__gros">Jour J</div><div class="panneau__sous">1<sup>er</sup> tour aujourd'hui · ${esc(dateFr(e.tour1))}</div>`
     : auj < e.tour2 ? `<div class="panneau__gros">J-${joursAvant(e.tour2)}</div><div class="panneau__sous">avant le 2<sup>nd</sup> tour · ${esc(dateFr(e.tour2))}</div>`
@@ -350,14 +355,14 @@ function blocFrise() {
   }).join('');
   return `
     <section class="section moment" aria-labelledby="titre-frise">
-      <div class="panneau frise" data-defile="frise">
-        <div class="panneau__titre"><h2 class="frise__titre" id="titre-frise">Calendrier jusqu'au ${esc(dateFr(e.tour1, { day: 'numeric', month: 'long' }))}</h2><span class="live" aria-hidden="true">● LIVE</span></div>
+      <div class="panneau frise" data-defile="frise" data-cible="${cible}">
+        <div class="panneau__titre"><h2 class="frise__titre" id="titre-frise">${cible ? `Calendrier jusqu'au ${esc(dateFr(cible, { day: 'numeric', month: 'long' }))}` : 'Calendrier de l\'élection'}</h2><span class="live" aria-hidden="true">● LIVE</span></div>
         ${enTete}
         <div class="frise__axe">
           <ol class="frise__jalons">${items}</ol>
           <span class="frise__tete" aria-hidden="true"></span>
         </div>
-        <p class="frise__sources">Dates officielles. Tours&nbsp;: <a href="${esc(e.source)}" target="_blank" rel="noopener">service-public.gouv.fr ↗</a> · parrainages&nbsp;: <a href="${URLS.signatures()}">calendrier des signatures</a></p>
+        <p class="frise__sources">Sources&nbsp;: <a href="${esc(e.source)}" target="_blank" rel="noopener">service-public.gouv.fr ↗</a> (tours), <a href="${URLS.signatures()}">page Signatures</a> (parrainages)</p>
         <hr>
         <p class="frise__chiffres"><span><b>${cands.length}</b> candidats</span> <span><b>${cands.filter((c) => nbProps(c) > 0).length}</b> avec propositions</span> <span><b>${cands.reduce((n, c) => n + nbProps(c), 0)}</b> mesures sourcées</span> <span><b>${d.themes.length}</b> thèmes</span> <a class="panneau__lien" href="${URLS.statistiques()}">Les candidats en chiffres →</a></p>
       </div>
@@ -386,7 +391,7 @@ function blocBlocs() {
       <p class="blocs__sens mono" aria-hidden="true"><span>← Gauche</span><span>Droite →</span></p>
       <ol class="blocs__axe" style="--nb:${axe.length}">${axe.map((g) => bloc(g)).join('')}</ol>
       ${hors.length ? `<ul class="blocs__hors">${hors.map((g) => bloc(g, ' bloc--hors')).join('')}</ul>` : ''}
-      <p class="mono small credit">De la gauche vers la droite, selon le bord de chaque candidat. Ni sondage ni classement&nbsp;: un candidat, une pastille. ${aideTexte('neutralite', 'Pourquoi cet ordre ?')}</p>
+      <p class="mono small credit">Bords de la gauche vers la droite. Ni sondage ni classement&nbsp;: un candidat, une pastille. ${aideTexte('neutralite', 'Pourquoi cet ordre ?')}</p>
     </section>`;
 }
 

@@ -63,7 +63,10 @@ const largeurs = rapide ? [390, 1280] : [360, 390, 768, 1280];
 
 // ---------- Accueil : moment de défilement (frise jusqu'au 1er tour, candidats par bord) ----------
 // La home s'ouvre sur la liste des candidats : le moment au-dessus doit rester court et la liste atteignable d'emblée.
-const MAX_ECRANS_AVANT_LISTE = { ordinateur: 1.8, telephone: 2.6 }; // haut de #candidats, en hauteurs d'écran (900 px)
+// Longueur du moment = du haut de la frise au bas des blocs, en hauteurs d'écran (900 px). On ne mesure pas la distance
+// jusqu'à la liste : la liste officielle et la veille, affichées seulement quand elles existent, s'intercalent avant.
+// Mesuré le 13/12/2026 : 0,89 écran à 1440 px, 1,4 à 375 px. Marge pour les variations de données (nouveaux candidats).
+const MAX_ECRANS_MOMENT = { ordinateur: 1.25, telephone: 1.7 };
 
 // Exécutée dans la page : la frise est entièrement dessinée et les pastilles en place (état final).
 function etatFinalAccueil() {
@@ -86,17 +89,20 @@ function etatFinalAccueil() {
 }
 
 async function controlerAccueil(page, w) {
-  const out = await page.evaluate(({ max, w }) => {
+  const out = await page.evaluate(({ max, w, tour1 }) => {
     const res = [];
     const inter = (a, b) => a.left < b.right - 0.5 && b.left < a.right - 0.5 && a.top < b.bottom - 0.5 && b.top < a.bottom - 0.5;
-    // 1. Lien « Aller aux candidats » visible dès l'arrivée, liste pas trop loin
+    // 1. Lien « Aller aux candidats » visible dès l'arrivée, liste présente, moment court
     const aller = document.querySelector('a.hero__aller[href="#candidats"]');
     if (!aller) res.push('lien « Aller aux candidats » absent');
     else if (aller.getBoundingClientRect().bottom > innerHeight) res.push('lien « Aller aux candidats » hors du premier écran');
-    const liste = document.getElementById('candidats');
-    const ecrans = liste ? (liste.getBoundingClientRect().top + scrollY) / innerHeight : Infinity;
-    const plafond = w >= 720 ? max.ordinateur : max.telephone;
-    if (ecrans > plafond) res.push(`liste des candidats à ${ecrans.toFixed(2)} écrans du haut (max ${plafond})`);
+    if (!document.getElementById('candidats')) res.push('liste des candidats (#candidats) absente');
+    const debut = document.querySelector('.moment'), fin = document.querySelector('.blocs');
+    if (debut && fin) {
+      const ecrans = (fin.getBoundingClientRect().bottom - debut.getBoundingClientRect().top) / innerHeight;
+      const plafond = w >= 720 ? max.ordinateur : max.telephone;
+      if (ecrans > plafond) res.push(`moment de défilement long de ${ecrans.toFixed(2)} écrans (max ${plafond})`);
+    }
     // 2. Frise : étiquettes sans chevauchement, dans le panneau ; J-N identique à celui de l'en-tête
     const frise = document.querySelector('.frise');
     if (frise) {
@@ -105,9 +111,10 @@ async function controlerAccueil(page, w) {
       for (let i = 0; i < textes.length; i++) for (let j = i + 1; j < textes.length; j++)
         if (inter(textes[i].r, textes[j].r)) res.push(`frise : « ${textes[i].t} » chevauche « ${textes[j].t} »`);
       textes.forEach(({ t, r }) => { if (r.left < cadre.left || r.right > cadre.right) res.push(`frise : « ${t} » sort du panneau`); });
+      // (seulement quand les deux visent le 1er tour : entre les deux tours, la frise compte vers le 2nd)
       const jFrise = frise.querySelector('.panneau__gros')?.textContent.match(/J-(\d+)/)?.[1];
       const jEntete = document.querySelector('#countdown b')?.textContent.match(/\d+/)?.[0];
-      if (jFrise && jEntete && jFrise !== jEntete) res.push(`frise J-${jFrise} ≠ en-tête ${jEntete} jours`);
+      if (frise.dataset.cible === tour1 && jFrise && jEntete && jFrise !== jEntete) res.push(`frise J-${jFrise} ≠ en-tête ${jEntete} jours`);
     }
     // 3. Blocs : chaque candidat de la liste compté une fois (hors liste officielle, qui restreint les blocs)
     const blocs = document.querySelector('.blocs');
@@ -118,7 +125,7 @@ async function controlerAccueil(page, w) {
       if (somme !== noms || somme !== cartes) res.push(`blocs : ${somme} comptés, ${noms} noms, ${cartes} cartes dans la liste`);
     }
     return res;
-  }, { max: MAX_ECRANS_AVANT_LISTE, w });
+  }, { max: MAX_ECRANS_MOMENT, w, tour1: data.meta.election.tour1 });
   // 4. Après défilement jusqu'à la liste, la frise est entièrement dessinée et les blocs en place
   await page.evaluate(async () => {
     const cible = document.getElementById('candidats').getBoundingClientRect().top + scrollY;

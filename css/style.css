@@ -593,6 +593,8 @@ main { display: block; max-width: 1100px; margin: 0 auto; padding: 22px 16px 120
   .frise__libelle::after { content: " ·"; color: var(--creme); font-weight: 400; }
   /* Moment plus court sur téléphone : les compteurs restent sur la page Statistiques (lien conservé) */
   .frise .live, .frise__chiffres > span { display: none; }
+  .frise .panneau__titre { letter-spacing: .06em; }
+  .hero__raccourcis a, .hero__raccourcis a.hero__aller { font-size: .8rem; padding: 5px 10px; }
 }
 /* Ordinateur : frise horizontale, à l'échelle du temps */
 @media (min-width: 720px) {
@@ -605,7 +607,7 @@ main { display: block; max-width: 1100px; margin: 0 auto; padding: 22px 16px 120
   .frise__jalon--bas .frise__texte { bottom: auto; top: 18px; }
   .frise__jalon--debut .frise__texte { left: -9px; text-align: left; transform: none; }
   .frise__jalon--fin .frise__texte { left: auto; right: -9px; text-align: right; transform: none; }
-  .anime .frise__tete {
+  .js .anime .frise__tete {
     display: block; position: absolute; top: 50%; left: calc(var(--tete, 0) * 1%);
     width: 30px; height: 30px; margin: -15px 0 0 -15px; border-radius: 50%;
     background: rgba(255, 210, 63, .28); pointer-events: none;
@@ -658,6 +660,7 @@ main { display: block; max-width: 1100px; margin: 0 auto; padding: 22px 16px 120
   .bloc--hors .bloc__pastilles { grid-column: 2; grid-row: 1; margin-top: 2px; }
   .bloc--hors .bloc__cands { grid-column: 2; grid-row: 2 / span 2; }
 }
+@media (max-width: 719px) { .blocs__sens { display: none; } }
 @media (min-width: 1000px) {
   .blocs__axe { grid-template-columns: repeat(var(--nb, 9), minmax(0, 1fr)); gap: 6px; }
   .blocs__axe .bloc__cands { flex-direction: column; font-size: .86rem; }
