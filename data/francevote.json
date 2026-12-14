@@ -3,7 +3,7 @@
  "licence": "CC BY 4.0",
  "page": "https://www.france-vote.fr/donnees",
  "avertissement": "Lecture éditoriale et indicative des positions connues de chaque mouvement. Les candidatures et les programmes de 2027 ne sont pas arrêtés.",
- "recupereLe": "2026-12-13",
+ "recupereLe": "2026-12-14",
  "echelle": {
   "0": "Position nuancée, non tranchée ou absente",
   "1": "Plutôt favorable",
@@ -1219,7 +1219,12 @@
      "date": "2022-11-09"
     },
     "sec4": null,
-    "env1": null,
+    "env1": {
+     "url": "https://www.pcf.fr/journee_industrie_fr",
+     "titre": "Une nouvelle industrialisation pour la France - discours de Fabien Roussel",
+     "editeur": "PCF",
+     "date": "2025-05-21"
+    },
     "env2": {
      "url": "https://www.publicsenat.fr/actualites/politique/sortie-du-nucleaire-melenchon-et-jadot-ne-vivent-pas-dans-le-meme-monde-que",
      "titre": "Sortie du nucléaire : Mélenchon et Jadot « ne vivent pas dans le même monde que nous », tacle Fabien Roussel",
@@ -1347,7 +1352,7 @@
     "ins2": 1,
     "ins3": 2,
     "ins4": 1,
-    "env1": 1,
+    "env1": 2,
     "env2": 0,
     "env3": 0,
     "env4": 1,
@@ -1392,7 +1397,12 @@
      "date": "2026"
     },
     "sec4": null,
-    "env1": null,
+    "env1": {
+     "url": "https://ruches.org/le-projet",
+     "titre": "Le Projet 2027 — Programme en 6 piliers",
+     "editeur": "Ruches Françaises",
+     "date": "2026"
+    },
     "env2": {
      "url": "https://ruches.org/le-projet",
      "titre": "Le Projet 2027 — Programme en 6 piliers",
@@ -1571,10 +1581,10 @@
     "sec3": null,
     "sec4": null,
     "env1": {
-     "url": "https://lesecologistes.fr/pages/358vv7W974UgosGhCBbIPT/notre-projet",
-     "titre": "Notre projet — texte d’orientation du Mouvement",
-     "editeur": "Les Écologistes (site officiel du parti)",
-     "date": "2025-04-19"
+     "url": "https://www.lejdd.fr/politique/nucleaire-que-proposent-les-candidats-a-la-presidentielle-190899",
+     "titre": "Nucléaire : que proposent les candidats à la présidentielle ?",
+     "editeur": "Le Journal du Dimanche",
+     "date": "2026-12-09"
     },
     "env2": null,
     "env3": {
@@ -2468,7 +2478,12 @@
      "editeur": "Assemblée nationale",
      "date": "2024-10-15"
     },
-    "env1": null,
+    "env1": {
+     "url": "https://attalpresident.fr/programme/mesures/plan-messmer-2",
+     "titre": "Un plan Messmer II pour atteindre la neutralité carbone en 2050",
+     "editeur": "Attal Président (site officiel de campagne)",
+     "date": "2026-12-12"
+    },
     "env2": {
      "url": "https://www.linfodurable.fr/passe-darmes-retailleau-attal-sur-les-energies-renouvelables-51902",
      "titre": "Passe d'armes Retailleau-Attal sur les énergies renouvelables",
@@ -2725,7 +2740,7 @@
      "url": "https://www.edouardphilippe.fr/programme/energie",
      "titre": "Le programme — Énergie",
      "editeur": "Édouard Philippe 2027 (site officiel de campagne)",
-     "date": "2026-11-12"
+     "date": "2026-11-18"
     },
     "env2": {
      "url": "https://www.edouardphilippe.fr/programme/energie",
@@ -2919,7 +2934,12 @@
      "date": "2025-11-28"
     },
     "sec4": null,
-    "env1": null,
+    "env1": {
+     "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-1.html",
+     "titre": "Réussir à nouveau — Projet France 2027, chapitre 1 : Et si on se disait tout ?",
+     "editeur": "La France humaniste",
+     "date": "2026-11-20"
+    },
     "env2": {
      "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-1.html",
      "titre": "Réussir à nouveau — Projet France 2027, chapitre 1 : Et si on se disait tout ?",
@@ -3300,7 +3320,12 @@
      "editeur": "Nouvelle Énergie (mouvement de David Lisnard)",
      "date": "2026"
     },
-    "env1": null,
+    "env1": {
+     "url": "https://www.unenouvelleenergie.fr/questions/quel-candidat-veut-construire-de-nouveaux-reacteurs-nucleaires/",
+     "titre": "Quel candidat à la présidentielle 2027 veut construire de nouveaux réacteurs nucléaires ?",
+     "editeur": "Nouvelle Énergie (parti de David Lisnard)",
+     "date": "2026-11-27"
+    },
     "env2": {
      "url": "https://www.unenouvelleenergie.fr/questions/quel-candidat-defend-une-ecologie-pragmatique-et-non-punitive/",
      "titre": "Quel candidat à la présidentielle 2027 défend une écologie pragmatique et non punitive ?",
@@ -3549,10 +3574,10 @@
      "date": "2023-11-29"
     },
     "env1": {
-     "url": "https://republicains.fr/nos-propositions/",
-     "titre": "Nos propositions — Une électricité décarbonée bon marché pour tous les Français",
-     "editeur": "Les Républicains (site officiel du parti)",
-     "date": "2026"
+     "url": "https://www.avecretailleau.fr/projet/mesure/construire-les-epr2-dans-les-couts-et-delais-prevus",
+     "titre": "Mesure 84 — Construire les EPR2 dans les coûts et délais prévus",
+     "editeur": "Bruno Retailleau 2027 (site officiel de campagne)",
+     "date": "2026-09-22"
     },
     "env2": {
      "url": "https://www.linfodurable.fr/passe-darmes-retailleau-attal-sur-les-energies-renouvelables-51902",
@@ -3781,7 +3806,12 @@
      "editeur": "Debout la France",
      "date": "2026-10-12"
     },
-    "env1": null,
+    "env1": {
+     "url": "https://www.debout-la-france.fr/projet/environnement-energie/",
+     "titre": "Environnement et Énergie",
+     "editeur": "Debout la France (site officiel du parti)",
+     "date": "2025-10-29"
+    },
     "env2": {
      "url": "https://www.debout-la-france.fr/projet/environnement-energie/",
      "titre": "Environnement et Énergie",
@@ -4137,7 +4167,12 @@
      "editeur": "Les Patriotes",
      "date": "2026"
     },
-    "env1": null,
+    "env1": {
+     "url": "https://les-patriotes.fr/wp-content/uploads/2026/09/Projet-pour-la-France-2026-v2.pdf",
+     "titre": "Grandes orientations pour un projet patriote (édition 2026-2027)",
+     "editeur": "Les Patriotes",
+     "date": "2026"
+    },
     "env2": {
      "url": "https://les-patriotes.fr/wp-content/uploads/2026/09/Projet-pour-la-France-2026-v2.pdf",
      "titre": "Grandes orientations pour un projet patriote (édition 2026-2027)",
@@ -4356,10 +4391,10 @@
      "date": "2024-05-29"
     },
     "env1": {
-     "url": "https://rassemblementnational.fr/22-mesures",
-     "titre": "22 mesures pour 2022",
-     "editeur": "Rassemblement national",
-     "date": "2026-07-21"
+     "url": "https://www.lejdd.fr/politique/nucleaire-que-proposent-les-candidats-a-la-presidentielle-190899",
+     "titre": "Nucléaire : que proposent les candidats à la présidentielle ?",
+     "editeur": "Le Journal du Dimanche",
+     "date": "2026-12-09"
     },
     "env2": {
      "url": "https://rassemblementnational.fr/22-mesures",
