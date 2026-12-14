@@ -35,7 +35,10 @@
         "eco4": 1,
         "eco2": 1,
         "env1": 2,
-        "eur3": -1
+        "eur3": -1,
+        "sec1": 2,
+        "ins1": 1,
+        "san2": 1
       },
       "sources": {
         "eco4": {
@@ -61,6 +64,24 @@
           "titre": "« Il ne s'agit surtout pas de sortir de l'euro » (aucune prise de position sur la sortie de l'UE)",
           "editeur": "Natacha Polony 2027",
           "date": "2026-07-04"
+        },
+        "sec1": {
+          "url": "https://www.npolony.fr/projet/mesures",
+          "titre": "« Des peines planchers de prison ferme, courtes, immédiates et incompressibles seront instaurées dès la première condamnation pour violence physique volontaire, infraction commise avec une arme ou narcotrafic, sans attendre la récidive » (mesure 10)",
+          "editeur": "Natacha Polony 2027",
+          "date": "2026-12"
+        },
+        "ins1": {
+          "url": "https://www.npolony.fr/projet/mesures",
+          "titre": "RIC : « proposer une modification de la Constitution avec un million de signatures en dix-huit mois » et « proposer une loi avec 500 000 signatures en un an »",
+          "editeur": "Natacha Polony 2027",
+          "date": "2026-12"
+        },
+        "san2": {
+          "url": "https://www.npolony.fr/projet/mesures",
+          "titre": "« Un service territorial obligatoire de trois ans pour les nouveaux médecins des spécialités en tension » (mesure 12) ; limité aux nouveaux médecins",
+          "editeur": "Natacha Polony 2027",
+          "date": "2026-12"
         }
       }
     },
