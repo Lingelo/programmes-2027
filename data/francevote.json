@@ -3,7 +3,7 @@
  "licence": "CC BY 4.0",
  "page": "https://www.france-vote.fr/donnees",
  "avertissement": "Lecture éditoriale et indicative des positions connues de chaque mouvement. Les candidatures et les programmes de 2027 ne sont pas arrêtés.",
- "recupereLe": "2026-12-14",
+ "recupereLe": "2026-12-15",
  "echelle": {
   "0": "Position nuancée, non tranchée ou absente",
   "1": "Plutôt favorable",
@@ -1430,7 +1430,12 @@
      "editeur": "Ruches Françaises",
      "date": "2026"
     },
-    "int1": null,
+    "int1": {
+     "url": "https://ruches.org/le-projet",
+     "titre": "La Voie — Programme de Juan Branco pour 2027",
+     "editeur": "Ruches Françaises",
+     "date": "2026"
+    },
     "int2": {
      "url": "https://ruches.org/le-projet",
      "titre": "Le Projet 2027 — Programme en 6 piliers",
@@ -1930,10 +1935,10 @@
      "date": "2024-11-22"
     },
     "int1": {
-     "url": "https://www.publicsenat.fr/actualites/politique/europeennes-2024-raphael-glucksmann-prone-dans-son-programme-une-revolution-ecologique",
-     "titre": "Européennes 2024 : Raphaël Glucksmann prône dans son programme une « révolution écologique »",
+     "url": "https://www.publicsenat.fr/actualites/international/aide-a-lukraine-que-proposent-les-candidats-a-la-presidentielle",
+     "titre": "Aide à l’Ukraine : que proposent les candidats à la présidentielle ?",
      "editeur": "Public Sénat",
-     "date": "2024-05-15"
+     "date": "2026-11-16"
     },
     "int2": null,
     "int3": null,
@@ -2521,7 +2526,12 @@
      "editeur": "Assemblée nationale (analyse du scrutin, 17e législature)",
      "date": "2024-11-26"
     },
-    "int1": null,
+    "int1": {
+     "url": "https://attalpresident.fr/actualites/gabriel-attal-dans-politico-europe-ukraine-ia-et-finances-publiques-quatre-priorites-pour-preparer-la-france-de-demain",
+     "titre": "Gabriel Attal dans POLITICO : Europe, Ukraine, IA et finances publiques, quatre priorités pour préparer la France de demain",
+     "editeur": "Attal président (site officiel de campagne)",
+     "date": "2026-09-24"
+    },
     "int2": null,
     "int3": {
      "url": "https://attalpresident.fr/programme/mesures/sanctuariser-budgets-regaliens",
@@ -2779,7 +2789,12 @@
      "date": "2026-11-18"
     },
     "eur4": null,
-    "int1": null,
+    "int1": {
+     "url": "https://www.edouardphilippe.fr/programme/defense",
+     "titre": "Le programme — Défense",
+     "editeur": "Édouard Philippe 2027 (site officiel de campagne)",
+     "date": "2026-11-18"
+    },
     "int2": null,
     "int3": {
      "url": "https://www.edouardphilippe.fr/programme/defense",
@@ -2892,7 +2907,7 @@
     "eur2": 0,
     "eur3": -2,
     "eur4": 1,
-    "int1": 0,
+    "int1": 2,
     "int2": 1,
     "int3": 1,
     "int4": -1
@@ -2972,7 +2987,12 @@
      "editeur": "Public Sénat (avec AFP)",
      "date": "2019-07-04"
     },
-    "int1": null,
+    "int1": {
+     "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-11.html",
+     "titre": "Réussir à nouveau — Projet France 2027, chapitre 11 : Protégeons les Français, portons la voix de la France au service d’un ordre mondial multilatéral",
+     "editeur": "La France humaniste",
+     "date": "2026-11-20"
+    },
     "int2": null,
     "int3": {
      "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-6.html",
@@ -3026,7 +3046,7 @@
    },
    "boussole": {
     "eco": -21,
-    "soc": -27
+    "soc": -32
    }
   },
   "bertrand": {
@@ -3358,7 +3378,12 @@
      "date": "2026-06-17"
     },
     "eur4": null,
-    "int1": null,
+    "int1": {
+     "url": "https://www.unenouvelleenergie.fr/questions/quelle-est-la-position-de-david-lisnard-sur-la-guerre-en-ukraine/",
+     "titre": "Quelle est la position de David Lisnard sur la guerre en Ukraine ?",
+     "editeur": "Nouvelle Énergie (parti de David Lisnard)",
+     "date": "2026-11-27"
+    },
     "int2": null,
     "int3": {
      "url": "https://www.unenouvelleenergie.fr/questions/quel-candidat-veut-renforcer-l-armee/",
@@ -3481,7 +3506,7 @@
     "eur2": 2,
     "eur3": -2,
     "eur4": 2,
-    "int1": 1,
+    "int1": 2,
     "int2": -1,
     "int3": 2,
     "int4": 2
@@ -3622,10 +3647,10 @@
      "date": "2026-01-07"
     },
     "int1": {
-     "url": "https://www.publicsenat.fr/actualites/international/direct-guerre-en-ukraine-suivez-le-debat-et-le-vote-au-senat-sur-laccord-de-securite",
-     "titre": "Le Sénat approuve massivement l’accord de sécurité entre la France et l’Ukraine",
+     "url": "https://www.publicsenat.fr/actualites/international/aide-a-lukraine-que-proposent-les-candidats-a-la-presidentielle",
+     "titre": "Aide à l’Ukraine : que proposent les candidats à la présidentielle ?",
      "editeur": "Public Sénat",
-     "date": "2024-03-13"
+     "date": "2026-11-16"
     },
     "int2": null,
     "int3": {
@@ -3710,7 +3735,7 @@
    },
    "boussole": {
     "eco": 96,
-    "soc": 70
+    "soc": 68
    }
   },
   "dupont-aignan": {
@@ -3754,7 +3779,7 @@
     "eur2": 2,
     "eur3": 2,
     "eur4": 2,
-    "int1": -1,
+    "int1": -2,
     "int2": 2,
     "int3": 1,
     "int4": 2
@@ -3845,10 +3870,10 @@
      "date": "2026-11-25"
     },
     "int1": {
-     "url": "https://www.debout-la-france.fr/projet/defense/",
-     "titre": "Notre projet — Défense nationale",
-     "editeur": "Debout la France (site officiel du parti)",
-     "date": "2026"
+     "url": "https://www.sudradio.fr/linvite-politique/ukraine-nous-avons-la-chance-davoir-donald-trump-qui-veut-la-paix-affirme-nicolas-dupont-aignan",
+     "titre": "Ukraine : « Nous avons la chance d'avoir Donald Trump qui veut la paix » affirme Nicolas Dupont-Aignan",
+     "editeur": "Sud Radio",
+     "date": "2025-03-04"
     },
     "int2": {
      "url": "https://www.debout-la-france.fr/projet/defense/",
@@ -3923,7 +3948,7 @@
    },
    "boussole": {
     "eco": -8,
-    "soc": 89
+    "soc": 91
    }
   },
   "asselineau": {
@@ -4205,7 +4230,12 @@
      "editeur": "Les Patriotes",
      "date": "2026"
     },
-    "int1": null,
+    "int1": {
+     "url": "https://les-patriotes.fr/wp-content/uploads/2026/09/Projet-pour-la-France-2026-v2.pdf",
+     "titre": "Grandes orientations pour un projet patriote (édition 2026-2027)",
+     "editeur": "Les Patriotes",
+     "date": "2026"
+    },
     "int2": {
      "url": "https://les-patriotes.fr/wp-content/uploads/2026/09/Projet-pour-la-France-2026-v2.pdf",
      "titre": "Grandes orientations pour un projet patriote (édition 2026-2027)",
@@ -4288,7 +4318,7 @@
     "eur2": 2,
     "eur3": -1,
     "eur4": 2,
-    "int1": 0,
+    "int1": 1,
     "int2": 1,
     "int3": 1,
     "int4": 2
@@ -4439,10 +4469,10 @@
      "date": "2025-02-19"
     },
     "int1": {
-     "url": "https://www.assemblee-nationale.fr/dyn/16/scrutins/3461",
-     "titre": "Analyse du scrutin public n° 3461 sur la déclaration du Gouvernement relative au débat sur l’accord de sécurité franco-ukrainien et la situation en Ukraine",
-     "editeur": "Assemblée nationale",
-     "date": "2024-03-12"
+     "url": "https://www.publicsenat.fr/actualites/international/aide-a-lukraine-que-proposent-les-candidats-a-la-presidentielle",
+     "titre": "Aide à l’Ukraine : que proposent les candidats à la présidentielle ?",
+     "editeur": "Public Sénat",
+     "date": "2026-11-16"
     },
     "int2": {
      "url": "https://www.assemblee-nationale.fr/dyn/16/amendements/1234/AN/1731.pdf",
@@ -4532,7 +4562,7 @@
    },
    "boussole": {
     "eco": 0,
-    "soc": 84
+    "soc": 82
    }
   },
   "zemmour": {
