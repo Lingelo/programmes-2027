@@ -329,12 +329,63 @@ main { display: block; max-width: 1100px; margin: 0 auto; padding: 22px 16px 120
 .themes-grille { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 @media (min-width: 720px) { .themes-grille { grid-template-columns: repeat(5, 1fr); } }
 .theme-tuile {
-  display: flex; flex-direction: column; gap: 6px; text-decoration: none;
-  background: var(--blanc); border: var(--bord); border-radius: var(--radius-sm); box-shadow: var(--ombre-sm);
-  padding: 14px; font-weight: 700; min-height: 110px;
+  display: flex; flex-direction: column; gap: 8px; text-decoration: none;
+  background: var(--t, var(--blanc)); border: var(--bord); border-radius: var(--radius-sm); box-shadow: var(--ombre-sm);
+  padding: 12px 14px 14px; font-weight: 700; line-height: 1.2; min-height: 132px;
+  transition: transform .12s ease, box-shadow .12s ease;
 }
-.theme-tuile .emoji { font-size: 1.8rem; }
-.theme-tuile small { font-family: var(--mono); font-weight: 400; font-size: .72rem; color: var(--gris); margin-top: auto; }
+.theme-tuile:hover { transform: translate(-2px, -2px); box-shadow: var(--ombre); }
+.theme-tuile:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--encre); }
+.theme-tuile__picto { width: 48px; height: 48px; border-radius: 50%; background: var(--blanc); border: 2.5px solid var(--encre); display: grid; place-items: center; }
+.theme-tuile__picto .picto { width: 30px; height: 30px; }
+.theme-tuile small { font-family: var(--mono); font-weight: 700; font-size: .72rem; color: var(--encre); margin-top: auto; }
+
+/* ---------- Couleurs des thèmes ----------
+   --t vaut var(--t-<id>) (variables publiées par js/app.js depuis data/candidats.json, seule définition).
+   Toujours cerclée d'encre, texte encre dessus (contraste vérifié par scripts/check-data.mjs). Le fond reste jaune. */
+.picto { width: 1.3em; height: 1.3em; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vertical-align: -.28em; }
+.picto .f { fill: var(--blanc); }
+.theme-pastille {
+  display: inline-flex; align-items: center; gap: 6px; max-width: 100%;
+  background: var(--t, var(--blanc)); color: var(--encre); text-decoration: none;
+  border: 2.5px solid var(--encre); border-radius: 999px; padding: 3px 12px 3px 5px;
+  font-family: var(--sans); font-weight: 700; font-size: .88rem; line-height: 1.2; letter-spacing: 0; text-transform: none;
+  box-shadow: 2px 2px 0 var(--encre);
+}
+.theme-pastille .picto { width: 24px; height: 24px; }
+a.theme-pastille:hover { box-shadow: var(--ombre-sm); transform: translate(-1px, -1px); }
+.themes-pastilles { display: flex; flex-wrap: wrap; gap: 9px; }
+@media (max-width: 559px) { .themes-pastilles { gap: 7px; } .themes-pastilles .theme-pastille { font-size: .82rem; padding-right: 10px; } .themes-pastilles .picto { width: 21px; height: 21px; } }
+.theme-bloc--couleur > summary { background: var(--t); }
+.theme-bloc--couleur > summary .picto { width: 28px; height: 28px; }
+.theme-bloc__suite { margin: 0; padding: 10px 14px; border-top: 1.5px solid #eee3bd; font-family: var(--mono); font-size: .8rem; font-weight: 700; }
+.filtre--theme { padding-left: 6px; }
+.filtre--theme .picto { width: 24px; height: 24px; border-radius: 50%; background: var(--t); padding: 2px; }
+.filtre--theme[aria-pressed="true"] { background: var(--t); color: var(--encre); box-shadow: var(--ombre-sm), inset 0 0 0 2px var(--encre); }
+.matrice--pos .ligne-theme--couleur th { background: var(--t); color: var(--encre); }
+.ligne-theme th .picto { width: 20px; height: 20px; margin-right: 6px; vertical-align: -5px; }
+.matrice tbody th.th-theme { background: color-mix(in srgb, var(--t) 30%, var(--blanc)); box-shadow: inset 7px 0 0 var(--t), inset 9px 0 0 var(--encre); padding-left: 18px; }
+.th-theme > .picto { display: block; width: 24px; height: 24px; margin-bottom: 4px; }
+.rep__theme .theme-pastille { font-size: .82rem; }
+
+/* Page thème : bandeau d'en-tête à la couleur du thème */
+.theme-entete {
+  position: relative; padding: 18px 18px 20px;
+  background-color: var(--t, var(--blanc)); background-image: radial-gradient(rgba(18, 18, 18, .12) 1.2px, transparent 1.3px); background-size: 16px 16px;
+  border: var(--bord); border-radius: var(--radius); box-shadow: var(--ombre);
+}
+.theme-entete h1 { padding-right: 64px; overflow-wrap: break-word; hyphens: auto; }
+.theme-entete__picto {
+  position: absolute; top: 12px; right: 12px; width: 62px; height: 62px; border-radius: 50%;
+  background: var(--blanc); border: var(--bord); box-shadow: var(--ombre-sm); display: grid; place-items: center; transform: rotate(6deg);
+}
+.theme-entete__picto .picto { width: 38px; height: 38px; stroke-width: 1.9; }
+@media (min-width: 720px) {
+  .theme-entete { padding: 24px 28px 26px; }
+  .theme-entete h1 { padding-right: 120px; }
+  .theme-entete__picto { width: 96px; height: 96px; top: 20px; right: 24px; }
+  .theme-entete__picto .picto { width: 60px; height: 60px; }
+}
 
 .ligne-cand { display: flex; gap: 12px; padding: 14px; border-bottom: 1.5px solid #eee3bd; }
 .ligne-cand:last-child { border-bottom: 0; }

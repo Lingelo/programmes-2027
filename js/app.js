@@ -166,6 +166,57 @@ function avatar(c, taille = '') {
   return `<span class="avatar ${taille ? 'avatar--' + taille : ''}" style="${styleCouleur(c)}"${wiki} role="img" aria-label="Photo de ${esc(c.prenom + ' ' + c.nom)}">${img}</span>`;
 }
 
+// ---------- Thèmes : une couleur et un pictogramme par thème ----------
+// La couleur code le THÈME, jamais un parti. Seule définition : data/candidats.json (themes[].couleur), publiée en
+// variables CSS --t-<id> dans <style id="couleurs-themes"> (écrit dans chaque page générée, réécrit au chargement).
+// scripts/check-data.mjs vérifie le format et le contraste du texte encre (#121212) : 4,5:1 au moins.
+const COULEUR_THEME_REPLI = '#FFFFFF';
+const couleurValide = (c) => /^#[0-9a-f]{6}$/i.test(c || '');
+function publierCouleursThemes() {
+  const css = `:root{${state.data.themes.filter((t) => /^[a-z0-9-]+$/.test(t.id))
+    .map((t) => `--t-${t.id}:${couleurValide(t.couleur) ? t.couleur : COULEUR_THEME_REPLI}`).join(';')}}`;
+  let el = document.getElementById('couleurs-themes');
+  if (!el) {
+    el = document.createElement('style');
+    el.id = 'couleurs-themes';
+    document.head.appendChild(el);
+  }
+  if (el.textContent !== css) el.textContent = css;
+}
+const styleTheme = (t) => (t ? `--t:var(--t-${t.id}, ${COULEUR_THEME_REPLI})` : '');
+// Pictogrammes maison (trait encre épais, comme le reste du site), à la place des emoji, mal affichés sur certains
+// navigateurs. Grille 24 × 24 ; « f » : forme remplie de blanc. Un thème sans pictogramme reçoit un rond neutre.
+const PICTOS = {
+  economie: '<circle class="f" cx="12" cy="12" r="9"/><path d="M15.4 8.4a4.4 4.4 0 1 0 0 7.2"/><path d="M7 10.6h6.2M7 13.4h6.2"/>',
+  travail: '<rect class="f" x="3" y="7.5" width="18" height="12.5" rx="2"/><path d="M9 7.5V5.6C9 4.7 9.7 4 10.6 4h2.8c.9 0 1.6.7 1.6 1.6v1.9"/><path d="M3 12.8h18"/><path d="M12 11.6v2.4"/>',
+  'pouvoir-achat': '<path class="f" d="M6.2 7h14.3l-2 7.5H8z"/><path d="M2.5 4h3l2.6 11.2"/><circle cx="9.5" cy="19.2" r="1.7"/><circle cx="17" cy="19.2" r="1.7"/>',
+  ecologie: '<path class="f" d="M5 19.5C4.3 11 9.5 4.8 20 4.2c.3 10.3-5.3 15.6-15 15.3z"/><path d="M5 19.5c3.2-4.6 6.6-7.6 10.4-9.6"/>',
+  immigration: '<rect class="f" x="5" y="2.8" width="14" height="18.4" rx="2"/><circle cx="12" cy="10.2" r="3.6"/><path d="M8.4 10.2h7.2"/><path d="M8.5 17.2h7"/>',
+  securite: '<path class="f" d="M12 2.8l7.6 3v5.6c0 4.7-3.2 8.4-7.6 9.8-4.4-1.4-7.6-5.1-7.6-9.8V5.8z"/><path d="M8.6 12.2l2.4 2.4 4.4-4.6"/>',
+  sante: '<rect class="f" x="3.2" y="3.2" width="17.6" height="17.6" rx="4.5"/><path d="M12 7.6v8.8M7.6 12h8.8"/>',
+  education: '<path class="f" d="M2.2 9.4L12 4.8l9.8 4.6L12 14z"/><path d="M6.4 11.4v4.8c3.2 2.4 8 2.4 11.2 0v-4.8"/><path d="M21.8 9.4v5.4"/>',
+  europe: '<circle class="f" cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9s1.3-6.4 3.9-9z"/>',
+  institutions: '<path class="f" d="M2.8 9.2L12 3.8l9.2 5.4z"/><path d="M5.6 10.6v7M10 10.6v7M14 10.6v7M18.4 10.6v7"/><path d="M3 20.2h18"/>',
+};
+const PICTO_REPLI = '<circle class="f" cx="12" cy="12" r="7.5"/>';
+const picto = (t, classe = '') => `<svg class="picto${classe ? ` ${classe}` : ''}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${PICTOS[t?.id] || PICTO_REPLI}</svg>`;
+// Pastille de thème : pictogramme et libellé sur la couleur du thème (lien vers la page du thème par défaut)
+function pastilleTheme(t, { lien = true, libelle = t.label, classe = '' } = {}) {
+  const corps = `${picto(t)}<span>${esc(libelle)}</span>`;
+  const cl = `theme-pastille${classe ? ` ${classe}` : ''}`;
+  return lien ? `<a class="${cl}" href="${URLS.theme(t.id)}" style="${styleTheme(t)}">${corps}</a>` : `<span class="${cl}" style="${styleTheme(t)}">${corps}</span>`;
+}
+// Questions de la grille (data/francevote.json) rattachées aux thèmes du site : table explicite themes[].grille de
+// data/candidats.json (une proposition peut servir à plusieurs thèmes). Un identifiant inconnu est ignoré.
+const themeDeProposition = (pid) => state.data.themes.find((t) => t.grille?.includes(pid)) || null;
+// Groupe de la grille (thème France-Vote, ex. « social ») : couleur du thème du site de sa première proposition
+const themeDeGroupeGrille = (tid) => themeDeProposition(FV()?.propositions?.find((p) => p.theme === tid)?.id);
+const themeDEnjeu = (eid) => themeDeProposition(ENJEU_VERS_PROP[eid]);
+const questionsDuTheme = (t) => {
+  const props = new Map((FV()?.propositions || []).map((p) => [p.id, p]));
+  return (t.grille || []).map((id) => props.get(id)).filter(Boolean);
+};
+
 const tagProgramme = (c) => ({
   complet: '<span class="tag tag--complet">Programme publié</span>',
   partiel: '<span class="tag tag--partiel">Programme partiel</span>',
@@ -271,6 +322,10 @@ function vueAccueil() {
         </div>
       </div>
       <div class="grille" id="grille"></div>
+    </section>
+    <section class="section" aria-labelledby="titre-themes-accueil">
+      <h2 class="section-titre" id="titre-themes-accueil">Thème par thème · <a href="${URLS.themes()}">tous les thèmes →</a></h2>
+      <div class="themes-pastilles">${d.themes.map((t) => pastilleTheme(t)).join('')}</div>
     </section>
     ${bq ? `
     <section class="section carte" id="boussole-accueil" aria-labelledby="titre-bq-accueil">
@@ -689,9 +744,10 @@ function vueCandidat(id) {
       <section class="section">
         <h2 class="section-titre">Le programme 2027 ${esc(de(`${c.prenom} ${c.nom}`))} ${aide('sources', 'D\'où viennent les mesures ?')}</h2>
         ${themes.length ? themes.map((t, i) => `
-          <details class="theme-bloc" ${i < 2 ? 'open' : ''}>
-            <summary><span>${t.emoji}</span>${esc(t.label)} <span class="compte">${c.propositions[t.id].length}</span></summary>
+          <details class="theme-bloc theme-bloc--couleur" style="${styleTheme(t)}" ${i < 2 ? 'open' : ''}>
+            <summary>${picto(t)}${esc(t.label)} <span class="compte">${c.propositions[t.id].length}</span></summary>
             ${c.propositions[t.id].map((p) => prop(p, c)).join('')}
+            <p class="theme-bloc__suite"><a href="${URLS.theme(t.id)}">${esc(t.label)}&nbsp;: tous les candidats →</a></p>
           </details>`).join('') : `
           <div class="alerte">Ce candidat n'a pas encore publié de programme détaillé. La fiche sera complétée automatiquement dès que des propositions seront annoncées.</div>`}
       </section>
@@ -1383,10 +1439,13 @@ function blocPositionsFiche(c) {
     nonEval ? `${nonEval} non évaluée${nonEval > 1 ? 's' : ''}, faute de prise de position publique sourcée` : '',
   ].filter(Boolean).join(' · ');
   // Positions sourcées : par thème quand elles sont nombreuses, sinon en une seule liste
-  const themes = Object.entries(FV().themes).map(([tid, tlib]) => [tlib, sourcees.filter((p) => p.theme === tid)]).filter(([, ps]) => ps.length);
+  const themes = Object.entries(FV().themes).map(([tid, tlib]) => [tid, tlib, sourcees.filter((p) => p.theme === tid)]).filter(([, , ps]) => ps.length);
   const blocSourcees = !sourcees.length ? '<p class="small">Aucune position sourcée pour l\'instant.</p>'
     : sourcees.length <= 10 ? `<div class="theme-bloc">${sourcees.map((p) => lignePosition(p, f)).join('')}</div>`
-      : themes.map(([tlib, ps], i) => `<details class="theme-bloc" ${i === 0 ? 'open' : ''}><summary>${esc(tlib)} <span class="compte">${ps.length}</span></summary>${ps.map((p) => lignePosition(p, f)).join('')}</details>`).join('');
+      : themes.map(([tid, tlib, ps], i) => {
+        const t = themeDeGroupeGrille(tid);
+        return `<details class="theme-bloc${t ? ' theme-bloc--couleur' : ''}" style="${styleTheme(t)}" ${i === 0 ? 'open' : ''}><summary>${t ? picto(t) : ''}${esc(tlib)} <span class="compte">${ps.length}</span></summary>${ps.map((p) => lignePosition(p, f)).join('')}</details>`;
+      }).join('');
   return `
       <section class="section carte" style="${styleCouleur(c)}" id="positions">
         <h2 class="section-titre">Ses positions sur ${nbProp} propositions ${aide('grille', 'D\'où viennent ces positions ?')}</h2>
@@ -1424,8 +1483,9 @@ function blocPositionsComparees(choisis) {
   const corps = (filtre) => Object.entries(FV().themes).map(([tid, tlib]) => {
     const ps = FV().propositions.filter((p) => p.theme === tid && filtre(p));
     if (!ps.length) return '';
+    const t = themeDeGroupeGrille(tid);
     return `
-            <tr class="ligne-theme"><th scope="rowgroup" colspan="${choisis.length + 1}">${esc(tlib)}</th></tr>
+            <tr class="ligne-theme${t ? ' ligne-theme--couleur' : ''}" style="${styleTheme(t)}"><th scope="rowgroup" colspan="${choisis.length + 1}">${t ? picto(t) : ''}${esc(tlib)}</th></tr>
             ${ps.map((p) => `<tr data-prop="${p.id}"><th scope="row" title="${esc(p.texte)}">${esc(p.court)}</th>${choisis.map((c) => cellule(c, p)).join('')}</tr>`).join('')}`;
   }).join('');
   const nbPrincipal = FV().propositions.filter(auMoinsUne).length;
@@ -1705,7 +1765,7 @@ function vueComparer(param) {
         <table class="matrice">
           <thead><tr><th scope="col">Enjeu</th>${choisis.map((c) => `<th scope="col"><span class="th-cand">${avatar(c, 'sm')}${esc(c.nom)}</span></th>`).join('')}</tr></thead>
           <tbody>
-            ${d.enjeux.map((e) => `<tr><th scope="row">${esc(e.label)}${refEnTete(e.id)}</th>${choisis.map((c) => `<td>${celluleEnjeu(c, e)}</td>`).join('')}</tr>`).join('')}
+            ${d.enjeux.map((e) => { const t = themeDEnjeu(e.id); return `<tr><th scope="row"${t ? ` class="th-theme" style="${styleTheme(t)}"` : ''}>${t ? picto(t) : ''}${esc(e.label)}${refEnTete(e.id)}</th>${choisis.map((c) => `<td>${celluleEnjeu(c, e)}</td>`).join('')}</tr>`; }).join('')}
           </tbody>
         </table>
       </div>
@@ -1717,7 +1777,7 @@ function vueComparer(param) {
       <h2 class="section-titre">Thème par thème ${aide('sources', 'D\'où viennent les mesures ?')}</h2>
       ${themesDispo.length ? `
       <div class="onglets filtres" role="tablist">
-        ${themesDispo.map((t) => `<button type="button" role="tab" class="filtre" data-theme="${t.id}" aria-pressed="${t.id === state.themeCompare}" aria-selected="${t.id === state.themeCompare}">${t.emoji} ${esc(t.label)}</button>`).join('')}
+        ${themesDispo.map((t) => `<button type="button" role="tab" class="filtre filtre--theme" style="${styleTheme(t)}" data-theme="${t.id}" aria-pressed="${t.id === state.themeCompare}" aria-selected="${t.id === state.themeCompare}">${picto(t)}${esc(t.label)}</button>`).join('')}
       </div>
       <div class="compare-scroll"><div class="compare" id="compare-cols"></div></div>
       <p class="mono small">← faites glisser pour voir tous les candidats →</p>` : '<div class="alerte">Aucune proposition publiée pour ces candidats pour l\'instant.</div>'}
@@ -1812,7 +1872,8 @@ function vueThemes() {
     <section class="section themes-grille">
       ${d.themes.map((t) => {
         const n = d.candidats.filter((c) => c.propositions?.[t.id]?.length).length;
-        return `<a class="theme-tuile" href="${URLS.theme(t.id)}"><span class="emoji">${t.emoji}</span>${esc(t.label)}<small>${plur(n, 'candidat')}</small></a>`;
+        const q = questionsDuTheme(t).length;
+        return `<a class="theme-tuile" href="${URLS.theme(t.id)}" style="${styleTheme(t)}"><span class="theme-tuile__picto">${picto(t)}</span>${esc(t.label)}<small>${plur(n, 'candidat')}${q ? ` · ${plur(q, 'question')}` : ''}</small></a>`;
       }).join('')}
     </section>`;
 }
@@ -1825,8 +1886,9 @@ function vueTheme(id) {
   const sans = candidatsTries().filter((c) => !c.propositions?.[t.id]?.length);
   app.innerHTML = `
     <a class="lien-retour" href="${URLS.themes()}">← Tous les thèmes</a>
-    <section class="hero">
-      <span class="pill">${t.emoji} Thème</span>
+    <section class="hero theme-entete" style="${styleTheme(t)}">
+      <span class="theme-entete__picto">${picto(t)}</span>
+      <span class="pill">Thème</span>
       <h1>${esc(t.label)}</h1>
       <p class="chapo">Que proposent les candidats à la présidentielle 2027 sur ce sujet&nbsp;? Classés de la gauche vers la droite, chaque mesure avec sa source.</p>
     </section>
@@ -1968,7 +2030,7 @@ function vueStatistiques() {
       <p class="legende small"><span class="rep-cle rep--pour"></span> pour (soutien net ou plutôt favorable) <span class="rep-cle rep--nuance"></span> nuancé, non tranché ou absent <span class="rep-cle rep--contre"></span> contre (opposition nette ou plutôt opposé)</p>
       <details class="theme-bloc">
         <summary>Les ${fv.propositions.length} propositions <span class="compte">${fv.propositions.length}</span></summary>
-        ${Object.entries(fv.themes).map(([tid, tlib]) => `<h3 class="rep__theme">${esc(tlib)}</h3><ul class="rep-liste">${rep.filter((r) => r.p.theme === tid).map(lignePropo).join('')}</ul>`).join('')}
+        ${Object.entries(fv.themes).map(([tid, tlib]) => { const t = themeDeGroupeGrille(tid); return `<h3 class="rep__theme">${t ? pastilleTheme(t, { lien: false, libelle: tlib }) : esc(tlib)}</h3><ul class="rep-liste">${rep.filter((r) => r.p.theme === tid).map(lignePropo).join('')}</ul>`; }).join('')}
       </details>
       ${creditFV()}
     </section>` : ''}
@@ -2465,6 +2527,7 @@ async function init() {
     state.veille = veille;
     state.parrainages = parrainages;
     state.compare = state.compare.filter(parId);
+    publierCouleursThemes();
     enTete();
     suivreHauteurBarre();
     router();
