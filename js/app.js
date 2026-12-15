@@ -1884,6 +1884,9 @@ function vueTheme(id) {
   if (!t) return vue404();
   const avec = candidatsTries().filter((c) => c.propositions?.[t.id]?.length);
   const sans = candidatsTries().filter((c) => !c.propositions?.[t.id]?.length);
+  const nbMesures = avec.reduce((n, c) => n + c.propositions[t.id].length, 0);
+  const bords = state.data.bords.filter((b) => avec.some((c) => c.bord === b.id));
+  const qpq = blocQuiPenseQuoi(t);
   app.innerHTML = `
     <a class="lien-retour" href="${URLS.themes()}">← Tous les thèmes</a>
     <section class="hero theme-entete" style="${styleTheme(t)}">
@@ -1891,19 +1894,323 @@ function vueTheme(id) {
       <span class="pill">Thème</span>
       <h1>${esc(t.label)}</h1>
       <p class="chapo">Que proposent les candidats à la présidentielle 2027 sur ce sujet&nbsp;? Classés de la gauche vers la droite, chaque mesure avec sa source.</p>
+      <p class="theme-entete__raccourcis">${qpq ? '<a href="#qui-pense-quoi">Qui pense quoi ↓</a> ' : ''}<a href="#mesures">Les mesures ↓</a></p>
     </section>
-    <section class="section carte" style="padding:0;overflow:hidden">
-      ${avec.map((c) => `
-        <div class="ligne-cand">
-          ${avatar(c, 'sm')}
-          <div class="ligne-cand__corps">
-            <a class="ligne-cand__nom" href="${URLS.candidat(c.id)}">${esc(c.prenom)} ${esc(c.nom)}</a> ${pastilleParti(c)}
-            ${c.propositions[t.id].map((p) => `<div style="margin-top:8px"><strong>${esc(p.titre)}</strong> — ${esc(p.detail)} ${p.source ? `<a class="source" href="${esc(p.source)}" target="_blank" rel="noopener">source ↗</a>` : ''}${ligneRef(refsMesure(c, p))}</div>`).join('')}
-          </div>
-        </div>`).join('') || '<p class="vide">Aucune proposition publiée pour l\'instant.</p>'}
+
+    ${qpq}
+
+    <section class="section" id="mesures" aria-labelledby="titre-mesures">
+      <h2 class="section-titre" id="titre-mesures">Les mesures, candidat par candidat ${aide('sources', 'D\'où viennent les mesures ?')}</h2>
+      ${avec.length ? `
+      <div class="filtres mesures__filtres" role="group" aria-label="Filtrer par bord politique" data-js-seulement hidden>
+        <button class="filtre" type="button" data-bord-mesures="" aria-pressed="true">Tous</button>${bords.map((b) => `<button class="filtre" type="button" data-bord-mesures="${b.id}" aria-pressed="false"><span class="pastille" style="background:${esc(couleurBord(b.id))}"></span>${esc(b.label)}</button>`).join('')}
+      </div>
+      <div class="mesures__ligne">
+        <p class="mesures__compte" aria-live="polite" data-total-cands="${avec.length}"><b>${plur(avec.length, 'candidat')}</b> · ${plur(nbMesures, 'mesure')}, chacune avec sa source</p>
+        <button type="button" class="lien-bouton mesures__tout" aria-pressed="false" data-js-seulement hidden>Tout ouvrir</button>
+      </div>
+      <div class="cartes-mesures">
+        ${avec.map((c) => carteMesures(c, t)).join('')}
+      </div>` : '<p class="vide">Aucune proposition publiée pour l\'instant.</p>'}
     </section>
     ${sans.length ? `<p class="small mono">Rien de publié sur ce thème : ${sans.map((c) => esc(c.nom)).join(', ')}.</p>` : ''}`;
   hydraterPhotos(app);
+  activerMesures();
+  activerQuiPenseQuoi();
+}
+
+// Carte repliable des mesures d'un candidat sur un thème. Fermée dans le HTML (la page s'ouvre courte), mais tout le
+// texte y est : lisible sans JavaScript (<details> natif), indexable, et retrouvé par la recherche du navigateur.
+function carteMesures(c, t) {
+  const ps = c.propositions[t.id];
+  return `
+        <details class="carte-mesures" data-bord="${esc(c.bord)}" style="${styleCouleur(c)}">
+          <summary>
+            ${avatar(c, 'sm')}
+            <span class="carte-mesures__qui"><span class="carte-mesures__nom">${esc(c.prenom)} ${esc(c.nom)}</span><span class="carte-mesures__meta">${pastilleParti(c)}<span class="carte-mesures__nb">${plur(ps.length, 'mesure')}</span></span></span>
+          </summary>
+          <div class="carte-mesures__corps">
+            ${ps.map((p) => prop(p, c)).join('')}
+            <p class="carte-mesures__fiche"><a href="${URLS.candidat(c.id)}">Tout le programme ${esc(de(`${c.prenom} ${c.nom}`))} →</a></p>
+          </div>
+        </details>`;
+}
+
+// Filtre par bord, « tout ouvrir » et compteur (JavaScript seulement : générés masqués, voir data-js-seulement)
+function activerMesures() {
+  const sec = document.getElementById('mesures');
+  const outils = sec?.querySelector('.mesures__filtres');
+  const tout = sec?.querySelector('.mesures__tout');
+  if (!outils || !tout) return;
+  outils.hidden = false;
+  tout.hidden = false;
+  const cartes = [...sec.querySelectorAll('.carte-mesures')];
+  const compte = sec.querySelector('.mesures__compte');
+  const maj = (bord) => {
+    let nc = 0, nm = 0;
+    cartes.forEach((d) => {
+      const vis = !bord || d.dataset.bord === bord;
+      d.hidden = !vis;
+      if (vis) { nc++; nm += d.querySelectorAll('.prop').length; }
+    });
+    const tc = +compte.dataset.totalCands;
+    compte.innerHTML = `<b>${plur(nc, 'candidat')}</b>${bord ? ` sur ${tc}` : ''} · ${plur(nm, 'mesure')}, chacune avec sa source`;
+  };
+  outils.querySelectorAll('[data-bord-mesures]').forEach((b) => b.addEventListener('click', () => {
+    outils.querySelectorAll('[data-bord-mesures]').forEach((x) => x.setAttribute('aria-pressed', x === b));
+    maj(b.dataset.bordMesures || null);
+  }));
+  tout.addEventListener('click', () => {
+    const ouvrir = tout.getAttribute('aria-pressed') !== 'true';
+    cartes.forEach((d) => { if (!d.hidden) d.open = ouvrir; });
+    tout.setAttribute('aria-pressed', ouvrir);
+    tout.textContent = ouvrir ? 'Tout fermer' : 'Tout ouvrir';
+  });
+}
+
+// ---------- Page thème : « Qui pense quoi » ----------
+// Pour chaque question de la grille rattachée au thème (themes[].grille), les visages de tous les candidats sur un axe
+// « pour ← → contre », d'après leurs seules positions SOURCÉES (fvDe(c).positions : mêmes règles que la boussole et
+// les statistiques). Sans position sourcée : ligne à part, visages en gris. Neutralité : un visage par candidat, même
+// taille pour tous, ordre du site (gauche → droite) dans chaque groupe ; aucun classement, aucun sondage.
+// Le HTML généré est un axe statique par question (lecture sans JavaScript, prefers-reduced-motion, moteurs de
+// recherche). Avec JavaScript et mouvement permis, il devient une scène collante : au défilement, on passe d'une
+// question à la suivante et les visages glissent (transform) vers leur nouvelle place.
+const AXE_NIVEAUX = [2, 1, 0, -1, -2]; // de gauche (pour) à droite (contre)
+const classeNiveau = (v) => (v < 0 ? `m${-v}` : String(v));
+const initiales = (c) => (c.prenom[0] + c.nom.replace(/^(Le |La |De )/i, '')[0]).toUpperCase();
+const visage = (c) => `<span class="visage" style="${styleCouleur(c)}">${c.photo
+  ? `<img src="${esc(lien(c.photo))}" alt="" width="48" height="48" loading="lazy" decoding="async">`
+  : `<span class="visage__init">${esc(initiales(c))}</span>`}</span>`;
+const sourcePosition = (c, pid) => { const f = fvDe(c); return estSourcee(f, pid) ? f.sources[pid] : null; };
+function libelleSource(s) {
+  let hote = '';
+  try { hote = new URL(s.url).hostname.replace(/^www\./, ''); } catch { /* adresse invalide : rien */ }
+  return `${s.editeur || hote}${s.date ? `, ${dateFr(s.date)}` : ''}`;
+}
+function repartitionQuestion(p, cands) {
+  const v = (c) => fvDe(c)?.positions?.[p.id];
+  return {
+    p,
+    groupes: AXE_NIVEAUX.map((n) => ({ v: n, cs: cands.filter((c) => v(c) === n) })),
+    sans: cands.filter((c) => typeof v(c) !== 'number'),
+  };
+}
+
+function blocQuiPenseQuoi(t) {
+  if (!FV()) return '';
+  const qs = questionsDuTheme(t);
+  if (!qs.length) return '';
+  const cands = candidatsTries();
+  const reps = qs.map((p) => repartitionQuestion(p, cands));
+  const n = qs.length;
+  const place = (c, p, v) => {
+    const s = sourcePosition(c, p.id);
+    const nom = `${c.prenom} ${c.nom}`;
+    if (!s) return '';
+    return `<li><a class="qpq__item" href="${esc(s.url)}" target="_blank" rel="noopener" title="${esc(`${nom} : ${NIVEAUX[v]}. Source : ${libelleSource(s)}`)}">${visage(c)}<span class="qpq__nom">${esc(c.nom)}</span><span class="vh"> (source : ${esc(libelleSource(s))})</span></a></li>`;
+  };
+  const etape = (r, i) => `
+        <li class="qpq__etape" data-prop="${r.p.id}">
+          <p class="qpq__num">${n > 1 ? `Question ${i + 1} sur ${n} · ` : ''}${esc(r.p.court)}</p>
+          <h3 class="qpq__question">${esc(r.p.texte)}</h3>
+          <p class="qpq__sens" aria-hidden="true"><span>← Pour</span><span>Contre →</span></p>
+          <ol class="qpq__niveaux">${r.groupes.map((g) => `
+            <li class="qpq__niveau qpq__niveau--${classeNiveau(g.v)}">${chip(g.v)}${g.cs.length ? `<ul class="qpq__visages">${g.cs.map((c) => place(c, r.p, g.v)).join('')}</ul>` : '<span class="qpq__vide">personne</span>'}</li>`).join('')}
+          </ol>
+          ${r.sans.length ? `<div class="qpq__sans"><p class="qpq__sans-titre">Pas de position sourcée (${r.sans.length})</p><ul class="qpq__visages qpq__visages--gris">${r.sans.map((c) => `<li><span class="qpq__item">${visage(c)}<span class="qpq__nom">${esc(c.nom)}</span></span></li>`).join('')}</ul></div>` : ''}
+        </li>`;
+  return `
+    <section class="section carte qpq" id="qui-pense-quoi" style="${styleTheme(t)}" data-theme="${t.id}" aria-labelledby="titre-qpq">
+      <h2 class="section-titre" id="titre-qpq">${picto(t)}Qui pense quoi ${aide('grille', 'D\'où viennent ces positions ?')}</h2>
+      <p class="qpq__intro">${n > 1 ? `${n} questions` : 'Une question'} de la grille des ${nbPropsGrille()} propositions. Chaque visage suit la position <strong>sourcée</strong> du candidat, en gris sans source publiée. Un visage par candidat, même taille pour tous, sans classement.</p>
+      <ol class="qpq__etapes">${reps.map(etape).join('')}</ol>
+      <p class="mono small credit">Positions&nbsp;: <a href="${esc(FV().page)}" target="_blank" rel="noopener">France-Vote</a>, licence ${esc(FV().licence)}, données du ${esc(dateFr(FV().recupereLe))}${cands.some((c) => fvDe(c)?.origine === 'site') ? ', et positions relevées par Programmes 2027 pour les candidats que France-Vote n\'évalue pas' : ''}. Seules les positions dont la source est publiée sont placées.</p>
+    </section>`;
+}
+
+// Scène animée. Une seule à la fois (une page thème) : arrêter() retire les écouteurs d'une scène précédente.
+let scene = null;
+const FACE_MIN = 24, FACE_MAX = 48, ECART_FACE = 5; // px
+function activerQuiPenseQuoi() {
+  scene?.arreter();
+  scene = null;
+  const sec = document.getElementById('qui-pense-quoi');
+  if (!sec || !mouvementPermis() || typeof ResizeObserver !== 'function') return;
+  const t = state.data.themes.find((x) => x.id === sec.dataset.theme);
+  const qs = t ? questionsDuTheme(t) : [];
+  if (qs.length < 2) return; // une seule question : l'axe statique suffit
+  const cands = candidatsTries();
+  const reps = qs.map((p) => repartitionQuestion(p, cands));
+  const n = reps.length;
+  const statique = sec.querySelector('.qpq__etapes');
+  const piste = document.createElement('div');
+  piste.className = 'qpq__piste';
+  piste.dataset.n = n;
+  piste.innerHTML = `
+      <div class="qpq__scene">
+        <div class="qpq__haut">
+          <p class="qpq__num qpq__compteur"></p>
+          <div class="qpq__nav">
+            <button type="button" class="qpq__pas" data-pas="-1" aria-label="Question précédente">←</button>
+            ${reps.map((r, i) => `<button type="button" class="qpq__point" data-aller="${i}" aria-label="Question ${i + 1} : ${esc(r.p.court)}"></button>`).join('')}
+            <button type="button" class="qpq__pas" data-pas="1" aria-label="Question suivante">→</button>
+          </div>
+        </div>
+        <h3 class="qpq__question" aria-live="polite"></h3>
+        <p class="qpq__sens" aria-hidden="true"><span>← Pour</span><span>Contre →</span></p>
+        <div class="qpq__plateau">
+          <div class="qpq__colonnes" aria-hidden="true">${AXE_NIVEAUX.map((v) => `<div class="qpq__colonne qpq__colonne--${classeNiveau(v)}"><span class="qpq__entete">${NIVEAUX[v]}</span></div>`).join('')}</div>
+          <p class="qpq__sans-titre" aria-hidden="true">Pas de position sourcée <span class="qpq__nb-sans"></span></p>
+          ${cands.map((c) => `<button type="button" class="qpq__v" data-id="${c.id}">${visage(c)}</button>`).join('')}
+        </div>
+        <div class="qpq__info" aria-live="polite"></div>
+      </div>`;
+  statique.hidden = true;
+  statique.after(piste);
+  sec.classList.add('qpq--anime');
+  const el = (s) => piste.querySelector(s);
+  const sceneEl = el('.qpq__scene'), plateau = el('.qpq__plateau'), question = el('.qpq__question'), info = el('.qpq__info');
+  const faces = new Map([...piste.querySelectorAll('.qpq__v')].map((b) => [b.dataset.id, b]));
+  const etat = { i: -1, sel: null, pas: 300, pos: [], taille: '' };
+  const aideInfo = '<p class="qpq__aide">Touchez ou survolez un visage&nbsp;: nom, position et source.</p>';
+  info.innerHTML = aideInfo;
+
+  // Mise en page : taille des visages (une seule pour tout le thème, d'après le groupe le plus chargé de toutes ses
+  // questions), places de chaque visage pour chaque question, hauteur de la piste. Lectures d'abord, écritures ensuite.
+  function disposer() {
+    const W = plateau.clientWidth;
+    const vh = innerHeight;
+    const tray = document.getElementById('tray');
+    const bas = tray && !tray.hidden ? tray.offsetHeight + 16 : 0;
+    const haut = parseFloat(getComputedStyle(sceneEl).top) || 0;
+    // Libellé de la question : hauteur réservée = la plus longue des questions (la scène ne saute pas)
+    question.style.minHeight = '';
+    const avant = question.textContent;
+    let hq = 0;
+    for (const r of reps) { question.textContent = r.p.texte; hq = Math.max(hq, question.offsetHeight); }
+    question.textContent = avant;
+    question.style.minHeight = `${hq}px`;
+    const entete = Math.max(...[...piste.querySelectorAll('.qpq__entete')].map((e) => e.offsetHeight)) + 10;
+    const titreSans = el('.qpq__sans-titre').offsetHeight + 6;
+    const horsPlateau = sceneEl.offsetHeight - plateau.offsetHeight;
+    // Place du plateau : ce qui reste de l'écran, plafonné à 62 % de sa hauteur (sinon de grands visages sur une seule
+    // file allongent l'axe pour toutes les questions : mieux vaut des visages un peu plus petits, sur deux files)
+    const dispo = Math.min(vh - haut - bas - horsPlateau - 12, vh * 0.62);
+    const colW = W / AXE_NIVEAUX.length;
+    const calcul = (F) => {
+      const pasF = F + ECART_FACE;
+      const k = Math.max(1, Math.floor((colW - 4 + ECART_FACE) / pasF));
+      const kS = Math.max(1, Math.floor((W + ECART_FACE) / pasF));
+      const lignesAxe = Math.max(1, ...reps.flatMap((r) => r.groupes.map((g) => Math.ceil(g.cs.length / k))));
+      const lignesSans = Math.max(0, ...reps.map((r) => Math.ceil(r.sans.length / kS)));
+      const hAxe = entete + lignesAxe * pasF + 4;
+      return { F, pasF, k, kS, hAxe, h: hAxe + (lignesSans ? titreSans + lignesSans * pasF : 0) };
+    };
+    let g = calcul(FACE_MIN);
+    for (let F = FACE_MAX; F >= FACE_MIN; F -= 2) { const x = calcul(F); if (x.h <= dispo) { g = x; break; } }
+    etat.pos = reps.map((r) => {
+      const m = new Map();
+      r.groupes.forEach((grp, j) => grp.cs.forEach((c, i) => {
+        const ligne = Math.floor(i / g.k);
+        const dansLigne = Math.min(g.k, grp.cs.length - ligne * g.k);
+        const x0 = j * colW + (colW - (dansLigne * g.pasF - ECART_FACE)) / 2;
+        m.set(c.id, { x: x0 + (i % g.k) * g.pasF, y: entete + ligne * g.pasF, v: grp.v });
+      }));
+      const parLigne = Math.min(g.kS, r.sans.length);
+      const x0s = (W - (parLigne * g.pasF - ECART_FACE)) / 2;
+      r.sans.forEach((c, i) => m.set(c.id, { x: x0s + (i % g.kS) * g.pasF, y: g.hAxe + titreSans + Math.floor(i / g.kS) * g.pasF, v: null }));
+      return m;
+    });
+    // Distance de défilement par question : un geste court sur téléphone, sans rallonger la page plus que nécessaire
+    etat.pas = Math.round(Math.min(300, Math.max(200, vh * 0.28)));
+    plateau.style.setProperty('--f', `${g.F}px`);
+    plateau.style.setProperty('--h-axe', `${g.hAxe}px`);
+    plateau.style.height = `${g.h}px`;
+    el('.qpq__sans-titre').style.top = `${g.hAxe}px`;
+    piste.style.height = `${sceneEl.offsetHeight + (n - 1) * etat.pas}px`;
+    etat.taille = `${W}x${vh}`;
+  }
+
+  function texteInfo(c) {
+    const p = reps[etat.i].p;
+    const v = fvDe(c)?.positions?.[p.id];
+    const s = sourcePosition(c, p.id);
+    return `<p class="qpq__info-tete">${visage(c)}<a href="${URLS.candidat(c.id)}">${esc(c.prenom)} ${esc(c.nom)}</a>${pastilleParti(c)}</p>
+          <p class="qpq__info-pos">${typeof v === 'number' && s
+    ? `${chip(v)} <a class="source" href="${esc(s.url)}" target="_blank" rel="noopener">source&nbsp;: ${esc(libelleSource(s))} ↗</a>`
+    : 'Pas de position sourcée sur cette question.'}</p>`;
+  }
+  function choisir(id, { garder = true } = {}) {
+    const c = id && parId(id);
+    if (garder) etat.sel = c ? id : null;
+    faces.forEach((b, k) => b.classList.toggle('qpq__v--choisi', k === (c ? id : etat.sel)));
+    info.innerHTML = c ? texteInfo(c) : (etat.sel ? texteInfo(parId(etat.sel)) : aideInfo);
+  }
+
+  function montrer(i, { immediat = false } = {}) {
+    if (i === etat.i && !immediat) return;
+    const change = i !== etat.i;
+    etat.i = i;
+    const r = reps[i];
+    if (immediat) piste.classList.add('qpq--pose');
+    faces.forEach((b, id) => {
+      const p = etat.pos[i].get(id);
+      const c = parId(id);
+      b.style.transform = `translate(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px)`;
+      b.classList.toggle('qpq__v--sans', p.v == null);
+      b.setAttribute('aria-label', `${c.prenom} ${c.nom} : ${p.v == null ? 'pas de position sourcée' : NIVEAUX[p.v]}`);
+    });
+    el('.qpq__compteur').textContent = `Question ${i + 1} sur ${n}`;
+    el('.qpq__nb-sans').textContent = `(${r.sans.length})`;
+    el('.qpq__sans-titre').hidden = !r.sans.length;
+    question.textContent = r.p.texte;
+    if (change && !immediat) { question.classList.remove('qpq__question--entre'); void question.offsetWidth; question.classList.add('qpq__question--entre'); }
+    piste.querySelectorAll('.qpq__point').forEach((b, k) => b.setAttribute('aria-current', k === i ? 'step' : 'false'));
+    piste.querySelector('[data-pas="-1"]').disabled = i === 0;
+    piste.querySelector('[data-pas="1"]').disabled = i === n - 1;
+    piste.dataset.etape = i;
+    if (etat.sel) choisir(etat.sel);
+    if (immediat) requestAnimationFrame(() => requestAnimationFrame(() => piste.classList.remove('qpq--pose')));
+  }
+
+  // Défilement : l'étape suit la distance parcourue depuis que la scène est collée (une étape tous les etat.pas px)
+  let demande = 0;
+  const etapeCourante = () => {
+    const haut = parseFloat(getComputedStyle(sceneEl).top) || 0;
+    const parcouru = haut - piste.getBoundingClientRect().top;
+    return Math.min(n - 1, Math.max(0, Math.round(parcouru / etat.pas)));
+  };
+  const surDefilement = () => { demande = 0; montrer(etapeCourante()); };
+  const planifier = () => { if (!demande) demande = requestAnimationFrame(surDefilement); };
+  const aller = (i) => {
+    const haut = parseFloat(getComputedStyle(sceneEl).top) || 0;
+    const cible = scrollY + piste.getBoundingClientRect().top - haut + i * etat.pas;
+    scrollTo({ top: Math.round(cible), behavior: 'smooth' });
+  };
+  piste.addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.dataset.aller) aller(+b.dataset.aller);
+    else if (b.dataset.pas) aller(Math.min(n - 1, Math.max(0, etat.i + +b.dataset.pas)));
+    else if (b.classList.contains('qpq__v')) choisir(etat.sel === b.dataset.id ? null : b.dataset.id);
+  });
+  plateau.addEventListener('pointerover', (e) => { if (e.pointerType === 'mouse') { const b = e.target.closest('.qpq__v'); if (b) choisir(b.dataset.id, { garder: false }); } });
+  plateau.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') choisir(etat.sel, { garder: false }); });
+  plateau.addEventListener('focusin', (e) => { const b = e.target.closest('.qpq__v'); if (b) choisir(b.dataset.id, { garder: false }); });
+
+  const relayout = () => { if (!sec.isConnected) return; disposer(); montrer(etapeCourante(), { immediat: true }); };
+  let attente = 0;
+  const surTaille = () => { cancelAnimationFrame(attente); attente = requestAnimationFrame(() => { if (`${plateau.clientWidth}x${innerHeight}` !== etat.taille) relayout(); }); };
+  const ro = new ResizeObserver(surTaille);
+  ro.observe(sec);
+  addEventListener('scroll', planifier, { passive: true });
+  addEventListener('resize', surTaille);
+  document.fonts?.ready?.then(() => { if (sec.isConnected) relayout(); });
+  relayout();
+  scene = {
+    arreter() { ro.disconnect(); removeEventListener('scroll', planifier); removeEventListener('resize', surTaille); cancelAnimationFrame(demande); },
+  };
 }
 
 function vueCandidatures() {
