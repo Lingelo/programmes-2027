@@ -32,8 +32,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/programmes-2027/css/style.css?v=dc874a4c">
-</head>
+  <link rel="stylesheet" href="/programmes-2027/css/style.css?v=839375d4">
+<style id="couleurs-themes">:root{--t-economie:#4FD3EE;--t-travail:#F49852;--t-pouvoir-achat:#F18474;--t-ecologie:#66DA62;--t-immigration:#B07EF1;--t-securite:#6AA9F0;--t-sante:#6CE5B8;--t-education:#D8ED6E;--t-europe:#888FF2;--t-institutions:#E277EE}</style></head>
 <body>
   <a class="skip" href="#app">Aller au contenu</a>
 
@@ -54,111 +54,412 @@
 
   <main id="app" tabindex="-1">
     <a class="lien-retour" href="/programmes-2027/themes/">← Tous les thèmes</a>
-    <section class="hero">
-      <span class="pill">🩺 Thème</span>
+    <section class="hero theme-entete" style="--t:var(--t-sante, #FFFFFF)">
+      <span class="theme-entete__picto"><svg class="picto" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect class="f" x="3.2" y="3.2" width="17.6" height="17.6" rx="4.5"></rect><path d="M12 7.6v8.8M7.6 12h8.8"></path></svg></span>
+      <span class="pill">Thème</span>
       <h1>Santé &amp; social</h1>
       <p class="chapo">Que proposent les candidats à la présidentielle 2027 sur ce sujet&nbsp;? Classés de la gauche vers la droite, chaque mesure avec sa source.</p>
+      <p class="theme-entete__raccourcis"><a href="#qui-pense-quoi">Qui pense quoi ↓</a> <a href="#mesures">Les mesures ↓</a></p>
     </section>
-    <section class="section carte" style="padding:0;overflow:hidden">
+
+    
+    <section class="section carte qpq" id="qui-pense-quoi" style="--t:var(--t-sante, #FFFFFF)" data-theme="sante" aria-labelledby="titre-qpq">
+      <h2 class="section-titre" id="titre-qpq"><svg class="picto" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect class="f" x="3.2" y="3.2" width="17.6" height="17.6" rx="4.5"></rect><path d="M12 7.6v8.8M7.6 12h8.8"></path></svg>Qui pense quoi <a class="aide" href="/programmes-2027/methodo/#grille" title="D'où viennent ces positions ?"><span class="vh">D'où viennent ces positions</span> ?</a></h2>
+      <p class="qpq__intro">4 questions de la grille des 40 propositions. Chaque visage suit la position <strong>sourcée</strong> du candidat, en gris sans source publiée. Un visage par candidat, même taille pour tous, sans classement.</p>
+      <ol class="qpq__etapes">
+        <li class="qpq__etape" data-prop="san1">
+          <p class="qpq__num">Question 1 sur 4 · Budget de l'hôpital public</p>
+          <h3 class="qpq__question">Il faut augmenter fortement le budget de l'hôpital public et le nombre de soignants.</h3>
+          <p class="qpq__sens" aria-hidden="true"><span>← Pour</span><span>Contre →</span></p>
+          <ol class="qpq__niveaux">
+            <li class="qpq__niveau qpq__niveau--2"><span class="niveau niveau--2">Soutien net</span><ul class="qpq__visages"><li><a class="qpq__item" href="https://www.lutte-ouvriere.org/medias/document/fichiers/2026/06/brochure_caravane_2026-01_-_couleur.pdf" target="_blank" rel="noopener" title="Nathalie Arthaud : Soutien net. Source : Lutte ouvrière, 26 juin 2026"><span class="visage" style="--c:#B5001B;--ct:#ffffff"><img src="/programmes-2027/img/candidats/arthaud.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Arthaud</span><span class="vh"> (source : Lutte ouvrière, 26 juin 2026)</span></a></li><li><a class="qpq__item" href="https://melenchon2027.fr/programme/livre/le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/chapitre4/" target="_blank" rel="noopener" title="Jean-Luc Mélenchon : Soutien net. Source : La France insoumise (site du programme, Mélenchon 2027), 6 novembre 2026"><span class="visage" style="--c:#CC2443;--ct:#ffffff"><img src="/programmes-2027/img/candidats/melenchon.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Mélenchon</span><span class="vh"> (source : La France insoumise (site du programme, Mélenchon 2027), 6 novembre 2026)</span></a></li><li><a class="qpq__item" href="https://www.lequotidiendumedecin.fr/actus-medicales/politique-de-sante/fabien-roussel-je-veux-creer-un-service-public-du-grand-age" target="_blank" rel="noopener" title="Fabien Roussel : Soutien net. Source : Le Quotidien du Médecin, 8 avril 2022"><span class="visage" style="--c:#DD0000;--ct:#ffffff"><img src="/programmes-2027/img/candidats/roussel.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Roussel</span><span class="vh"> (source : Le Quotidien du Médecin, 8 avril 2022)</span></a></li><li><a class="qpq__item" href="https://cardiologie.lequotidiendumedecin.fr/actus-medicales/politique-de-sante/nicolas-dupont-aignan-debout-la-france-la-t2a-cest-le-poison-de-lhopital-public" target="_blank" rel="noopener" title="Nicolas Dupont-Aignan : Soutien net. Source : Le Quotidien du Médecin, 25 février 2022"><span class="visage" style="--c:#0082C4;--ct:#ffffff"><img src="/programmes-2027/img/candidats/dupont-aignan.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Dupont-Aignan</span><span class="vh"> (source : Le Quotidien du Médecin, 25 février 2022)</span></a></li><li><a class="qpq__item" href="https://upr.fr/notre-programme/programme-2022" target="_blank" rel="noopener" title="François Asselineau : Soutien net. Source : Union populaire républicaine (site officiel du parti), 2022"><span class="visage" style="--c:#009B9F;--ct:#ffffff"><img src="/programmes-2027/img/candidats/asselineau.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Asselineau</span><span class="vh"> (source : Union populaire républicaine (site officiel du parti), 2022)</span></a></li><li><a class="qpq__item" href="https://www.publicsenat.fr/actualites/politique/duel-macron-le-pen-quelles-sont-les-propositions-des-candidats-en-matiere-de-sante" target="_blank" rel="noopener" title="Marine Le Pen : Soutien net. Source : Public Sénat, 13 avril 2022"><span class="visage" style="--c:#0D2F6E;--ct:#ffffff"><img src="/programmes-2027/img/candidats/le-pen.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Le Pen</span><span class="vh"> (source : Public Sénat, 13 avril 2022)</span></a></li><li><a class="qpq__item" href="https://xn--ambitionsant2022-mqb.fhf.fr/medias/ez-programme-2022-final6-compressed-623218e2a2ef4036050815.pdf" target="_blank" rel="noopener" title="Éric Zemmour : Soutien net. Source : Reconquête (document de campagne, hébergé par la Fédération hospitalière de France), 16 mars 2022"><span class="visage" style="--c:#2B2D42;--ct:#ffffff"><img src="/programmes-2027/img/candidats/zemmour.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Zemmour</span><span class="vh"> (source : Reconquête (document de campagne, hébergé par la Fédération hospitalière de France), 16 mars 2022)</span></a></li></ul></li>
+            <li class="qpq__niveau qpq__niveau--1"><span class="niveau niveau--1">Plutôt favorable</span><ul class="qpq__visages"><li><a class="qpq__item" href="https://www.edouardphilippe.fr/programme/sante" target="_blank" rel="noopener" title="Édouard Philippe : Plutôt favorable. Source : Édouard Philippe 2027 (site officiel de campagne), 30 novembre 2026"><span class="visage" style="--c:#1D3E8F;--ct:#ffffff"><img src="/programmes-2027/img/candidats/philippe.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Philippe</span><span class="vh"> (source : Édouard Philippe 2027 (site officiel de campagne), 30 novembre 2026)</span></a></li><li><a class="qpq__item" href="https://lafrancehumaniste.fr/articles/protection-sociale.html" target="_blank" rel="noopener" title="Dominique de Villepin : Plutôt favorable. Source : La France humaniste, 4 décembre 2025"><span class="visage" style="--c:#0F1822;--ct:#ffffff"><img src="/programmes-2027/img/candidats/villepin.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">de Villepin</span><span class="vh"> (source : La France humaniste, 4 décembre 2025)</span></a></li></ul></li>
+            <li class="qpq__niveau qpq__niveau--0"><span class="niveau niveau--0">Nuancé</span><ul class="qpq__visages"><li><a class="qpq__item" href="https://attalpresident.fr/programme/mesures/financement-sante-cinq-ans" target="_blank" rel="noopener" title="Gabriel Attal : Nuancé. Source : Attal Président (site officiel de campagne), 24 novembre 2026"><span class="visage" style="--c:#F2B705;--ct:#121212"><img src="/programmes-2027/img/candidats/attal.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Attal</span><span class="vh"> (source : Attal Président (site officiel de campagne), 24 novembre 2026)</span></a></li></ul></li>
+            <li class="qpq__niveau qpq__niveau--m1"><span class="niveau niveau--m1">Plutôt opposé</span><ul class="qpq__visages"><li><a class="qpq__item" href="https://www.publicsenat.fr/actualites/economie/presidentielle-2027-bruno-retailleau-sengage-sur-un-plan-deconomies-de-pres-de-200-milliards-deuros-sil-est-elu" target="_blank" rel="noopener" title="Bruno Retailleau : Plutôt opposé. Source : Public Sénat, 12 octobre 2026"><span class="visage" style="--c:#0066CC;--ct:#ffffff"><img src="/programmes-2027/img/candidats/retailleau.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Retailleau</span><span class="vh"> (source : Public Sénat, 12 octobre 2026)</span></a></li><li><a class="qpq__item" href="https://www.unenouvelleenergie.fr/notre-programme/sante/" target="_blank" rel="noopener" title="David Lisnard : Plutôt opposé. Source : Nouvelle Énergie, 2026"><span class="visage" style="--c:#2E86DE;--ct:#ffffff"><img src="/programmes-2027/img/candidats/lisnard.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Lisnard</span><span class="vh"> (source : Nouvelle Énergie, 2026)</span></a></li></ul></li>
+            <li class="qpq__niveau qpq__niveau--m2"><span class="niveau niveau--m2">Opposition nette</span><span class="qpq__vide">personne</span></li>
+          </ol>
+          <div class="qpq__sans"><p class="qpq__sans-titre">Pas de position sourcée (20)</p><ul class="qpq__visages qpq__visages--gris"><li><span class="qpq__item"><span class="visage" style="--c:#E4002B;--ct:#ffffff"><img src="/programmes-2027/img/candidats/kazib.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Kazib</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#C8102E;--ct:#ffffff"><span class="visage__init">SL</span></span><span class="qpq__nom">Labib</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#E8A317;--ct:#121212"><img src="/programmes-2027/img/candidats/branco.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Branco</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#F0457E;--ct:#ffffff"><img src="/programmes-2027/img/candidats/glucksmann.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Glucksmann</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#7BC043;--ct:#121212"><img src="/programmes-2027/img/candidats/batho.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Batho</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#C2185B;--ct:#ffffff"><img src="/programmes-2027/img/candidats/cazeneuve.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Cazeneuve</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#00A3E0;--ct:#ffffff"><img src="/programmes-2027/img/candidats/becht.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Becht</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#3A5FCD;--ct:#ffffff"><img src="/programmes-2027/img/candidats/bertrand.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Bertrand</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#5B7DB1;--ct:#ffffff"><img src="/programmes-2027/img/candidats/platret.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Platret</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#1E3A8A;--ct:#ffffff"><img src="/programmes-2027/img/candidats/philippot.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Philippot</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#7A5C99;--ct:#ffffff"><img src="/programmes-2027/img/candidats/polony.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Polony</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#1F5F99;--ct:#ffffff"><img src="/programmes-2027/img/candidats/riner.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Riner</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#8E44AD;--ct:#ffffff"><img src="/programmes-2027/img/candidats/egger.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Egger</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#3E8E41;--ct:#ffffff"><img src="/programmes-2027/img/candidats/rohou.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Rohou</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#16A085;--ct:#ffffff"><span class="visage__init">MM</span></span><span class="qpq__nom">Markovic</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#F39C12;--ct:#121212"><img src="/programmes-2027/img/candidats/mikolajczak.png" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Mikolajczak</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#95A5A6;--ct:#121212"><img src="/programmes-2027/img/candidats/lalanne.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Lalanne</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#BDC3C7;--ct:#121212"><img src="/programmes-2027/img/candidats/durif.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Durif</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#A0A0A0;--ct:#ffffff"><span class="visage__init">BM</span></span><span class="qpq__nom">Mathieu</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#6C7A89;--ct:#ffffff"><img src="/programmes-2027/img/candidats/mlekuz.png" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Mlekuz</span></span></li></ul></div>
+        </li>
+        <li class="qpq__etape" data-prop="san2">
+          <p class="qpq__num">Question 2 sur 4 · Régulation de l'installation</p>
+          <h3 class="qpq__question">Il faut réguler la liberté d'installation des médecins pour combler les déserts médicaux.</h3>
+          <p class="qpq__sens" aria-hidden="true"><span>← Pour</span><span>Contre →</span></p>
+          <ol class="qpq__niveaux">
+            <li class="qpq__niveau qpq__niveau--2"><span class="niveau niveau--2">Soutien net</span><ul class="qpq__visages"><li><a class="qpq__item" href="https://melenchon2027.fr/programme/livre/le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/chapitre4/" target="_blank" rel="noopener" title="Jean-Luc Mélenchon : Soutien net. Source : La France insoumise (site du programme, Mélenchon 2027), 6 novembre 2026"><span class="visage" style="--c:#CC2443;--ct:#ffffff"><img src="/programmes-2027/img/candidats/melenchon.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Mélenchon</span><span class="vh"> (source : La France insoumise (site du programme, Mélenchon 2027), 6 novembre 2026)</span></a></li><li><a class="qpq__item" href="https://lcp.fr/actualites/presidentielle-quelle-reforme-de-la-sante-pour-les-candidats-107247" target="_blank" rel="noopener" title="Fabien Roussel : Soutien net. Source : LCP, 25 mars 2022"><span class="visage" style="--c:#DD0000;--ct:#ffffff"><img src="/programmes-2027/img/candidats/roussel.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Roussel</span><span class="vh"> (source : LCP, 25 mars 2022)</span></a></li><li><a class="qpq__item" href="https://www.assemblee-nationale.fr/dyn/17/textes/l17b0966_proposition-loi.pdf" target="_blank" rel="noopener" title="Delphine Batho : Soutien net. Source : Assemblée nationale, 13 février 2025"><span class="visage" style="--c:#7BC043;--ct:#121212"><img src="/programmes-2027/img/candidats/batho.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Batho</span><span class="vh"> (source : Assemblée nationale, 13 février 2025)</span></a></li><li><a class="qpq__item" href="https://parti-equinoxe.fr/programme-2027/un-soignant-pres-de-chez-vous/" target="_blank" rel="noopener" title="Antoine Mikolajczak : Soutien net. Source : Équinoxe, 5 novembre 2026"><span class="visage" style="--c:#F39C12;--ct:#121212"><img src="/programmes-2027/img/candidats/mikolajczak.png" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Mikolajczak</span><span class="vh"> (source : Équinoxe, 5 novembre 2026)</span></a></li></ul></li>
+            <li class="qpq__niveau qpq__niveau--1"><span class="niveau niveau--1">Plutôt favorable</span><ul class="qpq__visages"><li><a class="qpq__item" href="https://audio.lutte-ouvriere.org/medias/presentation/fichiers/2022/03/Deserts-medicaux.pdf" target="_blank" rel="noopener" title="Nathalie Arthaud : Plutôt favorable. Source : Lutte ouvrière, 15 février 2022"><span class="visage" style="--c:#B5001B;--ct:#ffffff"><img src="/programmes-2027/img/candidats/arthaud.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Arthaud</span><span class="vh"> (source : Lutte ouvrière, 15 février 2022)</span></a></li></ul></li>
+            <li class="qpq__niveau qpq__niveau--0"><span class="niveau niveau--0">Nuancé</span><ul class="qpq__visages"><li><a class="qpq__item" href="https://lcp.fr/actualites/presidentielle-quelle-reforme-de-la-sante-pour-les-candidats-107247" target="_blank" rel="noopener" title="Marine Le Pen : Nuancé. Source : LCP, 25 mars 2022"><span class="visage" style="--c:#0D2F6E;--ct:#ffffff"><img src="/programmes-2027/img/candidats/le-pen.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Le Pen</span><span class="vh"> (source : LCP, 25 mars 2022)</span></a></li></ul></li>
+            <li class="qpq__niveau qpq__niveau--m1"><span class="niveau niveau--m1">Plutôt opposé</span><ul class="qpq__visages"><li><a class="qpq__item" href="https://www.assemblee-nationale.fr/dyn/16/questions/QANR5L16QG1791" target="_blank" rel="noopener" title="Gabriel Attal : Plutôt opposé. Source : Assemblée nationale, 11 avril 2024"><span class="visage" style="--c:#F2B705;--ct:#121212"><img src="/programmes-2027/img/candidats/attal.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Attal</span><span class="vh"> (source : Assemblée nationale, 11 avril 2024)</span></a></li><li><a class="qpq__item" href="https://www.egora.fr/actus-pro/acces-aux-soins/regulation-linstallation-edouard-philippe-lance-un-ultimatum-aux-medecins" target="_blank" rel="noopener" title="Édouard Philippe : Plutôt opposé. Source : Egora, 16 février 2024"><span class="visage" style="--c:#1D3E8F;--ct:#ffffff"><img src="/programmes-2027/img/candidats/philippe.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Philippe</span><span class="vh"> (source : Egora, 16 février 2024)</span></a></li><li><a class="qpq__item" href="https://www.unenouvelleenergie.fr/questions/comment-david-lisnard-compte-t-il-lutter-contre-les-deserts-medicaux/" target="_blank" rel="noopener" title="David Lisnard : Plutôt opposé. Source : Nouvelle Énergie (parti de David Lisnard), 16 octobre 2026"><span class="visage" style="--c:#2E86DE;--ct:#ffffff"><img src="/programmes-2027/img/candidats/lisnard.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Lisnard</span><span class="vh"> (source : Nouvelle Énergie (parti de David Lisnard), 16 octobre 2026)</span></a></li><li><a class="qpq__item" href="https://www.assemblee-nationale.fr/dyn/13/questions/QANR5L13QG2743" target="_blank" rel="noopener" title="Xavier Bertrand : Plutôt opposé. Source : Assemblée nationale, 2 décembre 2010"><span class="visage" style="--c:#3A5FCD;--ct:#ffffff"><img src="/programmes-2027/img/candidats/bertrand.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Bertrand</span><span class="vh"> (source : Assemblée nationale, 2 décembre 2010)</span></a></li></ul></li>
+            <li class="qpq__niveau qpq__niveau--m2"><span class="niveau niveau--m2">Opposition nette</span><ul class="qpq__visages"><li><a class="qpq__item" href="https://www.senat.fr/cra/s20221018/s20221018_2.html" target="_blank" rel="noopener" title="Bruno Retailleau : Opposition nette. Source : Sénat, 18 octobre 2022"><span class="visage" style="--c:#0066CC;--ct:#ffffff"><img src="/programmes-2027/img/candidats/retailleau.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Retailleau</span><span class="vh"> (source : Sénat, 18 octobre 2022)</span></a></li></ul></li>
+          </ol>
+          <div class="qpq__sans"><p class="qpq__sans-titre">Pas de position sourcée (21)</p><ul class="qpq__visages qpq__visages--gris"><li><span class="qpq__item"><span class="visage" style="--c:#E4002B;--ct:#ffffff"><img src="/programmes-2027/img/candidats/kazib.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Kazib</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#C8102E;--ct:#ffffff"><span class="visage__init">SL</span></span><span class="qpq__nom">Labib</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#E8A317;--ct:#121212"><img src="/programmes-2027/img/candidats/branco.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Branco</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#F0457E;--ct:#ffffff"><img src="/programmes-2027/img/candidats/glucksmann.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Glucksmann</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#C2185B;--ct:#ffffff"><img src="/programmes-2027/img/candidats/cazeneuve.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Cazeneuve</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#00A3E0;--ct:#ffffff"><img src="/programmes-2027/img/candidats/becht.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Becht</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#5B7DB1;--ct:#ffffff"><img src="/programmes-2027/img/candidats/platret.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Platret</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#0082C4;--ct:#ffffff"><img src="/programmes-2027/img/candidats/dupont-aignan.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Dupont-Aignan</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#1E3A8A;--ct:#ffffff"><img src="/programmes-2027/img/candidats/philippot.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Philippot</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#009B9F;--ct:#ffffff"><img src="/programmes-2027/img/candidats/asselineau.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Asselineau</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#2B2D42;--ct:#ffffff"><img src="/programmes-2027/img/candidats/zemmour.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Zemmour</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#7A5C99;--ct:#ffffff"><img src="/programmes-2027/img/candidats/polony.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Polony</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#1F5F99;--ct:#ffffff"><img src="/programmes-2027/img/candidats/riner.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Riner</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#8E44AD;--ct:#ffffff"><img src="/programmes-2027/img/candidats/egger.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Egger</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#0F1822;--ct:#ffffff"><img src="/programmes-2027/img/candidats/villepin.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">de Villepin</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#3E8E41;--ct:#ffffff"><img src="/programmes-2027/img/candidats/rohou.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Rohou</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#16A085;--ct:#ffffff"><span class="visage__init">MM</span></span><span class="qpq__nom">Markovic</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#95A5A6;--ct:#121212"><img src="/programmes-2027/img/candidats/lalanne.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Lalanne</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#BDC3C7;--ct:#121212"><img src="/programmes-2027/img/candidats/durif.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Durif</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#A0A0A0;--ct:#ffffff"><span class="visage__init">BM</span></span><span class="qpq__nom">Mathieu</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#6C7A89;--ct:#ffffff"><img src="/programmes-2027/img/candidats/mlekuz.png" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Mlekuz</span></span></li></ul></div>
+        </li>
+        <li class="qpq__etape" data-prop="san3">
+          <p class="qpq__num">Question 3 sur 4 · Aide active à mourir</p>
+          <h3 class="qpq__question">Il faut légaliser une aide active à mourir strictement encadrée.</h3>
+          <p class="qpq__sens" aria-hidden="true"><span>← Pour</span><span>Contre →</span></p>
+          <ol class="qpq__niveaux">
+            <li class="qpq__niveau qpq__niveau--2"><span class="niveau niveau--2">Soutien net</span><ul class="qpq__visages"><li><a class="qpq__item" href="https://audio.lutte-ouvriere.org/medias/presentation/fichiers/2022/03/Mourir-dans-la-dignite.pdf" target="_blank" rel="noopener" title="Nathalie Arthaud : Soutien net. Source : Lutte ouvrière, 11 décembre 2021"><span class="visage" style="--c:#B5001B;--ct:#ffffff"><img src="/programmes-2027/img/candidats/arthaud.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Arthaud</span><span class="vh"> (source : Lutte ouvrière, 11 décembre 2021)</span></a></li><li><a class="qpq__item" href="https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale/chapitre2/" target="_blank" rel="noopener" title="Jean-Luc Mélenchon : Soutien net. Source : La France insoumise (site du programme, Mélenchon 2027), 6 novembre 2026"><span class="visage" style="--c:#CC2443;--ct:#ffffff"><img src="/programmes-2027/img/candidats/melenchon.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Mélenchon</span><span class="vh"> (source : La France insoumise (site du programme, Mélenchon 2027), 6 novembre 2026)</span></a></li><li><a class="qpq__item" href="https://www.franceinfo.fr/societe/euthanasie/fabien-roussel-souhaite-que-les-futures-propositions-de-la-convention-citoyenne-sur-la-fin-de-vie-puissent-etre-traduites-dans-la-loi_5536551.html" target="_blank" rel="noopener" title="Fabien Roussel : Soutien net. Source : franceinfo, 10 décembre 2022"><span class="visage" style="--c:#DD0000;--ct:#ffffff"><img src="/programmes-2027/img/candidats/roussel.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Roussel</span><span class="vh"> (source : franceinfo, 10 décembre 2022)</span></a></li><li><a class="qpq__item" href="https://www.assemblee-nationale.fr/dyn/17/scrutins/2107" target="_blank" rel="noopener" title="Delphine Batho : Soutien net. Source : Assemblée nationale, 27 mai 2025"><span class="visage" style="--c:#7BC043;--ct:#121212"><img src="/programmes-2027/img/candidats/batho.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Batho</span><span class="vh"> (source : Assemblée nationale, 27 mai 2025)</span></a></li><li><a class="qpq__item" href="https://attalpresident.fr/actualites/gabriel-attal-fin-de-vie-l-aboutissement-d-un-long-chemin-et-la-consecration-d-un-droit-nouveau" target="_blank" rel="noopener" title="Gabriel Attal : Soutien net. Source : Attal Président (site officiel de campagne), 15 juillet 2026"><span class="visage" style="--c:#F2B705;--ct:#121212"><img src="/programmes-2027/img/candidats/attal.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Attal</span><span class="vh"> (source : Attal Président (site officiel de campagne), 15 juillet 2026)</span></a></li></ul></li>
+            <li class="qpq__niveau qpq__niveau--1"><span class="niveau niveau--1">Plutôt favorable</span><span class="qpq__vide">personne</span></li>
+            <li class="qpq__niveau qpq__niveau--0"><span class="niveau niveau--0">Nuancé</span><span class="qpq__vide">personne</span></li>
+            <li class="qpq__niveau qpq__niveau--m1"><span class="niveau niveau--m1">Plutôt opposé</span><ul class="qpq__visages"><li><a class="qpq__item" href="https://www.tahitinews.co/presidentielle-david-lisnard-detaille-certains-points-de-son-programme/" target="_blank" rel="noopener" title="David Lisnard : Plutôt opposé. Source : AFP (reprise par Tahiti Infos) ; franceinfo, direct de « L'Heure de vérité » (France 2), même soir, 11 décembre 2026"><span class="visage" style="--c:#2E86DE;--ct:#ffffff"><img src="/programmes-2027/img/candidats/lisnard.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Lisnard</span><span class="vh"> (source : AFP (reprise par Tahiti Infos) ; franceinfo, direct de « L'Heure de vérité » (France 2), même soir, 11 décembre 2026)</span></a></li></ul></li>
+            <li class="qpq__niveau qpq__niveau--m2"><span class="niveau niveau--m2">Opposition nette</span><ul class="qpq__visages"><li><a class="qpq__item" href="https://www.publicsenat.fr/actualites/parlementaire/le-senat-supprime-laide-a-mourir-cle-de-voute-de-la-proposition-de-loi-sur-la-fin-de-vie" target="_blank" rel="noopener" title="Bruno Retailleau : Opposition nette. Source : Public Sénat, 12 mai 2026"><span class="visage" style="--c:#0066CC;--ct:#ffffff"><img src="/programmes-2027/img/candidats/retailleau.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Retailleau</span><span class="vh"> (source : Public Sénat, 12 mai 2026)</span></a></li><li><a class="qpq__item" href="https://www.debout-la-france.fr/actualite/le-projet-de-loi-sur-la-fin-de-vie-un-risque-majeur-de-derive-anthropologique/" target="_blank" rel="noopener" title="Nicolas Dupont-Aignan : Opposition nette. Source : Debout la France, 9 janvier 2026"><span class="visage" style="--c:#0082C4;--ct:#ffffff"><img src="/programmes-2027/img/candidats/dupont-aignan.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Dupont-Aignan</span><span class="vh"> (source : Debout la France, 9 janvier 2026)</span></a></li><li><a class="qpq__item" href="https://www.franceinfo.fr/societe/euthanasie/presidentielle-2027-les-candidats-hostiles-a-la-loi-sur-la-fin-de-vie-vont-ils-promettre-de-l-abroger_8108582.html" target="_blank" rel="noopener" title="Marine Le Pen : Opposition nette. Source : franceinfo, 17 juillet 2026"><span class="visage" style="--c:#0D2F6E;--ct:#ffffff"><img src="/programmes-2027/img/candidats/le-pen.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Le Pen</span><span class="vh"> (source : franceinfo, 17 juillet 2026)</span></a></li><li><a class="qpq__item" href="https://www.franceinfo.fr/societe/euthanasie/presidentielle-2027-les-candidats-hostiles-a-la-loi-sur-la-fin-de-vie-vont-ils-promettre-de-l-abroger_8108582.html" target="_blank" rel="noopener" title="Éric Zemmour : Opposition nette. Source : franceinfo, 17 juillet 2026"><span class="visage" style="--c:#2B2D42;--ct:#ffffff"><img src="/programmes-2027/img/candidats/zemmour.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Zemmour</span><span class="vh"> (source : franceinfo, 17 juillet 2026)</span></a></li></ul></li>
+          </ol>
+          <div class="qpq__sans"><p class="qpq__sans-titre">Pas de position sourcée (22)</p><ul class="qpq__visages qpq__visages--gris"><li><span class="qpq__item"><span class="visage" style="--c:#E4002B;--ct:#ffffff"><img src="/programmes-2027/img/candidats/kazib.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Kazib</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#C8102E;--ct:#ffffff"><span class="visage__init">SL</span></span><span class="qpq__nom">Labib</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#E8A317;--ct:#121212"><img src="/programmes-2027/img/candidats/branco.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Branco</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#F0457E;--ct:#ffffff"><img src="/programmes-2027/img/candidats/glucksmann.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Glucksmann</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#C2185B;--ct:#ffffff"><img src="/programmes-2027/img/candidats/cazeneuve.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Cazeneuve</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#00A3E0;--ct:#ffffff"><img src="/programmes-2027/img/candidats/becht.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Becht</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#1D3E8F;--ct:#ffffff"><img src="/programmes-2027/img/candidats/philippe.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Philippe</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#3A5FCD;--ct:#ffffff"><img src="/programmes-2027/img/candidats/bertrand.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Bertrand</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#5B7DB1;--ct:#ffffff"><img src="/programmes-2027/img/candidats/platret.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Platret</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#1E3A8A;--ct:#ffffff"><img src="/programmes-2027/img/candidats/philippot.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Philippot</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#009B9F;--ct:#ffffff"><img src="/programmes-2027/img/candidats/asselineau.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Asselineau</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#7A5C99;--ct:#ffffff"><img src="/programmes-2027/img/candidats/polony.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Polony</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#1F5F99;--ct:#ffffff"><img src="/programmes-2027/img/candidats/riner.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Riner</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#8E44AD;--ct:#ffffff"><img src="/programmes-2027/img/candidats/egger.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Egger</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#0F1822;--ct:#ffffff"><img src="/programmes-2027/img/candidats/villepin.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">de Villepin</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#3E8E41;--ct:#ffffff"><img src="/programmes-2027/img/candidats/rohou.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Rohou</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#16A085;--ct:#ffffff"><span class="visage__init">MM</span></span><span class="qpq__nom">Markovic</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#F39C12;--ct:#121212"><img src="/programmes-2027/img/candidats/mikolajczak.png" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Mikolajczak</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#95A5A6;--ct:#121212"><img src="/programmes-2027/img/candidats/lalanne.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Lalanne</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#BDC3C7;--ct:#121212"><img src="/programmes-2027/img/candidats/durif.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Durif</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#A0A0A0;--ct:#ffffff"><span class="visage__init">BM</span></span><span class="qpq__nom">Mathieu</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#6C7A89;--ct:#ffffff"><img src="/programmes-2027/img/candidats/mlekuz.png" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Mlekuz</span></span></li></ul></div>
+        </li>
+        <li class="qpq__etape" data-prop="san4">
+          <p class="qpq__num">Question 4 sur 4 · 100 % Sécurité sociale</p>
+          <h3 class="qpq__question">La Sécurité sociale doit rembourser 100 % des soins, en remplaçant les complémentaires santé.</h3>
+          <p class="qpq__sens" aria-hidden="true"><span>← Pour</span><span>Contre →</span></p>
+          <ol class="qpq__niveaux">
+            <li class="qpq__niveau qpq__niveau--2"><span class="niveau niveau--2">Soutien net</span><ul class="qpq__visages"><li><a class="qpq__item" href="https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale/chapitre1/" target="_blank" rel="noopener" title="Jean-Luc Mélenchon : Soutien net. Source : La France insoumise (site du programme, Mélenchon 2027), 6 novembre 2026"><span class="visage" style="--c:#CC2443;--ct:#ffffff"><img src="/programmes-2027/img/candidats/melenchon.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Mélenchon</span><span class="vh"> (source : La France insoumise (site du programme, Mélenchon 2027), 6 novembre 2026)</span></a></li><li><a class="qpq__item" href="https://www.lequotidiendumedecin.fr/actus-medicales/politique-de-sante/fabien-roussel-je-veux-creer-un-service-public-du-grand-age" target="_blank" rel="noopener" title="Fabien Roussel : Soutien net. Source : Le Quotidien du Médecin, 8 avril 2022"><span class="visage" style="--c:#DD0000;--ct:#ffffff"><img src="/programmes-2027/img/candidats/roussel.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Roussel</span><span class="vh"> (source : Le Quotidien du Médecin, 8 avril 2022)</span></a></li><li><a class="qpq__item" href="https://ruches.org/le-projet" target="_blank" rel="noopener" title="Juan Branco : Soutien net. Source : Ruches Françaises, 2026"><span class="visage" style="--c:#E8A317;--ct:#121212"><img src="/programmes-2027/img/candidats/branco.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Branco</span><span class="vh"> (source : Ruches Françaises, 2026)</span></a></li></ul></li>
+            <li class="qpq__niveau qpq__niveau--1"><span class="niveau niveau--1">Plutôt favorable</span><ul class="qpq__visages"><li><a class="qpq__item" href="https://www.debout-la-france.fr/projet/sante/" target="_blank" rel="noopener" title="Nicolas Dupont-Aignan : Plutôt favorable. Source : Debout la France, 5 février 2024"><span class="visage" style="--c:#0082C4;--ct:#ffffff"><img src="/programmes-2027/img/candidats/dupont-aignan.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Dupont-Aignan</span><span class="vh"> (source : Debout la France, 5 février 2024)</span></a></li></ul></li>
+            <li class="qpq__niveau qpq__niveau--0"><span class="niveau niveau--0">Nuancé</span><ul class="qpq__visages"><li><a class="qpq__item" href="https://place-publique.eu/document/6J8wjk3EW8dBCLwKxa7J96/projet-placepublique-acte1.pdf" target="_blank" rel="noopener" title="Raphaël Glucksmann : Nuancé. Source : Place publique (projet du parti, codirigé par Raphaël Glucksmann), 2025"><span class="visage" style="--c:#F0457E;--ct:#ffffff"><img src="/programmes-2027/img/candidats/glucksmann.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Glucksmann</span><span class="vh"> (source : Place publique (projet du parti, codirigé par Raphaël Glucksmann), 2025)</span></a></li><li><a class="qpq__item" href="https://www.publicsenat.fr/actualites/politique/le-programme-fillon-sur-la-sante-donne-la-nausee-a-marine-le-pen-51200" target="_blank" rel="noopener" title="Marine Le Pen : Nuancé. Source : Public Sénat (AFP), 9 décembre 2016"><span class="visage" style="--c:#0D2F6E;--ct:#ffffff"><img src="/programmes-2027/img/candidats/le-pen.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Le Pen</span><span class="vh"> (source : Public Sénat (AFP), 9 décembre 2016)</span></a></li><li><a class="qpq__item" href="https://lafrancehumaniste.fr/articles/protection-sociale.html" target="_blank" rel="noopener" title="Dominique de Villepin : Nuancé. Source : La France humaniste, 4 décembre 2025"><span class="visage" style="--c:#0F1822;--ct:#ffffff"><img src="/programmes-2027/img/candidats/villepin.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">de Villepin</span><span class="vh"> (source : La France humaniste, 4 décembre 2025)</span></a></li></ul></li>
+            <li class="qpq__niveau qpq__niveau--m1"><span class="niveau niveau--m1">Plutôt opposé</span><span class="qpq__vide">personne</span></li>
+            <li class="qpq__niveau qpq__niveau--m2"><span class="niveau niveau--m2">Opposition nette</span><ul class="qpq__visages"><li><a class="qpq__item" href="https://attalpresident.fr/actualites/gabriel-attal-dans-politico-europe-ukraine-ia-et-finances-publiques-quatre-priorites-pour-preparer-la-france-de-demain" target="_blank" rel="noopener" title="Gabriel Attal : Opposition nette. Source : Attal président (site officiel de campagne), 24 septembre 2026"><span class="visage" style="--c:#F2B705;--ct:#121212"><img src="/programmes-2027/img/candidats/attal.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Attal</span><span class="vh"> (source : Attal président (site officiel de campagne), 24 septembre 2026)</span></a></li><li><a class="qpq__item" href="https://www.unenouvelleenergie.fr/questions/david-lisnard-veut-il-supprimer-la-securite-sociale/" target="_blank" rel="noopener" title="David Lisnard : Opposition nette. Source : Nouvelle Énergie, 16 octobre 2026"><span class="visage" style="--c:#2E86DE;--ct:#ffffff"><img src="/programmes-2027/img/candidats/lisnard.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Lisnard</span><span class="vh"> (source : Nouvelle Énergie, 16 octobre 2026)</span></a></li></ul></li>
+          </ol>
+          <div class="qpq__sans"><p class="qpq__sans-titre">Pas de position sourcée (23)</p><ul class="qpq__visages qpq__visages--gris"><li><span class="qpq__item"><span class="visage" style="--c:#B5001B;--ct:#ffffff"><img src="/programmes-2027/img/candidats/arthaud.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Arthaud</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#E4002B;--ct:#ffffff"><img src="/programmes-2027/img/candidats/kazib.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Kazib</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#C8102E;--ct:#ffffff"><span class="visage__init">SL</span></span><span class="qpq__nom">Labib</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#7BC043;--ct:#121212"><img src="/programmes-2027/img/candidats/batho.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Batho</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#C2185B;--ct:#ffffff"><img src="/programmes-2027/img/candidats/cazeneuve.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Cazeneuve</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#00A3E0;--ct:#ffffff"><img src="/programmes-2027/img/candidats/becht.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Becht</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#1D3E8F;--ct:#ffffff"><img src="/programmes-2027/img/candidats/philippe.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Philippe</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#0066CC;--ct:#ffffff"><img src="/programmes-2027/img/candidats/retailleau.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Retailleau</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#3A5FCD;--ct:#ffffff"><img src="/programmes-2027/img/candidats/bertrand.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Bertrand</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#5B7DB1;--ct:#ffffff"><img src="/programmes-2027/img/candidats/platret.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Platret</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#1E3A8A;--ct:#ffffff"><img src="/programmes-2027/img/candidats/philippot.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Philippot</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#009B9F;--ct:#ffffff"><img src="/programmes-2027/img/candidats/asselineau.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Asselineau</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#2B2D42;--ct:#ffffff"><img src="/programmes-2027/img/candidats/zemmour.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Zemmour</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#7A5C99;--ct:#ffffff"><img src="/programmes-2027/img/candidats/polony.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Polony</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#1F5F99;--ct:#ffffff"><img src="/programmes-2027/img/candidats/riner.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Riner</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#8E44AD;--ct:#ffffff"><img src="/programmes-2027/img/candidats/egger.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Egger</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#3E8E41;--ct:#ffffff"><img src="/programmes-2027/img/candidats/rohou.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Rohou</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#16A085;--ct:#ffffff"><span class="visage__init">MM</span></span><span class="qpq__nom">Markovic</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#F39C12;--ct:#121212"><img src="/programmes-2027/img/candidats/mikolajczak.png" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Mikolajczak</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#95A5A6;--ct:#121212"><img src="/programmes-2027/img/candidats/lalanne.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Lalanne</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#BDC3C7;--ct:#121212"><img src="/programmes-2027/img/candidats/durif.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Durif</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#A0A0A0;--ct:#ffffff"><span class="visage__init">BM</span></span><span class="qpq__nom">Mathieu</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#6C7A89;--ct:#ffffff"><img src="/programmes-2027/img/candidats/mlekuz.png" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Mlekuz</span></span></li></ul></div>
+        </li></ol>
+      <p class="mono small credit">Positions&nbsp;: <a href="https://www.france-vote.fr/donnees" target="_blank" rel="noopener">France-Vote</a>, licence CC BY 4.0, données du 15 décembre 2026, et positions relevées par Programmes 2027 pour les candidats que France-Vote n'évalue pas. Seules les positions dont la source est publiée sont placées.</p>
+    </section>
+
+    <section class="section" id="mesures" aria-labelledby="titre-mesures">
+      <h2 class="section-titre" id="titre-mesures">Les mesures, candidat par candidat <a class="aide" href="/programmes-2027/methodo/#sources" title="D'où viennent les mesures ?"><span class="vh">D'où viennent les mesures</span> ?</a></h2>
       
-        <div class="ligne-cand">
-          <span class="avatar avatar--sm" style="--c:#CC2443;--ct:#ffffff" role="img" aria-label="Photo de Jean-Luc Mélenchon"><img src="/programmes-2027/img/candidats/melenchon.jpg" alt="Jean-Luc Mélenchon" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
-          <div class="ligne-cand__corps">
-            <a class="ligne-cand__nom" href="/programmes-2027/candidat/melenchon/">Jean-Luc Mélenchon</a> <span class="parti" style="--c:#CC2443;--ct:#ffffff">LFI</span>
-            <div style="margin-top:8px"><strong>Pôle public du médicament</strong> — Créer un pôle public du médicament ; pas de brevets sur les outils de santé d'urgence. <a class="source" href="https://melenchon2027.fr/programme/livre/le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/chapitre4" target="_blank" rel="noopener">source ↗</a></div><div style="margin-top:8px"><strong>Fin de la T2A</strong> — Remplacer l'ONDAM par un ONBAM et sortir de la tarification à l'activité. <a class="source" href="https://melenchon2027.fr/programme/livre/le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/chapitre4" target="_blank" rel="noopener">source ↗</a></div><div style="margin-top:8px"><strong>Soins à moins de 30 minutes</strong> — Accès aux soins à moins de 30 minutes, avec réouverture d'urgences et de maternités. <a class="source" href="https://melenchon2027.fr/programme/livre/le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/chapitre4" target="_blank" rel="noopener">source ↗</a></div><div style="margin-top:8px"><strong>Sécurité sociale à 100 %</strong> — Remboursement à 100 % par la Sécurité sociale. <a class="source" href="https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale/chapitre1" target="_blank" rel="noopener">source ↗</a></div><div style="margin-top:8px"><strong>Santé environnementale</strong> — Zéro exposition aux perturbateurs endocriniens ; plafonds de sel, sucre et gras ; interdire la publicité alimentaire visant les enfants. <a class="source" href="https://melenchon2027.fr/programme/livre/le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/chapitre4" target="_blank" rel="noopener">source ↗</a></div><div style="margin-top:8px"><strong>Psychothérapie des moins de 26 ans</strong> — Remboursement de la psychothérapie pour les moins de 26 ans ; statut de famille monoparentale. <a class="source" href="https://lcp.fr/actualites/presidentielle-2027-ce-qui-change-dans-le-nouveau-programme-de-jean-luc-melenchon-444841" target="_blank" rel="noopener">source ↗</a></div><div style="margin-top:8px"><strong>Plan enfance</strong> — « Reconstruction de l'Aide sociale à l'enfance (ASE) et de la justice des enfants » ; « un vrai service public de la petite enfance ». <a class="source" href="https://melenchon2027.fr/communique/plan-enfance/" target="_blank" rel="noopener">source ↗</a></div>
+      <div class="filtres mesures__filtres" role="group" aria-label="Filtrer par bord politique" data-js-seulement="" hidden="">
+        <button class="filtre" type="button" data-bord-mesures="" aria-pressed="true">Tous</button><button class="filtre" type="button" data-bord-mesures="gauche-radicale" aria-pressed="false"><span class="pastille" style="background:#CC2443"></span>Gauche radicale</button><button class="filtre" type="button" data-bord-mesures="gauche" aria-pressed="false"><span class="pastille" style="background:#F0457E"></span>Gauche</button><button class="filtre" type="button" data-bord-mesures="centre-gauche" aria-pressed="false"><span class="pastille" style="background:#C2185B"></span>Centre gauche</button><button class="filtre" type="button" data-bord-mesures="centre" aria-pressed="false"><span class="pastille" style="background:#F2B705"></span>Centre</button><button class="filtre" type="button" data-bord-mesures="centre-droit" aria-pressed="false"><span class="pastille" style="background:#1D3E8F"></span>Centre droit</button><button class="filtre" type="button" data-bord-mesures="droite" aria-pressed="false"><span class="pastille" style="background:#0066CC"></span>Droite</button><button class="filtre" type="button" data-bord-mesures="droite-souverainiste" aria-pressed="false"><span class="pastille" style="background:#0082C4"></span>Droite souverainiste</button><button class="filtre" type="button" data-bord-mesures="extreme-droite" aria-pressed="false"><span class="pastille" style="background:#0D2F6E"></span>Extrême droite</button><button class="filtre" type="button" data-bord-mesures="autre" aria-pressed="false"><span class="pastille" style="background:#7A5C99"></span>Hors clivage / divers</button>
+      </div>
+      <div class="mesures__ligne">
+        <p class="mesures__compte" aria-live="polite" data-total-cands="14"><b>14 candidats</b> · 37 mesures, chacune avec sa source</p>
+        <button type="button" class="lien-bouton mesures__tout" aria-pressed="false" data-js-seulement="" hidden="">Tout ouvrir</button>
+      </div>
+      <div class="cartes-mesures">
+        
+        <details class="carte-mesures" data-bord="gauche-radicale" style="--c:#CC2443;--ct:#ffffff">
+          <summary>
+            <span class="avatar avatar--sm" style="--c:#CC2443;--ct:#ffffff" role="img" aria-label="Photo de Jean-Luc Mélenchon"><img src="/programmes-2027/img/candidats/melenchon.jpg" alt="Jean-Luc Mélenchon" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
+            <span class="carte-mesures__qui"><span class="carte-mesures__nom">Jean-Luc Mélenchon</span><span class="carte-mesures__meta"><span class="parti" style="--c:#CC2443;--ct:#ffffff">LFI</span><span class="carte-mesures__nb">7 mesures</span></span></span>
+          </summary>
+          <div class="carte-mesures__corps">
+            <div class="prop">
+    <h4>Pôle public du médicament</h4>
+    <p>Créer un pôle public du médicament ; pas de brevets sur les outils de santé d'urgence.</p>
+    <a class="source" href="https://melenchon2027.fr/programme/livre/le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/chapitre4" target="_blank" rel="noopener">source : melenchon2027.fr ↗</a>
+    
+  </div><div class="prop">
+    <h4>Fin de la T2A</h4>
+    <p>Remplacer l'ONDAM par un ONBAM et sortir de la tarification à l'activité.</p>
+    <a class="source" href="https://melenchon2027.fr/programme/livre/le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/chapitre4" target="_blank" rel="noopener">source : melenchon2027.fr ↗</a>
+    
+  </div><div class="prop">
+    <h4>Soins à moins de 30 minutes</h4>
+    <p>Accès aux soins à moins de 30 minutes, avec réouverture d'urgences et de maternités.</p>
+    <a class="source" href="https://melenchon2027.fr/programme/livre/le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/chapitre4" target="_blank" rel="noopener">source : melenchon2027.fr ↗</a>
+    
+  </div><div class="prop">
+    <h4>Sécurité sociale à 100 %</h4>
+    <p>Remboursement à 100 % par la Sécurité sociale.</p>
+    <a class="source" href="https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale/chapitre1" target="_blank" rel="noopener">source : melenchon2027.fr ↗</a>
+    
+  </div><div class="prop">
+    <h4>Santé environnementale</h4>
+    <p>Zéro exposition aux perturbateurs endocriniens ; plafonds de sel, sucre et gras ; interdire la publicité alimentaire visant les enfants.</p>
+    <a class="source" href="https://melenchon2027.fr/programme/livre/le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/chapitre4" target="_blank" rel="noopener">source : melenchon2027.fr ↗</a>
+    
+  </div><div class="prop">
+    <h4>Psychothérapie des moins de 26 ans</h4>
+    <p>Remboursement de la psychothérapie pour les moins de 26 ans ; statut de famille monoparentale.</p>
+    <a class="source" href="https://lcp.fr/actualites/presidentielle-2027-ce-qui-change-dans-le-nouveau-programme-de-jean-luc-melenchon-444841" target="_blank" rel="noopener">source : lcp.fr ↗</a>
+    
+  </div><div class="prop">
+    <h4>Plan enfance</h4>
+    <p>« Reconstruction de l'Aide sociale à l'enfance (ASE) et de la justice des enfants » ; « un vrai service public de la petite enfance ».</p>
+    <a class="source" href="https://melenchon2027.fr/communique/plan-enfance/" target="_blank" rel="noopener">source : melenchon2027.fr ↗</a>
+    
+  </div>
+            <p class="carte-mesures__fiche"><a href="/programmes-2027/candidat/melenchon/">Tout le programme de Jean-Luc Mélenchon →</a></p>
           </div>
-        </div>
-        <div class="ligne-cand">
-          <span class="avatar avatar--sm" style="--c:#E8A317;--ct:#121212" role="img" aria-label="Photo de Juan Branco"><img src="/programmes-2027/img/candidats/branco.jpg" alt="Juan Branco" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
-          <div class="ligne-cand__corps">
-            <a class="ligne-cand__nom" href="/programmes-2027/candidat/branco/">Juan Branco</a> <span class="parti" style="--c:#E8A317;--ct:#121212">Ruches</span>
-            <div style="margin-top:8px"><strong>Système de santé unique</strong> — Suppression des complémentaires santé et mutuelles, intégrées à un système unique ; industrie pharmaceutique publique. <a class="source" href="https://ruches.org/le-projet" target="_blank" rel="noopener">source ↗</a></div>
+        </details>
+        <details class="carte-mesures" data-bord="gauche-radicale" style="--c:#E8A317;--ct:#121212">
+          <summary>
+            <span class="avatar avatar--sm" style="--c:#E8A317;--ct:#121212" role="img" aria-label="Photo de Juan Branco"><img src="/programmes-2027/img/candidats/branco.jpg" alt="Juan Branco" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
+            <span class="carte-mesures__qui"><span class="carte-mesures__nom">Juan Branco</span><span class="carte-mesures__meta"><span class="parti" style="--c:#E8A317;--ct:#121212">Ruches</span><span class="carte-mesures__nb">1 mesure</span></span></span>
+          </summary>
+          <div class="carte-mesures__corps">
+            <div class="prop">
+    <h4>Système de santé unique</h4>
+    <p>Suppression des complémentaires santé et mutuelles, intégrées à un système unique ; industrie pharmaceutique publique.</p>
+    <a class="source" href="https://ruches.org/le-projet" target="_blank" rel="noopener">source : ruches.org ↗</a>
+    
+  </div>
+            <p class="carte-mesures__fiche"><a href="/programmes-2027/candidat/branco/">Tout le programme de Juan Branco →</a></p>
           </div>
-        </div>
-        <div class="ligne-cand">
-          <span class="avatar avatar--sm" style="--c:#7BC043;--ct:#121212" role="img" aria-label="Photo de Delphine Batho"><img src="/programmes-2027/img/candidats/batho.jpg" alt="Delphine Batho" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
-          <div class="ligne-cand__corps">
-            <a class="ligne-cand__nom" href="/programmes-2027/candidat/batho/">Delphine Batho</a> <span class="parti" style="--c:#7BC043;--ct:#121212">GE</span>
-            <div style="margin-top:8px"><strong>Ministère du bien-manger</strong> — « Faire du ministère de l'agriculture celui du bien-manger » ; « Le Nutriscore doit devenir obligatoire et la publicité interdite pour les produits nocifs. » <a class="source" href="https://delphinebatho.fr/priorites/la-pleine-sante/" target="_blank" rel="noopener">source ↗</a></div><div style="margin-top:8px"><strong>Installation des médecins</strong> — Une proposition de loi « détaillée est prête, pour réguler l'installation des médecins et créer des centres de santé ». <a class="source" href="https://delphinebatho.fr/priorites/la-pleine-sante/" target="_blank" rel="noopener">source ↗</a></div>
+        </details>
+        <details class="carte-mesures" data-bord="gauche" style="--c:#7BC043;--ct:#121212">
+          <summary>
+            <span class="avatar avatar--sm" style="--c:#7BC043;--ct:#121212" role="img" aria-label="Photo de Delphine Batho"><img src="/programmes-2027/img/candidats/batho.jpg" alt="Delphine Batho" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
+            <span class="carte-mesures__qui"><span class="carte-mesures__nom">Delphine Batho</span><span class="carte-mesures__meta"><span class="parti" style="--c:#7BC043;--ct:#121212">GE</span><span class="carte-mesures__nb">2 mesures</span></span></span>
+          </summary>
+          <div class="carte-mesures__corps">
+            <div class="prop">
+    <h4>Ministère du bien-manger</h4>
+    <p>« Faire du ministère de l'agriculture celui du bien-manger » ; « Le Nutriscore doit devenir obligatoire et la publicité interdite pour les produits nocifs. »</p>
+    <a class="source" href="https://delphinebatho.fr/priorites/la-pleine-sante/" target="_blank" rel="noopener">source : delphinebatho.fr ↗</a>
+    
+  </div><div class="prop">
+    <h4>Installation des médecins</h4>
+    <p>Une proposition de loi « détaillée est prête, pour réguler l'installation des médecins et créer des centres de santé ».</p>
+    <a class="source" href="https://delphinebatho.fr/priorites/la-pleine-sante/" target="_blank" rel="noopener">source : delphinebatho.fr ↗</a>
+    
+  </div>
+            <p class="carte-mesures__fiche"><a href="/programmes-2027/candidat/batho/">Tout le programme de Delphine Batho →</a></p>
           </div>
-        </div>
-        <div class="ligne-cand">
-          <span class="avatar avatar--sm" style="--c:#C2185B;--ct:#ffffff" role="img" aria-label="Photo de Bernard Cazeneuve"><img src="/programmes-2027/img/candidats/cazeneuve.jpg" alt="Bernard Cazeneuve" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
-          <div class="ligne-cand__corps">
-            <a class="ligne-cand__nom" href="/programmes-2027/candidat/cazeneuve/">Bernard Cazeneuve</a> <span class="parti" style="--c:#C2185B;--ct:#ffffff">LC</span>
-            <div style="margin-top:8px"><strong>Santé mentale</strong> — Santé mentale « grande cause nationale » ; reconnaissance des soignants dans tous les territoires. <a class="source" href="https://www.la-convention.fr/lettre" target="_blank" rel="noopener">source ↗</a></div><div style="margin-top:8px"><strong>Grand âge</strong> — Prise en charge du grand âge, de la dépendance et du soutien aux aidants familiaux. <a class="source" href="https://www.la-convention.fr/lettre" target="_blank" rel="noopener">source ↗</a></div>
+        </details>
+        <details class="carte-mesures" data-bord="centre-gauche" style="--c:#C2185B;--ct:#ffffff">
+          <summary>
+            <span class="avatar avatar--sm" style="--c:#C2185B;--ct:#ffffff" role="img" aria-label="Photo de Bernard Cazeneuve"><img src="/programmes-2027/img/candidats/cazeneuve.jpg" alt="Bernard Cazeneuve" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
+            <span class="carte-mesures__qui"><span class="carte-mesures__nom">Bernard Cazeneuve</span><span class="carte-mesures__meta"><span class="parti" style="--c:#C2185B;--ct:#ffffff">LC</span><span class="carte-mesures__nb">2 mesures</span></span></span>
+          </summary>
+          <div class="carte-mesures__corps">
+            <div class="prop">
+    <h4>Santé mentale</h4>
+    <p>Santé mentale « grande cause nationale » ; reconnaissance des soignants dans tous les territoires.</p>
+    <a class="source" href="https://www.la-convention.fr/lettre" target="_blank" rel="noopener">source : la-convention.fr ↗</a>
+    
+  </div><div class="prop">
+    <h4>Grand âge</h4>
+    <p>Prise en charge du grand âge, de la dépendance et du soutien aux aidants familiaux.</p>
+    <a class="source" href="https://www.la-convention.fr/lettre" target="_blank" rel="noopener">source : la-convention.fr ↗</a>
+    
+  </div>
+            <p class="carte-mesures__fiche"><a href="/programmes-2027/candidat/cazeneuve/">Tout le programme de Bernard Cazeneuve →</a></p>
           </div>
-        </div>
-        <div class="ligne-cand">
-          <span class="avatar avatar--sm" style="--c:#F2B705;--ct:#121212" role="img" aria-label="Photo de Gabriel Attal"><img src="/programmes-2027/img/candidats/attal.jpg" alt="Gabriel Attal" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
-          <div class="ligne-cand__corps">
-            <a class="ligne-cand__nom" href="/programmes-2027/candidat/attal/">Gabriel Attal</a> <span class="parti" style="--c:#F2B705;--ct:#121212">RE</span>
-            <div style="margin-top:8px"><strong>Assistant médical IA</strong> — Un assistant médical d'intelligence artificielle pour chaque Français ; droit à la climatisation. <a class="source" href="https://attalpresident.fr/programme" target="_blank" rel="noopener">source ↗</a></div><div style="margin-top:8px"><strong>Familles monoparentales</strong> — Carte famille monoparentale ; droit au répit pour les parents seuls ; défiscalisation des pensions alimentaires ; séparation simplifiée via la CAF. <a class="source" href="https://attalpresident.fr/programme" target="_blank" rel="noopener">source ↗</a></div><div style="margin-top:8px"><strong>Climatisation</strong> — Droit à la climatisation ; plan d'urgence de climatisation des établissements. <a class="source" href="https://attalpresident.fr/programme" target="_blank" rel="noopener">source ↗</a></div>
+        </details>
+        <details class="carte-mesures" data-bord="centre" style="--c:#F2B705;--ct:#121212">
+          <summary>
+            <span class="avatar avatar--sm" style="--c:#F2B705;--ct:#121212" role="img" aria-label="Photo de Gabriel Attal"><img src="/programmes-2027/img/candidats/attal.jpg" alt="Gabriel Attal" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
+            <span class="carte-mesures__qui"><span class="carte-mesures__nom">Gabriel Attal</span><span class="carte-mesures__meta"><span class="parti" style="--c:#F2B705;--ct:#121212">RE</span><span class="carte-mesures__nb">3 mesures</span></span></span>
+          </summary>
+          <div class="carte-mesures__corps">
+            <div class="prop">
+    <h4>Assistant médical IA</h4>
+    <p>Un assistant médical d'intelligence artificielle pour chaque Français ; droit à la climatisation.</p>
+    <a class="source" href="https://attalpresident.fr/programme" target="_blank" rel="noopener">source : attalpresident.fr ↗</a>
+    
+  </div><div class="prop">
+    <h4>Familles monoparentales</h4>
+    <p>Carte famille monoparentale ; droit au répit pour les parents seuls ; défiscalisation des pensions alimentaires ; séparation simplifiée via la CAF.</p>
+    <a class="source" href="https://attalpresident.fr/programme" target="_blank" rel="noopener">source : attalpresident.fr ↗</a>
+    
+  </div><div class="prop">
+    <h4>Climatisation</h4>
+    <p>Droit à la climatisation ; plan d'urgence de climatisation des établissements.</p>
+    <a class="source" href="https://attalpresident.fr/programme" target="_blank" rel="noopener">source : attalpresident.fr ↗</a>
+    
+  </div>
+            <p class="carte-mesures__fiche"><a href="/programmes-2027/candidat/attal/">Tout le programme de Gabriel Attal →</a></p>
           </div>
-        </div>
-        <div class="ligne-cand">
-          <span class="avatar avatar--sm" style="--c:#00A3E0;--ct:#ffffff" role="img" aria-label="Photo de Olivier Becht"><img src="/programmes-2027/img/candidats/becht.jpg" alt="Olivier Becht" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
-          <div class="ligne-cand__corps">
-            <a class="ligne-cand__nom" href="/programmes-2027/candidat/becht/">Olivier Becht</a> <span class="parti" style="--c:#00A3E0;--ct:#ffffff">Agir</span>
-            <div style="margin-top:8px"><strong>Médecin à moins de 30 minutes</strong> — Un médecin traitant et une pharmacie « à moins de trente minutes de chez soi, consultable sous 48 heures » ; un spécialiste à moins d'une heure sous trois mois ; examens en moins d'un mois ; fusion des cinq grandes agences sanitaires. <a class="source" href="https://becht2027.fr/projet-france/les-5-refondations/refondation-sante/" target="_blank" rel="noopener">source ↗</a></div><div style="margin-top:8px"><strong>Carte Vitale et carte d'identité</strong> — « Nous intégrerons par ailleurs la carte Vitale à la carte d'identité » ; « des pharmaciens traitants ». <a class="source" href="https://becht2027.fr/projet-france/les-5-refondations/refondation-sante/" target="_blank" rel="noopener">source ↗</a></div><div style="margin-top:8px"><strong>Hébergement d'urgence</strong> — « Le Projet France vise que plus personne ne meure de froid dans nos rues, grâce à des places d'hébergement d'urgence à la hauteur des besoins ». <a class="source" href="https://becht2027.fr/tour-de-france/journal/etape-du-21-novembre-pas-de-calais/" target="_blank" rel="noopener">source ↗</a></div>
+        </details>
+        <details class="carte-mesures" data-bord="centre" style="--c:#00A3E0;--ct:#ffffff">
+          <summary>
+            <span class="avatar avatar--sm" style="--c:#00A3E0;--ct:#ffffff" role="img" aria-label="Photo de Olivier Becht"><img src="/programmes-2027/img/candidats/becht.jpg" alt="Olivier Becht" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
+            <span class="carte-mesures__qui"><span class="carte-mesures__nom">Olivier Becht</span><span class="carte-mesures__meta"><span class="parti" style="--c:#00A3E0;--ct:#ffffff">Agir</span><span class="carte-mesures__nb">3 mesures</span></span></span>
+          </summary>
+          <div class="carte-mesures__corps">
+            <div class="prop">
+    <h4>Médecin à moins de 30 minutes</h4>
+    <p>Un médecin traitant et une pharmacie « à moins de trente minutes de chez soi, consultable sous 48 heures » ; un spécialiste à moins d'une heure sous trois mois ; examens en moins d'un mois ; fusion des cinq grandes agences sanitaires.</p>
+    <a class="source" href="https://becht2027.fr/projet-france/les-5-refondations/refondation-sante/" target="_blank" rel="noopener">source : becht2027.fr ↗</a>
+    
+  </div><div class="prop">
+    <h4>Carte Vitale et carte d'identité</h4>
+    <p>« Nous intégrerons par ailleurs la carte Vitale à la carte d'identité » ; « des pharmaciens traitants ».</p>
+    <a class="source" href="https://becht2027.fr/projet-france/les-5-refondations/refondation-sante/" target="_blank" rel="noopener">source : becht2027.fr ↗</a>
+    
+  </div><div class="prop">
+    <h4>Hébergement d'urgence</h4>
+    <p>« Le Projet France vise que plus personne ne meure de froid dans nos rues, grâce à des places d'hébergement d'urgence à la hauteur des besoins ».</p>
+    <a class="source" href="https://becht2027.fr/tour-de-france/journal/etape-du-21-novembre-pas-de-calais/" target="_blank" rel="noopener">source : becht2027.fr ↗</a>
+    
+  </div>
+            <p class="carte-mesures__fiche"><a href="/programmes-2027/candidat/becht/">Tout le programme d'Olivier Becht →</a></p>
           </div>
-        </div>
-        <div class="ligne-cand">
-          <span class="avatar avatar--sm" style="--c:#1D3E8F;--ct:#ffffff" role="img" aria-label="Photo de Édouard Philippe"><img src="/programmes-2027/img/candidats/philippe.jpg" alt="Édouard Philippe" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
-          <div class="ligne-cand__corps">
-            <a class="ligne-cand__nom" href="/programmes-2027/candidat/philippe/">Édouard Philippe</a> <span class="parti" style="--c:#1D3E8F;--ct:#ffffff">HOR</span>
-            <div style="margin-top:8px"><strong>Dépenses de santé</strong> — Mieux dépenser par la prévention et la technologie, sans baisse des dépenses de santé. <a class="source" href="https://www.edouardphilippe.fr/programme/comptes-publics" target="_blank" rel="noopener">source ↗</a></div><div style="margin-top:8px"><strong>Mayotte</strong> — Deuxième hôpital de plein exercice à Mayotte ; financement de l'eau garanti jusqu'en 2032. <a class="source" href="https://www.edouardphilippe.fr/programme/outre-mer" target="_blank" rel="noopener">source ↗</a></div><div style="margin-top:8px"><strong>Handicap : AAH, MDPH, aidants</strong> — « Le cumul intégral de l'AAH et des revenus du travail pendant un an après la reprise d'un emploi » ; « une première réponse de la MDPH sous deux mois, et une décision définitive sous trois mois » ; « 15 jours de répit par an pour les proches aidants les plus mobilisés » ; « 100 000 places créées en habitat partagé et inclusif ». <a class="source" href="https://www.edouardphilippe.fr/programme/handicap" target="_blank" rel="noopener">source ↗</a></div><div style="margin-top:8px"><strong>Une semaine par an en zone sous-dotée</strong> — « Chaque médecin consacrera au moins une semaine par an à des consultations ou à des gardes dans les zones qui manquent de soignants, près de son lieu d'exercice. » ; « Régulation de l'installation des médecins si la concertation échoue. » <a class="source" href="https://www.edouardphilippe.fr/programme/sante" target="_blank" rel="noopener">source ↗</a></div><div style="margin-top:8px"><strong>Vaccinations et santé mentale</strong> — « De nouvelles vaccinations obligatoires : contre la grippe pour les soignants et les résidents d'Ehpad » ; « Un bilan de santé mentale à l'école pour chaque enfant, à six et à douze ans. » <a class="source" href="https://www.edouardphilippe.fr/programme/sante" target="_blank" rel="noopener">source ↗</a></div>
+        </details>
+        <details class="carte-mesures" data-bord="centre-droit" style="--c:#1D3E8F;--ct:#ffffff">
+          <summary>
+            <span class="avatar avatar--sm" style="--c:#1D3E8F;--ct:#ffffff" role="img" aria-label="Photo de Édouard Philippe"><img src="/programmes-2027/img/candidats/philippe.jpg" alt="Édouard Philippe" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
+            <span class="carte-mesures__qui"><span class="carte-mesures__nom">Édouard Philippe</span><span class="carte-mesures__meta"><span class="parti" style="--c:#1D3E8F;--ct:#ffffff">HOR</span><span class="carte-mesures__nb">5 mesures</span></span></span>
+          </summary>
+          <div class="carte-mesures__corps">
+            <div class="prop">
+    <h4>Dépenses de santé</h4>
+    <p>Mieux dépenser par la prévention et la technologie, sans baisse des dépenses de santé.</p>
+    <a class="source" href="https://www.edouardphilippe.fr/programme/comptes-publics" target="_blank" rel="noopener">source : edouardphilippe.fr ↗</a>
+    
+  </div><div class="prop">
+    <h4>Mayotte</h4>
+    <p>Deuxième hôpital de plein exercice à Mayotte ; financement de l'eau garanti jusqu'en 2032.</p>
+    <a class="source" href="https://www.edouardphilippe.fr/programme/outre-mer" target="_blank" rel="noopener">source : edouardphilippe.fr ↗</a>
+    
+  </div><div class="prop">
+    <h4>Handicap : AAH, MDPH, aidants</h4>
+    <p>« Le cumul intégral de l'AAH et des revenus du travail pendant un an après la reprise d'un emploi » ; « une première réponse de la MDPH sous deux mois, et une décision définitive sous trois mois » ; « 15 jours de répit par an pour les proches aidants les plus mobilisés » ; « 100 000 places créées en habitat partagé et inclusif ».</p>
+    <a class="source" href="https://www.edouardphilippe.fr/programme/handicap" target="_blank" rel="noopener">source : edouardphilippe.fr ↗</a>
+    
+  </div><div class="prop">
+    <h4>Une semaine par an en zone sous-dotée</h4>
+    <p>« Chaque médecin consacrera au moins une semaine par an à des consultations ou à des gardes dans les zones qui manquent de soignants, près de son lieu d'exercice. » ; « Régulation de l'installation des médecins si la concertation échoue. »</p>
+    <a class="source" href="https://www.edouardphilippe.fr/programme/sante" target="_blank" rel="noopener">source : edouardphilippe.fr ↗</a>
+    
+  </div><div class="prop">
+    <h4>Vaccinations et santé mentale</h4>
+    <p>« De nouvelles vaccinations obligatoires : contre la grippe pour les soignants et les résidents d'Ehpad » ; « Un bilan de santé mentale à l'école pour chaque enfant, à six et à douze ans. »</p>
+    <a class="source" href="https://www.edouardphilippe.fr/programme/sante" target="_blank" rel="noopener">source : edouardphilippe.fr ↗</a>
+    
+  </div>
+            <p class="carte-mesures__fiche"><a href="/programmes-2027/candidat/philippe/">Tout le programme d'Édouard Philippe →</a></p>
           </div>
-        </div>
-        <div class="ligne-cand">
-          <span class="avatar avatar--sm" style="--c:#0066CC;--ct:#ffffff" role="img" aria-label="Photo de Bruno Retailleau"><img src="/programmes-2027/img/candidats/retailleau.jpg" alt="Bruno Retailleau" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
-          <div class="ligne-cand__corps">
-            <a class="ligne-cand__nom" href="/programmes-2027/candidat/retailleau/">Bruno Retailleau</a> <span class="parti" style="--c:#0066CC;--ct:#ffffff">LR</span>
-            <div style="margin-top:8px"><strong>Médecins</strong> — Temps administratif réduit pour libérer l'équivalent de 6 000 postes de médecins ; frais de déplacement pris en charge pour les médecins retraités qui exercent dans les zones sous-dotées. <a class="source" href="https://www.publicsenat.fr/actualites/politique/presidentielle-2027-sante-justice-education-cultureque-retenir-du-grand-oral-des-candidats-sur-les-services-publics" target="_blank" rel="noopener">source ↗</a></div><div style="margin-top:8px"><strong>Hôpital et prévention</strong> — « Débureaucratiser l'hôpital » : hôpital dirigé par un médecin assisté d'un administrateur ; prévention confiée aux mutuelles plutôt qu'à l'Assurance maladie. <a class="source" href="https://www.franceinfo.fr/elections/presidentielle/presidentielle-bruno-retailleau-veut-economiser-300-000-postes-dans-la-fonction-publique-grace-a-l-intelligence-artificielle_8279522.html" target="_blank" rel="noopener">source ↗</a></div>
+        </details>
+        <details class="carte-mesures" data-bord="droite" style="--c:#0066CC;--ct:#ffffff">
+          <summary>
+            <span class="avatar avatar--sm" style="--c:#0066CC;--ct:#ffffff" role="img" aria-label="Photo de Bruno Retailleau"><img src="/programmes-2027/img/candidats/retailleau.jpg" alt="Bruno Retailleau" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
+            <span class="carte-mesures__qui"><span class="carte-mesures__nom">Bruno Retailleau</span><span class="carte-mesures__meta"><span class="parti" style="--c:#0066CC;--ct:#ffffff">LR</span><span class="carte-mesures__nb">2 mesures</span></span></span>
+          </summary>
+          <div class="carte-mesures__corps">
+            <div class="prop">
+    <h4>Médecins</h4>
+    <p>Temps administratif réduit pour libérer l'équivalent de 6 000 postes de médecins ; frais de déplacement pris en charge pour les médecins retraités qui exercent dans les zones sous-dotées.</p>
+    <a class="source" href="https://www.publicsenat.fr/actualites/politique/presidentielle-2027-sante-justice-education-cultureque-retenir-du-grand-oral-des-candidats-sur-les-services-publics" target="_blank" rel="noopener">source : publicsenat.fr ↗</a>
+    
+  </div><div class="prop">
+    <h4>Hôpital et prévention</h4>
+    <p>« Débureaucratiser l'hôpital » : hôpital dirigé par un médecin assisté d'un administrateur ; prévention confiée aux mutuelles plutôt qu'à l'Assurance maladie.</p>
+    <a class="source" href="https://www.franceinfo.fr/elections/presidentielle/presidentielle-bruno-retailleau-veut-economiser-300-000-postes-dans-la-fonction-publique-grace-a-l-intelligence-artificielle_8279522.html" target="_blank" rel="noopener">source : franceinfo.fr ↗</a>
+    
+  </div>
+            <p class="carte-mesures__fiche"><a href="/programmes-2027/candidat/retailleau/">Tout le programme de Bruno Retailleau →</a></p>
           </div>
-        </div>
-        <div class="ligne-cand">
-          <span class="avatar avatar--sm" style="--c:#2E86DE;--ct:#ffffff" role="img" aria-label="Photo de David Lisnard"><img src="/programmes-2027/img/candidats/lisnard.jpg" alt="David Lisnard" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
-          <div class="ligne-cand__corps">
-            <a class="ligne-cand__nom" href="/programmes-2027/candidat/lisnard/">David Lisnard</a> <span class="parti" style="--c:#2E86DE;--ct:#ffffff">NE</span>
-            <div style="margin-top:8px"><strong>Politique familiale</strong> — Déplafonnement du quotient familial, investissement dans l'accueil des jeunes enfants. <a class="source" href="https://www.unenouvelleenergie.fr/notre-programme/reussir-une-nouvelle-ambition-francaise/" target="_blank" rel="noopener">source ↗</a></div><div style="margin-top:8px"><strong>Supprimer les ARS</strong> — « Nous voulons supprimer les ARS, transférer les responsabilités aux préfets et aux élus » ; « redonner aux maires la présidence des conseils d'administration des hôpitaux ». <a class="source" href="https://www.unenouvelleenergie.fr/notre-programme/sante/" target="_blank" rel="noopener">source ↗</a></div><div style="margin-top:8px"><strong>Doubler les étudiants en médecine</strong> — « Nous voulons doubler le nombre d'étudiants en médecine d'ici 2030 » ; « supprimer Parcoursup, simplifier la LAS/PASS, autoriser l'exercice sous supervision dès la 5e année ». <a class="source" href="https://www.unenouvelleenergie.fr/notre-programme/sante/" target="_blank" rel="noopener">source ↗</a></div>
+        </details>
+        <details class="carte-mesures" data-bord="droite" style="--c:#2E86DE;--ct:#ffffff">
+          <summary>
+            <span class="avatar avatar--sm" style="--c:#2E86DE;--ct:#ffffff" role="img" aria-label="Photo de David Lisnard"><img src="/programmes-2027/img/candidats/lisnard.jpg" alt="David Lisnard" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
+            <span class="carte-mesures__qui"><span class="carte-mesures__nom">David Lisnard</span><span class="carte-mesures__meta"><span class="parti" style="--c:#2E86DE;--ct:#ffffff">NE</span><span class="carte-mesures__nb">3 mesures</span></span></span>
+          </summary>
+          <div class="carte-mesures__corps">
+            <div class="prop">
+    <h4>Politique familiale</h4>
+    <p>Déplafonnement du quotient familial, investissement dans l'accueil des jeunes enfants.</p>
+    <a class="source" href="https://www.unenouvelleenergie.fr/notre-programme/reussir-une-nouvelle-ambition-francaise/" target="_blank" rel="noopener">source : unenouvelleenergie.fr ↗</a>
+    
+  </div><div class="prop">
+    <h4>Supprimer les ARS</h4>
+    <p>« Nous voulons supprimer les ARS, transférer les responsabilités aux préfets et aux élus » ; « redonner aux maires la présidence des conseils d'administration des hôpitaux ».</p>
+    <a class="source" href="https://www.unenouvelleenergie.fr/notre-programme/sante/" target="_blank" rel="noopener">source : unenouvelleenergie.fr ↗</a>
+    
+  </div><div class="prop">
+    <h4>Doubler les étudiants en médecine</h4>
+    <p>« Nous voulons doubler le nombre d'étudiants en médecine d'ici 2030 » ; « supprimer Parcoursup, simplifier la LAS/PASS, autoriser l'exercice sous supervision dès la 5e année ».</p>
+    <a class="source" href="https://www.unenouvelleenergie.fr/notre-programme/sante/" target="_blank" rel="noopener">source : unenouvelleenergie.fr ↗</a>
+    
+  </div>
+            <p class="carte-mesures__fiche"><a href="/programmes-2027/candidat/lisnard/">Tout le programme de David Lisnard →</a></p>
           </div>
-        </div>
-        <div class="ligne-cand">
-          <span class="avatar avatar--sm" style="--c:#1E3A8A;--ct:#ffffff" role="img" aria-label="Photo de Florian Philippot"><img src="/programmes-2027/img/candidats/philippot.jpg" alt="Florian Philippot" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
-          <div class="ligne-cand__corps">
-            <a class="ligne-cand__nom" href="/programmes-2027/candidat/philippot/">Florian Philippot</a> <span class="parti" style="--c:#1E3A8A;--ct:#ffffff">LP</span>
-            <div style="margin-top:8px"><strong>Santé</strong> — Supprimer les ARS ; centres de santé locaux ; investir dans les soins de proximité. <a class="source" href="https://les-patriotes.fr/wp-content/uploads/2026/09/Projet-pour-la-France-2026-v2.pdf" target="_blank" rel="noopener">source ↗</a></div>
+        </details>
+        <details class="carte-mesures" data-bord="droite-souverainiste" style="--c:#1E3A8A;--ct:#ffffff">
+          <summary>
+            <span class="avatar avatar--sm" style="--c:#1E3A8A;--ct:#ffffff" role="img" aria-label="Photo de Florian Philippot"><img src="/programmes-2027/img/candidats/philippot.jpg" alt="Florian Philippot" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
+            <span class="carte-mesures__qui"><span class="carte-mesures__nom">Florian Philippot</span><span class="carte-mesures__meta"><span class="parti" style="--c:#1E3A8A;--ct:#ffffff">LP</span><span class="carte-mesures__nb">1 mesure</span></span></span>
+          </summary>
+          <div class="carte-mesures__corps">
+            <div class="prop">
+    <h4>Santé</h4>
+    <p>Supprimer les ARS ; centres de santé locaux ; investir dans les soins de proximité.</p>
+    <a class="source" href="https://les-patriotes.fr/wp-content/uploads/2026/09/Projet-pour-la-France-2026-v2.pdf" target="_blank" rel="noopener">source : les-patriotes.fr ↗</a>
+    
+  </div>
+            <p class="carte-mesures__fiche"><a href="/programmes-2027/candidat/philippot/">Tout le programme de Florian Philippot →</a></p>
           </div>
-        </div>
-        <div class="ligne-cand">
-          <span class="avatar avatar--sm" style="--c:#2B2D42;--ct:#ffffff" role="img" aria-label="Photo de Éric Zemmour"><img src="/programmes-2027/img/candidats/zemmour.jpg" alt="Éric Zemmour" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
-          <div class="ligne-cand__corps">
-            <a class="ligne-cand__nom" href="/programmes-2027/candidat/zemmour/">Éric Zemmour</a> <span class="parti" style="--c:#2B2D42;--ct:#ffffff">REC</span>
-            <div style="margin-top:8px"><strong>Médecins</strong> — Suppression du numerus clausus ; revenus des médecins retraités en activité défiscalisés ; rôle élargi des infirmiers et pharmaciens. <a class="source" href="https://www.publicsenat.fr/actualites/politique/presidentielle-2027-sante-justice-education-cultureque-retenir-du-grand-oral-des-candidats-sur-les-services-publics" target="_blank" rel="noopener">source ↗</a></div>
+        </details>
+        <details class="carte-mesures" data-bord="extreme-droite" style="--c:#2B2D42;--ct:#ffffff">
+          <summary>
+            <span class="avatar avatar--sm" style="--c:#2B2D42;--ct:#ffffff" role="img" aria-label="Photo de Éric Zemmour"><img src="/programmes-2027/img/candidats/zemmour.jpg" alt="Éric Zemmour" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
+            <span class="carte-mesures__qui"><span class="carte-mesures__nom">Éric Zemmour</span><span class="carte-mesures__meta"><span class="parti" style="--c:#2B2D42;--ct:#ffffff">REC</span><span class="carte-mesures__nb">1 mesure</span></span></span>
+          </summary>
+          <div class="carte-mesures__corps">
+            <div class="prop">
+    <h4>Médecins</h4>
+    <p>Suppression du numerus clausus ; revenus des médecins retraités en activité défiscalisés ; rôle élargi des infirmiers et pharmaciens.</p>
+    <a class="source" href="https://www.publicsenat.fr/actualites/politique/presidentielle-2027-sante-justice-education-cultureque-retenir-du-grand-oral-des-candidats-sur-les-services-publics" target="_blank" rel="noopener">source : publicsenat.fr ↗</a>
+    
+  </div>
+            <p class="carte-mesures__fiche"><a href="/programmes-2027/candidat/zemmour/">Tout le programme d'Éric Zemmour →</a></p>
           </div>
-        </div>
-        <div class="ligne-cand">
-          <span class="avatar avatar--sm" style="--c:#0F1822;--ct:#ffffff" role="img" aria-label="Photo de Dominique de Villepin"><img src="/programmes-2027/img/candidats/villepin.jpg" alt="Dominique de Villepin" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
-          <div class="ligne-cand__corps">
-            <a class="ligne-cand__nom" href="/programmes-2027/candidat/villepin/">Dominique de Villepin</a> <span class="parti" style="--c:#0F1822;--ct:#ffffff">LFH</span>
-            <div style="margin-top:8px"><strong>Accès aux soins</strong> — « Garantir à chacun un accès rapide et simple à un professionnel de santé » par un « maillage renforcé de structures de soins sur le territoire ». <a class="source" href="https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-13.html" target="_blank" rel="noopener">source ↗</a></div><div style="margin-top:8px"><strong>Hôpital</strong> — « Débureaucratiser l'hôpital et redonner du pouvoir aux équipes médicales et soignantes ». <a class="source" href="https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-13.html" target="_blank" rel="noopener">source ↗</a></div><div style="margin-top:8px"><strong>11 millions d'aidants</strong> — « Définir un plan de reconnaissance et de soutien aux 11 millions d'aidants », avec « la création d'une reconnaissance de qualité de travailleur aidant (RQTA) ». <a class="source" href="https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-14.html" target="_blank" rel="noopener">source ↗</a></div><div style="margin-top:8px"><strong>Accessibilité des bâtiments publics</strong> — « Garantir l'accessibilité des bâtiments des services publics essentiels d'ici 2029 et de tous les bâtiments publics d'ici 2035 ». <a class="source" href="https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-14.html" target="_blank" rel="noopener">source ↗</a></div>
+        </details>
+        <details class="carte-mesures" data-bord="autre" style="--c:#0F1822;--ct:#ffffff">
+          <summary>
+            <span class="avatar avatar--sm" style="--c:#0F1822;--ct:#ffffff" role="img" aria-label="Photo de Dominique de Villepin"><img src="/programmes-2027/img/candidats/villepin.jpg" alt="Dominique de Villepin" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
+            <span class="carte-mesures__qui"><span class="carte-mesures__nom">Dominique de Villepin</span><span class="carte-mesures__meta"><span class="parti" style="--c:#0F1822;--ct:#ffffff">LFH</span><span class="carte-mesures__nb">4 mesures</span></span></span>
+          </summary>
+          <div class="carte-mesures__corps">
+            <div class="prop">
+    <h4>Accès aux soins</h4>
+    <p>« Garantir à chacun un accès rapide et simple à un professionnel de santé » par un « maillage renforcé de structures de soins sur le territoire ».</p>
+    <a class="source" href="https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-13.html" target="_blank" rel="noopener">source : lafrancehumaniste.fr ↗</a>
+    
+  </div><div class="prop">
+    <h4>Hôpital</h4>
+    <p>« Débureaucratiser l'hôpital et redonner du pouvoir aux équipes médicales et soignantes ».</p>
+    <a class="source" href="https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-13.html" target="_blank" rel="noopener">source : lafrancehumaniste.fr ↗</a>
+    
+  </div><div class="prop">
+    <h4>11 millions d'aidants</h4>
+    <p>« Définir un plan de reconnaissance et de soutien aux 11 millions d'aidants », avec « la création d'une reconnaissance de qualité de travailleur aidant (RQTA) ».</p>
+    <a class="source" href="https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-14.html" target="_blank" rel="noopener">source : lafrancehumaniste.fr ↗</a>
+    
+  </div><div class="prop">
+    <h4>Accessibilité des bâtiments publics</h4>
+    <p>« Garantir l'accessibilité des bâtiments des services publics essentiels d'ici 2029 et de tous les bâtiments publics d'ici 2035 ».</p>
+    <a class="source" href="https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-14.html" target="_blank" rel="noopener">source : lafrancehumaniste.fr ↗</a>
+    
+  </div>
+            <p class="carte-mesures__fiche"><a href="/programmes-2027/candidat/villepin/">Tout le programme de Dominique de Villepin →</a></p>
           </div>
-        </div>
-        <div class="ligne-cand">
-          <span class="avatar avatar--sm" style="--c:#F39C12;--ct:#121212" role="img" aria-label="Photo de Antoine Mikolajczak"><img src="/programmes-2027/img/candidats/mikolajczak.png" alt="Antoine Mikolajczak" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
-          <div class="ligne-cand__corps">
-            <a class="ligne-cand__nom" href="/programmes-2027/candidat/mikolajczak/">Antoine Mikolajczak</a> <span class="parti" style="--c:#F39C12;--ct:#121212">EQX</span>
-            <div style="margin-top:8px"><strong>Installation des médecins</strong> — « Dans chaque territoire, les installations de médecins libéraux sont conditionnées aux besoins prioritaires ». <a class="source" href="https://parti-equinoxe.fr/programme-2027/un-soignant-pres-de-chez-vous/" target="_blank" rel="noopener">source ↗</a></div><div style="margin-top:8px"><strong>Prévention</strong> — « Un Défenseur de la santé est nommé » ; « La publicité pour les produits alimentaires trop gras, salés, sucrés et/ou ultra-transformés est interdite ». <a class="source" href="https://parti-equinoxe.fr/programme-2027/prevenir-plutot-que-guerir/" target="_blank" rel="noopener">source ↗</a></div>
+        </details>
+        <details class="carte-mesures" data-bord="autre" style="--c:#F39C12;--ct:#121212">
+          <summary>
+            <span class="avatar avatar--sm" style="--c:#F39C12;--ct:#121212" role="img" aria-label="Photo de Antoine Mikolajczak"><img src="/programmes-2027/img/candidats/mikolajczak.png" alt="Antoine Mikolajczak" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
+            <span class="carte-mesures__qui"><span class="carte-mesures__nom">Antoine Mikolajczak</span><span class="carte-mesures__meta"><span class="parti" style="--c:#F39C12;--ct:#121212">EQX</span><span class="carte-mesures__nb">2 mesures</span></span></span>
+          </summary>
+          <div class="carte-mesures__corps">
+            <div class="prop">
+    <h4>Installation des médecins</h4>
+    <p>« Dans chaque territoire, les installations de médecins libéraux sont conditionnées aux besoins prioritaires ».</p>
+    <a class="source" href="https://parti-equinoxe.fr/programme-2027/un-soignant-pres-de-chez-vous/" target="_blank" rel="noopener">source : parti-equinoxe.fr ↗</a>
+    
+  </div><div class="prop">
+    <h4>Prévention</h4>
+    <p>« Un Défenseur de la santé est nommé » ; « La publicité pour les produits alimentaires trop gras, salés, sucrés et/ou ultra-transformés est interdite ».</p>
+    <a class="source" href="https://parti-equinoxe.fr/programme-2027/prevenir-plutot-que-guerir/" target="_blank" rel="noopener">source : parti-equinoxe.fr ↗</a>
+    
+  </div>
+            <p class="carte-mesures__fiche"><a href="/programmes-2027/candidat/mikolajczak/">Tout le programme d'Antoine Mikolajczak →</a></p>
           </div>
-        </div>
-        <div class="ligne-cand">
-          <span class="avatar avatar--sm" style="--c:#95A5A6;--ct:#121212" role="img" aria-label="Photo de Francis Lalanne"><img src="/programmes-2027/img/candidats/lalanne.jpg" alt="Francis Lalanne" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
-          <div class="ligne-cand__corps">
-            <a class="ligne-cand__nom" href="/programmes-2027/candidat/lalanne/">Francis Lalanne</a> <span class="parti" style="--c:#95A5A6;--ct:#121212">DIV</span>
-            <div style="margin-top:8px"><strong>Fin du pass et des obligations médicales</strong> — « Fin du pass et des obligations médicales : Interdiction constitutionnelle de toute discrimination basée sur le statut médical. » <a class="source" href="https://dieudolalanne2027.com/programme" target="_blank" rel="noopener">source ↗</a></div>
+        </details>
+        <details class="carte-mesures" data-bord="autre" style="--c:#95A5A6;--ct:#121212">
+          <summary>
+            <span class="avatar avatar--sm" style="--c:#95A5A6;--ct:#121212" role="img" aria-label="Photo de Francis Lalanne"><img src="/programmes-2027/img/candidats/lalanne.jpg" alt="Francis Lalanne" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
+            <span class="carte-mesures__qui"><span class="carte-mesures__nom">Francis Lalanne</span><span class="carte-mesures__meta"><span class="parti" style="--c:#95A5A6;--ct:#121212">DIV</span><span class="carte-mesures__nb">1 mesure</span></span></span>
+          </summary>
+          <div class="carte-mesures__corps">
+            <div class="prop">
+    <h4>Fin du pass et des obligations médicales</h4>
+    <p>« Fin du pass et des obligations médicales : Interdiction constitutionnelle de toute discrimination basée sur le statut médical. »</p>
+    <a class="source" href="https://dieudolalanne2027.com/programme" target="_blank" rel="noopener">source : dieudolalanne2027.com ↗</a>
+    
+  </div>
+            <p class="carte-mesures__fiche"><a href="/programmes-2027/candidat/lalanne/">Tout le programme de Francis Lalanne →</a></p>
           </div>
-        </div>
+        </details>
+      </div>
     </section>
     <p class="small mono">Rien de publié sur ce thème : Arthaud, Kazib, Labib, Roussel, Glucksmann, Bertrand, Platret, Dupont-Aignan, Asselineau, Le Pen, Polony, Riner, Egger, Rohou, Markovic, Durif, Mathieu, Mlekuz.</p></main>
 
@@ -174,7 +475,7 @@
     <p class="small"><a href="/programmes-2027/methodo/">Méthodo &amp; sources</a> · Photos : Wikimedia Commons · <a href="https://github.com/Lingelo/programmes-2027">Données ouvertes sur GitHub</a></p>
   </footer>
 
-  <script type="module" src="/programmes-2027/js/app.js?v=dc874a4c"></script>
+  <script type="module" src="/programmes-2027/js/app.js?v=839375d4"></script>
 
 
 </body></html>

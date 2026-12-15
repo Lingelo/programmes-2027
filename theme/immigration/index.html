@@ -32,8 +32,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/programmes-2027/css/style.css?v=dc874a4c">
-</head>
+  <link rel="stylesheet" href="/programmes-2027/css/style.css?v=839375d4">
+<style id="couleurs-themes">:root{--t-economie:#4FD3EE;--t-travail:#F49852;--t-pouvoir-achat:#F18474;--t-ecologie:#66DA62;--t-immigration:#B07EF1;--t-securite:#6AA9F0;--t-sante:#6CE5B8;--t-education:#D8ED6E;--t-europe:#888FF2;--t-institutions:#E277EE}</style></head>
 <body>
   <a class="skip" href="#app">Aller au contenu</a>
 
@@ -54,139 +54,442 @@
 
   <main id="app" tabindex="-1">
     <a class="lien-retour" href="/programmes-2027/themes/">← Tous les thèmes</a>
-    <section class="hero">
-      <span class="pill">🛂 Thème</span>
+    <section class="hero theme-entete" style="--t:var(--t-immigration, #FFFFFF)">
+      <span class="theme-entete__picto"><svg class="picto" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect class="f" x="5" y="2.8" width="14" height="18.4" rx="2"></rect><circle cx="12" cy="10.2" r="3.6"></circle><path d="M8.4 10.2h7.2"></path><path d="M8.5 17.2h7"></path></svg></span>
+      <span class="pill">Thème</span>
       <h1>Immigration</h1>
       <p class="chapo">Que proposent les candidats à la présidentielle 2027 sur ce sujet&nbsp;? Classés de la gauche vers la droite, chaque mesure avec sa source.</p>
+      <p class="theme-entete__raccourcis"><a href="#qui-pense-quoi">Qui pense quoi ↓</a> <a href="#mesures">Les mesures ↓</a></p>
     </section>
-    <section class="section carte" style="padding:0;overflow:hidden">
+
+    
+    <section class="section carte qpq" id="qui-pense-quoi" style="--t:var(--t-immigration, #FFFFFF)" data-theme="immigration" aria-labelledby="titre-qpq">
+      <h2 class="section-titre" id="titre-qpq"><svg class="picto" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect class="f" x="5" y="2.8" width="14" height="18.4" rx="2"></rect><circle cx="12" cy="10.2" r="3.6"></circle><path d="M8.4 10.2h7.2"></path><path d="M8.5 17.2h7"></path></svg>Qui pense quoi <a class="aide" href="/programmes-2027/methodo/#grille" title="D'où viennent ces positions ?"><span class="vh">D'où viennent ces positions</span> ?</a></h2>
+      <p class="qpq__intro">4 questions de la grille des 40 propositions. Chaque visage suit la position <strong>sourcée</strong> du candidat, en gris sans source publiée. Un visage par candidat, même taille pour tous, sans classement.</p>
+      <ol class="qpq__etapes">
+        <li class="qpq__etape" data-prop="imm1">
+          <p class="qpq__num">Question 1 sur 4 · Quotas migratoires</p>
+          <h3 class="qpq__question">Il faut réduire fortement l'immigration légale, en fixant des quotas annuels contraignants.</h3>
+          <p class="qpq__sens" aria-hidden="true"><span>← Pour</span><span>Contre →</span></p>
+          <ol class="qpq__niveaux">
+            <li class="qpq__niveau qpq__niveau--2"><span class="niveau niveau--2">Soutien net</span><ul class="qpq__visages"><li><a class="qpq__item" href="https://www.edouardphilippe.fr/programme/immigration" target="_blank" rel="noopener" title="Édouard Philippe : Soutien net. Source : Édouard Philippe 2027 (site officiel de campagne), 12 novembre 2026"><span class="visage" style="--c:#1D3E8F;--ct:#ffffff"><img src="/programmes-2027/img/candidats/philippe.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Philippe</span><span class="vh"> (source : Édouard Philippe 2027 (site officiel de campagne), 12 novembre 2026)</span></a></li><li><a class="qpq__item" href="https://www.senat.fr/seances/s202311/s20231106/s20231106_mono.html" target="_blank" rel="noopener" title="Bruno Retailleau : Soutien net. Source : Sénat, 6 novembre 2023"><span class="visage" style="--c:#0066CC;--ct:#ffffff"><img src="/programmes-2027/img/candidats/retailleau.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Retailleau</span><span class="vh"> (source : Sénat, 6 novembre 2023)</span></a></li><li><a class="qpq__item" href="https://rassemblementnational.fr/22-mesures" target="_blank" rel="noopener" title="Marine Le Pen : Soutien net. Source : Rassemblement national, 21 juillet 2026"><span class="visage" style="--c:#0D2F6E;--ct:#ffffff"><img src="/programmes-2027/img/candidats/le-pen.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Le Pen</span><span class="vh"> (source : Rassemblement national, 21 juillet 2026)</span></a></li></ul></li>
+            <li class="qpq__niveau qpq__niveau--1"><span class="niveau niveau--1">Plutôt favorable</span><ul class="qpq__visages"><li><a class="qpq__item" href="https://www.europe1.fr/societe/aujourdhui-on-ne-choisit-pas-notre-immigration-estime-gabriel-attal-928691" target="_blank" rel="noopener" title="Gabriel Attal : Plutôt favorable. Source : Europe 1, 27 avril 2026"><span class="visage" style="--c:#F2B705;--ct:#121212"><img src="/programmes-2027/img/candidats/attal.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Attal</span><span class="vh"> (source : Europe 1, 27 avril 2026)</span></a></li><li><a class="qpq__item" href="https://linformateurdebourgogne.com/presidentielles-2027-gilles-platret-une-candidature-de-combat-de-verite/" target="_blank" rel="noopener" title="Gilles Platret : Plutôt favorable. Source : L'Informateur de Bourgogne, 9 octobre 2026"><span class="visage" style="--c:#5B7DB1;--ct:#ffffff"><img src="/programmes-2027/img/candidats/platret.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Platret</span><span class="vh"> (source : L'Informateur de Bourgogne, 9 octobre 2026)</span></a></li></ul></li>
+            <li class="qpq__niveau qpq__niveau--0"><span class="niveau niveau--0">Nuancé</span><span class="qpq__vide">personne</span></li>
+            <li class="qpq__niveau qpq__niveau--m1"><span class="niveau niveau--m1">Plutôt opposé</span><ul class="qpq__visages"><li><a class="qpq__item" href="https://www.lefigaro.fr/elections/europeennes/raphael-glucksmann-veut-developper-des-voies-d-immigration-legales-en-europe-20240329" target="_blank" rel="noopener" title="Raphaël Glucksmann : Plutôt opposé. Source : Le Figaro (avec AFP), 29 mars 2024"><span class="visage" style="--c:#F0457E;--ct:#ffffff"><img src="/programmes-2027/img/candidats/glucksmann.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Glucksmann</span><span class="vh"> (source : Le Figaro (avec AFP), 29 mars 2024)</span></a></li></ul></li>
+            <li class="qpq__niveau qpq__niveau--m2"><span class="niveau niveau--m2">Opposition nette</span><ul class="qpq__visages"><li><a class="qpq__item" href="https://melenchon2027.fr/programme/livre/un-monde-ordonne/chapitre3/" target="_blank" rel="noopener" title="Jean-Luc Mélenchon : Opposition nette. Source : La France insoumise (site du programme, Mélenchon 2027), 6 novembre 2026"><span class="visage" style="--c:#CC2443;--ct:#ffffff"><img src="/programmes-2027/img/candidats/melenchon.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Mélenchon</span><span class="vh"> (source : La France insoumise (site du programme, Mélenchon 2027), 6 novembre 2026)</span></a></li></ul></li>
+          </ol>
+          <div class="qpq__sans"><p class="qpq__sans-titre">Pas de position sourcée (25)</p><ul class="qpq__visages qpq__visages--gris"><li><span class="qpq__item"><span class="visage" style="--c:#B5001B;--ct:#ffffff"><img src="/programmes-2027/img/candidats/arthaud.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Arthaud</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#E4002B;--ct:#ffffff"><img src="/programmes-2027/img/candidats/kazib.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Kazib</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#C8102E;--ct:#ffffff"><span class="visage__init">SL</span></span><span class="qpq__nom">Labib</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#DD0000;--ct:#ffffff"><img src="/programmes-2027/img/candidats/roussel.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Roussel</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#E8A317;--ct:#121212"><img src="/programmes-2027/img/candidats/branco.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Branco</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#7BC043;--ct:#121212"><img src="/programmes-2027/img/candidats/batho.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Batho</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#C2185B;--ct:#ffffff"><img src="/programmes-2027/img/candidats/cazeneuve.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Cazeneuve</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#00A3E0;--ct:#ffffff"><img src="/programmes-2027/img/candidats/becht.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Becht</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#2E86DE;--ct:#ffffff"><img src="/programmes-2027/img/candidats/lisnard.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Lisnard</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#3A5FCD;--ct:#ffffff"><img src="/programmes-2027/img/candidats/bertrand.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Bertrand</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#0082C4;--ct:#ffffff"><img src="/programmes-2027/img/candidats/dupont-aignan.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Dupont-Aignan</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#1E3A8A;--ct:#ffffff"><img src="/programmes-2027/img/candidats/philippot.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Philippot</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#009B9F;--ct:#ffffff"><img src="/programmes-2027/img/candidats/asselineau.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Asselineau</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#2B2D42;--ct:#ffffff"><img src="/programmes-2027/img/candidats/zemmour.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Zemmour</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#7A5C99;--ct:#ffffff"><img src="/programmes-2027/img/candidats/polony.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Polony</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#1F5F99;--ct:#ffffff"><img src="/programmes-2027/img/candidats/riner.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Riner</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#8E44AD;--ct:#ffffff"><img src="/programmes-2027/img/candidats/egger.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Egger</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#0F1822;--ct:#ffffff"><img src="/programmes-2027/img/candidats/villepin.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">de Villepin</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#3E8E41;--ct:#ffffff"><img src="/programmes-2027/img/candidats/rohou.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Rohou</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#16A085;--ct:#ffffff"><span class="visage__init">MM</span></span><span class="qpq__nom">Markovic</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#F39C12;--ct:#121212"><img src="/programmes-2027/img/candidats/mikolajczak.png" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Mikolajczak</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#95A5A6;--ct:#121212"><img src="/programmes-2027/img/candidats/lalanne.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Lalanne</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#BDC3C7;--ct:#121212"><img src="/programmes-2027/img/candidats/durif.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Durif</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#A0A0A0;--ct:#ffffff"><span class="visage__init">BM</span></span><span class="qpq__nom">Mathieu</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#6C7A89;--ct:#ffffff"><img src="/programmes-2027/img/candidats/mlekuz.png" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Mlekuz</span></span></li></ul></div>
+        </li>
+        <li class="qpq__etape" data-prop="imm2">
+          <p class="qpq__num">Question 2 sur 4 · Restriction du droit du sol</p>
+          <h3 class="qpq__question">Il faut restreindre le droit du sol pour l'acquisition de la nationalité française.</h3>
+          <p class="qpq__sens" aria-hidden="true"><span>← Pour</span><span>Contre →</span></p>
+          <ol class="qpq__niveaux">
+            <li class="qpq__niveau qpq__niveau--2"><span class="niveau niveau--2">Soutien net</span><ul class="qpq__visages"><li><a class="qpq__item" href="https://outremers360.com/bassin-atlantique-appli/bruno-retailleau-veut-supprimer-le-droit-du-sol-par-referendum" target="_blank" rel="noopener" title="Bruno Retailleau : Soutien net. Source : Outremers360, 8 septembre 2026"><span class="visage" style="--c:#0066CC;--ct:#ffffff"><img src="/programmes-2027/img/candidats/retailleau.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Retailleau</span><span class="vh"> (source : Outremers360, 8 septembre 2026)</span></a></li><li><a class="qpq__item" href="https://www.debout-la-france.fr/projet/immigration/" target="_blank" rel="noopener" title="Nicolas Dupont-Aignan : Soutien net. Source : Debout la France (site officiel du parti), 2026"><span class="visage" style="--c:#0082C4;--ct:#ffffff"><img src="/programmes-2027/img/candidats/dupont-aignan.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Dupont-Aignan</span><span class="vh"> (source : Debout la France (site officiel du parti), 2026)</span></a></li><li><a class="qpq__item" href="https://www.assemblee-nationale.fr/dyn/16/textes/l16b2120_proposition-loi.pdf" target="_blank" rel="noopener" title="Marine Le Pen : Soutien net. Source : Assemblée nationale, 25 janvier 2024"><span class="visage" style="--c:#0D2F6E;--ct:#ffffff"><img src="/programmes-2027/img/candidats/le-pen.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Le Pen</span><span class="vh"> (source : Assemblée nationale, 25 janvier 2024)</span></a></li><li><a class="qpq__item" href="https://www.publicsenat.fr/actualites/politique/presidentielle-2022-eric-zemmour-detaille-son-programme-et-assume-le-terme" target="_blank" rel="noopener" title="Éric Zemmour : Soutien net. Source : Public Sénat, 23 mars 2022"><span class="visage" style="--c:#2B2D42;--ct:#ffffff"><img src="/programmes-2027/img/candidats/zemmour.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Zemmour</span><span class="vh"> (source : Public Sénat, 23 mars 2022)</span></a></li></ul></li>
+            <li class="qpq__niveau qpq__niveau--1"><span class="niveau niveau--1">Plutôt favorable</span><ul class="qpq__visages"><li><a class="qpq__item" href="https://www.assemblee-nationale.fr/dyn/17/scrutins/710" target="_blank" rel="noopener" title="Gabriel Attal : Plutôt favorable. Source : Assemblée nationale (analyse du scrutin, 17e législature), 6 février 2025"><span class="visage" style="--c:#F2B705;--ct:#121212"><img src="/programmes-2027/img/candidats/attal.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Attal</span><span class="vh"> (source : Assemblée nationale (analyse du scrutin, 17e législature), 6 février 2025)</span></a></li><li><a class="qpq__item" href="https://www.edouardphilippe.fr/programme/immigration" target="_blank" rel="noopener" title="Édouard Philippe : Plutôt favorable. Source : Édouard Philippe 2027 (site officiel de campagne), 18 novembre 2026"><span class="visage" style="--c:#1D3E8F;--ct:#ffffff"><img src="/programmes-2027/img/candidats/philippe.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Philippe</span><span class="vh"> (source : Édouard Philippe 2027 (site officiel de campagne), 18 novembre 2026)</span></a></li><li><a class="qpq__item" href="https://www.sudradio.fr/linvite-politique/il-faut-sortir-de-lautomaticite-de-lacquisition-de-la-nationalite-affirme-david-lisnard" target="_blank" rel="noopener" title="David Lisnard : Plutôt favorable. Source : Sud Radio, 12 février 2025"><span class="visage" style="--c:#2E86DE;--ct:#ffffff"><img src="/programmes-2027/img/candidats/lisnard.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Lisnard</span><span class="vh"> (source : Sud Radio, 12 février 2025)</span></a></li></ul></li>
+            <li class="qpq__niveau qpq__niveau--0"><span class="niveau niveau--0">Nuancé</span><span class="qpq__vide">personne</span></li>
+            <li class="qpq__niveau qpq__niveau--m1"><span class="niveau niveau--m1">Plutôt opposé</span><ul class="qpq__visages"><li><a class="qpq__item" href="https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-6.html" target="_blank" rel="noopener" title="Dominique de Villepin : Plutôt opposé. Source : La France humaniste (site officiel de campagne), 20 novembre 2026"><span class="visage" style="--c:#0F1822;--ct:#ffffff"><img src="/programmes-2027/img/candidats/villepin.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">de Villepin</span><span class="vh"> (source : La France humaniste (site officiel de campagne), 20 novembre 2026)</span></a></li></ul></li>
+            <li class="qpq__niveau qpq__niveau--m2"><span class="niveau niveau--m2">Opposition nette</span><ul class="qpq__visages"><li><a class="qpq__item" href="https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale/chapitre4/" target="_blank" rel="noopener" title="Jean-Luc Mélenchon : Opposition nette. Source : La France insoumise (site du programme, Mélenchon 2027), 6 novembre 2026"><span class="visage" style="--c:#CC2443;--ct:#ffffff"><img src="/programmes-2027/img/candidats/melenchon.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Mélenchon</span><span class="vh"> (source : La France insoumise (site du programme, Mélenchon 2027), 6 novembre 2026)</span></a></li><li><a class="qpq__item" href="https://www.assemblee-nationale.fr/dyn/15/amendements/1173/AN/252.pdf" target="_blank" rel="noopener" title="Fabien Roussel : Opposition nette. Source : Assemblée nationale (15e législature), 20 juillet 2018"><span class="visage" style="--c:#DD0000;--ct:#ffffff"><img src="/programmes-2027/img/candidats/roussel.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Roussel</span><span class="vh"> (source : Assemblée nationale (15e législature), 20 juillet 2018)</span></a></li><li><a class="qpq__item" href="https://www.assemblee-nationale.fr/dyn/17/amendements/1573/AN/482.pdf" target="_blank" rel="noopener" title="Delphine Batho : Opposition nette. Source : Assemblée nationale (17e législature), 19 juin 2025"><span class="visage" style="--c:#7BC043;--ct:#121212"><img src="/programmes-2027/img/candidats/batho.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Batho</span><span class="vh"> (source : Assemblée nationale (17e législature), 19 juin 2025)</span></a></li></ul></li>
+          </ol>
+          <div class="qpq__sans"><p class="qpq__sans-titre">Pas de position sourcée (21)</p><ul class="qpq__visages qpq__visages--gris"><li><span class="qpq__item"><span class="visage" style="--c:#B5001B;--ct:#ffffff"><img src="/programmes-2027/img/candidats/arthaud.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Arthaud</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#E4002B;--ct:#ffffff"><img src="/programmes-2027/img/candidats/kazib.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Kazib</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#C8102E;--ct:#ffffff"><span class="visage__init">SL</span></span><span class="qpq__nom">Labib</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#E8A317;--ct:#121212"><img src="/programmes-2027/img/candidats/branco.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Branco</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#F0457E;--ct:#ffffff"><img src="/programmes-2027/img/candidats/glucksmann.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Glucksmann</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#C2185B;--ct:#ffffff"><img src="/programmes-2027/img/candidats/cazeneuve.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Cazeneuve</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#00A3E0;--ct:#ffffff"><img src="/programmes-2027/img/candidats/becht.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Becht</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#3A5FCD;--ct:#ffffff"><img src="/programmes-2027/img/candidats/bertrand.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Bertrand</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#5B7DB1;--ct:#ffffff"><img src="/programmes-2027/img/candidats/platret.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Platret</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#1E3A8A;--ct:#ffffff"><img src="/programmes-2027/img/candidats/philippot.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Philippot</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#009B9F;--ct:#ffffff"><img src="/programmes-2027/img/candidats/asselineau.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Asselineau</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#7A5C99;--ct:#ffffff"><img src="/programmes-2027/img/candidats/polony.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Polony</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#1F5F99;--ct:#ffffff"><img src="/programmes-2027/img/candidats/riner.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Riner</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#8E44AD;--ct:#ffffff"><img src="/programmes-2027/img/candidats/egger.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Egger</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#3E8E41;--ct:#ffffff"><img src="/programmes-2027/img/candidats/rohou.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Rohou</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#16A085;--ct:#ffffff"><span class="visage__init">MM</span></span><span class="qpq__nom">Markovic</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#F39C12;--ct:#121212"><img src="/programmes-2027/img/candidats/mikolajczak.png" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Mikolajczak</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#95A5A6;--ct:#121212"><img src="/programmes-2027/img/candidats/lalanne.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Lalanne</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#BDC3C7;--ct:#121212"><img src="/programmes-2027/img/candidats/durif.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Durif</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#A0A0A0;--ct:#ffffff"><span class="visage__init">BM</span></span><span class="qpq__nom">Mathieu</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#6C7A89;--ct:#ffffff"><img src="/programmes-2027/img/candidats/mlekuz.png" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Mlekuz</span></span></li></ul></div>
+        </li>
+        <li class="qpq__etape" data-prop="imm3">
+          <p class="qpq__num">Question 3 sur 4 · Régularisation par le travail</p>
+          <h3 class="qpq__question">Il faut régulariser les travailleurs sans papiers employés dans les métiers en tension.</h3>
+          <p class="qpq__sens" aria-hidden="true"><span>← Pour</span><span>Contre →</span></p>
+          <ol class="qpq__niveaux">
+            <li class="qpq__niveau qpq__niveau--2"><span class="niveau niveau--2">Soutien net</span><ul class="qpq__visages"><li><a class="qpq__item" href="https://www.lutte-ouvriere.org/medias/document/fichiers/2026/06/brochure_caravane_2026-01_-_couleur.pdf" target="_blank" rel="noopener" title="Nathalie Arthaud : Soutien net. Source : Lutte ouvrière, 26 juin 2026"><span class="visage" style="--c:#B5001B;--ct:#ffffff"><img src="/programmes-2027/img/candidats/arthaud.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Arthaud</span><span class="vh"> (source : Lutte ouvrière, 26 juin 2026)</span></a></li><li><a class="qpq__item" href="https://anasse2027.fr/programme" target="_blank" rel="noopener" title="Anasse Kazib : Soutien net. Source : Anasse Kazib 2027 (site officiel de campagne), 2026"><span class="visage" style="--c:#E4002B;--ct:#ffffff"><img src="/programmes-2027/img/candidats/kazib.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Kazib</span><span class="vh"> (source : Anasse Kazib 2027 (site officiel de campagne), 2026)</span></a></li><li><a class="qpq__item" href="https://npa-revolutionnaires.org/wp-content/uploads/2024/05/240428_4p_europeennes_frontieres.pdf" target="_blank" rel="noopener" title="Selma Labib : Soutien net. Source : NPA-Révolutionnaires, 2024"><span class="visage" style="--c:#C8102E;--ct:#ffffff"><span class="visage__init">SL</span></span><span class="qpq__nom">Labib</span><span class="vh"> (source : NPA-Révolutionnaires, 2024)</span></a></li><li><a class="qpq__item" href="https://melenchon2027.fr/programme/livre/un-monde-ordonne/chapitre3/" target="_blank" rel="noopener" title="Jean-Luc Mélenchon : Soutien net. Source : La France insoumise (site du programme, Mélenchon 2027), 6 novembre 2026"><span class="visage" style="--c:#CC2443;--ct:#ffffff"><img src="/programmes-2027/img/candidats/melenchon.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Mélenchon</span><span class="vh"> (source : La France insoumise (site du programme, Mélenchon 2027), 6 novembre 2026)</span></a></li><li><a class="qpq__item" href="https://www.publicsenat.fr/actualites/politique/immigration-fabien-roussel-propose-la-regularisation-de-tous-les-travailleurs-sans" target="_blank" rel="noopener" title="Fabien Roussel : Soutien net. Source : Public Sénat, 2 février 2022"><span class="visage" style="--c:#DD0000;--ct:#ffffff"><img src="/programmes-2027/img/candidats/roussel.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Roussel</span><span class="vh"> (source : Public Sénat, 2 février 2022)</span></a></li><li><a class="qpq__item" href="https://lcp.fr/actualites/glucksmann-face-a-royal-divisions-sur-lfi-lycees-ce-qu-il-faut-retenir-du-dernier-debat" target="_blank" rel="noopener" title="Raphaël Glucksmann : Soutien net. Source : LCP, 5 octobre 2026"><span class="visage" style="--c:#F0457E;--ct:#ffffff"><img src="/programmes-2027/img/candidats/glucksmann.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Glucksmann</span><span class="vh"> (source : LCP, 5 octobre 2026)</span></a></li></ul></li>
+            <li class="qpq__niveau qpq__niveau--1"><span class="niveau niveau--1">Plutôt favorable</span><ul class="qpq__visages"><li><a class="qpq__item" href="https://ruches.org/le-projet" target="_blank" rel="noopener" title="Juan Branco : Plutôt favorable. Source : Ruches Françaises, 2026"><span class="visage" style="--c:#E8A317;--ct:#121212"><img src="/programmes-2027/img/candidats/branco.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Branco</span><span class="vh"> (source : Ruches Françaises, 2026)</span></a></li><li><a class="qpq__item" href="https://www.cnews.fr/france/2023-02-01/immigration-quels-sont-les-metiers-en-tension-qui-pourront-valoir-un-titre-de" target="_blank" rel="noopener" title="Gabriel Attal : Plutôt favorable. Source : CNews, 1 février 2023"><span class="visage" style="--c:#F2B705;--ct:#121212"><img src="/programmes-2027/img/candidats/attal.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Attal</span><span class="vh"> (source : CNews, 1 février 2023)</span></a></li><li><a class="qpq__item" href="https://www.lemonde.fr/politique/article/2023/12/10/projet-de-loi-immigration-edouard-philippe-se-dit-favorable-a-des-quotas-de-regularisation_6205015_823448.html" target="_blank" rel="noopener" title="Édouard Philippe : Plutôt favorable. Source : Le Monde (avec AFP), 10 décembre 2023"><span class="visage" style="--c:#1D3E8F;--ct:#ffffff"><img src="/programmes-2027/img/candidats/philippe.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Philippe</span><span class="vh"> (source : Le Monde (avec AFP), 10 décembre 2023)</span></a></li></ul></li>
+            <li class="qpq__niveau qpq__niveau--0"><span class="niveau niveau--0">Nuancé</span><span class="qpq__vide">personne</span></li>
+            <li class="qpq__niveau qpq__niveau--m1"><span class="niveau niveau--m1">Plutôt opposé</span><span class="qpq__vide">personne</span></li>
+            <li class="qpq__niveau qpq__niveau--m2"><span class="niveau niveau--m2">Opposition nette</span><ul class="qpq__visages"><li><a class="qpq__item" href="https://www.unenouvelleenergie.fr/notre-programme/reussir-une-nouvelle-ambition-francaise/" target="_blank" rel="noopener" title="David Lisnard : Opposition nette. Source : Nouvelle Énergie, 2026"><span class="visage" style="--c:#2E86DE;--ct:#ffffff"><img src="/programmes-2027/img/candidats/lisnard.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Lisnard</span><span class="vh"> (source : Nouvelle Énergie, 2026)</span></a></li><li><a class="qpq__item" href="https://www.franceinfo.fr/societe/immigration/video-projet-de-loi-immigration-creer-un-titre-de-sejour-metiers-en-tension-revient-a-creer-un-appel-d-air-selon-marine-le-pen_5634023.html" target="_blank" rel="noopener" title="Marine Le Pen : Opposition nette. Source : franceinfo, 1 février 2023"><span class="visage" style="--c:#0D2F6E;--ct:#ffffff"><img src="/programmes-2027/img/candidats/le-pen.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Le Pen</span><span class="vh"> (source : franceinfo, 1 février 2023)</span></a></li><li><a class="qpq__item" href="https://assets.ericzemmour.fr/ressources/hebdo/Hebdo%20n%C2%B036.pdf" target="_blank" rel="noopener" title="Éric Zemmour : Opposition nette. Source : Reconquête (site officiel d’Éric Zemmour), 2023"><span class="visage" style="--c:#2B2D42;--ct:#ffffff"><img src="/programmes-2027/img/candidats/zemmour.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Zemmour</span><span class="vh"> (source : Reconquête (site officiel d’Éric Zemmour), 2023)</span></a></li></ul></li>
+          </ol>
+          <div class="qpq__sans"><p class="qpq__sans-titre">Pas de position sourcée (20)</p><ul class="qpq__visages qpq__visages--gris"><li><span class="qpq__item"><span class="visage" style="--c:#7BC043;--ct:#121212"><img src="/programmes-2027/img/candidats/batho.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Batho</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#C2185B;--ct:#ffffff"><img src="/programmes-2027/img/candidats/cazeneuve.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Cazeneuve</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#00A3E0;--ct:#ffffff"><img src="/programmes-2027/img/candidats/becht.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Becht</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#0066CC;--ct:#ffffff"><img src="/programmes-2027/img/candidats/retailleau.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Retailleau</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#3A5FCD;--ct:#ffffff"><img src="/programmes-2027/img/candidats/bertrand.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Bertrand</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#5B7DB1;--ct:#ffffff"><img src="/programmes-2027/img/candidats/platret.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Platret</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#0082C4;--ct:#ffffff"><img src="/programmes-2027/img/candidats/dupont-aignan.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Dupont-Aignan</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#1E3A8A;--ct:#ffffff"><img src="/programmes-2027/img/candidats/philippot.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Philippot</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#009B9F;--ct:#ffffff"><img src="/programmes-2027/img/candidats/asselineau.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Asselineau</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#7A5C99;--ct:#ffffff"><img src="/programmes-2027/img/candidats/polony.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Polony</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#1F5F99;--ct:#ffffff"><img src="/programmes-2027/img/candidats/riner.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Riner</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#8E44AD;--ct:#ffffff"><img src="/programmes-2027/img/candidats/egger.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Egger</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#0F1822;--ct:#ffffff"><img src="/programmes-2027/img/candidats/villepin.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">de Villepin</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#3E8E41;--ct:#ffffff"><img src="/programmes-2027/img/candidats/rohou.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Rohou</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#16A085;--ct:#ffffff"><span class="visage__init">MM</span></span><span class="qpq__nom">Markovic</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#F39C12;--ct:#121212"><img src="/programmes-2027/img/candidats/mikolajczak.png" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Mikolajczak</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#95A5A6;--ct:#121212"><img src="/programmes-2027/img/candidats/lalanne.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Lalanne</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#BDC3C7;--ct:#121212"><img src="/programmes-2027/img/candidats/durif.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Durif</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#A0A0A0;--ct:#ffffff"><span class="visage__init">BM</span></span><span class="qpq__nom">Mathieu</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#6C7A89;--ct:#ffffff"><img src="/programmes-2027/img/candidats/mlekuz.png" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Mlekuz</span></span></li></ul></div>
+        </li>
+        <li class="qpq__etape" data-prop="imm4">
+          <p class="qpq__num">Question 4 sur 4 · Priorité nationale</p>
+          <h3 class="qpq__question">Les prestations sociales non contributives doivent être réservées aux Français (priorité nationale).</h3>
+          <p class="qpq__sens" aria-hidden="true"><span>← Pour</span><span>Contre →</span></p>
+          <ol class="qpq__niveaux">
+            <li class="qpq__niveau qpq__niveau--2"><span class="niveau niveau--2">Soutien net</span><ul class="qpq__visages"><li><a class="qpq__item" href="https://www.debout-la-france.fr/projet/immigration-et-assimilation/" target="_blank" rel="noopener" title="Nicolas Dupont-Aignan : Soutien net. Source : Debout la France (site officiel du parti), 3 mars 2026"><span class="visage" style="--c:#0082C4;--ct:#ffffff"><img src="/programmes-2027/img/candidats/dupont-aignan.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Dupont-Aignan</span><span class="vh"> (source : Debout la France (site officiel du parti), 3 mars 2026)</span></a></li><li><a class="qpq__item" href="https://rassemblementnational.fr/22-mesures" target="_blank" rel="noopener" title="Marine Le Pen : Soutien net. Source : Rassemblement national, 21 juillet 2026"><span class="visage" style="--c:#0D2F6E;--ct:#ffffff"><img src="/programmes-2027/img/candidats/le-pen.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Le Pen</span><span class="vh"> (source : Rassemblement national, 21 juillet 2026)</span></a></li><li><a class="qpq__item" href="https://xn--ambitionsant2022-mqb.fhf.fr/medias/ez-programme-2022-final6-compressed-623218e2a2ef4036050815.pdf" target="_blank" rel="noopener" title="Éric Zemmour : Soutien net. Source : Reconquête (document de campagne, hébergé par la Fédération hospitalière de France), 16 mars 2022"><span class="visage" style="--c:#2B2D42;--ct:#ffffff"><img src="/programmes-2027/img/candidats/zemmour.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Zemmour</span><span class="vh"> (source : Reconquête (document de campagne, hébergé par la Fédération hospitalière de France), 16 mars 2022)</span></a></li></ul></li>
+            <li class="qpq__niveau qpq__niveau--1"><span class="niveau niveau--1">Plutôt favorable</span><ul class="qpq__visages"><li><a class="qpq__item" href="https://www.senat.fr/leg/ppl22-677.html" target="_blank" rel="noopener" title="Bruno Retailleau : Plutôt favorable. Source : Sénat, 1 juin 2023"><span class="visage" style="--c:#0066CC;--ct:#ffffff"><img src="/programmes-2027/img/candidats/retailleau.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Retailleau</span><span class="vh"> (source : Sénat, 1 juin 2023)</span></a></li><li><a class="qpq__item" href="https://www.unenouvelleenergie.fr/notre-programme/immigration/" target="_blank" rel="noopener" title="David Lisnard : Plutôt favorable. Source : Nouvelle Énergie, 2026"><span class="visage" style="--c:#2E86DE;--ct:#ffffff"><img src="/programmes-2027/img/candidats/lisnard.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Lisnard</span><span class="vh"> (source : Nouvelle Énergie, 2026)</span></a></li></ul></li>
+            <li class="qpq__niveau qpq__niveau--0"><span class="niveau niveau--0">Nuancé</span><ul class="qpq__visages"><li><a class="qpq__item" href="https://www.assemblee-nationale.fr/dyn/14/questions/QANR5L14QE33655.pdf" target="_blank" rel="noopener" title="Xavier Bertrand : Nuancé. Source : Assemblée nationale (JO, 14e législature), 23 juillet 2013"><span class="visage" style="--c:#3A5FCD;--ct:#ffffff"><img src="/programmes-2027/img/candidats/bertrand.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Bertrand</span><span class="vh"> (source : Assemblée nationale (JO, 14e législature), 23 juillet 2013)</span></a></li></ul></li>
+            <li class="qpq__niveau qpq__niveau--m1"><span class="niveau niveau--m1">Plutôt opposé</span><ul class="qpq__visages"><li><a class="qpq__item" href="https://www.edouardphilippe.fr/programme/immigration" target="_blank" rel="noopener" title="Édouard Philippe : Plutôt opposé. Source : Édouard Philippe 2027 (site officiel de campagne), 18 novembre 2026"><span class="visage" style="--c:#1D3E8F;--ct:#ffffff"><img src="/programmes-2027/img/candidats/philippe.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Philippe</span><span class="vh"> (source : Édouard Philippe 2027 (site officiel de campagne), 18 novembre 2026)</span></a></li></ul></li>
+            <li class="qpq__niveau qpq__niveau--m2"><span class="niveau niveau--m2">Opposition nette</span><ul class="qpq__visages"><li><a class="qpq__item" href="https://www.lecourrierdelatlas.com/nathalie-arthaud-tente-de-seduire-lelectorat-immigre-avec-sa-preference-de-classe/" target="_blank" rel="noopener" title="Nathalie Arthaud : Opposition nette. Source : Le Courrier de l’Atlas, 14 février 2022"><span class="visage" style="--c:#B5001B;--ct:#ffffff"><img src="/programmes-2027/img/candidats/arthaud.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Arthaud</span><span class="vh"> (source : Le Courrier de l’Atlas, 14 février 2022)</span></a></li><li><a class="qpq__item" href="https://npa-revolutionnaires.org/articles/intervention-de-selma-labib-a-la-fete-de-lhumanite-2026" target="_blank" rel="noopener" title="Selma Labib : Opposition nette. Source : NPA-Révolutionnaires, 15 septembre 2026"><span class="visage" style="--c:#C8102E;--ct:#ffffff"><span class="visage__init">SL</span></span><span class="qpq__nom">Labib</span><span class="vh"> (source : NPA-Révolutionnaires, 15 septembre 2026)</span></a></li><li><a class="qpq__item" href="https://melenchon2027.fr/programme/livre/le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/chapitre2/" target="_blank" rel="noopener" title="Jean-Luc Mélenchon : Opposition nette. Source : La France insoumise (site du programme, Mélenchon 2027), 6 novembre 2026"><span class="visage" style="--c:#CC2443;--ct:#ffffff"><img src="/programmes-2027/img/candidats/melenchon.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Mélenchon</span><span class="vh"> (source : La France insoumise (site du programme, Mélenchon 2027), 6 novembre 2026)</span></a></li></ul></li>
+          </ol>
+          <div class="qpq__sans"><p class="qpq__sans-titre">Pas de position sourcée (22)</p><ul class="qpq__visages qpq__visages--gris"><li><span class="qpq__item"><span class="visage" style="--c:#E4002B;--ct:#ffffff"><img src="/programmes-2027/img/candidats/kazib.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Kazib</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#DD0000;--ct:#ffffff"><img src="/programmes-2027/img/candidats/roussel.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Roussel</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#E8A317;--ct:#121212"><img src="/programmes-2027/img/candidats/branco.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Branco</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#F0457E;--ct:#ffffff"><img src="/programmes-2027/img/candidats/glucksmann.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Glucksmann</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#7BC043;--ct:#121212"><img src="/programmes-2027/img/candidats/batho.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Batho</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#C2185B;--ct:#ffffff"><img src="/programmes-2027/img/candidats/cazeneuve.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Cazeneuve</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#F2B705;--ct:#121212"><img src="/programmes-2027/img/candidats/attal.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Attal</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#00A3E0;--ct:#ffffff"><img src="/programmes-2027/img/candidats/becht.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Becht</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#5B7DB1;--ct:#ffffff"><img src="/programmes-2027/img/candidats/platret.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Platret</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#1E3A8A;--ct:#ffffff"><img src="/programmes-2027/img/candidats/philippot.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Philippot</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#009B9F;--ct:#ffffff"><img src="/programmes-2027/img/candidats/asselineau.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Asselineau</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#7A5C99;--ct:#ffffff"><img src="/programmes-2027/img/candidats/polony.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Polony</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#1F5F99;--ct:#ffffff"><img src="/programmes-2027/img/candidats/riner.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Riner</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#8E44AD;--ct:#ffffff"><img src="/programmes-2027/img/candidats/egger.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Egger</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#0F1822;--ct:#ffffff"><img src="/programmes-2027/img/candidats/villepin.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">de Villepin</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#3E8E41;--ct:#ffffff"><img src="/programmes-2027/img/candidats/rohou.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Rohou</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#16A085;--ct:#ffffff"><span class="visage__init">MM</span></span><span class="qpq__nom">Markovic</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#F39C12;--ct:#121212"><img src="/programmes-2027/img/candidats/mikolajczak.png" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Mikolajczak</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#95A5A6;--ct:#121212"><img src="/programmes-2027/img/candidats/lalanne.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Lalanne</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#BDC3C7;--ct:#121212"><img src="/programmes-2027/img/candidats/durif.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Durif</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#A0A0A0;--ct:#ffffff"><span class="visage__init">BM</span></span><span class="qpq__nom">Mathieu</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#6C7A89;--ct:#ffffff"><img src="/programmes-2027/img/candidats/mlekuz.png" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Mlekuz</span></span></li></ul></div>
+        </li></ol>
+      <p class="mono small credit">Positions&nbsp;: <a href="https://www.france-vote.fr/donnees" target="_blank" rel="noopener">France-Vote</a>, licence CC BY 4.0, données du 15 décembre 2026, et positions relevées par Programmes 2027 pour les candidats que France-Vote n'évalue pas. Seules les positions dont la source est publiée sont placées.</p>
+    </section>
+
+    <section class="section" id="mesures" aria-labelledby="titre-mesures">
+      <h2 class="section-titre" id="titre-mesures">Les mesures, candidat par candidat <a class="aide" href="/programmes-2027/methodo/#sources" title="D'où viennent les mesures ?"><span class="vh">D'où viennent les mesures</span> ?</a></h2>
       
-        <div class="ligne-cand">
-          <span class="avatar avatar--sm" style="--c:#B5001B;--ct:#ffffff" role="img" aria-label="Photo de Nathalie Arthaud"><img src="/programmes-2027/img/candidats/arthaud.jpg" alt="Nathalie Arthaud" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
-          <div class="ligne-cand__corps">
-            <a class="ligne-cand__nom" href="/programmes-2027/candidat/arthaud/">Nathalie Arthaud</a> <span class="parti" style="--c:#B5001B;--ct:#ffffff">LO</span>
-            <div style="margin-top:8px"><strong>Régularisation de tous les sans-papiers</strong> — « Régularisation de tous les sans-papiers, liberté de circulation et d'installation pour chaque être humain de cette planète ! » <a class="source" href="https://www.lutte-ouvriere.org/medias/document/fichiers/2026/06/brochure-ete-2026.pdf" target="_blank" rel="noopener">source ↗</a></div>
+      <div class="filtres mesures__filtres" role="group" aria-label="Filtrer par bord politique" data-js-seulement="" hidden="">
+        <button class="filtre" type="button" data-bord-mesures="" aria-pressed="true">Tous</button><button class="filtre" type="button" data-bord-mesures="extreme-gauche" aria-pressed="false"><span class="pastille" style="background:#B5001B"></span>Extrême gauche</button><button class="filtre" type="button" data-bord-mesures="gauche-radicale" aria-pressed="false"><span class="pastille" style="background:#CC2443"></span>Gauche radicale</button><button class="filtre" type="button" data-bord-mesures="gauche" aria-pressed="false"><span class="pastille" style="background:#F0457E"></span>Gauche</button><button class="filtre" type="button" data-bord-mesures="centre-gauche" aria-pressed="false"><span class="pastille" style="background:#C2185B"></span>Centre gauche</button><button class="filtre" type="button" data-bord-mesures="centre" aria-pressed="false"><span class="pastille" style="background:#F2B705"></span>Centre</button><button class="filtre" type="button" data-bord-mesures="centre-droit" aria-pressed="false"><span class="pastille" style="background:#1D3E8F"></span>Centre droit</button><button class="filtre" type="button" data-bord-mesures="droite" aria-pressed="false"><span class="pastille" style="background:#0066CC"></span>Droite</button><button class="filtre" type="button" data-bord-mesures="droite-souverainiste" aria-pressed="false"><span class="pastille" style="background:#0082C4"></span>Droite souverainiste</button><button class="filtre" type="button" data-bord-mesures="extreme-droite" aria-pressed="false"><span class="pastille" style="background:#0D2F6E"></span>Extrême droite</button><button class="filtre" type="button" data-bord-mesures="autre" aria-pressed="false"><span class="pastille" style="background:#7A5C99"></span>Hors clivage / divers</button>
+      </div>
+      <div class="mesures__ligne">
+        <p class="mesures__compte" aria-live="polite" data-total-cands="18"><b>18 candidats</b> · 35 mesures, chacune avec sa source</p>
+        <button type="button" class="lien-bouton mesures__tout" aria-pressed="false" data-js-seulement="" hidden="">Tout ouvrir</button>
+      </div>
+      <div class="cartes-mesures">
+        
+        <details class="carte-mesures" data-bord="extreme-gauche" style="--c:#B5001B;--ct:#ffffff">
+          <summary>
+            <span class="avatar avatar--sm" style="--c:#B5001B;--ct:#ffffff" role="img" aria-label="Photo de Nathalie Arthaud"><img src="/programmes-2027/img/candidats/arthaud.jpg" alt="Nathalie Arthaud" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
+            <span class="carte-mesures__qui"><span class="carte-mesures__nom">Nathalie Arthaud</span><span class="carte-mesures__meta"><span class="parti" style="--c:#B5001B;--ct:#ffffff">LO</span><span class="carte-mesures__nb">1 mesure</span></span></span>
+          </summary>
+          <div class="carte-mesures__corps">
+            <div class="prop">
+    <h4>Régularisation de tous les sans-papiers</h4>
+    <p>« Régularisation de tous les sans-papiers, liberté de circulation et d'installation pour chaque être humain de cette planète ! »</p>
+    <a class="source" href="https://www.lutte-ouvriere.org/medias/document/fichiers/2026/06/brochure-ete-2026.pdf" target="_blank" rel="noopener">source : lutte-ouvriere.org ↗</a>
+    
+  </div>
+            <p class="carte-mesures__fiche"><a href="/programmes-2027/candidat/arthaud/">Tout le programme de Nathalie Arthaud →</a></p>
           </div>
-        </div>
-        <div class="ligne-cand">
-          <span class="avatar avatar--sm" style="--c:#E4002B;--ct:#ffffff" role="img" aria-label="Photo de Anasse Kazib"><img src="/programmes-2027/img/candidats/kazib.jpg" alt="Anasse Kazib" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
-          <div class="ligne-cand__corps">
-            <a class="ligne-cand__nom" href="/programmes-2027/candidat/kazib/">Anasse Kazib</a> <span class="parti" style="--c:#E4002B;--ct:#ffffff">RP</span>
-            <div style="margin-top:8px"><strong>Régularisation de tous les sans-papiers</strong> — Régularisation de tous les sans-papiers, liberté de circulation et d'installation ; « abrogation de toutes les lois sécuritaires, racistes et islamophobes, à commencer par la loi de 2004 ». <a class="source" href="https://anasse2027.fr/programme" target="_blank" rel="noopener">source ↗</a></div>
+        </details>
+        <details class="carte-mesures" data-bord="extreme-gauche" style="--c:#E4002B;--ct:#ffffff">
+          <summary>
+            <span class="avatar avatar--sm" style="--c:#E4002B;--ct:#ffffff" role="img" aria-label="Photo de Anasse Kazib"><img src="/programmes-2027/img/candidats/kazib.jpg" alt="Anasse Kazib" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
+            <span class="carte-mesures__qui"><span class="carte-mesures__nom">Anasse Kazib</span><span class="carte-mesures__meta"><span class="parti" style="--c:#E4002B;--ct:#ffffff">RP</span><span class="carte-mesures__nb">1 mesure</span></span></span>
+          </summary>
+          <div class="carte-mesures__corps">
+            <div class="prop">
+    <h4>Régularisation de tous les sans-papiers</h4>
+    <p>Régularisation de tous les sans-papiers, liberté de circulation et d'installation ; « abrogation de toutes les lois sécuritaires, racistes et islamophobes, à commencer par la loi de 2004 ».</p>
+    <a class="source" href="https://anasse2027.fr/programme" target="_blank" rel="noopener">source : anasse2027.fr ↗</a>
+    
+  </div>
+            <p class="carte-mesures__fiche"><a href="/programmes-2027/candidat/kazib/">Tout le programme d'Anasse Kazib →</a></p>
           </div>
-        </div>
-        <div class="ligne-cand">
-          <span class="avatar avatar--sm" style="--c:#C8102E;--ct:#ffffff" role="img" aria-label="Photo de Selma Labib"><svg class="avatar__silhouette" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="38" r="19"></circle><path d="M14 100c2-24 17-36 36-36s34 12 36 36z"></path></svg><span class="avatar__init avatar__init--petit">SL</span></span>
-          <div class="ligne-cand__corps">
-            <a class="ligne-cand__nom" href="/programmes-2027/candidat/labib/">Selma Labib</a> <span class="parti" style="--c:#C8102E;--ct:#ffffff">NPA-R</span>
-            <div style="margin-top:8px"><strong>Régularisation des sans-papiers</strong> — « Liberté de circulation et d'installation, régularisation de tous les sans-papiers ». <a class="source" href="https://npa-revolutionnaires.org/articles/intervention-de-selma-labib-a-la-fete-de-lhumanite-2026" target="_blank" rel="noopener">source ↗</a></div>
+        </details>
+        <details class="carte-mesures" data-bord="extreme-gauche" style="--c:#C8102E;--ct:#ffffff">
+          <summary>
+            <span class="avatar avatar--sm" style="--c:#C8102E;--ct:#ffffff" role="img" aria-label="Photo de Selma Labib"><svg class="avatar__silhouette" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="38" r="19"></circle><path d="M14 100c2-24 17-36 36-36s34 12 36 36z"></path></svg><span class="avatar__init avatar__init--petit">SL</span></span>
+            <span class="carte-mesures__qui"><span class="carte-mesures__nom">Selma Labib</span><span class="carte-mesures__meta"><span class="parti" style="--c:#C8102E;--ct:#ffffff">NPA-R</span><span class="carte-mesures__nb">1 mesure</span></span></span>
+          </summary>
+          <div class="carte-mesures__corps">
+            <div class="prop">
+    <h4>Régularisation des sans-papiers</h4>
+    <p>« Liberté de circulation et d'installation, régularisation de tous les sans-papiers ».</p>
+    <a class="source" href="https://npa-revolutionnaires.org/articles/intervention-de-selma-labib-a-la-fete-de-lhumanite-2026" target="_blank" rel="noopener">source : npa-revolutionnaires.org ↗</a>
+    
+  </div>
+            <p class="carte-mesures__fiche"><a href="/programmes-2027/candidat/labib/">Tout le programme de Selma Labib →</a></p>
           </div>
-        </div>
-        <div class="ligne-cand">
-          <span class="avatar avatar--sm" style="--c:#CC2443;--ct:#ffffff" role="img" aria-label="Photo de Jean-Luc Mélenchon"><img src="/programmes-2027/img/candidats/melenchon.jpg" alt="Jean-Luc Mélenchon" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
-          <div class="ligne-cand__corps">
-            <a class="ligne-cand__nom" href="/programmes-2027/candidat/melenchon/">Jean-Luc Mélenchon</a> <span class="parti" style="--c:#CC2443;--ct:#ffffff">LFI</span>
-            <div style="margin-top:8px"><strong>Régularisations</strong> — Régulariser les travailleurs sans papiers, les étudiants et les parents d'enfants scolarisés. <a class="source" href="https://melenchon2027.fr/programme/livre/un-monde-ordonne/chapitre3" target="_blank" rel="noopener">source ↗</a></div><div style="margin-top:8px"><strong>Fermeture des CRA</strong> — Fermer les centres de rétention administrative. <a class="source" href="https://melenchon2027.fr/programme/livre/un-monde-ordonne/chapitre3" target="_blank" rel="noopener">source ↗</a></div><div style="margin-top:8px"><strong>Carte de séjour de 10 ans</strong> — Faciliter les visas ; carte de 10 ans comme titre de séjour de référence. <a class="source" href="https://melenchon2027.fr/programme/livre/un-monde-ordonne/chapitre3" target="_blank" rel="noopener">source ↗</a></div><div style="margin-top:8px"><strong>Droit d'asile</strong> — Garantir le droit d'asile et l'indépendance de l'Ofpra ; refuser le pacte européen sur la migration et l'asile ; créer un statut de « détresse environnementale ». <a class="source" href="https://melenchon2027.fr/programme/livre/un-monde-ordonne/chapitre3" target="_blank" rel="noopener">source ↗</a></div><div style="margin-top:8px"><strong>Abrogation des lois récentes</strong> — Abroger les lois immigration récentes et la circulaire Retailleau ; garantir l'aide médicale d'État. <a class="source" href="https://melenchon2027.fr/programme/livre/un-monde-ordonne/chapitre3" target="_blank" rel="noopener">source ↗</a></div><div style="margin-top:8px"><strong>Droit du sol intégral</strong> — Droit du sol intégral, accès facilité à la nationalité, droit de vote des étrangers aux élections locales. <a class="source" href="https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale/chapitre4" target="_blank" rel="noopener">source ↗</a></div>
+        </details>
+        <details class="carte-mesures" data-bord="gauche-radicale" style="--c:#CC2443;--ct:#ffffff">
+          <summary>
+            <span class="avatar avatar--sm" style="--c:#CC2443;--ct:#ffffff" role="img" aria-label="Photo de Jean-Luc Mélenchon"><img src="/programmes-2027/img/candidats/melenchon.jpg" alt="Jean-Luc Mélenchon" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
+            <span class="carte-mesures__qui"><span class="carte-mesures__nom">Jean-Luc Mélenchon</span><span class="carte-mesures__meta"><span class="parti" style="--c:#CC2443;--ct:#ffffff">LFI</span><span class="carte-mesures__nb">6 mesures</span></span></span>
+          </summary>
+          <div class="carte-mesures__corps">
+            <div class="prop">
+    <h4>Régularisations</h4>
+    <p>Régulariser les travailleurs sans papiers, les étudiants et les parents d'enfants scolarisés.</p>
+    <a class="source" href="https://melenchon2027.fr/programme/livre/un-monde-ordonne/chapitre3" target="_blank" rel="noopener">source : melenchon2027.fr ↗</a>
+    
+  </div><div class="prop">
+    <h4>Fermeture des CRA</h4>
+    <p>Fermer les centres de rétention administrative.</p>
+    <a class="source" href="https://melenchon2027.fr/programme/livre/un-monde-ordonne/chapitre3" target="_blank" rel="noopener">source : melenchon2027.fr ↗</a>
+    
+  </div><div class="prop">
+    <h4>Carte de séjour de 10 ans</h4>
+    <p>Faciliter les visas ; carte de 10 ans comme titre de séjour de référence.</p>
+    <a class="source" href="https://melenchon2027.fr/programme/livre/un-monde-ordonne/chapitre3" target="_blank" rel="noopener">source : melenchon2027.fr ↗</a>
+    
+  </div><div class="prop">
+    <h4>Droit d'asile</h4>
+    <p>Garantir le droit d'asile et l'indépendance de l'Ofpra ; refuser le pacte européen sur la migration et l'asile ; créer un statut de « détresse environnementale ».</p>
+    <a class="source" href="https://melenchon2027.fr/programme/livre/un-monde-ordonne/chapitre3" target="_blank" rel="noopener">source : melenchon2027.fr ↗</a>
+    
+  </div><div class="prop">
+    <h4>Abrogation des lois récentes</h4>
+    <p>Abroger les lois immigration récentes et la circulaire Retailleau ; garantir l'aide médicale d'État.</p>
+    <a class="source" href="https://melenchon2027.fr/programme/livre/un-monde-ordonne/chapitre3" target="_blank" rel="noopener">source : melenchon2027.fr ↗</a>
+    
+  </div><div class="prop">
+    <h4>Droit du sol intégral</h4>
+    <p>Droit du sol intégral, accès facilité à la nationalité, droit de vote des étrangers aux élections locales.</p>
+    <a class="source" href="https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale/chapitre4" target="_blank" rel="noopener">source : melenchon2027.fr ↗</a>
+    
+  </div>
+            <p class="carte-mesures__fiche"><a href="/programmes-2027/candidat/melenchon/">Tout le programme de Jean-Luc Mélenchon →</a></p>
           </div>
-        </div>
-        <div class="ligne-cand">
-          <span class="avatar avatar--sm" style="--c:#E8A317;--ct:#121212" role="img" aria-label="Photo de Juan Branco"><img src="/programmes-2027/img/candidats/branco.jpg" alt="Juan Branco" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
-          <div class="ligne-cand__corps">
-            <a class="ligne-cand__nom" href="/programmes-2027/candidat/branco/">Juan Branco</a> <span class="parti" style="--c:#E8A317;--ct:#121212">Ruches</span>
-            <div style="margin-top:8px"><strong>Regroupement familial et asile</strong> — « Conditionnalisation du regroupement familial et déconcentration du traitement de l'asile au niveau consulaire ». <a class="source" href="https://ruches.org/le-projet" target="_blank" rel="noopener">source ↗</a></div>
+        </details>
+        <details class="carte-mesures" data-bord="gauche-radicale" style="--c:#E8A317;--ct:#121212">
+          <summary>
+            <span class="avatar avatar--sm" style="--c:#E8A317;--ct:#121212" role="img" aria-label="Photo de Juan Branco"><img src="/programmes-2027/img/candidats/branco.jpg" alt="Juan Branco" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
+            <span class="carte-mesures__qui"><span class="carte-mesures__nom">Juan Branco</span><span class="carte-mesures__meta"><span class="parti" style="--c:#E8A317;--ct:#121212">Ruches</span><span class="carte-mesures__nb">1 mesure</span></span></span>
+          </summary>
+          <div class="carte-mesures__corps">
+            <div class="prop">
+    <h4>Regroupement familial et asile</h4>
+    <p>« Conditionnalisation du regroupement familial et déconcentration du traitement de l'asile au niveau consulaire ».</p>
+    <a class="source" href="https://ruches.org/le-projet" target="_blank" rel="noopener">source : ruches.org ↗</a>
+    
+  </div>
+            <p class="carte-mesures__fiche"><a href="/programmes-2027/candidat/branco/">Tout le programme de Juan Branco →</a></p>
           </div>
-        </div>
-        <div class="ligne-cand">
-          <span class="avatar avatar--sm" style="--c:#F0457E;--ct:#ffffff" role="img" aria-label="Photo de Raphaël Glucksmann"><img src="/programmes-2027/img/candidats/glucksmann.jpg" alt="Raphaël Glucksmann" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
-          <div class="ligne-cand__corps">
-            <a class="ligne-cand__nom" href="/programmes-2027/candidat/glucksmann/">Raphaël Glucksmann</a> <span class="parti" style="--c:#F0457E;--ct:#ffffff">PP</span>
-            <div style="margin-top:8px"><strong>Immigration de travail</strong> — Le vieillissement de la population rendra nécessaire le recours à des travailleurs immigrés. <a class="source" href="https://www.connexionfrance.com/news/france-2027-election-key-points-from-the-first-presidential-debate/811109" target="_blank" rel="noopener">source ↗</a></div><div style="margin-top:8px"><strong>Convention citoyenne sur l'immigration</strong> — Une convention citoyenne sur l'immigration, dont les propositions seraient soumises au Parlement. <a class="source" href="https://www.publicsenat.fr/actualites/politique/fiscalite-ecole-immigration-ce-que-propose-raphael-glucksmann" target="_blank" rel="noopener">source ↗</a></div><div style="margin-top:8px"><strong>Régulariser des travailleurs sans papiers</strong> — « Je suis favorable à la régularisation de 250 000 à 300 000 travailleurs sans-papiers. » <a class="source" href="https://actu.orange.fr/politique/presidentielle-2027-jean-luc-melenchon-perdra-au-second-tour-affirme-raphael-glucksmann-l-express-via-6medias-CNT000002tNlSa.html" target="_blank" rel="noopener">source ↗</a></div>
+        </details>
+        <details class="carte-mesures" data-bord="gauche" style="--c:#F0457E;--ct:#ffffff">
+          <summary>
+            <span class="avatar avatar--sm" style="--c:#F0457E;--ct:#ffffff" role="img" aria-label="Photo de Raphaël Glucksmann"><img src="/programmes-2027/img/candidats/glucksmann.jpg" alt="Raphaël Glucksmann" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
+            <span class="carte-mesures__qui"><span class="carte-mesures__nom">Raphaël Glucksmann</span><span class="carte-mesures__meta"><span class="parti" style="--c:#F0457E;--ct:#ffffff">PP</span><span class="carte-mesures__nb">3 mesures</span></span></span>
+          </summary>
+          <div class="carte-mesures__corps">
+            <div class="prop">
+    <h4>Immigration de travail</h4>
+    <p>Le vieillissement de la population rendra nécessaire le recours à des travailleurs immigrés.</p>
+    <a class="source" href="https://www.connexionfrance.com/news/france-2027-election-key-points-from-the-first-presidential-debate/811109" target="_blank" rel="noopener">source : connexionfrance.com ↗</a>
+    
+  </div><div class="prop">
+    <h4>Convention citoyenne sur l'immigration</h4>
+    <p>Une convention citoyenne sur l'immigration, dont les propositions seraient soumises au Parlement.</p>
+    <a class="source" href="https://www.publicsenat.fr/actualites/politique/fiscalite-ecole-immigration-ce-que-propose-raphael-glucksmann" target="_blank" rel="noopener">source : publicsenat.fr ↗</a>
+    
+  </div><div class="prop">
+    <h4>Régulariser des travailleurs sans papiers</h4>
+    <p>« Je suis favorable à la régularisation de 250 000 à 300 000 travailleurs sans-papiers. »</p>
+    <a class="source" href="https://actu.orange.fr/politique/presidentielle-2027-jean-luc-melenchon-perdra-au-second-tour-affirme-raphael-glucksmann-l-express-via-6medias-CNT000002tNlSa.html" target="_blank" rel="noopener">source : actu.orange.fr ↗</a>
+    
+  </div>
+            <p class="carte-mesures__fiche"><a href="/programmes-2027/candidat/glucksmann/">Tout le programme de Raphaël Glucksmann →</a></p>
           </div>
-        </div>
-        <div class="ligne-cand">
-          <span class="avatar avatar--sm" style="--c:#C2185B;--ct:#ffffff" role="img" aria-label="Photo de Bernard Cazeneuve"><img src="/programmes-2027/img/candidats/cazeneuve.jpg" alt="Bernard Cazeneuve" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
-          <div class="ligne-cand__corps">
-            <a class="ligne-cand__nom" href="/programmes-2027/candidat/cazeneuve/">Bernard Cazeneuve</a> <span class="parti" style="--c:#C2185B;--ct:#ffffff">LC</span>
-            <div style="margin-top:8px"><strong>Humanité, intégration, fermeté</strong> — Droit d'asile ; apprentissage du français et respect des lois communes ; « lutte sans faiblesse contre l'immigration irrégulière ». <a class="source" href="https://www.la-convention.fr/lettre" target="_blank" rel="noopener">source ↗</a></div>
+        </details>
+        <details class="carte-mesures" data-bord="centre-gauche" style="--c:#C2185B;--ct:#ffffff">
+          <summary>
+            <span class="avatar avatar--sm" style="--c:#C2185B;--ct:#ffffff" role="img" aria-label="Photo de Bernard Cazeneuve"><img src="/programmes-2027/img/candidats/cazeneuve.jpg" alt="Bernard Cazeneuve" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
+            <span class="carte-mesures__qui"><span class="carte-mesures__nom">Bernard Cazeneuve</span><span class="carte-mesures__meta"><span class="parti" style="--c:#C2185B;--ct:#ffffff">LC</span><span class="carte-mesures__nb">1 mesure</span></span></span>
+          </summary>
+          <div class="carte-mesures__corps">
+            <div class="prop">
+    <h4>Humanité, intégration, fermeté</h4>
+    <p>Droit d'asile ; apprentissage du français et respect des lois communes ; « lutte sans faiblesse contre l'immigration irrégulière ».</p>
+    <a class="source" href="https://www.la-convention.fr/lettre" target="_blank" rel="noopener">source : la-convention.fr ↗</a>
+    
+  </div>
+            <p class="carte-mesures__fiche"><a href="/programmes-2027/candidat/cazeneuve/">Tout le programme de Bernard Cazeneuve →</a></p>
           </div>
-        </div>
-        <div class="ligne-cand">
-          <span class="avatar avatar--sm" style="--c:#F2B705;--ct:#121212" role="img" aria-label="Photo de Gabriel Attal"><img src="/programmes-2027/img/candidats/attal.jpg" alt="Gabriel Attal" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
-          <div class="ligne-cand__corps">
-            <a class="ligne-cand__nom" href="/programmes-2027/candidat/attal/">Gabriel Attal</a> <span class="parti" style="--c:#F2B705;--ct:#121212">RE</span>
-            <div style="margin-top:8px"><strong>Immigration à points</strong> — Système à points, quotas revus tous les 2 ans, regroupement familial durci. <a class="source" href="https://attalpresident.fr/programme" target="_blank" rel="noopener">source ↗</a></div>
+        </details>
+        <details class="carte-mesures" data-bord="centre" style="--c:#F2B705;--ct:#121212">
+          <summary>
+            <span class="avatar avatar--sm" style="--c:#F2B705;--ct:#121212" role="img" aria-label="Photo de Gabriel Attal"><img src="/programmes-2027/img/candidats/attal.jpg" alt="Gabriel Attal" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
+            <span class="carte-mesures__qui"><span class="carte-mesures__nom">Gabriel Attal</span><span class="carte-mesures__meta"><span class="parti" style="--c:#F2B705;--ct:#121212">RE</span><span class="carte-mesures__nb">1 mesure</span></span></span>
+          </summary>
+          <div class="carte-mesures__corps">
+            <div class="prop">
+    <h4>Immigration à points</h4>
+    <p>Système à points, quotas revus tous les 2 ans, regroupement familial durci.</p>
+    <a class="source" href="https://attalpresident.fr/programme" target="_blank" rel="noopener">source : attalpresident.fr ↗</a>
+    
+  </div>
+            <p class="carte-mesures__fiche"><a href="/programmes-2027/candidat/attal/">Tout le programme de Gabriel Attal →</a></p>
           </div>
-        </div>
-        <div class="ligne-cand">
-          <span class="avatar avatar--sm" style="--c:#00A3E0;--ct:#ffffff" role="img" aria-label="Photo de Olivier Becht"><img src="/programmes-2027/img/candidats/becht.jpg" alt="Olivier Becht" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
-          <div class="ligne-cand__corps">
-            <a class="ligne-cand__nom" href="/programmes-2027/candidat/becht/">Olivier Becht</a> <span class="parti" style="--c:#00A3E0;--ct:#ffffff">Agir</span>
-            <div style="margin-top:8px"><strong>Immigration fondée sur le mérite</strong> — « Une politique migratoire fondée sur le mérite et les projets » ; « Le code de l'entrée et du séjour sera entièrement remanié. » <a class="source" href="https://becht2027.fr/projet-france/les-5-refondations/refondation-securite/" target="_blank" rel="noopener">source ↗</a></div>
+        </details>
+        <details class="carte-mesures" data-bord="centre" style="--c:#00A3E0;--ct:#ffffff">
+          <summary>
+            <span class="avatar avatar--sm" style="--c:#00A3E0;--ct:#ffffff" role="img" aria-label="Photo de Olivier Becht"><img src="/programmes-2027/img/candidats/becht.jpg" alt="Olivier Becht" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
+            <span class="carte-mesures__qui"><span class="carte-mesures__nom">Olivier Becht</span><span class="carte-mesures__meta"><span class="parti" style="--c:#00A3E0;--ct:#ffffff">Agir</span><span class="carte-mesures__nb">1 mesure</span></span></span>
+          </summary>
+          <div class="carte-mesures__corps">
+            <div class="prop">
+    <h4>Immigration fondée sur le mérite</h4>
+    <p>« Une politique migratoire fondée sur le mérite et les projets » ; « Le code de l'entrée et du séjour sera entièrement remanié. »</p>
+    <a class="source" href="https://becht2027.fr/projet-france/les-5-refondations/refondation-securite/" target="_blank" rel="noopener">source : becht2027.fr ↗</a>
+    
+  </div>
+            <p class="carte-mesures__fiche"><a href="/programmes-2027/candidat/becht/">Tout le programme d'Olivier Becht →</a></p>
           </div>
-        </div>
-        <div class="ligne-cand">
-          <span class="avatar avatar--sm" style="--c:#1D3E8F;--ct:#ffffff" role="img" aria-label="Photo de Édouard Philippe"><img src="/programmes-2027/img/candidats/philippe.jpg" alt="Édouard Philippe" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
-          <div class="ligne-cand__corps">
-            <a class="ligne-cand__nom" href="/programmes-2027/candidat/philippe/">Édouard Philippe</a> <span class="parti" style="--c:#1D3E8F;--ct:#ffffff">HOR</span>
-            <div style="margin-top:8px"><strong>Diviser par deux l'immigration</strong> — « Diviser l'immigration légale par deux, pour la ramener au niveau d'il y a 15 ans » ; quotas pour l'immigration de travail ; pas de régularisation massive. <a class="source" href="https://www.edouardphilippe.fr/programme/immigration" target="_blank" rel="noopener">source ↗</a></div><div style="margin-top:8px"><strong>Regroupement familial et accord de 1968</strong> — Moratoire sur le regroupement familial pendant le quinquennat ; dénonciation de l'accord franco-algérien de 1968 ; rétablissement de la double peine. <a class="source" href="https://www.edouardphilippe.fr/programme/immigration" target="_blank" rel="noopener">source ↗</a></div><div style="margin-top:8px"><strong>Asile</strong> — Liste de pays sûrs votée chaque année ; fin de l'asile à vie ; centres de retour à l'étranger ; aides sociales aux étrangers alignées sur la moyenne européenne. <a class="source" href="https://www.edouardphilippe.fr/programme/immigration" target="_blank" rel="noopener">source ↗</a></div><div style="margin-top:8px"><strong>Mayotte et Guyane</strong> — Moratoire total sur l'immigration à Mayotte pendant le quinquennat ; « suspension totale du droit du sol à Mayotte pendant plusieurs années » ; demandes d'asile suspendues à Mayotte et en Guyane pendant le quinquennat. <a class="source" href="https://www.edouardphilippe.fr/programme/outre-mer" target="_blank" rel="noopener">source ↗</a></div>
+        </details>
+        <details class="carte-mesures" data-bord="centre-droit" style="--c:#1D3E8F;--ct:#ffffff">
+          <summary>
+            <span class="avatar avatar--sm" style="--c:#1D3E8F;--ct:#ffffff" role="img" aria-label="Photo de Édouard Philippe"><img src="/programmes-2027/img/candidats/philippe.jpg" alt="Édouard Philippe" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
+            <span class="carte-mesures__qui"><span class="carte-mesures__nom">Édouard Philippe</span><span class="carte-mesures__meta"><span class="parti" style="--c:#1D3E8F;--ct:#ffffff">HOR</span><span class="carte-mesures__nb">4 mesures</span></span></span>
+          </summary>
+          <div class="carte-mesures__corps">
+            <div class="prop">
+    <h4>Diviser par deux l'immigration</h4>
+    <p>« Diviser l'immigration légale par deux, pour la ramener au niveau d'il y a 15 ans » ; quotas pour l'immigration de travail ; pas de régularisation massive.</p>
+    <a class="source" href="https://www.edouardphilippe.fr/programme/immigration" target="_blank" rel="noopener">source : edouardphilippe.fr ↗</a>
+    
+  </div><div class="prop">
+    <h4>Regroupement familial et accord de 1968</h4>
+    <p>Moratoire sur le regroupement familial pendant le quinquennat ; dénonciation de l'accord franco-algérien de 1968 ; rétablissement de la double peine.</p>
+    <a class="source" href="https://www.edouardphilippe.fr/programme/immigration" target="_blank" rel="noopener">source : edouardphilippe.fr ↗</a>
+    
+  </div><div class="prop">
+    <h4>Asile</h4>
+    <p>Liste de pays sûrs votée chaque année ; fin de l'asile à vie ; centres de retour à l'étranger ; aides sociales aux étrangers alignées sur la moyenne européenne.</p>
+    <a class="source" href="https://www.edouardphilippe.fr/programme/immigration" target="_blank" rel="noopener">source : edouardphilippe.fr ↗</a>
+    
+  </div><div class="prop">
+    <h4>Mayotte et Guyane</h4>
+    <p>Moratoire total sur l'immigration à Mayotte pendant le quinquennat ; « suspension totale du droit du sol à Mayotte pendant plusieurs années » ; demandes d'asile suspendues à Mayotte et en Guyane pendant le quinquennat.</p>
+    <a class="source" href="https://www.edouardphilippe.fr/programme/outre-mer" target="_blank" rel="noopener">source : edouardphilippe.fr ↗</a>
+    
+  </div>
+            <p class="carte-mesures__fiche"><a href="/programmes-2027/candidat/philippe/">Tout le programme d'Édouard Philippe →</a></p>
           </div>
-        </div>
-        <div class="ligne-cand">
-          <span class="avatar avatar--sm" style="--c:#0066CC;--ct:#ffffff" role="img" aria-label="Photo de Bruno Retailleau"><img src="/programmes-2027/img/candidats/retailleau.jpg" alt="Bruno Retailleau" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
-          <div class="ligne-cand__corps">
-            <a class="ligne-cand__nom" href="/programmes-2027/candidat/retailleau/">Bruno Retailleau</a> <span class="parti" style="--c:#0066CC;--ct:#ffffff">LR</span>
-            <div style="margin-top:8px"><strong>Référendum sur l'immigration</strong> — Organiser un référendum sur l'immigration en cas de victoire : « Si on veut maîtriser l'immigration, il faut faire un référendum. » <a class="source" href="https://actu.orange.fr/politique/presidentielle-2027-bruno-retailleau-promet-d-organiser-un-referendum-sur-l-immigration-en-cas-de-victoire-l-express-via-6medias-CNT000002txUGH.html" target="_blank" rel="noopener">source ↗</a></div><div style="margin-top:8px"><strong>AME et prestations sociales</strong> — Supprimer l'aide médicale d'État ou la réserver aux situations d'urgence ; délai de carence de cinq ans avant qu'un étranger perçoive les prestations sociales ; pour l'immigration étudiante, quotas et diminution des visas ; centres de retour à l'étranger, dans des pays volontaires. <a class="source" href="https://actu.orange.fr/politique/presidentielle-2027-bruno-retailleau-promet-d-organiser-un-referendum-sur-l-immigration-en-cas-de-victoire-l-express-via-6medias-CNT000002txUGH.html" target="_blank" rel="noopener">source ↗</a></div><div style="margin-top:8px"><strong>Plafonds migratoires</strong> — « Instaurer des plafonds migratoires » ; « renforcer la condition d'assimilation pour l'accès à la nationalité ». <a class="source" href="https://www.publicsenat.fr/actualites/politique/presidentielle-2027-bruno-retailleau-veut-renverser-la-table-avec-une-profonde-reforme-constitutionnelle" target="_blank" rel="noopener">source ↗</a></div>
+        </details>
+        <details class="carte-mesures" data-bord="droite" style="--c:#0066CC;--ct:#ffffff">
+          <summary>
+            <span class="avatar avatar--sm" style="--c:#0066CC;--ct:#ffffff" role="img" aria-label="Photo de Bruno Retailleau"><img src="/programmes-2027/img/candidats/retailleau.jpg" alt="Bruno Retailleau" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
+            <span class="carte-mesures__qui"><span class="carte-mesures__nom">Bruno Retailleau</span><span class="carte-mesures__meta"><span class="parti" style="--c:#0066CC;--ct:#ffffff">LR</span><span class="carte-mesures__nb">3 mesures</span></span></span>
+          </summary>
+          <div class="carte-mesures__corps">
+            <div class="prop">
+    <h4>Référendum sur l'immigration</h4>
+    <p>Organiser un référendum sur l'immigration en cas de victoire : « Si on veut maîtriser l'immigration, il faut faire un référendum. »</p>
+    <a class="source" href="https://actu.orange.fr/politique/presidentielle-2027-bruno-retailleau-promet-d-organiser-un-referendum-sur-l-immigration-en-cas-de-victoire-l-express-via-6medias-CNT000002txUGH.html" target="_blank" rel="noopener">source : actu.orange.fr ↗</a>
+    
+  </div><div class="prop">
+    <h4>AME et prestations sociales</h4>
+    <p>Supprimer l'aide médicale d'État ou la réserver aux situations d'urgence ; délai de carence de cinq ans avant qu'un étranger perçoive les prestations sociales ; pour l'immigration étudiante, quotas et diminution des visas ; centres de retour à l'étranger, dans des pays volontaires.</p>
+    <a class="source" href="https://actu.orange.fr/politique/presidentielle-2027-bruno-retailleau-promet-d-organiser-un-referendum-sur-l-immigration-en-cas-de-victoire-l-express-via-6medias-CNT000002txUGH.html" target="_blank" rel="noopener">source : actu.orange.fr ↗</a>
+    
+  </div><div class="prop">
+    <h4>Plafonds migratoires</h4>
+    <p>« Instaurer des plafonds migratoires » ; « renforcer la condition d'assimilation pour l'accès à la nationalité ».</p>
+    <a class="source" href="https://www.publicsenat.fr/actualites/politique/presidentielle-2027-bruno-retailleau-veut-renverser-la-table-avec-une-profonde-reforme-constitutionnelle" target="_blank" rel="noopener">source : publicsenat.fr ↗</a>
+    
+  </div>
+            <p class="carte-mesures__fiche"><a href="/programmes-2027/candidat/retailleau/">Tout le programme de Bruno Retailleau →</a></p>
           </div>
-        </div>
-        <div class="ligne-cand">
-          <span class="avatar avatar--sm" style="--c:#2E86DE;--ct:#ffffff" role="img" aria-label="Photo de David Lisnard"><img src="/programmes-2027/img/candidats/lisnard.jpg" alt="David Lisnard" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
-          <div class="ligne-cand__corps">
-            <a class="ligne-cand__nom" href="/programmes-2027/candidat/lisnard/">David Lisnard</a> <span class="parti" style="--c:#2E86DE;--ct:#ffffff">NE</span>
-            <div style="margin-top:8px"><strong>Fin des régularisations</strong> — Aucune régularisation après une entrée illégale ; quotas selon les besoins économiques ; « un référendum sera nécessaire » pour réviser la Constitution ou renégocier les traités. <a class="source" href="https://www.unenouvelleenergie.fr/notre-programme/reussir-une-nouvelle-ambition-francaise/" target="_blank" rel="noopener">source ↗</a></div><div style="margin-top:8px"><strong>Titres de séjour divisés par huit</strong> — « Diviser par huit la délivrance de titres de séjour » ; « Mettre fin à l'automaticité du droit du sol » ; « Supprimer l'Aide Médicale d'État (AME) », remplacée par une aide d'urgence. <a class="source" href="https://www.unenouvelleenergie.fr/notre-programme/immigration/" target="_blank" rel="noopener">source ↗</a></div>
+        </details>
+        <details class="carte-mesures" data-bord="droite" style="--c:#2E86DE;--ct:#ffffff">
+          <summary>
+            <span class="avatar avatar--sm" style="--c:#2E86DE;--ct:#ffffff" role="img" aria-label="Photo de David Lisnard"><img src="/programmes-2027/img/candidats/lisnard.jpg" alt="David Lisnard" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
+            <span class="carte-mesures__qui"><span class="carte-mesures__nom">David Lisnard</span><span class="carte-mesures__meta"><span class="parti" style="--c:#2E86DE;--ct:#ffffff">NE</span><span class="carte-mesures__nb">2 mesures</span></span></span>
+          </summary>
+          <div class="carte-mesures__corps">
+            <div class="prop">
+    <h4>Fin des régularisations</h4>
+    <p>Aucune régularisation après une entrée illégale ; quotas selon les besoins économiques ; « un référendum sera nécessaire » pour réviser la Constitution ou renégocier les traités.</p>
+    <a class="source" href="https://www.unenouvelleenergie.fr/notre-programme/reussir-une-nouvelle-ambition-francaise/" target="_blank" rel="noopener">source : unenouvelleenergie.fr ↗</a>
+    
+  </div><div class="prop">
+    <h4>Titres de séjour divisés par huit</h4>
+    <p>« Diviser par huit la délivrance de titres de séjour » ; « Mettre fin à l'automaticité du droit du sol » ; « Supprimer l'Aide Médicale d'État (AME) », remplacée par une aide d'urgence.</p>
+    <a class="source" href="https://www.unenouvelleenergie.fr/notre-programme/immigration/" target="_blank" rel="noopener">source : unenouvelleenergie.fr ↗</a>
+    
+  </div>
+            <p class="carte-mesures__fiche"><a href="/programmes-2027/candidat/lisnard/">Tout le programme de David Lisnard →</a></p>
           </div>
-        </div>
-        <div class="ligne-cand">
-          <span class="avatar avatar--sm" style="--c:#5B7DB1;--ct:#ffffff" role="img" aria-label="Photo de Gilles Platret"><img src="/programmes-2027/img/candidats/platret.jpg" alt="Gilles Platret" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
-          <div class="ligne-cand__corps">
-            <a class="ligne-cand__nom" href="/programmes-2027/candidat/platret/">Gilles Platret</a> <span class="parti" style="--c:#5B7DB1;--ct:#ffffff">DVD</span>
-            <div style="margin-top:8px"><strong>Réduire les titres de séjour</strong> — « Politique de réduction drastique de la délivrance des titres de séjour » ; « rétablissement des frontières pour juguler l'immigration irrégulière » ; une « grande loi d'assimilation ». <a class="source" href="https://linformateurdebourgogne.com/presidentielles-2027-gilles-platret-une-candidature-de-combat-de-verite/" target="_blank" rel="noopener">source ↗</a></div>
+        </details>
+        <details class="carte-mesures" data-bord="droite" style="--c:#5B7DB1;--ct:#ffffff">
+          <summary>
+            <span class="avatar avatar--sm" style="--c:#5B7DB1;--ct:#ffffff" role="img" aria-label="Photo de Gilles Platret"><img src="/programmes-2027/img/candidats/platret.jpg" alt="Gilles Platret" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
+            <span class="carte-mesures__qui"><span class="carte-mesures__nom">Gilles Platret</span><span class="carte-mesures__meta"><span class="parti" style="--c:#5B7DB1;--ct:#ffffff">DVD</span><span class="carte-mesures__nb">1 mesure</span></span></span>
+          </summary>
+          <div class="carte-mesures__corps">
+            <div class="prop">
+    <h4>Réduire les titres de séjour</h4>
+    <p>« Politique de réduction drastique de la délivrance des titres de séjour » ; « rétablissement des frontières pour juguler l'immigration irrégulière » ; une « grande loi d'assimilation ».</p>
+    <a class="source" href="https://linformateurdebourgogne.com/presidentielles-2027-gilles-platret-une-candidature-de-combat-de-verite/" target="_blank" rel="noopener">source : linformateurdebourgogne.com ↗</a>
+    
+  </div>
+            <p class="carte-mesures__fiche"><a href="/programmes-2027/candidat/platret/">Tout le programme de Gilles Platret →</a></p>
           </div>
-        </div>
-        <div class="ligne-cand">
-          <span class="avatar avatar--sm" style="--c:#1E3A8A;--ct:#ffffff" role="img" aria-label="Photo de Florian Philippot"><img src="/programmes-2027/img/candidats/philippot.jpg" alt="Florian Philippot" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
-          <div class="ligne-cand__corps">
-            <a class="ligne-cand__nom" href="/programmes-2027/candidat/philippot/">Florian Philippot</a> <span class="parti" style="--c:#1E3A8A;--ct:#ffffff">LP</span>
-            <div style="margin-top:8px"><strong>Quitter Schengen et la CEDH</strong> — Objectif de « flux extrêmement limités » : « Retrouver des frontières nationales en quittant l'espace Schengen et l'UE » ; quitter la CEDH ; « Mettre fin à l'immigration de travail et à la directive européenne des travailleurs détachés ». <a class="source" href="https://les-patriotes.fr/wp-content/uploads/2026/09/Projet-pour-la-France-2026-v2.pdf" target="_blank" rel="noopener">source ↗</a></div>
+        </details>
+        <details class="carte-mesures" data-bord="droite-souverainiste" style="--c:#1E3A8A;--ct:#ffffff">
+          <summary>
+            <span class="avatar avatar--sm" style="--c:#1E3A8A;--ct:#ffffff" role="img" aria-label="Photo de Florian Philippot"><img src="/programmes-2027/img/candidats/philippot.jpg" alt="Florian Philippot" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
+            <span class="carte-mesures__qui"><span class="carte-mesures__nom">Florian Philippot</span><span class="carte-mesures__meta"><span class="parti" style="--c:#1E3A8A;--ct:#ffffff">LP</span><span class="carte-mesures__nb">1 mesure</span></span></span>
+          </summary>
+          <div class="carte-mesures__corps">
+            <div class="prop">
+    <h4>Quitter Schengen et la CEDH</h4>
+    <p>Objectif de « flux extrêmement limités » : « Retrouver des frontières nationales en quittant l'espace Schengen et l'UE » ; quitter la CEDH ; « Mettre fin à l'immigration de travail et à la directive européenne des travailleurs détachés ».</p>
+    <a class="source" href="https://les-patriotes.fr/wp-content/uploads/2026/09/Projet-pour-la-France-2026-v2.pdf" target="_blank" rel="noopener">source : les-patriotes.fr ↗</a>
+    
+  </div>
+            <p class="carte-mesures__fiche"><a href="/programmes-2027/candidat/philippot/">Tout le programme de Florian Philippot →</a></p>
           </div>
-        </div>
-        <div class="ligne-cand">
-          <span class="avatar avatar--sm" style="--c:#0D2F6E;--ct:#ffffff" role="img" aria-label="Photo de Marine Le Pen"><img src="/programmes-2027/img/candidats/le-pen.jpg" alt="Marine Le Pen" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
-          <div class="ligne-cand__corps">
-            <a class="ligne-cand__nom" href="/programmes-2027/candidat/le-pen/">Marine Le Pen</a> <span class="parti" style="--c:#0D2F6E;--ct:#ffffff">RN</span>
-            <div style="margin-top:8px"><strong>Priorité nationale au logement</strong> — Priorité nationale dans l'accès aux logements sociaux et étudiants ; APL maintenues mais réservées aux Français et aux étrangers ayant travaillé cinq ans en équivalent temps plein en France. <a class="source" href="https://lcp.fr/actualites/permis-gratuit-apl-climatisation-des-ecoles-marine-le-pen-passe-son-brevet-presidentiel" target="_blank" rel="noopener">source ↗</a></div>
+        </details>
+        <details class="carte-mesures" data-bord="extreme-droite" style="--c:#0D2F6E;--ct:#ffffff">
+          <summary>
+            <span class="avatar avatar--sm" style="--c:#0D2F6E;--ct:#ffffff" role="img" aria-label="Photo de Marine Le Pen"><img src="/programmes-2027/img/candidats/le-pen.jpg" alt="Marine Le Pen" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
+            <span class="carte-mesures__qui"><span class="carte-mesures__nom">Marine Le Pen</span><span class="carte-mesures__meta"><span class="parti" style="--c:#0D2F6E;--ct:#ffffff">RN</span><span class="carte-mesures__nb">1 mesure</span></span></span>
+          </summary>
+          <div class="carte-mesures__corps">
+            <div class="prop">
+    <h4>Priorité nationale au logement</h4>
+    <p>Priorité nationale dans l'accès aux logements sociaux et étudiants ; APL maintenues mais réservées aux Français et aux étrangers ayant travaillé cinq ans en équivalent temps plein en France.</p>
+    <a class="source" href="https://lcp.fr/actualites/permis-gratuit-apl-climatisation-des-ecoles-marine-le-pen-passe-son-brevet-presidentiel" target="_blank" rel="noopener">source : lcp.fr ↗</a>
+    
+  </div>
+            <p class="carte-mesures__fiche"><a href="/programmes-2027/candidat/le-pen/">Tout le programme de Marine Le Pen →</a></p>
           </div>
-        </div>
-        <div class="ligne-cand">
-          <span class="avatar avatar--sm" style="--c:#2B2D42;--ct:#ffffff" role="img" aria-label="Photo de Éric Zemmour"><img src="/programmes-2027/img/candidats/zemmour.jpg" alt="Éric Zemmour" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
-          <div class="ligne-cand__corps">
-            <a class="ligne-cand__nom" href="/programmes-2027/candidat/zemmour/">Éric Zemmour</a> <span class="parti" style="--c:#2B2D42;--ct:#ffffff">REC</span>
-            <div style="margin-top:8px"><strong>Remigration</strong> — Adepte du principe de « remigration », défini par l'AFP comme l'expulsion des étrangers, et pas seulement l'arrêt de l'immigration. <a class="source" href="https://www.blick.ch/fr/monde/france/france-eric-zemmour-candidat-pour-la-presidentielle-2027/5mndjbp" target="_blank" rel="noopener">source ↗</a></div><div style="margin-top:8px"><strong>Chômeurs étrangers</strong> — Expulser les étrangers au chômage depuis plus de six mois, même en situation régulière ; « moins d'immigrés à la fin de mon quinquennat ». <a class="source" href="https://www.franceinfo.fr/elections/presidentielle/eric-zemmour-leader-du-parti-d-extreme-droite-reconquete-officialise-sa-candidature-a-la-presidentielle_8276858.html" target="_blank" rel="noopener">source ↗</a></div><div style="margin-top:8px"><strong>Deux millions d'immigrés en moins</strong> — « Deux millions d'immigrés en moins à la fin du quinquennat » ; référendum sur « la politique migratoire globalement », car « ce n'est pas à un juge » de « gouverner à la place du peuple ». <a class="source" href="https://www.sudradio.fr/societe/eric-zemmour-annonce-sa-candidature-a-la-presidentielle-pour-conserver-une-france-francaise" target="_blank" rel="noopener">source ↗</a></div>
+        </details>
+        <details class="carte-mesures" data-bord="extreme-droite" style="--c:#2B2D42;--ct:#ffffff">
+          <summary>
+            <span class="avatar avatar--sm" style="--c:#2B2D42;--ct:#ffffff" role="img" aria-label="Photo de Éric Zemmour"><img src="/programmes-2027/img/candidats/zemmour.jpg" alt="Éric Zemmour" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
+            <span class="carte-mesures__qui"><span class="carte-mesures__nom">Éric Zemmour</span><span class="carte-mesures__meta"><span class="parti" style="--c:#2B2D42;--ct:#ffffff">REC</span><span class="carte-mesures__nb">3 mesures</span></span></span>
+          </summary>
+          <div class="carte-mesures__corps">
+            <div class="prop">
+    <h4>Remigration</h4>
+    <p>Adepte du principe de « remigration », défini par l'AFP comme l'expulsion des étrangers, et pas seulement l'arrêt de l'immigration.</p>
+    <a class="source" href="https://www.blick.ch/fr/monde/france/france-eric-zemmour-candidat-pour-la-presidentielle-2027/5mndjbp" target="_blank" rel="noopener">source : blick.ch ↗</a>
+    
+  </div><div class="prop">
+    <h4>Chômeurs étrangers</h4>
+    <p>Expulser les étrangers au chômage depuis plus de six mois, même en situation régulière ; « moins d'immigrés à la fin de mon quinquennat ».</p>
+    <a class="source" href="https://www.franceinfo.fr/elections/presidentielle/eric-zemmour-leader-du-parti-d-extreme-droite-reconquete-officialise-sa-candidature-a-la-presidentielle_8276858.html" target="_blank" rel="noopener">source : franceinfo.fr ↗</a>
+    
+  </div><div class="prop">
+    <h4>Deux millions d'immigrés en moins</h4>
+    <p>« Deux millions d'immigrés en moins à la fin du quinquennat » ; référendum sur « la politique migratoire globalement », car « ce n'est pas à un juge » de « gouverner à la place du peuple ».</p>
+    <a class="source" href="https://www.sudradio.fr/societe/eric-zemmour-annonce-sa-candidature-a-la-presidentielle-pour-conserver-une-france-francaise" target="_blank" rel="noopener">source : sudradio.fr ↗</a>
+    
+  </div>
+            <p class="carte-mesures__fiche"><a href="/programmes-2027/candidat/zemmour/">Tout le programme d'Éric Zemmour →</a></p>
           </div>
-        </div>
-        <div class="ligne-cand">
-          <span class="avatar avatar--sm" style="--c:#8E44AD;--ct:#ffffff" role="img" aria-label="Photo de Clara Egger"><img src="/programmes-2027/img/candidats/egger.jpg" alt="Clara Egger" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
-          <div class="ligne-cand__corps">
-            <a class="ligne-cand__nom" href="/programmes-2027/candidat/egger/">Clara Egger</a> <span class="parti" style="--c:#8E44AD;--ct:#ffffff">SD</span>
-            <div style="margin-top:8px"><strong>Bilan et référendum migratoires</strong> — « Dès la première année, l'équipe présidentielle dressera un bilan des politiques migratoires menées depuis trente ans » ; « Les décisions les plus importantes en matière migratoire seront soumises à référendum si suffisamment de Français le demandent. » <a class="source" href="https://solutiondemocratique.fr/wp-content/uploads/2026/11/Programme-de-Solution-Democratique-a-lelection-presidentielle-2027.pdf" target="_blank" rel="noopener">source ↗</a></div>
+        </details>
+        <details class="carte-mesures" data-bord="autre" style="--c:#8E44AD;--ct:#ffffff">
+          <summary>
+            <span class="avatar avatar--sm" style="--c:#8E44AD;--ct:#ffffff" role="img" aria-label="Photo de Clara Egger"><img src="/programmes-2027/img/candidats/egger.jpg" alt="Clara Egger" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
+            <span class="carte-mesures__qui"><span class="carte-mesures__nom">Clara Egger</span><span class="carte-mesures__meta"><span class="parti" style="--c:#8E44AD;--ct:#ffffff">SD</span><span class="carte-mesures__nb">1 mesure</span></span></span>
+          </summary>
+          <div class="carte-mesures__corps">
+            <div class="prop">
+    <h4>Bilan et référendum migratoires</h4>
+    <p>« Dès la première année, l'équipe présidentielle dressera un bilan des politiques migratoires menées depuis trente ans » ; « Les décisions les plus importantes en matière migratoire seront soumises à référendum si suffisamment de Français le demandent. »</p>
+    <a class="source" href="https://solutiondemocratique.fr/wp-content/uploads/2026/11/Programme-de-Solution-Democratique-a-lelection-presidentielle-2027.pdf" target="_blank" rel="noopener">source : solutiondemocratique.fr ↗</a>
+    
+  </div>
+            <p class="carte-mesures__fiche"><a href="/programmes-2027/candidat/egger/">Tout le programme de Clara Egger →</a></p>
           </div>
-        </div>
-        <div class="ligne-cand">
-          <span class="avatar avatar--sm" style="--c:#0F1822;--ct:#ffffff" role="img" aria-label="Photo de Dominique de Villepin"><img src="/programmes-2027/img/candidats/villepin.jpg" alt="Dominique de Villepin" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
-          <div class="ligne-cand__corps">
-            <a class="ligne-cand__nom" href="/programmes-2027/candidat/villepin/">Dominique de Villepin</a> <span class="parti" style="--c:#0F1822;--ct:#ffffff">LFH</span>
-            <div style="margin-top:8px"><strong>Réadmissions</strong> — Diplomatie migratoire visant à augmenter la réadmission de personnes sous OQTF ; spécialisation de la moitié des centres de rétention administrative. <a class="source" href="https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-6.html" target="_blank" rel="noopener">source ↗</a></div><div style="margin-top:8px"><strong>Objectifs migratoires annuels</strong> — « Objectifs annuels glissants par catégorie (travail, regroupement familial, étudiants) publiés et évalués ». <a class="source" href="https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-6.html" target="_blank" rel="noopener">source ↗</a></div><div style="margin-top:8px"><strong>Enregistrement biométrique</strong> — Statut d'enregistrement biométrique obligatoire pour les étrangers présents sur le territoire sans titre de séjour. <a class="source" href="https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-6.html" target="_blank" rel="noopener">source ↗</a></div>
+        </details>
+        <details class="carte-mesures" data-bord="autre" style="--c:#0F1822;--ct:#ffffff">
+          <summary>
+            <span class="avatar avatar--sm" style="--c:#0F1822;--ct:#ffffff" role="img" aria-label="Photo de Dominique de Villepin"><img src="/programmes-2027/img/candidats/villepin.jpg" alt="Dominique de Villepin" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
+            <span class="carte-mesures__qui"><span class="carte-mesures__nom">Dominique de Villepin</span><span class="carte-mesures__meta"><span class="parti" style="--c:#0F1822;--ct:#ffffff">LFH</span><span class="carte-mesures__nb">3 mesures</span></span></span>
+          </summary>
+          <div class="carte-mesures__corps">
+            <div class="prop">
+    <h4>Réadmissions</h4>
+    <p>Diplomatie migratoire visant à augmenter la réadmission de personnes sous OQTF ; spécialisation de la moitié des centres de rétention administrative.</p>
+    <a class="source" href="https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-6.html" target="_blank" rel="noopener">source : lafrancehumaniste.fr ↗</a>
+    
+  </div><div class="prop">
+    <h4>Objectifs migratoires annuels</h4>
+    <p>« Objectifs annuels glissants par catégorie (travail, regroupement familial, étudiants) publiés et évalués ».</p>
+    <a class="source" href="https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-6.html" target="_blank" rel="noopener">source : lafrancehumaniste.fr ↗</a>
+    
+  </div><div class="prop">
+    <h4>Enregistrement biométrique</h4>
+    <p>Statut d'enregistrement biométrique obligatoire pour les étrangers présents sur le territoire sans titre de séjour.</p>
+    <a class="source" href="https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-6.html" target="_blank" rel="noopener">source : lafrancehumaniste.fr ↗</a>
+    
+  </div>
+            <p class="carte-mesures__fiche"><a href="/programmes-2027/candidat/villepin/">Tout le programme de Dominique de Villepin →</a></p>
           </div>
-        </div>
+        </details>
+      </div>
     </section>
     <p class="small mono">Rien de publié sur ce thème : Roussel, Batho, Bertrand, Dupont-Aignan, Asselineau, Polony, Riner, Rohou, Markovic, Mikolajczak, Lalanne, Durif, Mathieu, Mlekuz.</p></main>
 
@@ -202,7 +505,7 @@
     <p class="small"><a href="/programmes-2027/methodo/">Méthodo &amp; sources</a> · Photos : Wikimedia Commons · <a href="https://github.com/Lingelo/programmes-2027">Données ouvertes sur GitHub</a></p>
   </footer>
 
-  <script type="module" src="/programmes-2027/js/app.js?v=dc874a4c"></script>
+  <script type="module" src="/programmes-2027/js/app.js?v=839375d4"></script>
 
 
 </body></html>
