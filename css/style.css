@@ -911,11 +911,11 @@ th[aria-sort] .tri { text-decoration: underline; }
 .cartes-mesures { display: grid; gap: 9px; }
 /* Ordinateur : deux cartes fermées par rangée ; une carte ouverte prend toute la largeur (pas de trou à côté) */
 @media (min-width: 900px) { .cartes-mesures { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; } .carte-mesures[open] { grid-column: 1 / -1; } }
-.carte-mesures { background: var(--blanc); border: var(--bord); border-radius: var(--radius-sm); box-shadow: var(--ombre-sm); overflow: hidden; }
+.carte-mesures { background: var(--blanc); border: var(--bord); border-left: 13px solid var(--c, var(--encre)); border-radius: var(--radius-sm); box-shadow: var(--ombre-sm); overflow: hidden; }
 .carte-mesures[hidden] { display: none; }
 .carte-mesures > summary {
   list-style: none; cursor: pointer; display: flex; align-items: center; gap: 12px;
-  padding: 7px 10px 7px 10px; border-left: 10px solid var(--c);
+  padding: 7px 10px 7px 10px;
 }
 .carte-mesures > summary::-webkit-details-marker { display: none; }
 .carte-mesures > summary::after {
