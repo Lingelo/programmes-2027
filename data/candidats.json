@@ -6,7 +6,7 @@
       "tour2": "2027-05-02",
       "source": "https://www.service-public.gouv.fr/particuliers/actualites/A15053"
     },
-    "contenuMisAJour": "2026-12-13",
+    "contenuMisAJour": "2026-12-14",
     "avertissement": "Les programmes 2027 sont encore en construction : la plupart des candidats publient leurs propositions par étapes. Chaque mesure renvoie vers sa source. Signalez une erreur via le formulaire de la page Méthodo (rubrique « Signaler une erreur »).",
     "regle": "Seules les mesures et positions attribuées au candidat pour la campagne 2027 (sources datées de 2025-2026) figurent sur le site."
   },
@@ -638,6 +638,11 @@
             "titre": "Dette détenue par la BCE",
             "detail": "Geler la dette détenue par la Banque centrale européenne et modifier le traité (TFUE) pour que la BCE puisse acheter directement de la dette publique.",
             "source": "https://lcp.fr/actualites/presidentielle-2027-ce-qui-change-dans-le-nouveau-programme-de-jean-luc-melenchon-444841"
+          },
+          {
+            "titre": "10 Md€ pour les Outre-mer",
+            "detail": "« Nous engagerons 2 milliards par an, soit 10 milliards sur tout le quinquennat » pour les Outre-mer.",
+            "source": "https://melenchon2027.fr/programme/plans-thematiques/outre-mer/"
           }
         ],
         "travail": [
@@ -702,6 +707,16 @@
             "titre": "État d'urgence sociale",
             "detail": "« Dès notre arrivée au pouvoir, nous créerons un état d'urgence sociale » : « geler les remboursements de crédits ou de dettes personnelles », « réquisitionner les logements vides », « encadrer les frais bancaires », « bloquer les loyers, y compris commerciaux ».",
             "source": "https://melenchon2027.fr/communique/plan-pauvrete/"
+          },
+          {
+            "titre": "Parts de marché plafonnées outre-mer",
+            "detail": "Contre la vie chère, interdire « aux groupes de distribution de détenir plus de 25 % de parts de marché ».",
+            "source": "https://melenchon2027.fr/programme/plans-thematiques/outre-mer/"
+          },
+          {
+            "titre": "Prix des billets d'avion",
+            "detail": "Contrôler le prix des billets d'avion « entre les dits Outre-mer et l'Hexagone », et le bloquer « si nécessaire ».",
+            "source": "https://melenchon2027.fr/programme/plans-thematiques/outre-mer/"
           }
         ],
         "ecologie": [
@@ -739,6 +754,11 @@
             "titre": "Conscription citoyenne écologique",
             "detail": "« Conscription citoyenne écologique » obligatoire, rémunérée au SMIC.",
             "source": "https://lcp.fr/actualites/presidentielle-2027-ce-qui-change-dans-le-nouveau-programme-de-jean-luc-melenchon-444841"
+          },
+          {
+            "titre": "Eau en Guadeloupe et en Martinique",
+            "detail": "« Le chantier de la rénovation des réseaux d'eau en Guadeloupe et en Martinique sera déclaré d'intérêt national » ; « la régie comme mode de gestion de l'eau et de l'assainissement ».",
+            "source": "https://melenchon2027.fr/programme/plans-thematiques/outre-mer/"
           }
         ],
         "immigration": [
@@ -840,6 +860,11 @@
             "titre": "Plan enfance",
             "detail": "« Reconstruction de l'Aide sociale à l'enfance (ASE) et de la justice des enfants » ; « un vrai service public de la petite enfance ».",
             "source": "https://melenchon2027.fr/communique/plan-enfance/"
+          },
+          {
+            "titre": "Chlordécone",
+            "detail": "« Nous reconnaîtrons la responsabilité de l'État dans ce scandale », celui du chlordécone.",
+            "source": "https://melenchon2027.fr/programme/plans-thematiques/outre-mer/"
           }
         ],
         "education": [
@@ -953,7 +978,9 @@
         "https://melenchon2027.fr/communique/plan-enfance/",
         "https://lcp.fr/actualites/presidentielle-legislatives-ukraine-6e-republique-ce-que-contient-l-accord-entre-les",
         "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-que-contient-laccord-historique-conclu-entre-les-ecologistes-et-lfi",
-        "https://fr.news.yahoo.com/sport/pr%C3%A9sidentielle-2027-quitte-course-marine-102114449.html"
+        "https://fr.news.yahoo.com/sport/pr%C3%A9sidentielle-2027-quitte-course-marine-102114449.html",
+        "https://melenchon2027.fr/programme/plans-thematiques/outre-mer/",
+        "https://la1ere.franceinfo.fr/guadeloupe/aucune-question-ne-sera-taboue-ce-qu-il-faut-retenir-du-plan-de-10-milliards-d-euros-de-jean-luc-melenchon-pour-les-outre-mer-1766828.html"
       ],
       "photoCredit": "https://commons.wikimedia.org/wiki/File:Jean_Luc_Mélenchon_en_mai_2026-_55261894422_(cropped).jpg",
       "biographie": {
@@ -1074,6 +1101,11 @@
             "titre": "Pôle public de l'énergie",
             "detail": "« Nous avons besoin d'un grand pôle public de l'énergie », qui réunirait EDF, Engie et TotalEnergies.",
             "source": "https://www.franceinfo.fr/elections/presidentielle/presidentielle-fabien-roussel-propose-la-mise-en-place-de-60-000-policiers-gendarmes-et-douaniers-de-proximite_8279156.html"
+          },
+          {
+            "titre": "Abattement de 200 000 € par enfant",
+            "detail": "Porter à 200 000 euros par enfant l'abattement sur les droits de succession : « Je suis pour un héritage populaire ».",
+            "source": "https://www.journaldelagence.com/1415225-congres-de-la-fnaim-les-candidats-a-la-presidentielle-devoilent-leurs-propositions-logement"
           }
         ],
         "ecologie": [
@@ -1081,6 +1113,11 @@
             "titre": "Doubler la production d'électricité nucléaire, renouvelable, hydraulique",
             "detail": "« Le doublement de la production d'électricité nucléaire, renouvelable, hydraulique ».",
             "source": "https://www.france24.com/fr/france/20260906-pr%C3%A9sidentielle-2027-fabien-roussel-officialise-sa-candidature-avec-le-pcf"
+          },
+          {
+            "titre": "5 Md€ par an pour la rénovation énergétique",
+            "detail": "5 milliards d'euros supplémentaires par an pour la rénovation énergétique, et des subventions à l'installation de pompes à chaleur.",
+            "source": "https://www.journaldelagence.com/1415225-congres-de-la-fnaim-les-candidats-a-la-presidentielle-devoilent-leurs-propositions-logement"
           }
         ],
         "securite": [
@@ -1107,6 +1144,16 @@
             "titre": "SMIC à 2 200 € brut",
             "detail": "« Porter le SMIC à 2 200 € brut », contre 1 867 € depuis le 1er juin 2026, soit une hausse d'environ 333 € par mois.",
             "source": "https://www.fabienroussel2027.fr/pages/7HZjytpL7f7QxpXnHWl7xL/smic-a-2-200-eur-brut-par-mois"
+          },
+          {
+            "titre": "2 millions de logements en 5 ans",
+            "detail": "Produire 2 millions de logements en 5 ans, à parts égales entre les parcs privé et social.",
+            "source": "https://www.journaldelagence.com/1415225-congres-de-la-fnaim-les-candidats-a-la-presidentielle-devoilent-leurs-propositions-logement"
+          },
+          {
+            "titre": "Rendre la RLS aux bailleurs sociaux",
+            "detail": "Rendre aux bailleurs sociaux les sommes de la réduction de loyer de solidarité, avec des objectifs de réhabilitation et de production : « Quand on enlève 1 Md€ par an aux bailleurs sociaux, forcément, ils construisent et rénovent moins ».",
+            "source": "https://www.immomatin.com/marche/etudes-prospective/fnaim-un-echange-entre-candidats-a-la-presidentielle-sur-l-accession-la-renovation-et-la-production.html"
           }
         ],
         "travail": [
@@ -1122,7 +1169,9 @@
         "https://www.france24.com/fr/france/20260906-pr%C3%A9sidentielle-2027-fabien-roussel-officialise-sa-candidature-avec-le-pcf",
         "https://www.journaldunet.com/business/action-publique/1554447-fabien-roussel-officialise-sa-candidature-a-l-election-presidentielle-de-2027-investi-par-72-des-militants-du-pcf/",
         "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-sante-justice-education-cultureque-retenir-du-grand-oral-des-candidats-sur-les-services-publics",
-        "https://www.franceinfo.fr/elections/presidentielle/presidentielle-fabien-roussel-propose-la-mise-en-place-de-60-000-policiers-gendarmes-et-douaniers-de-proximite_8279156.html"
+        "https://www.franceinfo.fr/elections/presidentielle/presidentielle-fabien-roussel-propose-la-mise-en-place-de-60-000-policiers-gendarmes-et-douaniers-de-proximite_8279156.html",
+        "https://www.journaldelagence.com/1415225-congres-de-la-fnaim-les-candidats-a-la-presidentielle-devoilent-leurs-propositions-logement",
+        "https://www.immomatin.com/marche/etudes-prospective/fnaim-un-echange-entre-candidats-a-la-presidentielle-sur-l-accession-la-renovation-et-la-production.html"
       ],
       "photoCredit": "https://commons.wikimedia.org/wiki/File:Roussel_Fabien_1.jpg",
       "biographie": {
@@ -2093,6 +2142,18 @@
             "detail": "1 milliard d'euros d'investissement dans la sécurité civile dès juin 2027 ; fonds d'indemnisation avançant le paiement des dommages aux sinistrés.",
             "source": "https://glucks2027.fr/wp-content/uploads/2026/11/livret_progr_revolution_ecologique_2027.pdf"
           }
+        ],
+        "institutions": [
+          {
+            "titre": "Proportionnelle avant la dissolution",
+            "detail": "Il « instaurera la proportionnelle », « sitôt élu président » et « avant toute élection législative » ; il dissoudra ensuite l'Assemblée nationale.",
+            "source": "https://lcp.fr/actualites/presidentielle-2027-raphael-glucksmann-promet-la-proportionnelle-avant-de-dissoudre-l"
+          },
+          {
+            "titre": "Motion de censure constructive",
+            "detail": "Rendre le vote de confiance « obligatoire » ; une « motion de censure constructive, qui exige une majorité alternative pour faire tomber un gouvernement » ; « Nous pourrons alors supprimer le 49.3 sans le moindre risque d'instabilité ».",
+            "source": "https://lcp.fr/actualites/presidentielle-2027-raphael-glucksmann-promet-la-proportionnelle-avant-de-dissoudre-l"
+          }
         ]
       },
       "sources": [
@@ -2106,7 +2167,8 @@
         "https://www.publicsenat.fr/actualites/politique/fiscalite-ecole-immigration-ce-que-propose-raphael-glucksmann",
         "https://actu.orange.fr/politique/presidentielle-2027-jean-luc-melenchon-perdra-au-second-tour-affirme-raphael-glucksmann-l-express-via-6medias-CNT000002tNlSa.html",
         "https://www.france24.com/fr/info-en-continu/20261109-rapha%C3%ABl-glucksmann-veut-embarquer-les-verts-dans-sa-r%C3%A9volution-%C3%A9cologique",
-        "https://glucks2027.fr/wp-content/uploads/2026/11/livret_progr_revolution_ecologique_2027.pdf"
+        "https://glucks2027.fr/wp-content/uploads/2026/11/livret_progr_revolution_ecologique_2027.pdf",
+        "https://lcp.fr/actualites/presidentielle-2027-raphael-glucksmann-promet-la-proportionnelle-avant-de-dissoudre-l"
       ],
       "photoCredit": "https://commons.wikimedia.org/wiki/File:1720448398743_20240708_GLUCKSMANN_Raphael_FR_006.jpg",
       "biographie": {
@@ -2848,6 +2910,16 @@
             "titre": "Bien-être animal",
             "detail": "Amende dès le premier acte de maltraitance ; fichier national des personnes interdites de détenir un animal ; ventes en ligne encadrées.",
             "source": "https://attalpresident.fr/programme"
+          },
+          {
+            "titre": "Voiture électrique à 10 000 €",
+            "detail": "Pour sortir des énergies fossiles, outre le nucléaire et les renouvelables, il prévoit « une voiture électrique à 10 000 € ».",
+            "source": "https://attalpresident.fr/actualites/gabriel-attal-hec-debats-etudiants"
+          },
+          {
+            "titre": "Renouvellement des agriculteurs",
+            "detail": "Pour le renouvellement des générations agricoles : « chaque agriculteur qui part doit être remplacé par un jeune ».",
+            "source": "https://attalpresident.fr/actualites/gabriel-attal-manche-libre-agriculture-nucleaire"
           }
         ],
         "securite": [
@@ -2875,6 +2947,21 @@
             "titre": "Fichiers et honorabilité",
             "detail": "Interconnecter les fichiers police, justice et Éducation ; attestation d'honorabilité pour tout métier en contact avec des mineurs ; IA pour accélérer les jugements.",
             "source": "https://attalpresident.fr/programme"
+          },
+          {
+            "titre": "Viol sur mineur puni comme un meurtre",
+            "detail": "« La peine pour un viol sur mineur sera alignée sur celle d'un meurtre et les violeurs en série encourront la perpétuité réelle » ; « les procureurs devront requérir de la prison ferme pour tout crime commis contre un enfant ».",
+            "source": "https://attalpresident.fr/actualites/gabriel-attal-justice-violences-sexuelles-enfants"
+          },
+          {
+            "titre": "Fin des réductions de peine automatiques",
+            "detail": "Il veut « en finir avec les réductions de peine automatiques » ; à sa sortie de prison, « un pédocriminel n'aura plus le droit d'approcher un enfant sans surveillance ».",
+            "source": "https://attalpresident.fr/actualites/gabriel-attal-justice-violences-sexuelles-enfants"
+          },
+          {
+            "titre": "Procédures zéro papier",
+            "detail": "Passer les procédures judiciaires au « zéro papier en trois ans » ; les règles des enquêtes et des procès seront « réécrites en 100 jours ».",
+            "source": "https://attalpresident.fr/actualites/gabriel-attal-justice-violences-sexuelles-enfants"
           }
         ],
         "sante": [
@@ -2948,7 +3035,10 @@
         "https://attalpresident.fr/programme/mesures/trois-cent-cinquante-deputes",
         "https://attalpresident.fr/programme/mesures/reseaux-sociaux-moins-de-quinze-ans",
         "https://attalpresident.fr/programme/mesures/mille-euros-par-nouveau-ne",
-        "https://attalpresident.fr/actualites/gabriel-attal-federation-francaise-du-batiment-nation-de-proprietaires"
+        "https://attalpresident.fr/actualites/gabriel-attal-federation-francaise-du-batiment-nation-de-proprietaires",
+        "https://attalpresident.fr/actualites/gabriel-attal-justice-violences-sexuelles-enfants",
+        "https://attalpresident.fr/actualites/gabriel-attal-hec-debats-etudiants",
+        "https://attalpresident.fr/actualites/gabriel-attal-manche-libre-agriculture-nucleaire"
       ],
       "photoCredit": "https://commons.wikimedia.org/wiki/File:Gabriel_Attal_in_2026.jpg",
       "biographie": {
@@ -3348,6 +3438,11 @@
             "titre": "4 millions de logements en dix ans",
             "detail": "Construire 4 millions de logements en dix ans ; « suppression des “frais de notaire” pour le premier achat des moins de 35 ans » ; « moratoire de cinq ans sur l'ensemble des normes relatives à la construction et à l'habitation » ; « affectation aux maires de la TVA sur les logements neufs ».",
             "source": "https://www.edouardphilippe.fr/programme/logement"
+          },
+          {
+            "titre": "Moratoire sur les passoires thermiques",
+            "detail": "« Un moratoire sur l'interdiction de location des passoires thermiques » pendant le quinquennat.",
+            "source": "https://www.edouardphilippe.fr/programme/logement"
           }
         ],
         "ecologie": [
@@ -3501,6 +3596,13 @@
             "detail": "Achever le marché unique et l'union des marchés de capitaux ; protéger le marché européen de la concurrence chinoise déloyale.",
             "source": "https://www.edouardphilippe.fr/programme/entreprises"
           }
+        ],
+        "institutions": [
+          {
+            "titre": "Votations annuelles",
+            "detail": "Selon l'AFP, il veut « mieux associer les Français à l'exercice du pouvoir » par le retour du référendum et l'instauration de « votations annuelles sur de grandes orientations ».",
+            "source": "https://www.france24.com/fr/info-en-continu/20261209-pr%C3%A9sidentielle-%C3%A9douard-philippe-le-pari-de-la-v%C3%A9rit%C3%A9-pour-rebondir"
+          }
         ]
       },
       "sources": [
@@ -3525,7 +3627,8 @@
         "https://acteurspublics.fr/articles/fonction-publique-edouard-philippe-veut-faire-du-statut-une-exception-plutot-que-la-regle/",
         "https://www.edouardphilippe.fr/programme/logement",
         "https://www.edouardphilippe.fr/programme/handicap",
-        "https://www.edouardphilippe.fr/programme/sante"
+        "https://www.edouardphilippe.fr/programme/sante",
+        "https://www.france24.com/fr/info-en-continu/20261209-pr%C3%A9sidentielle-%C3%A9douard-philippe-le-pari-de-la-v%C3%A9rit%C3%A9-pour-rebondir"
       ],
       "photoCredit": "https://commons.wikimedia.org/wiki/File:Edouard_Philippe_3x4_crop.jpg",
       "biographie": {
@@ -3700,6 +3803,16 @@
             "titre": "Charte de l'ordre républicain",
             "detail": "Une « Charte de l'ordre républicain » dans la Constitution ; « bouclier constitutionnel » permettant au droit français de primer sur le droit européen dans certaines situations.",
             "source": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-bruno-retailleau-veut-renverser-la-table-avec-une-profonde-reforme-constitutionnelle"
+          },
+          {
+            "titre": "Dissolution et référendum constitutionnel",
+            "detail": "« Je dissoudrai l'Assemblée le 15 mai » ; « Dès le 25 mai, la révision constitutionnelle sera déposée au Sénat » ; « le référendum aura lieu le 3 octobre ».",
+            "source": "https://legrandcontinent.eu/fr/2026/12/14/entretien-bruno-retailleau/"
+          },
+          {
+            "titre": "Référendum d'arbitrage",
+            "detail": "« un nouveau référendum, ou un vote du Congrès », « pour contredire une jurisprudence du Conseil constitutionnel » : « ce que j'appelle un référendum d'arbitrage ».",
+            "source": "https://legrandcontinent.eu/fr/2026/12/14/entretien-bruno-retailleau/"
           }
         ],
         "pouvoir-achat": [
@@ -3753,6 +3866,11 @@
             "titre": "Baisse des droits de succession",
             "detail": "« Je ne serai pas le président qui augmentera les droits de succession mais celui qui les baissera » ; « pendant trois ans, les parents pourront donner chacun à leurs enfants de moins de 30 ans jusqu'à 150 000 euros, sans un seul euro d'impôt à payer ».",
             "source": "https://republicains.fr/actualites/2026/08/26/je-serai-le-president-qui-baissera-les-impots-de-succession/"
+          },
+          {
+            "titre": "Règle d'or",
+            "detail": "Sur la règle d'or : « Mon projet prévoit de reprendre le texte voté par les deux assemblées en 2011 pour aller vite ».",
+            "source": "https://legrandcontinent.eu/fr/2026/12/14/entretien-bruno-retailleau/"
           }
         ],
         "ecologie": [
@@ -3760,6 +3878,13 @@
             "titre": "EPR2 et relance d'Astrid",
             "detail": "« Je poursuis le programme EPR2, déjà avec la première tranche de 6 réacteurs » ; relancer Astrid pour « faire de l'économie circulaire du nucléaire une réalité » ; « je pousse au maximum la trajectoire de durée de vie des réacteurs ».",
             "source": "https://www.sfen.org/rgn/presidentielle-2027-au-colloque-de-lufe-les-grands-partis-listent-leurs-positions-sur-le-nucleaire/"
+          }
+        ],
+        "europe": [
+          {
+            "titre": "Droit européen sous la Constitution",
+            "detail": "« Remettre le droit européen à sa juste place, c'est-à-dire en dessous de la Constitution et au-dessus de la loi ».",
+            "source": "https://legrandcontinent.eu/fr/2026/12/14/entretien-bruno-retailleau/"
           }
         ]
       },
@@ -3776,7 +3901,8 @@
         "https://republicains.fr/actualites/2026/08/26/je-serai-le-president-qui-baissera-les-impots-de-succession/",
         "https://www.sfen.org/rgn/presidentielle-2027-au-colloque-de-lufe-les-grands-partis-listent-leurs-positions-sur-le-nucleaire/",
         "https://www.lagazettefrance.fr/article/presidentielle-retailleau-lr-veut-boucler-les-quartiers-du-narcotrafic",
-        "https://www.publicsenat.fr/actualites/politique/je-suis-pret-bruno-retailleau-se-declare-candidat-a-lelection-presidentielle-2027"
+        "https://www.publicsenat.fr/actualites/politique/je-suis-pret-bruno-retailleau-se-declare-candidat-a-lelection-presidentielle-2027",
+        "https://legrandcontinent.eu/fr/2026/12/14/entretien-bruno-retailleau/"
       ],
       "photoCredit": "https://commons.wikimedia.org/wiki/File:Bruno_Retailleau_-_Ministre_de_l'Intérieur_français_(3x4_cropped).jpg",
       "biographie": {
@@ -3908,6 +4034,11 @@
             "titre": "Retraite à 65 ans et capitalisation",
             "detail": "Âge légal à 65 ans, « un impératif national urgent » ; socle de pension minimale par répartition dès 65 ans, « complété par un minimum-vieillesse de 1 000 euros par mois » ; « tous les autres régimes évolueraient vers la capitalisation ».",
             "source": "https://www.unenouvelleenergie.fr/questions/quel-age-de-depart-a-la-retraite-david-lisnard-defend-il/"
+          },
+          {
+            "titre": "Désindexation des pensions au-dessus de 2 200 €",
+            "detail": "Pour les retraités actuels, « une désindexation partielle et provisoire des pensions au-dessus de 2 200 euros », avec une opposition à « une augmentation de la fiscalité ».",
+            "source": "https://www.unenouvelleenergie.fr/lheure-de-verite-sortir-des-impasses-retrouver-la-maitrise-de-notre-destin/"
           }
         ],
         "securite": [
@@ -3920,6 +4051,11 @@
             "titre": "Majorité pénale à 16 ans",
             "detail": "« Abaisser la majorité pénale à 16 ans » ; « rétablir les peines planchers pour les récidivistes » ; « supprimer les réductions de peine automatiques ».",
             "source": "https://www.unenouvelleenergie.fr/notre-programme/securite/"
+          },
+          {
+            "titre": "20 000 places de prison",
+            "detail": "« La création de 20 000 places de prison supplémentaires et le développement d'établissements adaptés aux primo-délinquants ».",
+            "source": "https://www.unenouvelleenergie.fr/lheure-de-verite-sortir-des-impasses-retrouver-la-maitrise-de-notre-destin/"
           }
         ],
         "immigration": [
@@ -3932,6 +4068,11 @@
             "titre": "Titres de séjour divisés par huit",
             "detail": "« Diviser par huit la délivrance de titres de séjour » ; « Mettre fin à l'automaticité du droit du sol » ; « Supprimer l'Aide Médicale d'État (AME) », remplacée par une aide d'urgence.",
             "source": "https://www.unenouvelleenergie.fr/notre-programme/immigration/"
+          },
+          {
+            "titre": "Retrait de la nationalité",
+            "detail": "« Retirer la nationalité française à des personnes binationales l'ayant récemment acquise et ayant commis des actes de délinquance graves ou répétés ».",
+            "source": "https://www.unenouvelleenergie.fr/lheure-de-verite-sortir-des-impasses-retrouver-la-maitrise-de-notre-destin/"
           }
         ],
         "sante": [
@@ -3949,6 +4090,11 @@
             "titre": "Doubler les étudiants en médecine",
             "detail": "« Nous voulons doubler le nombre d'étudiants en médecine d'ici 2030 » ; « supprimer Parcoursup, simplifier la LAS/PASS, autoriser l'exercice sous supervision dès la 5e année ».",
             "source": "https://www.unenouvelleenergie.fr/notre-programme/sante/"
+          },
+          {
+            "titre": "Choix d'un assureur dès le premier euro",
+            "detail": "La « liberté de choix entre le maintien dans le système actuel d'assurance maladie et le recours à un assureur proposant une couverture dès le premier euro, dans le cadre d'un panier de soins garanti par la puissance publique ».",
+            "source": "https://www.unenouvelleenergie.fr/lheure-de-verite-sortir-des-impasses-retrouver-la-maitrise-de-notre-destin/"
           }
         ],
         "education": [
@@ -4002,7 +4148,8 @@
         "https://www.unenouvelleenergie.fr/questions/david-lisnard-veut-il-baisser-les-impots/",
         "https://www.unenouvelleenergie.fr/questions/quel-age-de-depart-a-la-retraite-david-lisnard-defend-il/",
         "https://www.unenouvelleenergie.fr/questions/quel-candidat-veut-construire-de-nouveaux-reacteurs-nucleaires/",
-        "https://www.unenouvelleenergie.fr/questions/que-pense-david-lisnard-de-l-union-europeenne/"
+        "https://www.unenouvelleenergie.fr/questions/que-pense-david-lisnard-de-l-union-europeenne/",
+        "https://www.unenouvelleenergie.fr/lheure-de-verite-sortir-des-impasses-retrouver-la-maitrise-de-notre-destin/"
       ],
       "photoCredit": "https://commons.wikimedia.org/wiki/File:David_Lisnard_en_2026.jpg",
       "biographie": {
@@ -4780,6 +4927,11 @@
             "titre": "Exonération d'impôt pour les moins de 30 ans",
             "detail": "Exonérer les jeunes de moins de 30 ans d'impôt sur le revenu, jusqu'à quatre fois le Smic.",
             "source": "https://lcp.fr/actualites/permis-de-conduire-gratuit-exoneration-d-impot-jusqu-a-30-ans-comment-le-rn-veut"
+          },
+          {
+            "titre": "Frais bancaires",
+            "detail": "Imposer aux banques « la gratuité des services essentiels » et « l'obligation de rémunérer les comptes courants », sous peine « d'amendes allant de 100% à 200% des frais indûment facturés ».",
+            "source": "https://www.moneyvox.fr/tarif-bancaire/actualites/111615/banques-marine-le-pen-veut-interdire-les-frais-abusifs-et-remunerer-les-comptes-courants"
           }
         ],
         "immigration": [
@@ -4787,6 +4939,11 @@
             "titre": "Priorité nationale au logement",
             "detail": "Priorité nationale dans l'accès aux logements sociaux et étudiants ; APL maintenues mais réservées aux Français et aux étrangers ayant travaillé cinq ans en équivalent temps plein en France.",
             "source": "https://lcp.fr/actualites/permis-gratuit-apl-climatisation-des-ecoles-marine-le-pen-passe-son-brevet-presidentiel"
+          },
+          {
+            "titre": "Priorité nationale dans la Constitution",
+            "detail": "« La priorité nationale a vocation à être inscrite dans la Constitution, parce qu'en l'état, la Constitution l'interdit ».",
+            "source": "https://legrandcontinent.eu/fr/2026/12/09/comment-marine-le-pen-veut-presider-la-france-entretien-exclusif/"
           }
         ],
         "europe": [
@@ -4799,6 +4956,11 @@
             "titre": "Contribution à l'UE plafonnée",
             "detail": "Contribution nette de la France au budget de l'UE plafonnée à 5 milliards d'euros par an ; « stopper » le Pacte vert ; suppression du Comité européen des régions.",
             "source": "https://fr.euronews.com/2026/10/17/moins-de-fonds-pour-lukraine-et-budget-de-lue-en-baisse-que-changerait-une-victoire-de-le-"
+          },
+          {
+            "titre": "Constitution au-dessus des traités",
+            "detail": "« La Constitution est supérieure aux traités et aux jurisprudences européennes » ; sur l'Union européenne, « nous avons exprimé le souhait d'y rester ».",
+            "source": "https://legrandcontinent.eu/fr/2026/12/09/comment-marine-le-pen-veut-presider-la-france-entretien-exclusif/"
           }
         ],
         "institutions": [
@@ -4811,6 +4973,21 @@
             "titre": "Loi-programme pour les outre-mer",
             "detail": "Pour les outre-mer, « une grande loi-programme » à faire voter dans les premiers mois du mandat et un « conseil interministériel au moins deux fois par an », pour « couvrir rapidement les besoins vitaux », « bâtir l'autonomie économique » et « affirmer clairement notre souveraineté maritime ».",
             "source": "https://www.franceinfo.fr/france/outremer/marine-le-pen-promet-une-grande-loi-programme-pour-l-outre-mer_8303604.html"
+          },
+          {
+            "titre": "Référendum d'initiative populaire",
+            "detail": "« Deux millions de signatures me paraissent un seuil acceptable pour déclencher un référendum » ; « Il faut cantonner le référendum d'initiative populaire au domaine législatif ».",
+            "source": "https://legrandcontinent.eu/fr/2026/12/09/comment-marine-le-pen-veut-presider-la-france-entretien-exclusif/"
+          },
+          {
+            "titre": "Révision de la Constitution par référendum",
+            "detail": "Pas de révision par la voie du Congrès : « Je pense qu'il faut supprimer cette possibilité » ; « la révision de la Constitution par l'article 11 est à la fois légitime et légale ».",
+            "source": "https://legrandcontinent.eu/fr/2026/12/09/comment-marine-le-pen-veut-presider-la-france-entretien-exclusif/"
+          },
+          {
+            "titre": "Proportionnelle avec prime à la liste en tête",
+            "detail": "Les partis qui font « au moins 5 % » doivent pouvoir « avoir des représentants » ; « C'est pourquoi nous proposons une prime à la liste arrivée en tête ».",
+            "source": "https://legrandcontinent.eu/fr/2026/12/09/comment-marine-le-pen-veut-presider-la-france-entretien-exclusif/"
           }
         ],
         "securite": [
@@ -4836,7 +5013,9 @@
         "https://lcp.fr/actualites/permis-gratuit-apl-climatisation-des-ecoles-marine-le-pen-passe-son-brevet-presidentiel",
         "https://lcp.fr/actualites/permis-de-conduire-gratuit-exoneration-d-impot-jusqu-a-30-ans-comment-le-rn-veut",
         "https://www.moneyvox.fr/impot/actualites/110673/140-milliards-economies-ce-quil-faut-retenir-de-intervention-de-marine-le-pen",
-        "https://lcp.fr/actualites/budget-comment-fonctionnerait-la-regle-d-or-que-marine-le-pen-veut-faire-adopter-par"
+        "https://lcp.fr/actualites/budget-comment-fonctionnerait-la-regle-d-or-que-marine-le-pen-veut-faire-adopter-par",
+        "https://www.moneyvox.fr/tarif-bancaire/actualites/111615/banques-marine-le-pen-veut-interdire-les-frais-abusifs-et-remunerer-les-comptes-courants",
+        "https://legrandcontinent.eu/fr/2026/12/09/comment-marine-le-pen-veut-presider-la-france-entretien-exclusif/"
       ],
       "photoCredit": "https://commons.wikimedia.org/wiki/File:Marine_Le_Pen_2025_(3x4_cropped).jpg",
       "biographie": {
@@ -5049,7 +5228,8 @@
       "bio": "Journaliste et essayiste, ancienne directrice de la rédaction de Marianne.",
       "phares": [
         "Augmenter les salaires de 20 à 30 %",
-        "État d'urgence de la production"
+        "État d'urgence de la production",
+        "Salaires nets : 250 € de plus par mois"
       ],
       "positions": {
         "nucleaire": {
@@ -5067,6 +5247,16 @@
             "titre": "Augmenter les salaires de 20 à 30 %",
             "detail": "Augmenter les salaires de 20 à 30 %, parmi les mesures annoncées lors de sa déclaration de candidature (France Inter, 14 octobre 2026).",
             "source": "https://lcp.fr/actualites/natacha-polony-annonce-sa-candidature-a-l-election-presidentielle-443808"
+          },
+          {
+            "titre": "Salaires nets : 250 € de plus par mois",
+            "detail": "« J'augmenterai de 250 € le salaire net mensuel des Français jusqu'à 4 500 € brut, grâce à une refonte du financement de notre protection sociale ».",
+            "source": "https://www.npolony.fr/projet/mesures"
+          },
+          {
+            "titre": "Gel des loyers plafonnés",
+            "detail": "Un « système national de points » déterminera « le loyer maximal des logements soumis à la réglementation » ; « Les loyers nouvellement plafonnés seront gelés pendant cinq ans, sauf amélioration du logement ».",
+            "source": "https://www.npolony.fr/projet/mesures"
           }
         ],
         "economie": [
@@ -5084,6 +5274,16 @@
             "titre": "Puissance industrielle en dix ans",
             "detail": "« Dans dix ans, la France doit avoir retrouvé sa puissance industrielle » : produire son énergie et ses médicaments essentiels.",
             "source": "https://natachapolony2027.fr/natacha-polony/ma-vision"
+          },
+          {
+            "titre": "Fonds souverain de 400 Md€",
+            "detail": "« Un fonds souverain doté d'au moins 400 milliards d'euros », pour « un million d'emplois industriels directs d'ici 2040 ».",
+            "source": "https://www.npolony.fr/projet/mesures"
+          },
+          {
+            "titre": "Contribution sur l'automatisation",
+            "detail": "« Une contribution sociale sur les gains issus de l'automatisation lorsqu'ils alimentent les dividendes ».",
+            "source": "https://www.npolony.fr/projet/mesures"
           }
         ],
         "institutions": [
@@ -5091,6 +5291,11 @@
             "titre": "Contre la corruption",
             "detail": "« Ouvrir un chantier majeur contre la corruption et les conflits d'intérêts » ; protection des lanceurs d'alerte ; respect du résultat des référendums.",
             "source": "https://natachapolony2027.fr/natacha-polony/ma-vision"
+          },
+          {
+            "titre": "Référendum d'initiative citoyenne",
+            "detail": "Pouvoir « proposer une modification de la Constitution avec un million de signatures en dix-huit mois » et « proposer une loi avec 500 000 signatures en un an ».",
+            "source": "https://www.npolony.fr/projet/mesures"
           }
         ],
         "education": [
@@ -5098,6 +5303,11 @@
             "titre": "Loi de programmation pour l'école",
             "detail": "« Une loi de programmation de 10 ans » ; « faire basculer les financements vers le primaire parce que c'est là que tout se joue » ; « aucun parent ne peut contester la décision d'un professeur ».",
             "source": "https://www.sudradio.fr/sud-radio/no-future-et-irresponsabilite-generalisee-les-declarations-chocs-et-les-solutions-de-natacha-polony-pour-les-lycees-et-leducation"
+          },
+          {
+            "titre": "Droit opposable à une solution de garde",
+            "detail": "« Un nouveau droit national et opposable à une solution de garde dès l'âge de six mois » : « 200 000 places d'accueil supplémentaires seront créées d'ici 2032 ».",
+            "source": "https://www.npolony.fr/projet/mesures"
           }
         ],
         "securite": [
@@ -5105,6 +5315,11 @@
             "titre": "Centres éducatifs fermés",
             "detail": "« Je suis pour des centres éducatifs fermés qui fonctionnent réellement pour les jeunes qui commencent à dériver » ; « Ceux qui cassent doivent être punis ».",
             "source": "https://www.sudradio.fr/sud-radio/no-future-et-irresponsabilite-generalisee-les-declarations-chocs-et-les-solutions-de-natacha-polony-pour-les-lycees-et-leducation"
+          },
+          {
+            "titre": "Peines planchers",
+            "detail": "Des « peines planchers de prison ferme, courtes, immédiates et incompressibles » dès « la première condamnation pour violence physique volontaire, infraction commise avec une arme ou narcotrafic, sans attendre la récidive ».",
+            "source": "https://www.npolony.fr/projet/mesures"
           }
         ],
         "ecologie": [
@@ -5112,6 +5327,11 @@
             "titre": "EDF et concurrence",
             "detail": "« Redonner à EDF les moyens d'investir et de produire, sans être contraint de rémunérer des intermédiaires qui ne produisent rien » ; les EPR2, « une infrastructure indispensable à notre économie, à notre indépendance et à notre décarbonation ».",
             "source": "https://api.napo2027.fr/api/v1/presse/public/communiques/7fa1dc1e-1f0b-4439-a5aa-f1b441a0d348.pdf"
+          },
+          {
+            "titre": "Réutilisation des eaux usées",
+            "detail": "« Nous multiplierons par dix la réutilisation des eaux usées traitées d'ici 2030 ».",
+            "source": "https://www.npolony.fr/projet/mesures"
           }
         ],
         "europe": [
@@ -5120,6 +5340,27 @@
             "detail": "« Il ne s'agit surtout pas de sortir de l'euro » ; la Banque de France doit « porter une véritable vision française au sein de la Banque centrale européenne, dans le respect des traités ».",
             "source": "https://www.npolony.fr/projet/monnaie"
           }
+        ],
+        "immigration": [
+          {
+            "titre": "Regroupement familial conditionné",
+            "detail": "« le conditionnement du regroupement familial à cinq années de résidence et à des revenus professionnels équivalents à 2 SMIC bruts » ; « Le délit de séjour irrégulier sera rétabli ».",
+            "source": "https://www.npolony.fr/projet/mesures"
+          }
+        ],
+        "sante": [
+          {
+            "titre": "20 000 médecins dans les déserts médicaux",
+            "detail": "« Un service territorial obligatoire de trois ans pour les nouveaux médecins des spécialités en tension permettra de déployer 10 000 généralistes et 10 000 spécialistes supplémentaires dans les territoires sous-dotés ».",
+            "source": "https://www.npolony.fr/projet/mesures"
+          }
+        ],
+        "travail": [
+          {
+            "titre": "Désindexation des pensions au-dessus de 2 500 €",
+            "detail": "« Une désindexation des pensions de retraite supérieures à 2 500 euros par mois, afin de préserver le pouvoir d'achat des retraités les plus modestes ».",
+            "source": "https://www.npolony.fr/projet/mesures"
+          }
         ]
       },
       "sources": [
@@ -5127,7 +5368,9 @@
         "https://lcp.fr/actualites/natacha-polony-annonce-sa-candidature-a-l-election-presidentielle-443808",
         "https://natachapolony2027.fr/natacha-polony/ma-vision",
         "https://www.sudradio.fr/sud-radio/no-future-et-irresponsabilite-generalisee-les-declarations-chocs-et-les-solutions-de-natacha-polony-pour-les-lycees-et-leducation",
-        "https://api.napo2027.fr/api/v1/presse/public/communiques/7fa1dc1e-1f0b-4439-a5aa-f1b441a0d348.pdf"
+        "https://api.napo2027.fr/api/v1/presse/public/communiques/7fa1dc1e-1f0b-4439-a5aa-f1b441a0d348.pdf",
+        "https://www.npolony.fr/projet/mesures",
+        "https://www.lejdd.fr/politique/presidentielle-le-programme-de-natacha-polony-entre-gaullisme-et-social-democratie-danoise-191043"
       ],
       "photoCredit": "https://commons.wikimedia.org/wiki/File:Natacha_Polony_Cannes_2015.jpg",
       "biographie": {
@@ -5422,6 +5665,11 @@
             "titre": "Déficit sous 3 % en 2031",
             "detail": "Règle pluriannuelle fixée par loi organique ; trajectoire pour « passer sous les 3 % de déficits en 2031 (à 2,9 %) » ; commission d'enquête sur la dégradation des comptes publics.",
             "source": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-1.html"
+          },
+          {
+            "titre": "Taxe foncière sur le terrain nu",
+            "detail": "« Je suis favorable à une taxe foncière rénovée, portant sur le terrain nu et non sur le bâti ».",
+            "source": "https://www.lasemainedespyrenees.fr/politique-presidentielle-entretien-avec-dominique-de-villepin/"
           }
         ],
         "travail": [
@@ -5461,6 +5709,11 @@
             "titre": "Carburant plafonné à 2,50 €",
             "detail": "« Le prix du carburant sera plafonné à 2,50 euros par litre, par une réduction des accises en cas de dépassement » ; il est « maintenu à 1,75 euros par litre » par une hausse des accises en cas de baisse.",
             "source": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-1.html"
+          },
+          {
+            "titre": "Compte à chaque naissance",
+            "detail": "« Nous devons prévoir d'ouvrir un compte à chaque naissance, financé par les plus gros héritages, avec la possibilité d'un accompagnement allant jusqu'à 10 000 € ».",
+            "source": "https://www.lasemainedespyrenees.fr/politique-presidentielle-entretien-avec-dominique-de-villepin/"
           }
         ],
         "ecologie": [
@@ -5556,6 +5809,11 @@
             "titre": "Mixité dans le privé",
             "detail": "« Moduler la prise en charge publique en fonction de la condition sociale des élèves ».",
             "source": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-20.html"
+          },
+          {
+            "titre": "Bourse d'autonomie",
+            "detail": "« Je propose une bourse d'autonomie, qui pourrait atteindre 400 € par mois, pour les jeunes de 18 à 25 ans qui, sur un projet d'études ou un projet d'entreprise, veulent défendre ce projet », « remboursable plus tard, à taux zéro et selon les revenus de ces jeunes ».",
+            "source": "https://www.lasemainedespyrenees.fr/politique-presidentielle-entretien-avec-dominique-de-villepin/"
           }
         ],
         "europe": [
@@ -5590,6 +5848,11 @@
             "titre": "Vote obligatoire",
             "detail": "« Formuler le principe de l'obligation de vote », sans sanctions, avec comptabilisation du vote blanc.",
             "source": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-8.html"
+          },
+          {
+            "titre": "Conseil des territoires",
+            "detail": "« Je suis pour que le président de la République réunisse tous les quinze jours un conseil des territoires avec les présidents de région ».",
+            "source": "https://www.lasemainedespyrenees.fr/politique-presidentielle-entretien-avec-dominique-de-villepin/"
           }
         ]
       },
@@ -5611,7 +5874,8 @@
         "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-10.html",
         "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-11.html",
         "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-8.html",
-        "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-14.html"
+        "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-14.html",
+        "https://www.lasemainedespyrenees.fr/politique-presidentielle-entretien-avec-dominique-de-villepin/"
       ],
       "photoCredit": "https://commons.wikimedia.org/wiki/File:Dominique_de_Villepin_20100330_Salon_du_livre_de_Paris_2_cropped.jpg",
       "biographie": {
@@ -5697,6 +5961,21 @@
             "titre": "Politique énergétique sur bases techniques",
             "detail": "Repenser le système énergétique implique « de publier les capacités réellement en portefeuille pour chaque filière », « de définir les objectifs sur des bases techniques indiscutables » et « de respecter pleinement la convention d'Aarhus ».",
             "source": "https://les-ecologistes-mei.org/decarboner-sans-denaturer-refonder-la-politique-energetique-francaise/"
+          },
+          {
+            "titre": "Moratoire sur les infrastructures non indispensables",
+            "detail": "« Je plaide en faveur d'un moratoire sur les nouvelles infrastructures non indispensables » ; « consolider l'offre ferroviaire partout où cela est possible ».",
+            "source": "https://les-ecologistes-mei.org/reponses-aux-questions-du-collectif-la-colere-des-sans-trains/"
+          },
+          {
+            "titre": "Pesticides : sortie à l'horizon 2040",
+            "detail": "Une sortie des pesticides qui « peut ainsi se concevoir à l'horizon 2040 » ; « Les produits les plus dangereux ou pour lesquels il persiste un doute sérieux doivent cependant être interdits immédiatement, sans dérogation » ; une « TVA non avantageuse pour les produits phytosanitaires ».",
+            "source": "https://les-ecologistes-mei.org/pesticides-accompagner-les-agriculteurs-plutot-que-contraindre/"
+          },
+          {
+            "titre": "Vieillissement des forêts",
+            "detail": "« Je défends notamment un plan national de vieillissement des forêts » et « la réduction des coupes rases ».",
+            "source": "https://les-ecologistes-mei.org/reponse-au-syndicat-des-exploitants-de-la-filiere-bois/"
           }
         ],
         "institutions": [
@@ -5710,7 +5989,10 @@
       "sources": [
         "https://infodujour.fr/politique/elections/presidentielles/86679-le-mouvement-ecologiste-independant-a-designe-son-candidat-a-la-presidentielle",
         "https://www.lessentiel.lu/fr/story/luxembourgfrance-un-employe-du-luxembourg-candidat-a-la-presidentielle-en-france-103633662",
-        "https://les-ecologistes-mei.org/decarboner-sans-denaturer-refonder-la-politique-energetique-francaise/"
+        "https://les-ecologistes-mei.org/decarboner-sans-denaturer-refonder-la-politique-energetique-francaise/",
+        "https://les-ecologistes-mei.org/reponses-aux-questions-du-collectif-la-colere-des-sans-trains/",
+        "https://les-ecologistes-mei.org/pesticides-accompagner-les-agriculteurs-plutot-que-contraindre/",
+        "https://les-ecologistes-mei.org/reponse-au-syndicat-des-exploitants-de-la-filiere-bois/"
       ],
       "photoCredit": "https://commons.wikimedia.org/wiki/File%3AErwan-rohou-2026.jpg"
     },
