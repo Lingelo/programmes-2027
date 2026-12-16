@@ -213,6 +213,17 @@ try {
         if ((proches.get(autre) ?? null) !== p) erreurs.push(`calculs ${id}–${autre} : proximité ${proches.get(autre) ?? 'absente'}, attendue ${p ?? 'non calculée'} (positions sourcées)`);
       }
     }
+    // « Qui pense quoi » des pages thème (design : avertissements seulement, jamais bloquant) : seuil valide, nombre
+    // de positions sourcées par question recalculé ici, thèmes où aucune question n'atteint le seuil (repli affiché)
+    const SQ = reel.seuilQpq;
+    if (!Number.isInteger(SQ) || SQ < 1) avertissements.push(`js/app.js : SEUIL_QPQ invalide (${SQ})`);
+    for (const q of reel.qpq || []) {
+      for (const [pid, nb] of [...q.axe, ...q.ecartees]) {
+        const attendu = ids.filter((id) => pid in (sourcees(id) || {})).length;
+        if (nb !== attendu) avertissements.push(`thème « ${q.id} », question ${pid} : ${nb} positions sourcées comptées par « Qui pense quoi », ${attendu} attendues`);
+      }
+      if (q.repli && q.axe.length) avertissements.push(`thème « ${q.id} » : aucune question n'a ${SQ} positions sourcées ; « Qui pense quoi » montre les ${q.axe.length} plus renseignées, avec une mention`);
+    }
     // Contre-épreuve : positions non sourcées toutes changées (0 → +2, sinon signe inversé), boussole stockée faussée
     const fausse = structuredClone(fv);
     let changees = 0;
@@ -223,7 +234,7 @@ try {
     const apres = await valeursCalculees({ donnees: { 'data/francevote.json': fausse } });
     if (JSON.stringify(apres) !== JSON.stringify(reel)) {
       const diff = ids.filter((id) => JSON.stringify(apres.candidats[id]) !== JSON.stringify(reel.candidats[id]));
-      erreurs.push(`calculs : un calcul du site utilise des positions non sourcées (${changees} modifiées pour le test) : ${diff.length ? `candidats touchés : ${diff.join(', ')}` : 'répartition des propositions modifiée'}`);
+      erreurs.push(`calculs : un calcul du site utilise des positions non sourcées (${changees} modifiées pour le test) : ${diff.length ? `candidats touchés : ${diff.join(', ')}` : 'répartition des propositions ou « Qui pense quoi » modifiés'}`);
     }
   }
 } catch (e) { erreurs.push(`calculs du site (js/app.js) impossibles à contrôler : ${e.message}`); }

@@ -246,14 +246,28 @@ function etatQpq() {
   const plateau = piste?.querySelector('.qpq__plateau');
   if (!piste || !plateau) return ['scène absente'];
   const cadre = plateau.getBoundingClientRect();
-  const faces = [...plateau.querySelectorAll('.qpq__v')].map((b) => ({ id: b.dataset.id, r: b.getBoundingClientRect(), sans: b.classList.contains('qpq__v--sans') }));
+  // Visages sans position sourcée : effacés (ils sont dans le compteur repliable), donc hors des contrôles de place
+  const tous = [...plateau.querySelectorAll('.qpq__v')].map((b) => ({ id: b.dataset.id, b, r: b.getBoundingClientRect(), sans: b.classList.contains('qpq__v--sans') }));
+  tous.filter((f) => f.sans && (getComputedStyle(f.b).visibility !== 'hidden' || !f.b.inert)).forEach((f) => out.push(`ALERTE : visage « ${f.id} » sans position sourcée encore visible ou atteignable au clavier`));
+  const faces = tous.filter((f) => !f.sans);
+  const nbSans = tous.length - faces.length;
+  const compteur = piste.querySelector('.qpq__sans');
+  if (nbSans && (!compteur || compteur.hidden || !compteur.querySelector('summary').textContent.startsWith(`${nbSans} candidat`))) out.push(`ALERTE : compteur « sans position sourcée » absent ou faux (${nbSans} attendus)`);
+  // Lisibilité (design : avertissements) : en-têtes de 12 px au moins, sans débordement ; visages de 32 px au moins.
+  // Mêmes en-têtes et même taille de visage pour toutes les questions d'un thème : contrôlés à la première seulement.
+  if (piste.dataset.etape === '0') piste.querySelectorAll('.qpq__entete').forEach((e) => {
+    const vis = [...e.children].find((x) => x.getClientRects().length) || e;
+    if (parseFloat(getComputedStyle(vis).fontSize) < 12) out.push(`ALERTE : en-tête « ${vis.textContent} » en ${getComputedStyle(vis).fontSize}`);
+    if (e.scrollWidth > e.clientWidth + 1) out.push(`ALERTE : en-tête « ${vis.textContent} » plus large que sa colonne`);
+  });
+  if (piste.dataset.etape === '0' && faces.length && faces[0].r.width < 31.5) out.push(`ALERTE : visages de ${Math.round(faces[0].r.width)} px (32 px au moins)`);
   for (let i = 0; i < faces.length; i++) for (let j = i + 1; j < faces.length; j++)
     if (inter(faces[i].r, faces[j].r)) out.push(`visages « ${faces[i].id} » et « ${faces[j].id} » superposés`);
   faces.forEach((f) => { if (f.r.left < cadre.left - 1 || f.r.right > cadre.right + 1 || f.r.top < cadre.top - 1 || f.r.bottom > cadre.bottom + 1) out.push(`visage « ${f.id} » hors du plateau`); });
   // Chaque visage placé est dans la colonne de son niveau (ordre : soutien net → opposition nette)
   const colonnes = [...plateau.querySelectorAll('.qpq__colonne')].map((c) => c.getBoundingClientRect());
   const niveaux = ['Soutien net', 'Plutôt favorable', 'Nuancé', 'Plutôt opposé', 'Opposition nette'];
-  faces.filter((f) => !f.sans).forEach((f) => {
+  faces.forEach((f) => {
     const lib = plateau.querySelector(`[data-id="${f.id}"]`).getAttribute('aria-label').split(' : ').pop();
     const col = colonnes[niveaux.indexOf(lib)];
     const cx = (f.r.left + f.r.right) / 2;
