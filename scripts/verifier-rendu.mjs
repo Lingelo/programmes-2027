@@ -71,6 +71,9 @@ const largeurs = rapide ? [390, 1280] : [360, 390, 768, 1280];
 const MAX_ECRANS_MOMENT = { ordinateur: { alerte: 1.25, echec: 1.6 }, telephone: { alerte: 1.7, echec: 1.7 } };
 const ALERTE = 'ALERTE : ';
 const avertissements = [];
+// Pied de page sur téléphone (≤ 480 px), panier du comparateur masqué : avertissement au-delà (mesuré : 423 px à 390 px,
+// 16/12/2026, contre 898 px avant le pied compact ; marge pour 360 px et l'arrivée de candidats)
+const MAX_PIED_TELEPHONE = 520;
 
 // Exécutée dans la page : la frise est entièrement dessinée, les pastilles rassemblées et les compteurs à leur valeur.
 function etatFinalAccueil() {
@@ -369,6 +372,10 @@ for (const w of largeurs) {
     });
     if (u === '') trouves.push(...await controlerAccueil(page, w));
     if (u.startsWith('theme/')) trouves.push(...await controlerTheme(page));
+    if (w <= 480) {
+      const hPied = await page.evaluate(() => (document.getElementById('tray')?.hidden === false ? 0 : document.querySelector('.footer')?.getBoundingClientRect().height || 0));
+      if (hPied > MAX_PIED_TELEPHONE) trouves.push(`${ALERTE}pied de page haut de ${Math.round(hPied)} px (au-delà de ${MAX_PIED_TELEPHONE})`);
+    }
     for (const x of [...new Set([...erreursJs.map((e) => `erreur JS : ${e}`), ...trouves])]) {
       const ligne = `${String(w).padEnd(5)} /${u.padEnd(44)} ${x.replace(ALERTE, '')}`;
       (x.startsWith(ALERTE) ? avertissements : problemes).push(ligne);

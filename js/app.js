@@ -2856,6 +2856,10 @@ function enTete() {
   document.getElementById('ticker').textContent = (morceaux.join(' · ') + ' · ').repeat(2);
   document.getElementById('countdown').innerHTML = `<span class="dot-live"></span>${n} candidats en lice<br>1<sup>er</sup> tour dans <b>${j} jours</b>`;
   document.getElementById('footer-update').textContent = `Dernière mise à jour : ${dateFr(maj)}`;
+  // Pied de page : la liste des candidats est repliée dans le HTML (téléphone) ; sur ordinateur, la place ne manque pas.
+  // (DOM simulé de la génération : pas de matchMedia, le HTML généré reste replié.)
+  const piedCandidats = document.getElementById('footer-candidats');
+  if (piedCandidats && typeof matchMedia === 'function' && matchMedia('(min-width: 720px)').matches) piedCandidats.open = true;
 }
 
 // La barre du haut est collante à partir de 720 px, et sa hauteur varie (rubriques sur une ou deux lignes,

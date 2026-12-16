@@ -485,10 +485,38 @@ a.theme-pastille:hover { box-shadow: var(--ombre-sm); transform: translate(-1px,
 .duel b { font-family: var(--mono); font-size: .8rem; }
 .duel__avatars { display: flex; }
 .duel__avatars .avatar + .avatar { margin-left: -12px; }
-.footer-liens { columns: 2; column-gap: 18px; font-size: .85rem; padding: 0; list-style: none; margin: 10px 0 16px; }
-@media (min-width: 720px) { .footer-liens { columns: 4; } }
+/* Pied de page compact : candidats repliables (ouverts par js/app.js à partir de 720 px), thèmes en ligne.
+   La marge basse réservée au panier du comparateur (barre fixe) n'existe que si le panier est affiché. */
+.footer { padding-top: 18px; padding-bottom: 24px; }
+body:has(> .tray:not([hidden])) .footer { padding-bottom: 110px; }
+.footer__titre { font-size: .95rem; }
+.footer__nav { display: grid; gap: 10px; margin: 12px 0; }
+@media (min-width: 720px) { .footer__nav { grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); gap: 28px; align-items: start; } }
+.footer h2 { font-family: var(--mono); font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; margin: 0; }
+.footer-bloc > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 8px; min-height: 36px; }
+.footer-bloc > summary::-webkit-details-marker { display: none; }
+.footer-bloc > summary::before {
+  content: "+"; flex: none; width: 24px; height: 24px; border: 2px solid var(--encre); border-radius: 50%;
+  display: grid; place-items: center; font-family: var(--mono); font-weight: 700; line-height: 1; background: var(--blanc);
+}
+.footer-bloc[open] > summary::before { content: "–"; background: var(--encre); color: var(--jaune); }
+.footer-bloc > summary:hover::before { background: var(--jaune); color: var(--encre); }
+.footer-bloc > .small { margin: 4px 0 0; }
+@media (min-width: 720px) { .footer-bloc > h2 { display: flex; align-items: center; min-height: 36px; } }
+.footer-liens { columns: 2; column-gap: 18px; font-size: .85rem; padding: 0; list-style: none; margin: 6px 0 0; }
+@media (min-width: 720px) { .footer-liens { columns: 3; } }
 .footer-liens li { break-inside: avoid; margin: 2px 0; }
-.footer h2 { font-family: var(--mono); font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; margin: 18px 0 0; }
+/* Thèmes : en ligne, séparés par des points médians (une seule colonne sur ordinateur) */
+.footer-liens--ligne { columns: auto; column-gap: 0; display: flex; flex-wrap: wrap; }
+.footer-liens--ligne li { margin: 0; }
+.footer-liens--ligne a { display: inline-block; padding: 2px 0; }
+.footer-liens--ligne li:not(:last-child)::after { content: "·"; margin: 0 7px; }
+@media (min-width: 720px) {
+  .footer-liens--ligne { display: block; }
+  .footer-liens--ligne li:not(:last-child)::after { content: none; }
+  .footer-liens--ligne a { padding: 0; }
+}
+.footer__mentions { line-height: 1.6; }
 
 /* ---------- Liste officielle ---------- */
 .liste-officielle { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr; gap: 8px; }

@@ -235,10 +235,19 @@ function head(p) {
   ].join('\n');
 }
 
-const footerLiens = `    <h2>Les candidats · <a href="${BASE}candidats/">liste complète des candidatures</a></h2>
-    <ul class="footer-liens">${tries.map((c) => `<li><a href="${BASE}candidat/${c.id}/">${esc(nomComplet(c))}</a></li>`).join('')}</ul>
-    <h2>Les thèmes</h2>
-    <ul class="footer-liens">${data.themes.map((t) => `<li><a href="${BASE}theme/${t.id}/">${esc(t.label)}</a></li>`).join('')}</ul>`;
+// Pied de page compact : les fiches des candidats dans un bloc repliable (fermé sur téléphone, ouvert par js/app.js à
+// partir de 720 px), les thèmes en ligne. Tous les liens restent dans le HTML (navigation, moteurs de recherche).
+const footerLiens = `    <div class="footer__nav">
+      <details class="footer-bloc" id="footer-candidats">
+        <summary><h2>Les ${tries.length} candidats</h2></summary>
+        <ul class="footer-liens">${tries.map((c) => `<li><a href="${BASE}candidat/${c.id}/">${esc(nomComplet(c))}</a></li>`).join('')}</ul>
+        <p class="small"><a href="${BASE}candidats/">Liste complète des candidatures</a></p>
+      </details>
+      <div class="footer-bloc">
+        <h2>Les thèmes</h2>
+        <ul class="footer-liens footer-liens--ligne">${data.themes.map((t) => `<li><a href="${BASE}theme/${t.id}/">${esc(t.label)}</a></li>`).join('')}</ul>
+      </div>
+    </div>`;
 
 const remplir = (p) => gabarit
   .replaceAll('{{BASE}}', BASE)
