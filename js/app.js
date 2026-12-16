@@ -2075,9 +2075,10 @@ function blocQuiPenseQuoi(t) {
 
 // Scène animée. Une seule à la fois (une page thème) : arrêter() retire les écouteurs d'une scène précédente.
 let scene = null;
-// Visages : 32 px au moins (reconnaissables sur téléphone). Écart entre deux visages d'une même file : ECART_FACE, réduit
-// à ECART_SERRE dans les colonnes étroites (téléphone) pour y tenir deux visages de 32 px côte à côte.
-const FACE_MIN = 32, FACE_MAX = 48, ECART_FACE = 5, ECART_SERRE = 2, ECART_VERTICAL = 4; // px
+// Visages : 32 px au moins (reconnaissables sur téléphone) ; FACE_PLANCHER seulement si la scène ne tiendrait pas à
+// l'écran (voir disposer). Écart entre deux visages d'une même file : ECART_FACE, réduit à ECART_SERRE dans les colonnes
+// étroites (téléphone) pour y tenir deux visages de 32 px côte à côte.
+const FACE_MIN = 32, FACE_PLANCHER = 28, FACE_MAX = 48, ECART_FACE = 5, ECART_SERRE = 2, ECART_VERTICAL = 4; // px
 function activerQuiPenseQuoi() {
   scene?.arreter();
   scene = null;
@@ -2143,7 +2144,8 @@ function activerQuiPenseQuoi() {
     const horsPlateau = sceneEl.offsetHeight - plateau.offsetHeight - (sansEl.offsetHeight - sansEl.querySelector('summary').offsetHeight);
     // Place du plateau : ce qui reste de l'écran, plafonné à 45 % de sa hauteur (sinon de grands visages sur une seule
     // file allongent l'axe pour toutes les questions : mieux vaut des visages un peu plus petits, sur deux files)
-    const dispo = Math.min(vh - haut - bas - horsPlateau - 12, vh * 0.45);
+    const ecran = vh - haut - bas - horsPlateau - 12; // tout ce qui reste à l'écran
+    const dispo = Math.min(ecran, vh * 0.45);
     // Colonnes à l'intérieur de la bordure du plateau (.qpq__colonnes : 2 px) : aucun visage ne mord dessus
     const BORD = 2;
     const colW = (W - 2 * BORD) / AXE_NIVEAUX.length;
@@ -2156,12 +2158,23 @@ function activerQuiPenseQuoi() {
       const hAxe = entete + lignesAxe * (F + ECART_VERTICAL) + 2;
       return { F, ecart, pasF, k, lignesAxe, hAxe, h: hAxe };
     };
-    // Le plus grand visage qui tient dans la place, sans ajouter plus d'une file au plateau le plus compact (sur
-    // téléphone, 32 px à deux par file plutôt que 42 px à un par file : axe deux fois moins haut)
+    // Taille des visages, par ordre de priorité :
+    //  1. le plus grand (≥ FACE_MIN) qui tient dans « dispo » sans ajouter plus d'une file au plateau le plus compact
+    //     (sur téléphone, 32 px à deux par file plutôt que 42 px à un par file : axe deux fois moins haut) ;
+    //  2. sinon, ≥ FACE_MIN et toute la scène à l'écran : le plateau le moins haut ;
+    //  3. sinon (téléphones de 360 à 375 px, peu hauts), jusqu'à FACE_PLANCHER : le moins de files, puis le plus grand ;
+    //  4. sinon, le plateau le moins haut (la scène dépasse : verifier-rendu avertit).
     const essais = [];
-    for (let F = FACE_MAX; F >= FACE_MIN; F -= 2) essais.push(calcul(F));
-    const lignesMin = Math.min(...essais.map((x) => x.lignesAxe));
-    const g = essais.find((x) => x.h <= dispo && x.lignesAxe <= lignesMin + 1) || essais[essais.length - 1];
+    for (let F = FACE_MAX; F >= FACE_PLANCHER; F -= 2) essais.push(calcul(F));
+    const normaux = essais.filter((x) => x.F >= FACE_MIN);
+    const lignesMin = Math.min(...normaux.map((x) => x.lignesAxe));
+    const plusBas = (xs) => xs.reduce((a, b) => (b.h < a.h ? b : a), xs[0]);
+    const tiennent = essais.filter((x) => x.h <= ecran);
+    const lignesTiennent = Math.min(...tiennent.map((x) => x.lignesAxe));
+    const g = normaux.find((x) => x.h <= dispo && x.lignesAxe <= lignesMin + 1)
+      || (normaux.some((x) => x.h <= ecran) ? plusBas(normaux) : null)
+      || tiennent.find((x) => x.lignesAxe === lignesTiennent)
+      || plusBas(essais);
     etat.pos = reps.map((r) => {
       const m = new Map();
       r.groupes.forEach((grp, j) => grp.cs.forEach((c, i) => {
