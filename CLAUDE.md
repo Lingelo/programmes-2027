@@ -26,6 +26,8 @@ Langue : tout (code, commentaires, commits, PR, textes du site) est en **frança
    sourcées (source France-Vote publiée, ou position « relevée »). Les « lectures indicatives » de France-Vote
    restent affichées telles quelles, à part. Seuil de la boussole : `SEUIL_BOUSSOLE` dans `js/app.js` (seule valeur).
    `check-data` le vérifie en exécutant `js/app.js` (`scripts/lib-calculs.mjs`).
+   « Qui pense quoi » (pages thème) : une question n'est sur l'axe qu'avec au moins `SEUIL_QPQ` positions sourcées
+   (`js/app.js`, seule valeur) ; les autres sont listées sous l'axe. Contrôles de design = avertissements, jamais bloquants.
 9. Typographie : élision (« d'Édouard Philippe »), espaces avant `:` `?` `!`, guillemets « ».
 
 ## Fichiers

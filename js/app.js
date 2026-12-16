@@ -915,6 +915,13 @@ function celluleEnjeu(c, e) {
 // Valeur unique pour tout le site : les scripts Node la lisent ici (scripts/lib-calculs.mjs), la Méthodo l'affiche.
 const SEUIL_BOUSSOLE = 15;
 const MIN_COMMUNES = 10; // propositions comparées (sourcées des deux côtés) pour afficher une proximité
+// SEUIL_QPQ : nombre minimal de candidats avec une position sourcée pour qu'une question de la grille figure sur
+// l'axe « Qui pense quoi » d'une page thème (en dessous, l'axe est presque vide et la rangée des candidats sans
+// position domine). Les questions sous le seuil restent listées, avec toutes leurs positions sourcées, en bas de la
+// section. Si aucune question du thème ne l'atteint : les QPQ_REPLI questions les plus renseignées, avec une mention.
+// Valeur unique : la Méthodo l'affiche, scripts/check-data.mjs la lit ici (scripts/lib-calculs.mjs).
+const SEUIL_QPQ = 8;
+const QPQ_REPLI = 2;
 // Une position compte-t-elle dans les calculs ? (f : résultat de fvDe)
 const estSourcee = (f, pid) => typeof f?.brutes?.[pid] === 'number' && !!f.sources?.[pid];
 // Boussole, méthode de France-Vote (comme scripts/sync-francevote.mjs) : par axe,
@@ -1971,12 +1978,17 @@ function activerMesures() {
 // ---------- Page thème : « Qui pense quoi » ----------
 // Pour chaque question de la grille rattachée au thème (themes[].grille), les visages de tous les candidats sur un axe
 // « pour ← → contre », d'après leurs seules positions SOURCÉES (fvDe(c).positions : mêmes règles que la boussole et
-// les statistiques). Sans position sourcée : ligne à part, visages en gris. Neutralité : un visage par candidat, même
-// taille pour tous, ordre du site (gauche → droite) dans chaque groupe ; aucun classement, aucun sondage.
+// les statistiques). Sans position sourcée : un compteur repliable (<details>), visages en gris dedans. Neutralité : un
+// visage par candidat, même taille pour tous, ordre du site (gauche → droite) dans chaque groupe ; aucun classement.
+// Seules les questions où au moins SEUIL_QPQ candidats ont une position sourcée sont sur l'axe (questionsQpq) ; les
+// autres sont listées en bas de section, avec leurs positions sourcées (rien n'est retiré de la page).
 // Le HTML généré est un axe statique par question (lecture sans JavaScript, prefers-reduced-motion, moteurs de
 // recherche). Avec JavaScript et mouvement permis, il devient une scène collante : au défilement, on passe d'une
 // question à la suivante et les visages glissent (transform) vers leur nouvelle place.
 const AXE_NIVEAUX = [2, 1, 0, -1, -2]; // de gauche (pour) à droite (contre)
+// En-têtes de colonne de la scène sur téléphone (colonnes d'environ 65 px) : libellés courts, le libellé complet
+// (NIVEAUX) reste en title, dans l'aria-label de chaque visage et dans l'encadré d'information.
+const NIVEAUX_COURTS = { 2: 'Pour', 1: 'Plutôt pour', 0: 'Nuancé', '-1': 'Plutôt contre', '-2': 'Contre' };
 const classeNiveau = (v) => (v < 0 ? `m${-v}` : String(v));
 const initiales = (c) => (c.prenom[0] + c.nom.replace(/^(Le |La |De )/i, '')[0]).toUpperCase();
 const visage = (c) => `<span class="visage" style="${styleCouleur(c)}">${c.photo
@@ -1990,58 +2002,92 @@ function libelleSource(s) {
 }
 function repartitionQuestion(p, cands) {
   const v = (c) => fvDe(c)?.positions?.[p.id];
-  return {
-    p,
-    groupes: AXE_NIVEAUX.map((n) => ({ v: n, cs: cands.filter((c) => v(c) === n) })),
-    sans: cands.filter((c) => typeof v(c) !== 'number'),
-  };
+  const groupes = AXE_NIVEAUX.map((n) => ({ v: n, cs: cands.filter((c) => v(c) === n && sourcePosition(c, p.id)) }));
+  const places = new Set(groupes.flatMap((g) => g.cs));
+  return { p, groupes, nb: places.size, sans: cands.filter((c) => !places.has(c)) };
 }
+
+// Questions du thème réparties entre l'axe (au moins SEUIL_QPQ positions sourcées) et la liste « autres questions ».
+// Repli si aucune n'atteint le seuil : les QPQ_REPLI plus renseignées (au moins une position sourcée), à égalité dans
+// l'ordre de la grille, puis affichées dans l'ordre de la grille. Une seule fonction pour l'axe statique, la scène
+// animée et check-data (même traitement partout).
+function questionsQpq(t) {
+  const cands = candidatsTries();
+  const reps = questionsDuTheme(t).map((p) => repartitionQuestion(p, cands));
+  let axe = reps.filter((r) => r.nb >= SEUIL_QPQ);
+  const repli = !axe.length;
+  if (repli) {
+    const garder = new Set(reps.filter((r) => r.nb).sort((a, b) => b.nb - a.nb).slice(0, QPQ_REPLI));
+    axe = reps.filter((r) => garder.has(r));
+  }
+  return { axe, ecartees: reps.filter((r) => !axe.includes(r)), repli };
+}
+const texteSansPosition = (k) => `${plur(k, 'candidat')} sans position sourcée sur cette question`;
+const texteNbSourcees = (k) => plur(k, 'position sourcée', 'positions sourcées');
+// Compteur repliable des candidats sans position sourcée (visages gris dedans) : fermé, il tient sur une ligne
+const blocSansPosition = (sans) => (sans.length ? `<details class="qpq__sans"><summary>${texteSansPosition(sans.length)}</summary><ul class="qpq__visages qpq__visages--gris">${sans.map((c) => `<li><span class="qpq__item">${visage(c)}<span class="qpq__nom">${esc(c.nom)}</span></span></li>`).join('')}</ul></details>` : '');
 
 function blocQuiPenseQuoi(t) {
   if (!FV()) return '';
-  const qs = questionsDuTheme(t);
-  if (!qs.length) return '';
+  const { axe, ecartees, repli } = questionsQpq(t);
+  if (!axe.length) return ''; // aucune position sourcée sur aucune question du thème
   const cands = candidatsTries();
-  const reps = qs.map((p) => repartitionQuestion(p, cands));
-  const n = qs.length;
-  const place = (c, p, v) => {
+  const n = axe.length;
+  const lienSource = (c, p, v, contenu) => {
     const s = sourcePosition(c, p.id);
-    const nom = `${c.prenom} ${c.nom}`;
-    if (!s) return '';
-    return `<li><a class="qpq__item" href="${esc(s.url)}" target="_blank" rel="noopener" title="${esc(`${nom} : ${NIVEAUX[v]}. Source : ${libelleSource(s)}`)}">${visage(c)}<span class="qpq__nom">${esc(c.nom)}</span><span class="vh"> (source : ${esc(libelleSource(s))})</span></a></li>`;
+    return `<a class="qpq__item" href="${esc(s.url)}" target="_blank" rel="noopener" title="${esc(`${c.prenom} ${c.nom} : ${NIVEAUX[v]}. Source : ${libelleSource(s)}`)}">${contenu}<span class="vh"> (source : ${esc(libelleSource(s))})</span></a>`;
   };
+  const place = (c, p, v) => `<li>${lienSource(c, p, v, `${visage(c)}<span class="qpq__nom">${esc(c.nom)}</span>`)}</li>`;
   const etape = (r, i) => `
         <li class="qpq__etape" data-prop="${r.p.id}">
-          <p class="qpq__num">${n > 1 ? `Question ${i + 1} sur ${n} · ` : ''}${esc(r.p.court)}</p>
+          <p class="qpq__num">${n > 1 ? `Question ${i + 1} sur ${n} · ` : ''}${esc(r.p.court)} · ${texteNbSourcees(r.nb)}</p>
           <h3 class="qpq__question">${esc(r.p.texte)}</h3>
           <p class="qpq__sens" aria-hidden="true"><span>← Pour</span><span>Contre →</span></p>
           <ol class="qpq__niveaux">${r.groupes.map((g) => `
             <li class="qpq__niveau qpq__niveau--${classeNiveau(g.v)}">${chip(g.v)}${g.cs.length ? `<ul class="qpq__visages">${g.cs.map((c) => place(c, r.p, g.v)).join('')}</ul>` : '<span class="qpq__vide">personne</span>'}</li>`).join('')}
           </ol>
-          ${r.sans.length ? `<div class="qpq__sans"><p class="qpq__sans-titre">Pas de position sourcée (${r.sans.length})</p><ul class="qpq__visages qpq__visages--gris">${r.sans.map((c) => `<li><span class="qpq__item">${visage(c)}<span class="qpq__nom">${esc(c.nom)}</span></span></li>`).join('')}</ul></div>` : ''}
+          ${blocSansPosition(r.sans)}
         </li>`;
+  // Questions sous le seuil : texte, nombre de positions et chaque position sourcée (nom + lien vers la source)
+  const autre = (r) => `
+          <li class="qpq__autre" data-prop="${r.p.id}">
+            <p class="qpq__autre-q"><strong>${esc(r.p.court)}</strong> · ${esc(r.p.texte)} <span class="qpq__autre-nb">(${texteNbSourcees(r.nb)})</span></p>
+            ${r.nb ? `<ul class="qpq__autre-pos">${r.groupes.filter((g) => g.cs.length).map((g) => `<li>${chip(g.v)} ${g.cs.map((c) => lienSource(c, r.p, g.v, esc(`${c.prenom} ${c.nom}`))).join(', ')}</li>`).join('')}</ul>` : ''}
+          </li>`;
+  const intro = repli
+    ? `<strong>Peu de positions sourcées sur ce thème</strong>&nbsp;: aucune question n'en réunit ${SEUIL_QPQ}. ${n > 1 ? `Voici les ${n} questions les plus renseignées` : 'Voici la question la plus renseignée'} de la grille des ${nbPropsGrille()} propositions&nbsp;: une lecture très partielle (nombre de positions sourcées indiqué pour chaque question).`
+    : `${n > 1 ? `${n} questions` : 'Une question'} de la grille des ${nbPropsGrille()} propositions, ${n > 1 ? 'celles' : 'celle'} où au moins ${SEUIL_QPQ} candidats ont une position sourcée.`;
   return `
-    <section class="section carte qpq" id="qui-pense-quoi" style="${styleTheme(t)}" data-theme="${t.id}" aria-labelledby="titre-qpq">
+    <section class="section carte qpq" id="qui-pense-quoi" style="${styleTheme(t)}" data-theme="${t.id}" data-repli="${repli}" aria-labelledby="titre-qpq">
       <h2 class="section-titre" id="titre-qpq">${picto(t)}Qui pense quoi ${aide('grille', 'D\'où viennent ces positions ?')}</h2>
-      <p class="qpq__intro">${n > 1 ? `${n} questions` : 'Une question'} de la grille des ${nbPropsGrille()} propositions. Chaque visage suit la position <strong>sourcée</strong> du candidat, en gris sans source publiée. Un visage par candidat, même taille pour tous, sans classement.</p>
-      <ol class="qpq__etapes">${reps.map(etape).join('')}</ol>
+      <p class="qpq__intro">${intro} Chaque visage suit la position <strong>sourcée</strong> du candidat. Un visage par candidat, même taille pour tous, sans classement. ${aideTexte('qui-pense-quoi', 'Pourquoi ces questions ?')}</p>
+      <ol class="qpq__etapes">${axe.map(etape).join('')}</ol>
+      ${ecartees.length ? `
+      <details class="qpq__autres">
+        <summary>${ecartees.length > 1 ? `${ecartees.length} autres questions du thème` : 'Une autre question du thème'}, moins de ${SEUIL_QPQ} positions sourcées</summary>
+        <ul class="qpq__autres-liste">${ecartees.map(autre).join('')}
+        </ul>
+        <p class="small">Toutes les propositions, candidat par candidat&nbsp;: <a href="${URLS.statistiques()}">Statistiques</a> et <a href="${URLS.comparer()}">Comparer</a>.</p>
+      </details>` : ''}
       <p class="mono small credit">Positions&nbsp;: <a href="${esc(FV().page)}" target="_blank" rel="noopener">France-Vote</a>, licence ${esc(FV().licence)}, données du ${esc(dateFr(FV().recupereLe))}${cands.some((c) => fvDe(c)?.origine === 'site') ? ', et positions relevées par Programmes 2027 pour les candidats que France-Vote n\'évalue pas' : ''}. Seules les positions dont la source est publiée sont placées.</p>
     </section>`;
 }
 
 // Scène animée. Une seule à la fois (une page thème) : arrêter() retire les écouteurs d'une scène précédente.
 let scene = null;
-const FACE_MIN = 24, FACE_MAX = 48, ECART_FACE = 5; // px
+// Visages : 32 px au moins (reconnaissables sur téléphone) ; FACE_PLANCHER seulement si la scène ne tiendrait pas à
+// l'écran (voir disposer). Écart entre deux visages d'une même file : ECART_FACE, réduit à ECART_SERRE dans les colonnes
+// étroites (téléphone) pour y tenir deux visages de 32 px côte à côte.
+const FACE_MIN = 32, FACE_PLANCHER = 28, FACE_MAX = 48, ECART_FACE = 5, ECART_SERRE = 2, ECART_VERTICAL = 4; // px
 function activerQuiPenseQuoi() {
   scene?.arreter();
   scene = null;
   const sec = document.getElementById('qui-pense-quoi');
   if (!sec || !mouvementPermis() || typeof ResizeObserver !== 'function') return;
   const t = state.data.themes.find((x) => x.id === sec.dataset.theme);
-  const qs = t ? questionsDuTheme(t) : [];
-  if (qs.length < 2) return; // une seule question : l'axe statique suffit
+  const reps = t ? questionsQpq(t).axe : []; // mêmes questions que l'axe statique
+  if (reps.length < 2) return; // une seule question : l'axe statique suffit
   const cands = candidatsTries();
-  const reps = qs.map((p) => repartitionQuestion(p, cands));
   const n = reps.length;
   const statique = sec.querySelector('.qpq__etapes');
   const piste = document.createElement('div');
@@ -2060,10 +2106,10 @@ function activerQuiPenseQuoi() {
         <h3 class="qpq__question" aria-live="polite"></h3>
         <p class="qpq__sens" aria-hidden="true"><span>← Pour</span><span>Contre →</span></p>
         <div class="qpq__plateau">
-          <div class="qpq__colonnes" aria-hidden="true">${AXE_NIVEAUX.map((v) => `<div class="qpq__colonne qpq__colonne--${classeNiveau(v)}"><span class="qpq__entete">${NIVEAUX[v]}</span></div>`).join('')}</div>
-          <p class="qpq__sans-titre" aria-hidden="true">Pas de position sourcée <span class="qpq__nb-sans"></span></p>
+          <div class="qpq__colonnes" aria-hidden="true">${AXE_NIVEAUX.map((v) => `<div class="qpq__colonne qpq__colonne--${classeNiveau(v)}"><span class="qpq__entete" title="${NIVEAUX[v]}"><span class="qpq__entete-long">${NIVEAUX[v]}</span><span class="qpq__entete-court">${NIVEAUX_COURTS[v]}</span></span></div>`).join('')}</div>
           ${cands.map((c) => `<button type="button" class="qpq__v" data-id="${c.id}">${visage(c)}</button>`).join('')}
         </div>
+        <details class="qpq__sans"><summary></summary><ul class="qpq__visages qpq__visages--gris"></ul></details>
         <div class="qpq__info" aria-live="polite"></div>
       </div>`;
   statique.hidden = true;
@@ -2071,6 +2117,7 @@ function activerQuiPenseQuoi() {
   sec.classList.add('qpq--anime');
   const el = (s) => piste.querySelector(s);
   const sceneEl = el('.qpq__scene'), plateau = el('.qpq__plateau'), question = el('.qpq__question'), info = el('.qpq__info');
+  const sansEl = el('.qpq__sans');
   const faces = new Map([...piste.querySelectorAll('.qpq__v')].map((b) => [b.dataset.id, b]));
   const etat = { i: -1, sel: null, pas: 300, pos: [], taille: '' };
   const aideInfo = '<p class="qpq__aide">Touchez ou survolez un visage&nbsp;: nom, position et source.</p>';
@@ -2091,35 +2138,53 @@ function activerQuiPenseQuoi() {
     for (const r of reps) { question.textContent = r.p.texte; hq = Math.max(hq, question.offsetHeight); }
     question.textContent = avant;
     question.style.minHeight = `${hq}px`;
-    const entete = Math.max(...[...piste.querySelectorAll('.qpq__entete')].map((e) => e.offsetHeight)) + 10;
-    const titreSans = el('.qpq__sans-titre').offsetHeight + 6;
-    const horsPlateau = sceneEl.offsetHeight - plateau.offsetHeight;
-    // Place du plateau : ce qui reste de l'écran, plafonné à 62 % de sa hauteur (sinon de grands visages sur une seule
+    const entete = Math.max(...[...piste.querySelectorAll('.qpq__entete')].map((e) => e.offsetHeight)) + 8;
+    // Hors plateau : tout le reste de la scène, compteur des candidats sans position compté fermé (l'ouvrir ne doit
+    // pas rapetisser les visages)
+    const horsPlateau = sceneEl.offsetHeight - plateau.offsetHeight - (sansEl.offsetHeight - sansEl.querySelector('summary').offsetHeight);
+    // Place du plateau : ce qui reste de l'écran, plafonné à 45 % de sa hauteur (sinon de grands visages sur une seule
     // file allongent l'axe pour toutes les questions : mieux vaut des visages un peu plus petits, sur deux files)
-    const dispo = Math.min(vh - haut - bas - horsPlateau - 12, vh * 0.62);
-    const colW = W / AXE_NIVEAUX.length;
+    const ecran = vh - haut - bas - horsPlateau - 12; // tout ce qui reste à l'écran
+    const dispo = Math.min(ecran, vh * 0.45);
+    // Colonnes à l'intérieur de la bordure du plateau (.qpq__colonnes : 2 px) : aucun visage ne mord dessus
+    const BORD = 2;
+    const colW = (W - 2 * BORD) / AXE_NIVEAUX.length;
     const calcul = (F) => {
-      const pasF = F + ECART_FACE;
-      const k = Math.max(1, Math.floor((colW - 4 + ECART_FACE) / pasF));
-      const kS = Math.max(1, Math.floor((W + ECART_FACE) / pasF));
+      // Écart serré si c'est ce qui permet deux visages par file (colonnes de téléphone)
+      const ecart = Math.floor((colW - 2 + ECART_FACE) / (F + ECART_FACE)) < 2 ? ECART_SERRE : ECART_FACE;
+      const pasF = F + ecart;
+      const k = Math.max(1, Math.floor((colW - 2 + ecart) / pasF));
       const lignesAxe = Math.max(1, ...reps.flatMap((r) => r.groupes.map((g) => Math.ceil(g.cs.length / k))));
-      const lignesSans = Math.max(0, ...reps.map((r) => Math.ceil(r.sans.length / kS)));
-      const hAxe = entete + lignesAxe * pasF + 4;
-      return { F, pasF, k, kS, hAxe, h: hAxe + (lignesSans ? titreSans + lignesSans * pasF : 0) };
+      const hAxe = entete + lignesAxe * (F + ECART_VERTICAL) + 2;
+      return { F, ecart, pasF, k, lignesAxe, hAxe, h: hAxe };
     };
-    let g = calcul(FACE_MIN);
-    for (let F = FACE_MAX; F >= FACE_MIN; F -= 2) { const x = calcul(F); if (x.h <= dispo) { g = x; break; } }
+    // Taille des visages, par ordre de priorité :
+    //  1. le plus grand (≥ FACE_MIN) qui tient dans « dispo » sans ajouter plus d'une file au plateau le plus compact
+    //     (sur téléphone, 32 px à deux par file plutôt que 42 px à un par file : axe deux fois moins haut) ;
+    //  2. sinon, ≥ FACE_MIN et toute la scène à l'écran : le plateau le moins haut ;
+    //  3. sinon (téléphones de 360 à 375 px, peu hauts), jusqu'à FACE_PLANCHER : le moins de files, puis le plus grand ;
+    //  4. sinon, le plateau le moins haut (la scène dépasse : verifier-rendu avertit).
+    const essais = [];
+    for (let F = FACE_MAX; F >= FACE_PLANCHER; F -= 2) essais.push(calcul(F));
+    const normaux = essais.filter((x) => x.F >= FACE_MIN);
+    const lignesMin = Math.min(...normaux.map((x) => x.lignesAxe));
+    const plusBas = (xs) => xs.reduce((a, b) => (b.h < a.h ? b : a), xs[0]);
+    const tiennent = essais.filter((x) => x.h <= ecran);
+    const lignesTiennent = Math.min(...tiennent.map((x) => x.lignesAxe));
+    const g = normaux.find((x) => x.h <= dispo && x.lignesAxe <= lignesMin + 1)
+      || (normaux.some((x) => x.h <= ecran) ? plusBas(normaux) : null)
+      || tiennent.find((x) => x.lignesAxe === lignesTiennent)
+      || plusBas(essais);
     etat.pos = reps.map((r) => {
       const m = new Map();
       r.groupes.forEach((grp, j) => grp.cs.forEach((c, i) => {
         const ligne = Math.floor(i / g.k);
         const dansLigne = Math.min(g.k, grp.cs.length - ligne * g.k);
-        const x0 = j * colW + (colW - (dansLigne * g.pasF - ECART_FACE)) / 2;
-        m.set(c.id, { x: x0 + (i % g.k) * g.pasF, y: entete + ligne * g.pasF, v: grp.v });
+        const x0 = BORD + j * colW + (colW - (dansLigne * g.pasF - g.ecart)) / 2;
+        m.set(c.id, { x: x0 + (i % g.k) * g.pasF, y: entete + ligne * (g.F + ECART_VERTICAL), v: grp.v });
       }));
-      const parLigne = Math.min(g.kS, r.sans.length);
-      const x0s = (W - (parLigne * g.pasF - ECART_FACE)) / 2;
-      r.sans.forEach((c, i) => m.set(c.id, { x: x0s + (i % g.kS) * g.pasF, y: g.hAxe + titreSans + Math.floor(i / g.kS) * g.pasF, v: null }));
+      // Sans position sourcée : le visage s'efface vers le compteur, sous le centre du plateau
+      r.sans.forEach((c) => m.set(c.id, { x: (W - g.F) / 2, y: g.hAxe - g.F / 2, v: null }));
       return m;
     });
     // Distance de défilement par question : un geste court sur téléphone, sans rallonger la page plus que nécessaire
@@ -2127,10 +2192,11 @@ function activerQuiPenseQuoi() {
     plateau.style.setProperty('--f', `${g.F}px`);
     plateau.style.setProperty('--h-axe', `${g.hAxe}px`);
     plateau.style.height = `${g.h}px`;
-    el('.qpq__sans-titre').style.top = `${g.hAxe}px`;
-    piste.style.height = `${sceneEl.offsetHeight + (n - 1) * etat.pas}px`;
+    ajusterPiste();
     etat.taille = `${W}x${vh}`;
   }
+  // Hauteur de la piste : la scène (qui grandit quand on ouvre le compteur) plus une étape de défilement par question
+  function ajusterPiste() { piste.style.height = `${sceneEl.offsetHeight + (n - 1) * etat.pas}px`; }
 
   function texteInfo(c) {
     const p = reps[etat.i].p;
@@ -2157,13 +2223,17 @@ function activerQuiPenseQuoi() {
     faces.forEach((b, id) => {
       const p = etat.pos[i].get(id);
       const c = parId(id);
-      b.style.transform = `translate(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px)`;
+      // Sans position sourcée : effacé (visibility, inert), hors de l'ordre de tabulation ; il est dans le compteur
+      b.style.transform = `translate(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px)${p.v == null ? ' scale(.4)' : ''}`;
       b.classList.toggle('qpq__v--sans', p.v == null);
+      b.inert = p.v == null;
       b.setAttribute('aria-label', `${c.prenom} ${c.nom} : ${p.v == null ? 'pas de position sourcée' : NIVEAUX[p.v]}`);
     });
     el('.qpq__compteur').textContent = `Question ${i + 1} sur ${n}`;
-    el('.qpq__nb-sans').textContent = `(${r.sans.length})`;
-    el('.qpq__sans-titre').hidden = !r.sans.length;
+    sansEl.hidden = !r.sans.length;
+    sansEl.querySelector('summary').textContent = texteSansPosition(r.sans.length);
+    sansEl.querySelector('ul').innerHTML = r.sans.map((c) => `<li><span class="qpq__item">${visage(c)}<span class="qpq__nom">${esc(c.nom)}</span></span></li>`).join('');
+    if (sansEl.open) ajusterPiste();
     question.textContent = r.p.texte;
     if (change && !immediat) { question.classList.remove('qpq__question--entre'); void question.offsetWidth; question.classList.add('qpq__question--entre'); }
     piste.querySelectorAll('.qpq__point').forEach((b, k) => b.setAttribute('aria-current', k === i ? 'step' : 'false'));
@@ -2198,6 +2268,9 @@ function activerQuiPenseQuoi() {
   plateau.addEventListener('pointerover', (e) => { if (e.pointerType === 'mouse') { const b = e.target.closest('.qpq__v'); if (b) choisir(b.dataset.id, { garder: false }); } });
   plateau.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') choisir(etat.sel, { garder: false }); });
   plateau.addEventListener('focusin', (e) => { const b = e.target.closest('.qpq__v'); if (b) choisir(b.dataset.id, { garder: false }); });
+
+  // Ouvrir ou fermer le compteur change la hauteur de la scène (pas celle de l'écran) : la piste suit
+  sansEl.addEventListener('toggle', () => { if (sec.isConnected) ajusterPiste(); });
 
   const relayout = () => { if (!sec.isConnected) return; disposer(); montrer(etapeCourante(), { immediat: true }); };
   let attente = 0;
@@ -2567,7 +2640,9 @@ function vueMethodo() {
         <li>Un cran d'écart en moyenne&nbsp;: 75&nbsp;%.</li>
         <li>Toujours opposés (soutien net contre opposition nette)&nbsp;: 0&nbsp;%.</li>
       </ul>
-      <p>Aucun pourcentage n'est affiché en dessous de ${MIN_COMMUNES} propositions comparées. La proximité ne dépend pas de la boussole&nbsp;: un candidat sans boussole peut avoir des candidats proches. Sur une fiche, le site affiche les quatre candidats les plus proches et les trois plus éloignés. Quand moins de sept proximités sont calculables, il les affiche toutes, de la plus forte à la plus faible, sans parler de ${g('plus proches')}. Dans le comparateur, avec deux candidats, le pourcentage apparaît dans le titre de la grille&nbsp;; avec trois ou quatre, la proximité de chaque paire apparaît sous ${g('En chiffres')}.</p>`)}
+      <p>Aucun pourcentage n'est affiché en dessous de ${MIN_COMMUNES} propositions comparées. La proximité ne dépend pas de la boussole&nbsp;: un candidat sans boussole peut avoir des candidats proches. Sur une fiche, le site affiche les quatre candidats les plus proches et les trois plus éloignés. Quand moins de sept proximités sont calculables, il les affiche toutes, de la plus forte à la plus faible, sans parler de ${g('plus proches')}. Dans le comparateur, avec deux candidats, le pourcentage apparaît dans le titre de la grille&nbsp;; avec trois ou quatre, la proximité de chaque paire apparaît sous ${g('En chiffres')}.</p>
+      <h3 id="qui-pense-quoi">${g('Qui pense quoi')} sur les pages thème</h3>
+      <p>Chaque page thème place les candidats, un visage chacun et de même taille, sur un axe allant du soutien net à l'opposition nette, pour les propositions rattachées au thème. Seules les positions sourcées sont placées. Une proposition n'est sur l'axe que si <strong>au moins ${SEUIL_QPQ} candidats</strong> y ont une position sourcée&nbsp;: en dessous, l'axe serait presque vide. Les autres propositions du thème sont listées sous l'axe, avec chacune de leurs positions sourcées. Si aucune proposition du thème n'atteint ce seuil, les ${QPQ_REPLI} plus renseignées sont affichées, avec une mention. Les candidats sans position sourcée sur une proposition sont comptés à part, dans une liste repliable.</p>`)}
 
     ${section('statistiques', `
       ${titre('statistiques', 'Les statistiques')}
@@ -2794,6 +2869,10 @@ function enTete() {
   document.getElementById('ticker').textContent = (morceaux.join(' · ') + ' · ').repeat(2);
   document.getElementById('countdown').innerHTML = `<span class="dot-live"></span>${n} candidats en lice<br>1<sup>er</sup> tour dans <b>${j} jours</b>`;
   document.getElementById('footer-update').textContent = `Dernière mise à jour : ${dateFr(maj)}`;
+  // Pied de page : la liste des candidats est repliée dans le HTML (téléphone) ; sur ordinateur, la place ne manque pas.
+  // (DOM simulé de la génération : pas de matchMedia, le HTML généré reste replié.)
+  const piedCandidats = document.getElementById('footer-candidats');
+  if (piedCandidats && typeof matchMedia === 'function' && matchMedia('(min-width: 720px)').matches) piedCandidats.open = true;
 }
 
 // La barre du haut est collante à partir de 720 px, et sa hauteur varie (rubriques sur une ou deux lignes,

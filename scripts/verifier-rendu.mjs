@@ -71,6 +71,9 @@ const largeurs = rapide ? [390, 1280] : [360, 390, 768, 1280];
 const MAX_ECRANS_MOMENT = { ordinateur: { alerte: 1.25, echec: 1.6 }, telephone: { alerte: 1.7, echec: 1.7 } };
 const ALERTE = 'ALERTE : ';
 const avertissements = [];
+// Pied de page sur téléphone (≤ 480 px), panier du comparateur masqué : avertissement au-delà (mesuré : 423 px à 390 px,
+// 16/12/2026, contre 898 px avant le pied compact ; marge pour 360 px et l'arrivée de candidats)
+const MAX_PIED_TELEPHONE = 520;
 
 // Exécutée dans la page : la frise est entièrement dessinée, les pastilles rassemblées et les compteurs à leur valeur.
 function etatFinalAccueil() {
@@ -246,14 +249,28 @@ function etatQpq() {
   const plateau = piste?.querySelector('.qpq__plateau');
   if (!piste || !plateau) return ['scène absente'];
   const cadre = plateau.getBoundingClientRect();
-  const faces = [...plateau.querySelectorAll('.qpq__v')].map((b) => ({ id: b.dataset.id, r: b.getBoundingClientRect(), sans: b.classList.contains('qpq__v--sans') }));
+  // Visages sans position sourcée : effacés (ils sont dans le compteur repliable), donc hors des contrôles de place
+  const tous = [...plateau.querySelectorAll('.qpq__v')].map((b) => ({ id: b.dataset.id, b, r: b.getBoundingClientRect(), sans: b.classList.contains('qpq__v--sans') }));
+  tous.filter((f) => f.sans && (getComputedStyle(f.b).visibility !== 'hidden' || !f.b.inert)).forEach((f) => out.push(`ALERTE : visage « ${f.id} » sans position sourcée encore visible ou atteignable au clavier`));
+  const faces = tous.filter((f) => !f.sans);
+  const nbSans = tous.length - faces.length;
+  const compteur = piste.querySelector('.qpq__sans');
+  if (nbSans && (!compteur || compteur.hidden || !compteur.querySelector('summary').textContent.startsWith(`${nbSans} candidat`))) out.push(`ALERTE : compteur « sans position sourcée » absent ou faux (${nbSans} attendus)`);
+  // Lisibilité (design : avertissements) : en-têtes de 12 px au moins, sans débordement ; visages de 32 px au moins.
+  // Mêmes en-têtes et même taille de visage pour toutes les questions d'un thème : contrôlés à la première seulement.
+  if (piste.dataset.etape === '0') piste.querySelectorAll('.qpq__entete').forEach((e) => {
+    const vis = [...e.children].find((x) => x.getClientRects().length) || e;
+    if (parseFloat(getComputedStyle(vis).fontSize) < 12) out.push(`ALERTE : en-tête « ${vis.textContent} » en ${getComputedStyle(vis).fontSize}`);
+    if (e.scrollWidth > e.clientWidth + 1) out.push(`ALERTE : en-tête « ${vis.textContent} » plus large que sa colonne`);
+  });
+  if (piste.dataset.etape === '0' && faces.length && faces[0].r.width < 31.5) out.push(`ALERTE : visages de ${Math.round(faces[0].r.width)} px (32 px au moins)`);
   for (let i = 0; i < faces.length; i++) for (let j = i + 1; j < faces.length; j++)
     if (inter(faces[i].r, faces[j].r)) out.push(`visages « ${faces[i].id} » et « ${faces[j].id} » superposés`);
   faces.forEach((f) => { if (f.r.left < cadre.left - 1 || f.r.right > cadre.right + 1 || f.r.top < cadre.top - 1 || f.r.bottom > cadre.bottom + 1) out.push(`visage « ${f.id} » hors du plateau`); });
   // Chaque visage placé est dans la colonne de son niveau (ordre : soutien net → opposition nette)
   const colonnes = [...plateau.querySelectorAll('.qpq__colonne')].map((c) => c.getBoundingClientRect());
   const niveaux = ['Soutien net', 'Plutôt favorable', 'Nuancé', 'Plutôt opposé', 'Opposition nette'];
-  faces.filter((f) => !f.sans).forEach((f) => {
+  faces.forEach((f) => {
     const lib = plateau.querySelector(`[data-id="${f.id}"]`).getAttribute('aria-label').split(' : ').pop();
     const col = colonnes[niveaux.indexOf(lib)];
     const cx = (f.r.left + f.r.right) / 2;
@@ -355,6 +372,10 @@ for (const w of largeurs) {
     });
     if (u === '') trouves.push(...await controlerAccueil(page, w));
     if (u.startsWith('theme/')) trouves.push(...await controlerTheme(page));
+    if (w <= 480) {
+      const hPied = await page.evaluate(() => (document.getElementById('tray')?.hidden === false ? 0 : document.querySelector('.footer')?.getBoundingClientRect().height || 0));
+      if (hPied > MAX_PIED_TELEPHONE) trouves.push(`${ALERTE}pied de page haut de ${Math.round(hPied)} px (au-delà de ${MAX_PIED_TELEPHONE})`);
+    }
     for (const x of [...new Set([...erreursJs.map((e) => `erreur JS : ${e}`), ...trouves])]) {
       const ligne = `${String(w).padEnd(5)} /${u.padEnd(44)} ${x.replace(ALERTE, '')}`;
       (x.startsWith(ALERTE) ? avertissements : problemes).push(ligne);

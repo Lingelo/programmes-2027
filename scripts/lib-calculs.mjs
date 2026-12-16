@@ -31,6 +31,11 @@ const EXTRACTION = `JSON.stringify({
     }];
   })),
   repartition: repartitionPropositions().map((r) => ({ id: r.p.id, n: r.n, pour: r.pour, contre: r.contre, nuance: r.nuance })),
+  seuilQpq: SEUIL_QPQ,
+  qpq: state.data.themes.map((t) => {
+    const q = questionsQpq(t);
+    return { id: t.id, axe: q.axe.map((r) => [r.p.id, r.nb]), ecartees: q.ecartees.map((r) => [r.p.id, r.nb]), repli: q.repli };
+  }),
 })`;
 
 export async function valeursCalculees({ donnees = {}, code = null, extraction = EXTRACTION } = {}) {

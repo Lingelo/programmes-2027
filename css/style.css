@@ -485,10 +485,38 @@ a.theme-pastille:hover { box-shadow: var(--ombre-sm); transform: translate(-1px,
 .duel b { font-family: var(--mono); font-size: .8rem; }
 .duel__avatars { display: flex; }
 .duel__avatars .avatar + .avatar { margin-left: -12px; }
-.footer-liens { columns: 2; column-gap: 18px; font-size: .85rem; padding: 0; list-style: none; margin: 10px 0 16px; }
-@media (min-width: 720px) { .footer-liens { columns: 4; } }
+/* Pied de page compact : candidats repliables (ouverts par js/app.js à partir de 720 px), thèmes en ligne.
+   La marge basse réservée au panier du comparateur (barre fixe) n'existe que si le panier est affiché. */
+.footer { padding-top: 18px; padding-bottom: 24px; }
+body:has(> .tray:not([hidden])) .footer { padding-bottom: 110px; }
+.footer__titre { font-size: .95rem; }
+.footer__nav { display: grid; gap: 10px; margin: 12px 0; }
+@media (min-width: 720px) { .footer__nav { grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); gap: 28px; align-items: start; } }
+.footer h2 { font-family: var(--mono); font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; margin: 0; }
+.footer-bloc > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 8px; min-height: 36px; }
+.footer-bloc > summary::-webkit-details-marker { display: none; }
+.footer-bloc > summary::before {
+  content: "+"; flex: none; width: 24px; height: 24px; border: 2px solid var(--encre); border-radius: 50%;
+  display: grid; place-items: center; font-family: var(--mono); font-weight: 700; line-height: 1; background: var(--blanc);
+}
+.footer-bloc[open] > summary::before { content: "–"; background: var(--encre); color: var(--jaune); }
+.footer-bloc > summary:hover::before { background: var(--jaune); color: var(--encre); }
+.footer-bloc > .small { margin: 4px 0 0; }
+@media (min-width: 720px) { .footer-bloc > h2 { display: flex; align-items: center; min-height: 36px; } }
+.footer-liens { columns: 2; column-gap: 18px; font-size: .85rem; padding: 0; list-style: none; margin: 6px 0 0; }
+@media (min-width: 720px) { .footer-liens { columns: 3; } }
 .footer-liens li { break-inside: avoid; margin: 2px 0; }
-.footer h2 { font-family: var(--mono); font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; margin: 18px 0 0; }
+/* Thèmes : en ligne, séparés par des points médians (une seule colonne sur ordinateur) */
+.footer-liens--ligne { columns: auto; column-gap: 0; display: flex; flex-wrap: wrap; }
+.footer-liens--ligne li { margin: 0; }
+.footer-liens--ligne a { display: inline-block; padding: 2px 0; }
+.footer-liens--ligne li:not(:last-child)::after { content: "·"; margin: 0 7px; }
+@media (min-width: 720px) {
+  .footer-liens--ligne { display: block; }
+  .footer-liens--ligne li:not(:last-child)::after { content: none; }
+  .footer-liens--ligne a { padding: 0; }
+}
+.footer__mentions { line-height: 1.6; }
 
 /* ---------- Liste officielle ---------- */
 .liste-officielle { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr; gap: 8px; }
@@ -950,7 +978,7 @@ th[aria-sort] .tri { text-decoration: underline; }
 .qpq__etape + .qpq__etape { border-top: 2px dashed var(--encre); padding-top: 16px; }
 .qpq__num { font-family: var(--mono); font-size: .74rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; margin: 0 0 6px; }
 .qpq__question { font-size: clamp(1.25rem, 5vw, 1.9rem); line-height: 1.18; margin: 0 0 12px; }
-.qpq__sens { display: flex; justify-content: space-between; font-family: var(--mono); font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; margin: 0 0 6px; }
+.qpq__sens { display: flex; justify-content: space-between; font-family: var(--mono); font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; margin: 0 0 6px; }
 .qpq__niveaux { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .qpq__niveau { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 6px 8px; border: 2px solid var(--encre); border-radius: 10px; }
 .qpq__niveau > .qpq__visages { flex: 1 1 100%; }
@@ -965,10 +993,31 @@ th[aria-sort] .tri { text-decoration: underline; }
 a.qpq__item:hover .visage { box-shadow: 0 0 0 3px var(--encre); }
 .qpq__nom { white-space: nowrap; }
 .qpq__vide { align-self: center; font-family: var(--mono); font-size: .74rem; color: #4a4a4a; }
-.qpq__sans { margin-top: 10px; }
-.qpq__sans-titre { font-family: var(--mono); font-size: .74rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; margin: 0 0 6px; }
-.qpq__sans-titre[hidden] { display: none; }
+/* Candidats sans position sourcée : un compteur repliable (fermé : une ligne), visages gris dedans */
+.qpq__sans { margin-top: 8px; }
+.qpq__sans[hidden] { display: none; }
+.qpq__sans > summary, .qpq__autres > summary {
+  list-style: none; cursor: pointer; display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 4px 8px;
+  border: 2px dashed var(--encre); border-radius: 10px; font-family: var(--mono); font-size: .78rem; font-weight: 700; line-height: 1.25;
+}
+.qpq__sans > summary::-webkit-details-marker, .qpq__autres > summary::-webkit-details-marker { display: none; }
+.qpq__sans > summary::before, .qpq__autres > summary::before {
+  content: "+"; flex: none; width: 24px; height: 24px; border: 2px solid var(--encre); border-radius: 50%;
+  display: grid; place-items: center; font-size: 1rem; line-height: 1; background: var(--blanc);
+}
+.qpq__sans[open] > summary::before, .qpq__autres[open] > summary::before { content: "–"; background: var(--encre); color: var(--jaune); }
+.qpq__sans > summary:hover::before, .qpq__autres > summary:hover::before { background: var(--jaune); color: var(--encre); }
+.qpq__sans > .qpq__visages { margin-top: 8px; }
+.qpq__scene .qpq__sans > .qpq__visages { max-height: 30vh; overflow-y: auto; }
 .qpq__visages--gris .visage { filter: grayscale(1); opacity: .7; }
+/* Questions sous le seuil : listées, avec leurs positions sourcées (rien n'est retiré de la page) */
+.qpq__autres { margin-top: 18px; }
+.qpq__autres-liste { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 12px; }
+.qpq__autre p { margin: 0 0 4px; }
+.qpq__autre-nb { font-family: var(--mono); font-size: .78rem; white-space: nowrap; }
+.qpq__autre-pos { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: .9rem; }
+.qpq__autre-pos .qpq__item { display: inline; min-width: 0; font-size: inherit; font-weight: 500; text-decoration: underline; }
+.qpq__autres > .small { margin: 10px 0 0; }
 @media (min-width: 720px) {
   .qpq { padding: 30px 24px 22px; }
   .qpq__niveaux { grid-template-columns: repeat(5, minmax(0, 1fr)); }
@@ -999,20 +1048,29 @@ a.qpq__item:hover .visage { box-shadow: 0 0 0 3px var(--encre); }
   display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border: 2px solid var(--encre); border-radius: 12px; overflow: hidden;
 }
 .qpq__colonne + .qpq__colonne { border-left: 1.5px dashed rgba(18, 18, 18, .4); }
-.qpq__entete { display: block; padding: 4px 1px; border-bottom: 2px solid var(--encre); font-family: var(--mono); font-size: .56rem; font-weight: 700; line-height: 1.15; letter-spacing: -.02em; text-transform: uppercase; text-align: center; }
-@media (min-width: 720px) { .qpq__entete { font-size: .7rem; padding: 6px 4px; letter-spacing: .04em; } }
+/* En-têtes : 12 px au moins ; sur téléphone (colonnes d'environ 65 px), libellés courts (NIVEAUX_COURTS, js/app.js),
+   libellé complet en title et dans l'aria-label de chaque visage */
+.qpq__entete { display: block; padding: 4px 1px; border-bottom: 2px solid var(--encre); font-family: var(--mono); font-size: .75rem; font-weight: 700; line-height: 1.1; letter-spacing: 0; text-transform: uppercase; text-align: center; overflow-wrap: normal; }
+.qpq__entete-long { display: none; }
+@media (min-width: 720px) {
+  .qpq__entete { font-size: .75rem; padding: 6px 4px; letter-spacing: .04em; }
+  .qpq__entete-long { display: inline; }
+  .qpq__entete-court { display: none; }
+}
+/* Téléphone : le plateau prend presque toute la largeur de la carte (deux visages de 32 px par file et par colonne) */
+@media (max-width: 719px) { .qpq--anime .qpq__plateau { margin-inline: -14px; } }
 .qpq__colonne--2 .qpq__entete { background: #20C997; }
 .qpq__colonne--1 .qpq__entete { background: #BDEFD9; }
 .qpq__colonne--0 .qpq__entete { background: #ECE7D8; }
 .qpq__colonne--m1 .qpq__entete { background: #FFD1E3; }
 .qpq__colonne--m2 .qpq__entete { background: #FF7EB6; }
-.qpq--anime .qpq__sans-titre { position: absolute; left: 0; right: 0; margin: 0; padding-top: 4px; text-align: center; }
 .qpq__v {
   position: absolute; left: 0; top: 0; width: var(--f, 36px); height: var(--f, 36px); padding: 0; border: 0; border-radius: 50%; background: none;
-  transition: transform .6s cubic-bezier(.34, 1.2, .64, 1);
+  transition: transform .6s cubic-bezier(.34, 1.2, .64, 1), opacity .35s, visibility 0s;
 }
-.qpq__v .visage { width: 100%; height: 100%; border-width: 2px; transition: filter .45s, opacity .45s, box-shadow .2s; }
-.qpq__v--sans .visage { filter: grayscale(1); opacity: .6; }
+.qpq__v .visage { width: 100%; height: 100%; border-width: 2px; transition: box-shadow .2s; }
+/* Sans position sourcée sur la question : le visage s'efface vers le compteur (js/app.js : inert, hors tabulation) */
+.qpq__v--sans { opacity: 0; visibility: hidden; pointer-events: none; transition: transform .6s cubic-bezier(.34, 1.2, .64, 1), opacity .35s, visibility 0s .35s; }
 .qpq__v--choisi { z-index: 1; }
 .qpq__v--choisi .visage { opacity: 1; box-shadow: 0 0 0 3px var(--blanc), 0 0 0 6px var(--encre); }
 .qpq__v:focus-visible { outline: 3px solid var(--rouge); outline-offset: 3px; }
