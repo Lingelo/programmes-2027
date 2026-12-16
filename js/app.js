@@ -2814,7 +2814,7 @@ function vueMentions() {
 
     ${section('donnees', `
       ${titre('donnees', 'Données personnelles et cookies')}
-      <p>Le site est fait de pages fixes, sans compte ni inscription. Il ne dépose <strong>aucun cookie</strong>, n'utilise <strong>aucune mesure d'audience</strong> et n'affiche aucune publicité. L'éditeur n'a pas de serveur&nbsp;: le site ne lui envoie aucune donnée sur vous.</p>
+      <p>Le site est fait de pages fixes, sans compte ni inscription. Il ne dépose <strong>aucun cookie</strong>, n'utilise <strong>aucune mesure d'audience</strong> et n'affiche aucune publicité. Le site n'envoie aucune donnée à un serveur de l'éditeur, sauf ce que vous écrivez vous-même dans le formulaire de signalement (voir plus bas).</p>
       <h3>Ce que garde votre navigateur</h3>
       <p>Deux informations peuvent être enregistrées dans le stockage local de votre navigateur (${g('localStorage')}). Elles ne quittent pas votre appareil&nbsp;:</p>
       <ul>
@@ -2838,7 +2838,7 @@ function vueMentions() {
       <h3>Licences</h3>
       <p>Le code du site est sous licence MIT (${ext(`${DEPOT}/blob/main/LICENSE`, 'fichier <code>LICENSE</code>')}). Les données reprises gardent leur licence&nbsp;: France-Vote (CC BY 4.0), textes de Wikipédia (CC BY-SA 4.0), chiffres de référence (Licence Ouverte 2.0 pour les sources françaises, CC BY 4.0 pour Eurostat).</p>
       <h3>Photos des candidats</h3>
-      <p>Les photos viennent de Wikimedia Commons, sous licence libre. Chaque fiche avec photo renvoie au fichier d'origine sur Commons, qui indique son auteur et sa licence.</p>`)}
+      <p>Les photos viennent de Wikimedia Commons, sous licence libre. Chaque fiche avec photo renvoie au fichier d'origine sur Commons&nbsp;: la licence est indiquée sur chaque fichier.</p>`)}
 
     <p class="mono small credit">Dernière mise à jour des mentions légales&nbsp;: <time id="mentions-maj" datetime="${MENTIONS_MAJ}">${esc(dateFr(MENTIONS_MAJ))}</time></p>`;
 }
