@@ -32,12 +32,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/programmes-2027/css/style.css?v=dc874a4c">
-</head>
+  <link rel="stylesheet" href="/programmes-2027/css/style.css?v=839375d4">
+<style id="couleurs-themes">:root{--t-economie:#4FD3EE;--t-travail:#F49852;--t-pouvoir-achat:#F18474;--t-ecologie:#66DA62;--t-immigration:#B07EF1;--t-securite:#6AA9F0;--t-sante:#6CE5B8;--t-education:#D8ED6E;--t-europe:#888FF2;--t-institutions:#E277EE}</style></head>
 <body>
   <a class="skip" href="#app">Aller au contenu</a>
 
-  <div class="ticker" aria-hidden="true"><div class="ticker__track" id="ticker">J-125 avant le 1er tour · 32 candidats déclarés · 1er tour le 18 avril 2027 · 2nd tour le 2 mai 2027 · Parrainages : 500 signatures d'élus nécessaires, collecte début 2027 · Mis à jour le 13 décembre 2026 · J-125 avant le 1er tour · 32 candidats déclarés · 1er tour le 18 avril 2027 · 2nd tour le 2 mai 2027 · Parrainages : 500 signatures d'élus nécessaires, collecte début 2027 · Mis à jour le 13 décembre 2026 · </div></div>
+  <div class="ticker" aria-hidden="true"><div class="ticker__track" id="ticker">J-123 avant le 1er tour · 32 candidats déclarés · 1er tour le 18 avril 2027 · 2nd tour le 2 mai 2027 · Parrainages : 500 signatures d'élus nécessaires, collecte début 2027 · Mis à jour le 16 décembre 2026 · J-123 avant le 1er tour · 32 candidats déclarés · 1er tour le 18 avril 2027 · 2nd tour le 2 mai 2027 · Parrainages : 500 signatures d'élus nécessaires, collecte début 2027 · Mis à jour le 16 décembre 2026 · </div></div>
 
   <header class="topbar">
     <a href="/programmes-2027/" class="logo" aria-label="Accueil — Programmes 2027">27</a>
@@ -49,165 +49,612 @@
       <a href="/programmes-2027/statistiques/" data-nav="stats">Stats</a>
       <a href="/programmes-2027/methodo/" data-nav="methodo">Méthodo</a>
     </nav>
-    <div class="countdown" id="countdown"><span class="dot-live"></span>32 candidats en lice<br>1<sup>er</sup> tour dans <b>125 jours</b></div>
+    <div class="countdown" id="countdown"><span class="dot-live"></span>32 candidats en lice<br>1<sup>er</sup> tour dans <b>123 jours</b></div>
   </header>
 
   <main id="app" tabindex="-1">
     <a class="lien-retour" href="/programmes-2027/themes/">← Tous les thèmes</a>
-    <section class="hero">
-      <span class="pill">🌱 Thème</span>
+    <section class="hero theme-entete" style="--t:var(--t-ecologie, #FFFFFF)">
+      <span class="theme-entete__picto"><svg class="picto" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="f" d="M5 19.5C4.3 11 9.5 4.8 20 4.2c.3 10.3-5.3 15.6-15 15.3z"></path><path d="M5 19.5c3.2-4.6 6.6-7.6 10.4-9.6"></path></svg></span>
+      <span class="pill">Thème</span>
       <h1>Écologie &amp; énergie</h1>
       <p class="chapo">Que proposent les candidats à la présidentielle 2027 sur ce sujet&nbsp;? Classés de la gauche vers la droite, chaque mesure avec sa source.</p>
+      <p class="theme-entete__raccourcis"><a href="#qui-pense-quoi">Qui pense quoi ↓</a> <a href="#mesures">Les mesures ↓</a></p>
     </section>
-    <section class="section carte" style="padding:0;overflow:hidden">
+
+    
+    <section class="section carte qpq" id="qui-pense-quoi" style="--t:var(--t-ecologie, #FFFFFF)" data-theme="ecologie" aria-labelledby="titre-qpq">
+      <h2 class="section-titre" id="titre-qpq"><svg class="picto" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="f" d="M5 19.5C4.3 11 9.5 4.8 20 4.2c.3 10.3-5.3 15.6-15 15.3z"></path><path d="M5 19.5c3.2-4.6 6.6-7.6 10.4-9.6"></path></svg>Qui pense quoi <a class="aide" href="/programmes-2027/methodo/#grille" title="D'où viennent ces positions ?"><span class="vh">D'où viennent ces positions</span> ?</a></h2>
+      <p class="qpq__intro">4 questions de la grille des 40 propositions. Chaque visage suit la position <strong>sourcée</strong> du candidat, en gris sans source publiée. Un visage par candidat, même taille pour tous, sans classement.</p>
+      <ol class="qpq__etapes">
+        <li class="qpq__etape" data-prop="env1">
+          <p class="qpq__num">Question 1 sur 4 · Relance du nucléaire</p>
+          <h3 class="qpq__question">La France doit construire une nouvelle génération de réacteurs nucléaires.</h3>
+          <p class="qpq__sens" aria-hidden="true"><span>← Pour</span><span>Contre →</span></p>
+          <ol class="qpq__niveaux">
+            <li class="qpq__niveau qpq__niveau--2"><span class="niveau niveau--2">Soutien net</span><ul class="qpq__visages"><li><a class="qpq__item" href="https://www.pcf.fr/journee_industrie_fr" target="_blank" rel="noopener" title="Fabien Roussel : Soutien net. Source : PCF, 21 mai 2025"><span class="visage" style="--c:#DD0000;--ct:#ffffff"><img src="/programmes-2027/img/candidats/roussel.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Roussel</span><span class="vh"> (source : PCF, 21 mai 2025)</span></a></li><li><a class="qpq__item" href="https://ruches.org/le-projet" target="_blank" rel="noopener" title="Juan Branco : Soutien net. Source : Ruches Françaises, 2026"><span class="visage" style="--c:#E8A317;--ct:#121212"><img src="/programmes-2027/img/candidats/branco.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Branco</span><span class="vh"> (source : Ruches Françaises, 2026)</span></a></li><li><a class="qpq__item" href="https://assets.nationbuilder.com/laconvention/pages/2513/attachments/original/1784135398/Synthese_mesuresVfinale.pdf" target="_blank" rel="noopener" title="Bernard Cazeneuve : Soutien net. Source : La Convention (synthèse de campagne de Bernard Cazeneuve), 2026"><span class="visage" style="--c:#C2185B;--ct:#ffffff"><img src="/programmes-2027/img/candidats/cazeneuve.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Cazeneuve</span><span class="vh"> (source : La Convention (synthèse de campagne de Bernard Cazeneuve), 2026)</span></a></li><li><a class="qpq__item" href="https://attalpresident.fr/programme/mesures/plan-messmer-2" target="_blank" rel="noopener" title="Gabriel Attal : Soutien net. Source : Attal Président (site officiel de campagne), 12 décembre 2026"><span class="visage" style="--c:#F2B705;--ct:#121212"><img src="/programmes-2027/img/candidats/attal.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Attal</span><span class="vh"> (source : Attal Président (site officiel de campagne), 12 décembre 2026)</span></a></li><li><a class="qpq__item" href="https://www.edouardphilippe.fr/programme/energie" target="_blank" rel="noopener" title="Édouard Philippe : Soutien net. Source : Édouard Philippe 2027 (site officiel de campagne), 18 novembre 2026"><span class="visage" style="--c:#1D3E8F;--ct:#ffffff"><img src="/programmes-2027/img/candidats/philippe.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Philippe</span><span class="vh"> (source : Édouard Philippe 2027 (site officiel de campagne), 18 novembre 2026)</span></a></li><li><a class="qpq__item" href="https://www.avecretailleau.fr/projet/mesure/construire-les-epr2-dans-les-couts-et-delais-prevus" target="_blank" rel="noopener" title="Bruno Retailleau : Soutien net. Source : Bruno Retailleau 2027 (site officiel de campagne), 22 septembre 2026"><span class="visage" style="--c:#0066CC;--ct:#ffffff"><img src="/programmes-2027/img/candidats/retailleau.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Retailleau</span><span class="vh"> (source : Bruno Retailleau 2027 (site officiel de campagne), 22 septembre 2026)</span></a></li><li><a class="qpq__item" href="https://www.unenouvelleenergie.fr/questions/quel-candidat-veut-construire-de-nouveaux-reacteurs-nucleaires/" target="_blank" rel="noopener" title="David Lisnard : Soutien net. Source : Nouvelle Énergie (parti de David Lisnard), 27 novembre 2026"><span class="visage" style="--c:#2E86DE;--ct:#ffffff"><img src="/programmes-2027/img/candidats/lisnard.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Lisnard</span><span class="vh"> (source : Nouvelle Énergie (parti de David Lisnard), 27 novembre 2026)</span></a></li><li><a class="qpq__item" href="https://www.debout-la-france.fr/projet/environnement-energie/" target="_blank" rel="noopener" title="Nicolas Dupont-Aignan : Soutien net. Source : Debout la France (site officiel du parti), 29 octobre 2025"><span class="visage" style="--c:#0082C4;--ct:#ffffff"><img src="/programmes-2027/img/candidats/dupont-aignan.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Dupont-Aignan</span><span class="vh"> (source : Debout la France (site officiel du parti), 29 octobre 2025)</span></a></li><li><a class="qpq__item" href="https://les-patriotes.fr/wp-content/uploads/2026/09/Projet-pour-la-France-2026-v2.pdf" target="_blank" rel="noopener" title="Florian Philippot : Soutien net. Source : Les Patriotes, 2026"><span class="visage" style="--c:#1E3A8A;--ct:#ffffff"><img src="/programmes-2027/img/candidats/philippot.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Philippot</span><span class="vh"> (source : Les Patriotes, 2026)</span></a></li><li><a class="qpq__item" href="https://www.lejdd.fr/politique/nucleaire-que-proposent-les-candidats-a-la-presidentielle-190899" target="_blank" rel="noopener" title="Marine Le Pen : Soutien net. Source : Le Journal du Dimanche, 9 décembre 2026"><span class="visage" style="--c:#0D2F6E;--ct:#ffffff"><img src="/programmes-2027/img/candidats/le-pen.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Le Pen</span><span class="vh"> (source : Le Journal du Dimanche, 9 décembre 2026)</span></a></li><li><a class="qpq__item" href="https://api.napo2027.fr/api/v1/presse/public/communiques/7fa1dc1e-1f0b-4439-a5aa-f1b441a0d348.pdf" target="_blank" rel="noopener" title="Natacha Polony : Soutien net. Source : Natacha Polony 2027, 27 octobre 2026"><span class="visage" style="--c:#7A5C99;--ct:#ffffff"><img src="/programmes-2027/img/candidats/polony.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Polony</span><span class="vh"> (source : Natacha Polony 2027, 27 octobre 2026)</span></a></li><li><a class="qpq__item" href="https://parti-equinoxe.fr/contre-budget-2027/" target="_blank" rel="noopener" title="Antoine Mikolajczak : Soutien net. Source : Équinoxe, 18 novembre 2026"><span class="visage" style="--c:#F39C12;--ct:#121212"><img src="/programmes-2027/img/candidats/mikolajczak.png" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Mikolajczak</span><span class="vh"> (source : Équinoxe, 18 novembre 2026)</span></a></li></ul></li>
+            <li class="qpq__niveau qpq__niveau--1"><span class="niveau niveau--1">Plutôt favorable</span><ul class="qpq__visages"><li><a class="qpq__item" href="https://place-publique.eu/document/6J8wjk3EW8dBCLwKxa7J96/projet-placepublique-acte1.pdf" target="_blank" rel="noopener" title="Raphaël Glucksmann : Plutôt favorable. Source : Place publique (projet du parti, codirigé par Raphaël Glucksmann), 2025"><span class="visage" style="--c:#F0457E;--ct:#ffffff"><img src="/programmes-2027/img/candidats/glucksmann.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Glucksmann</span><span class="vh"> (source : Place publique (projet du parti, codirigé par Raphaël Glucksmann), 2025)</span></a></li><li><a class="qpq__item" href="https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-1.html" target="_blank" rel="noopener" title="Dominique de Villepin : Plutôt favorable. Source : La France humaniste, 20 novembre 2026"><span class="visage" style="--c:#0F1822;--ct:#ffffff"><img src="/programmes-2027/img/candidats/villepin.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">de Villepin</span><span class="vh"> (source : La France humaniste, 20 novembre 2026)</span></a></li></ul></li>
+            <li class="qpq__niveau qpq__niveau--0"><span class="niveau niveau--0">Nuancé</span><span class="qpq__vide">personne</span></li>
+            <li class="qpq__niveau qpq__niveau--m1"><span class="niveau niveau--m1">Plutôt opposé</span><span class="qpq__vide">personne</span></li>
+            <li class="qpq__niveau qpq__niveau--m2"><span class="niveau niveau--m2">Opposition nette</span><ul class="qpq__visages"><li><a class="qpq__item" href="https://melenchon2027.fr/programme/livre/pour-une-bifurcation-ecologique-et-sociale/chapitre3/" target="_blank" rel="noopener" title="Jean-Luc Mélenchon : Opposition nette. Source : La France insoumise (site du programme, Mélenchon 2027), 6 novembre 2026"><span class="visage" style="--c:#CC2443;--ct:#ffffff"><img src="/programmes-2027/img/candidats/melenchon.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Mélenchon</span><span class="vh"> (source : La France insoumise (site du programme, Mélenchon 2027), 6 novembre 2026)</span></a></li></ul></li>
+          </ol>
+          <div class="qpq__sans"><p class="qpq__sans-titre">Pas de position sourcée (17)</p><ul class="qpq__visages qpq__visages--gris"><li><span class="qpq__item"><span class="visage" style="--c:#B5001B;--ct:#ffffff"><img src="/programmes-2027/img/candidats/arthaud.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Arthaud</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#E4002B;--ct:#ffffff"><img src="/programmes-2027/img/candidats/kazib.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Kazib</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#C8102E;--ct:#ffffff"><span class="visage__init">SL</span></span><span class="qpq__nom">Labib</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#7BC043;--ct:#121212"><img src="/programmes-2027/img/candidats/batho.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Batho</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#00A3E0;--ct:#ffffff"><img src="/programmes-2027/img/candidats/becht.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Becht</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#3A5FCD;--ct:#ffffff"><img src="/programmes-2027/img/candidats/bertrand.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Bertrand</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#5B7DB1;--ct:#ffffff"><img src="/programmes-2027/img/candidats/platret.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Platret</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#009B9F;--ct:#ffffff"><img src="/programmes-2027/img/candidats/asselineau.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Asselineau</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#2B2D42;--ct:#ffffff"><img src="/programmes-2027/img/candidats/zemmour.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Zemmour</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#1F5F99;--ct:#ffffff"><img src="/programmes-2027/img/candidats/riner.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Riner</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#8E44AD;--ct:#ffffff"><img src="/programmes-2027/img/candidats/egger.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Egger</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#3E8E41;--ct:#ffffff"><img src="/programmes-2027/img/candidats/rohou.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Rohou</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#16A085;--ct:#ffffff"><span class="visage__init">MM</span></span><span class="qpq__nom">Markovic</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#95A5A6;--ct:#121212"><img src="/programmes-2027/img/candidats/lalanne.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Lalanne</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#BDC3C7;--ct:#121212"><img src="/programmes-2027/img/candidats/durif.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Durif</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#A0A0A0;--ct:#ffffff"><span class="visage__init">BM</span></span><span class="qpq__nom">Mathieu</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#6C7A89;--ct:#ffffff"><img src="/programmes-2027/img/candidats/mlekuz.png" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Mlekuz</span></span></li></ul></div>
+        </li>
+        <li class="qpq__etape" data-prop="env2">
+          <p class="qpq__num">Question 2 sur 4 · Accélération des renouvelables</p>
+          <h3 class="qpq__question">Il faut accélérer massivement le déploiement de l'éolien et du solaire.</h3>
+          <p class="qpq__sens" aria-hidden="true"><span>← Pour</span><span>Contre →</span></p>
+          <ol class="qpq__niveaux">
+            <li class="qpq__niveau qpq__niveau--2"><span class="niveau niveau--2">Soutien net</span><ul class="qpq__visages"><li><a class="qpq__item" href="https://melenchon2027.fr/programme/livre/pour-une-bifurcation-ecologique-et-sociale/chapitre3/" target="_blank" rel="noopener" title="Jean-Luc Mélenchon : Soutien net. Source : La France insoumise (site du programme, Mélenchon 2027), 6 novembre 2026"><span class="visage" style="--c:#CC2443;--ct:#ffffff"><img src="/programmes-2027/img/candidats/melenchon.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Mélenchon</span><span class="vh"> (source : La France insoumise (site du programme, Mélenchon 2027), 6 novembre 2026)</span></a></li><li><a class="qpq__item" href="https://www.linfodurable.fr/politique/glucksmann-prevoit-200-milliards-dinvestissements-pour-sa-revolution-ecologique-59699" target="_blank" rel="noopener" title="Raphaël Glucksmann : Soutien net. Source : ID, l’Info Durable (dépêche AFP), 10 novembre 2026"><span class="visage" style="--c:#F0457E;--ct:#ffffff"><img src="/programmes-2027/img/candidats/glucksmann.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Glucksmann</span><span class="vh"> (source : ID, l’Info Durable (dépêche AFP), 10 novembre 2026)</span></a></li></ul></li>
+            <li class="qpq__niveau qpq__niveau--1"><span class="niveau niveau--1">Plutôt favorable</span><ul class="qpq__visages"><li><a class="qpq__item" href="https://www.linfodurable.fr/passe-darmes-retailleau-attal-sur-les-energies-renouvelables-51902" target="_blank" rel="noopener" title="Gabriel Attal : Plutôt favorable. Source : ID, l’Info Durable (dépêche AFP), 2 juillet 2025"><span class="visage" style="--c:#F2B705;--ct:#121212"><img src="/programmes-2027/img/candidats/attal.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Attal</span><span class="vh"> (source : ID, l’Info Durable (dépêche AFP), 2 juillet 2025)</span></a></li><li><a class="qpq__item" href="https://www.edouardphilippe.fr/programme/energie" target="_blank" rel="noopener" title="Édouard Philippe : Plutôt favorable. Source : Édouard Philippe 2027 (site officiel de campagne), 18 novembre 2026"><span class="visage" style="--c:#1D3E8F;--ct:#ffffff"><img src="/programmes-2027/img/candidats/philippe.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Philippe</span><span class="vh"> (source : Édouard Philippe 2027 (site officiel de campagne), 18 novembre 2026)</span></a></li></ul></li>
+            <li class="qpq__niveau qpq__niveau--0"><span class="niveau niveau--0">Nuancé</span><ul class="qpq__visages"><li><a class="qpq__item" href="https://www.publicsenat.fr/actualites/politique/sortie-du-nucleaire-melenchon-et-jadot-ne-vivent-pas-dans-le-meme-monde-que" target="_blank" rel="noopener" title="Fabien Roussel : Nuancé. Source : Public Sénat, 2 février 2022"><span class="visage" style="--c:#DD0000;--ct:#ffffff"><img src="/programmes-2027/img/candidats/roussel.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Roussel</span><span class="vh"> (source : Public Sénat, 2 février 2022)</span></a></li><li><a class="qpq__item" href="https://ruches.org/le-projet" target="_blank" rel="noopener" title="Juan Branco : Nuancé. Source : Ruches Françaises, 2026"><span class="visage" style="--c:#E8A317;--ct:#121212"><img src="/programmes-2027/img/candidats/branco.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Branco</span><span class="vh"> (source : Ruches Françaises, 2026)</span></a></li><li><a class="qpq__item" href="https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-1.html" target="_blank" rel="noopener" title="Dominique de Villepin : Nuancé. Source : La France humaniste, 20 novembre 2026"><span class="visage" style="--c:#0F1822;--ct:#ffffff"><img src="/programmes-2027/img/candidats/villepin.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">de Villepin</span><span class="vh"> (source : La France humaniste, 20 novembre 2026)</span></a></li></ul></li>
+            <li class="qpq__niveau qpq__niveau--m1"><span class="niveau niveau--m1">Plutôt opposé</span><ul class="qpq__visages"><li><a class="qpq__item" href="https://www.unenouvelleenergie.fr/questions/quel-candidat-defend-une-ecologie-pragmatique-et-non-punitive/" target="_blank" rel="noopener" title="David Lisnard : Plutôt opposé. Source : Nouvelle Énergie (parti de David Lisnard), 16 octobre 2026"><span class="visage" style="--c:#2E86DE;--ct:#ffffff"><img src="/programmes-2027/img/candidats/lisnard.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Lisnard</span><span class="vh"> (source : Nouvelle Énergie (parti de David Lisnard), 16 octobre 2026)</span></a></li><li><a class="qpq__item" href="https://www.franceinfo.fr/politique/xavier-bertrand/impots-retraites-nucleaire-international-ce-qu-il-faut-retenir-de-l-interview-de-xavier-bertrand-sur-franceinfo_4794399.html" target="_blank" rel="noopener" title="Xavier Bertrand : Plutôt opposé. Source : franceinfo, 4 octobre 2021"><span class="visage" style="--c:#3A5FCD;--ct:#ffffff"><img src="/programmes-2027/img/candidats/bertrand.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Bertrand</span><span class="vh"> (source : franceinfo, 4 octobre 2021)</span></a></li></ul></li>
+            <li class="qpq__niveau qpq__niveau--m2"><span class="niveau niveau--m2">Opposition nette</span><ul class="qpq__visages"><li><a class="qpq__item" href="https://www.linfodurable.fr/passe-darmes-retailleau-attal-sur-les-energies-renouvelables-51902" target="_blank" rel="noopener" title="Bruno Retailleau : Opposition nette. Source : ID, l’Info Durable (dépêche AFP), 2 juillet 2025"><span class="visage" style="--c:#0066CC;--ct:#ffffff"><img src="/programmes-2027/img/candidats/retailleau.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Retailleau</span><span class="vh"> (source : ID, l’Info Durable (dépêche AFP), 2 juillet 2025)</span></a></li><li><a class="qpq__item" href="https://www.debout-la-france.fr/projet/environnement-energie/" target="_blank" rel="noopener" title="Nicolas Dupont-Aignan : Opposition nette. Source : Debout la France (site officiel du parti), 29 octobre 2025"><span class="visage" style="--c:#0082C4;--ct:#ffffff"><img src="/programmes-2027/img/candidats/dupont-aignan.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Dupont-Aignan</span><span class="vh"> (source : Debout la France (site officiel du parti), 29 octobre 2025)</span></a></li><li><a class="qpq__item" href="https://les-patriotes.fr/wp-content/uploads/2026/09/Projet-pour-la-France-2026-v2.pdf" target="_blank" rel="noopener" title="Florian Philippot : Opposition nette. Source : Les Patriotes, 2026"><span class="visage" style="--c:#1E3A8A;--ct:#ffffff"><img src="/programmes-2027/img/candidats/philippot.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Philippot</span><span class="vh"> (source : Les Patriotes, 2026)</span></a></li><li><a class="qpq__item" href="https://rassemblementnational.fr/22-mesures" target="_blank" rel="noopener" title="Marine Le Pen : Opposition nette. Source : Rassemblement national, 21 juillet 2026"><span class="visage" style="--c:#0D2F6E;--ct:#ffffff"><img src="/programmes-2027/img/candidats/le-pen.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Le Pen</span><span class="vh"> (source : Rassemblement national, 21 juillet 2026)</span></a></li><li><a class="qpq__item" href="https://xn--ambitionsant2022-mqb.fhf.fr/medias/ez-programme-2022-final6-compressed-623218e2a2ef4036050815.pdf" target="_blank" rel="noopener" title="Éric Zemmour : Opposition nette. Source : Reconquête (document de campagne, hébergé par la Fédération hospitalière de France), 16 mars 2022"><span class="visage" style="--c:#2B2D42;--ct:#ffffff"><img src="/programmes-2027/img/candidats/zemmour.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Zemmour</span><span class="vh"> (source : Reconquête (document de campagne, hébergé par la Fédération hospitalière de France), 16 mars 2022)</span></a></li></ul></li>
+          </ol>
+          <div class="qpq__sans"><p class="qpq__sans-titre">Pas de position sourcée (18)</p><ul class="qpq__visages qpq__visages--gris"><li><span class="qpq__item"><span class="visage" style="--c:#B5001B;--ct:#ffffff"><img src="/programmes-2027/img/candidats/arthaud.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Arthaud</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#E4002B;--ct:#ffffff"><img src="/programmes-2027/img/candidats/kazib.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Kazib</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#C8102E;--ct:#ffffff"><span class="visage__init">SL</span></span><span class="qpq__nom">Labib</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#7BC043;--ct:#121212"><img src="/programmes-2027/img/candidats/batho.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Batho</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#C2185B;--ct:#ffffff"><img src="/programmes-2027/img/candidats/cazeneuve.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Cazeneuve</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#00A3E0;--ct:#ffffff"><img src="/programmes-2027/img/candidats/becht.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Becht</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#5B7DB1;--ct:#ffffff"><img src="/programmes-2027/img/candidats/platret.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Platret</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#009B9F;--ct:#ffffff"><img src="/programmes-2027/img/candidats/asselineau.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Asselineau</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#7A5C99;--ct:#ffffff"><img src="/programmes-2027/img/candidats/polony.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Polony</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#1F5F99;--ct:#ffffff"><img src="/programmes-2027/img/candidats/riner.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Riner</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#8E44AD;--ct:#ffffff"><img src="/programmes-2027/img/candidats/egger.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Egger</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#3E8E41;--ct:#ffffff"><img src="/programmes-2027/img/candidats/rohou.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Rohou</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#16A085;--ct:#ffffff"><span class="visage__init">MM</span></span><span class="qpq__nom">Markovic</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#F39C12;--ct:#121212"><img src="/programmes-2027/img/candidats/mikolajczak.png" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Mikolajczak</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#95A5A6;--ct:#121212"><img src="/programmes-2027/img/candidats/lalanne.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Lalanne</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#BDC3C7;--ct:#121212"><img src="/programmes-2027/img/candidats/durif.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Durif</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#A0A0A0;--ct:#ffffff"><span class="visage__init">BM</span></span><span class="qpq__nom">Mathieu</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#6C7A89;--ct:#ffffff"><img src="/programmes-2027/img/candidats/mlekuz.png" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Mlekuz</span></span></li></ul></div>
+        </li>
+        <li class="qpq__etape" data-prop="env3">
+          <p class="qpq__num">Question 3 sur 4 · Contraintes climatiques</p>
+          <h3 class="qpq__question">Les objectifs climatiques doivent primer, même s'ils imposent des contraintes fortes aux entreprises et aux ménages.</h3>
+          <p class="qpq__sens" aria-hidden="true"><span>← Pour</span><span>Contre →</span></p>
+          <ol class="qpq__niveaux">
+            <li class="qpq__niveau qpq__niveau--2"><span class="niveau niveau--2">Soutien net</span><ul class="qpq__visages"><li><a class="qpq__item" href="https://melenchon2027.fr/programme/livre/pour-une-bifurcation-ecologique-et-sociale/chapitre1/" target="_blank" rel="noopener" title="Jean-Luc Mélenchon : Soutien net. Source : La France insoumise (site du programme, Mélenchon 2027), 6 novembre 2026"><span class="visage" style="--c:#CC2443;--ct:#ffffff"><img src="/programmes-2027/img/candidats/melenchon.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Mélenchon</span><span class="vh"> (source : La France insoumise (site du programme, Mélenchon 2027), 6 novembre 2026)</span></a></li></ul></li>
+            <li class="qpq__niveau qpq__niveau--1"><span class="niveau niveau--1">Plutôt favorable</span><ul class="qpq__visages"><li><a class="qpq__item" href="https://lcp.fr/actualites/presidentielle-2027-s-il-gagne-raphael-glucksmann-engagera-les-100-jours-de-la" target="_blank" rel="noopener" title="Raphaël Glucksmann : Plutôt favorable. Source : LCP, 25 août 2026"><span class="visage" style="--c:#F0457E;--ct:#ffffff"><img src="/programmes-2027/img/candidats/glucksmann.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Glucksmann</span><span class="vh"> (source : LCP, 25 août 2026)</span></a></li><li><a class="qpq__item" href="https://assets.nationbuilder.com/laconvention/pages/2515/attachments/original/1784151599/Auxfrancaisversionfinale1507.pdf?1784151599" target="_blank" rel="noopener" title="Bernard Cazeneuve : Plutôt favorable. Source : La Convention (lettre de Bernard Cazeneuve), 15 juillet 2026"><span class="visage" style="--c:#C2185B;--ct:#ffffff"><img src="/programmes-2027/img/candidats/cazeneuve.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Cazeneuve</span><span class="vh"> (source : La Convention (lettre de Bernard Cazeneuve), 15 juillet 2026)</span></a></li><li><a class="qpq__item" href="https://lafrancehumaniste.fr/articles/pourquoi-je-suis-ecogaulliste.html" target="_blank" rel="noopener" title="Dominique de Villepin : Plutôt favorable. Source : La France humaniste, 28 juin 2026"><span class="visage" style="--c:#0F1822;--ct:#ffffff"><img src="/programmes-2027/img/candidats/villepin.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">de Villepin</span><span class="vh"> (source : La France humaniste, 28 juin 2026)</span></a></li></ul></li>
+            <li class="qpq__niveau qpq__niveau--0"><span class="niveau niveau--0">Nuancé</span><ul class="qpq__visages"><li><a class="qpq__item" href="https://www.linfodurable.fr/roussel-pcf-veut-revenir-en-arriere-sur-les-zones-faible-emission-37112" target="_blank" rel="noopener" title="Fabien Roussel : Nuancé. Source : L’Info Durable (dépêche AFP), 27 février 2023"><span class="visage" style="--c:#DD0000;--ct:#ffffff"><img src="/programmes-2027/img/candidats/roussel.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Roussel</span><span class="vh"> (source : L’Info Durable (dépêche AFP), 27 février 2023)</span></a></li><li><a class="qpq__item" href="https://www.publicsenat.fr/actualites/politique/gabriel-attal-denonce-la-grande-regression-climatique-y-compris-au-sein-meme-du-gouvernement-tout-en-assumant-son-vote-sur-la-loi-duplomb" target="_blank" rel="noopener" title="Gabriel Attal : Nuancé. Source : Public Sénat, 21 juillet 2025"><span class="visage" style="--c:#F2B705;--ct:#121212"><img src="/programmes-2027/img/candidats/attal.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Attal</span><span class="vh"> (source : Public Sénat, 21 juillet 2025)</span></a></li><li><a class="qpq__item" href="https://www.linfodurable.fr/entre-le-deni-du-rn-et-le-dogme-de-lfi-le-plan-dedouard-philippe-pour-une-politique-de-securite" target="_blank" rel="noopener" title="Édouard Philippe : Nuancé. Source : L’Info Durable (dépêche AFP), 17 septembre 2026"><span class="visage" style="--c:#1D3E8F;--ct:#ffffff"><img src="/programmes-2027/img/candidats/philippe.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Philippe</span><span class="vh"> (source : L’Info Durable (dépêche AFP), 17 septembre 2026)</span></a></li></ul></li>
+            <li class="qpq__niveau qpq__niveau--m1"><span class="niveau niveau--m1">Plutôt opposé</span><ul class="qpq__visages"><li><a class="qpq__item" href="https://www.linfodurable.fr/agriculture-retailleau-denonce-lecologie-dogmatique-59011" target="_blank" rel="noopener" title="Bruno Retailleau : Plutôt opposé. Source : L’Info Durable (dépêche AFP), 17 septembre 2026"><span class="visage" style="--c:#0066CC;--ct:#ffffff"><img src="/programmes-2027/img/candidats/retailleau.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Retailleau</span><span class="vh"> (source : L’Info Durable (dépêche AFP), 17 septembre 2026)</span></a></li><li><a class="qpq__item" href="https://upr.fr/notre-programme/programme-2022" target="_blank" rel="noopener" title="François Asselineau : Plutôt opposé. Source : Union populaire républicaine (site officiel du parti), 2022"><span class="visage" style="--c:#009B9F;--ct:#ffffff"><img src="/programmes-2027/img/candidats/asselineau.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Asselineau</span><span class="vh"> (source : Union populaire républicaine (site officiel du parti), 2022)</span></a></li></ul></li>
+            <li class="qpq__niveau qpq__niveau--m2"><span class="niveau niveau--m2">Opposition nette</span><ul class="qpq__visages"><li><a class="qpq__item" href="https://les-patriotes.fr/wp-content/uploads/2026/09/Projet-pour-la-France-2026-v2.pdf" target="_blank" rel="noopener" title="Florian Philippot : Opposition nette. Source : Les Patriotes, 2026"><span class="visage" style="--c:#1E3A8A;--ct:#ffffff"><img src="/programmes-2027/img/candidats/philippot.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Philippot</span><span class="vh"> (source : Les Patriotes, 2026)</span></a></li><li><a class="qpq__item" href="https://www.linfodurable.fr/ecologie-pour-le-pen-le-plan-de-macron-nest-pas-une-transition-mais-une-destruction-41246" target="_blank" rel="noopener" title="Marine Le Pen : Opposition nette. Source : L’Info Durable (dépêche AFP), 26 septembre 2023"><span class="visage" style="--c:#0D2F6E;--ct:#ffffff"><img src="/programmes-2027/img/candidats/le-pen.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Le Pen</span><span class="vh"> (source : L’Info Durable (dépêche AFP), 26 septembre 2023)</span></a></li><li><a class="qpq__item" href="https://www.linfodurable.fr/politique/le-programme-ecolo-deric-zemmour-31380" target="_blank" rel="noopener" title="Éric Zemmour : Opposition nette. Source : L’Info Durable, 29 mars 2022"><span class="visage" style="--c:#2B2D42;--ct:#ffffff"><img src="/programmes-2027/img/candidats/zemmour.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Zemmour</span><span class="vh"> (source : L’Info Durable, 29 mars 2022)</span></a></li></ul></li>
+          </ol>
+          <div class="qpq__sans"><p class="qpq__sans-titre">Pas de position sourcée (20)</p><ul class="qpq__visages qpq__visages--gris"><li><span class="qpq__item"><span class="visage" style="--c:#B5001B;--ct:#ffffff"><img src="/programmes-2027/img/candidats/arthaud.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Arthaud</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#E4002B;--ct:#ffffff"><img src="/programmes-2027/img/candidats/kazib.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Kazib</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#C8102E;--ct:#ffffff"><span class="visage__init">SL</span></span><span class="qpq__nom">Labib</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#E8A317;--ct:#121212"><img src="/programmes-2027/img/candidats/branco.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Branco</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#7BC043;--ct:#121212"><img src="/programmes-2027/img/candidats/batho.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Batho</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#00A3E0;--ct:#ffffff"><img src="/programmes-2027/img/candidats/becht.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Becht</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#2E86DE;--ct:#ffffff"><img src="/programmes-2027/img/candidats/lisnard.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Lisnard</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#3A5FCD;--ct:#ffffff"><img src="/programmes-2027/img/candidats/bertrand.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Bertrand</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#5B7DB1;--ct:#ffffff"><img src="/programmes-2027/img/candidats/platret.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Platret</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#0082C4;--ct:#ffffff"><img src="/programmes-2027/img/candidats/dupont-aignan.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Dupont-Aignan</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#7A5C99;--ct:#ffffff"><img src="/programmes-2027/img/candidats/polony.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Polony</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#1F5F99;--ct:#ffffff"><img src="/programmes-2027/img/candidats/riner.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Riner</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#8E44AD;--ct:#ffffff"><img src="/programmes-2027/img/candidats/egger.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Egger</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#3E8E41;--ct:#ffffff"><img src="/programmes-2027/img/candidats/rohou.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Rohou</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#16A085;--ct:#ffffff"><span class="visage__init">MM</span></span><span class="qpq__nom">Markovic</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#F39C12;--ct:#121212"><img src="/programmes-2027/img/candidats/mikolajczak.png" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Mikolajczak</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#95A5A6;--ct:#121212"><img src="/programmes-2027/img/candidats/lalanne.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Lalanne</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#BDC3C7;--ct:#121212"><img src="/programmes-2027/img/candidats/durif.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Durif</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#A0A0A0;--ct:#ffffff"><span class="visage__init">BM</span></span><span class="qpq__nom">Mathieu</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#6C7A89;--ct:#ffffff"><img src="/programmes-2027/img/candidats/mlekuz.png" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Mlekuz</span></span></li></ul></div>
+        </li>
+        <li class="qpq__etape" data-prop="env4">
+          <p class="qpq__num">Question 4 sur 4 · Sortie des pesticides</p>
+          <h3 class="qpq__question">Il faut réduire drastiquement l'usage des pesticides de synthèse, quitte à contraindre le modèle agricole.</h3>
+          <p class="qpq__sens" aria-hidden="true"><span>← Pour</span><span>Contre →</span></p>
+          <ol class="qpq__niveaux">
+            <li class="qpq__niveau qpq__niveau--2"><span class="niveau niveau--2">Soutien net</span><ul class="qpq__visages"><li><a class="qpq__item" href="https://melenchon2027.fr/programme/livre/le-gout-du-futur-aux-nouvelles-frontieres-de-l-humanite/chapitre1/" target="_blank" rel="noopener" title="Jean-Luc Mélenchon : Soutien net. Source : La France insoumise (site du programme, Mélenchon 2027), 6 novembre 2026"><span class="visage" style="--c:#CC2443;--ct:#ffffff"><img src="/programmes-2027/img/candidats/melenchon.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Mélenchon</span><span class="vh"> (source : La France insoumise (site du programme, Mélenchon 2027), 6 novembre 2026)</span></a></li><li><a class="qpq__item" href="https://www.assemblee-nationale.fr/dyn/17/textes/l17b1842_proposition-loi.pdf" target="_blank" rel="noopener" title="Delphine Batho : Soutien net. Source : Assemblée nationale, 16 septembre 2025"><span class="visage" style="--c:#7BC043;--ct:#121212"><img src="/programmes-2027/img/candidats/batho.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Batho</span><span class="vh"> (source : Assemblée nationale, 16 septembre 2025)</span></a></li></ul></li>
+            <li class="qpq__niveau qpq__niveau--1"><span class="niveau niveau--1">Plutôt favorable</span><ul class="qpq__visages"><li><a class="qpq__item" href="https://www.reussir.fr/articles/arret-du-glyphosate-le-sujet-qui-divise-les-candidats-lelection-presidentielle-2022" target="_blank" rel="noopener" title="Fabien Roussel : Plutôt favorable. Source : Réussir, 16 février 2022"><span class="visage" style="--c:#DD0000;--ct:#ffffff"><img src="/programmes-2027/img/candidats/roussel.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Roussel</span><span class="vh"> (source : Réussir, 16 février 2022)</span></a></li><li><a class="qpq__item" href="https://ruches.org/le-projet" target="_blank" rel="noopener" title="Juan Branco : Plutôt favorable. Source : Ruches Françaises, 2026"><span class="visage" style="--c:#E8A317;--ct:#121212"><img src="/programmes-2027/img/candidats/branco.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Branco</span><span class="vh"> (source : Ruches Françaises, 2026)</span></a></li><li><a class="qpq__item" href="https://upr.fr/notre-programme/programme-2022" target="_blank" rel="noopener" title="François Asselineau : Plutôt favorable. Source : Union populaire républicaine, 2022"><span class="visage" style="--c:#009B9F;--ct:#ffffff"><img src="/programmes-2027/img/candidats/asselineau.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Asselineau</span><span class="vh"> (source : Union populaire républicaine, 2022)</span></a></li></ul></li>
+            <li class="qpq__niveau qpq__niveau--0"><span class="niveau niveau--0">Nuancé</span><span class="qpq__vide">personne</span></li>
+            <li class="qpq__niveau qpq__niveau--m1"><span class="niveau niveau--m1">Plutôt opposé</span><ul class="qpq__visages"><li><a class="qpq__item" href="https://www.assemblee-nationale.fr/dyn/17/scrutins/2957" target="_blank" rel="noopener" title="Gabriel Attal : Plutôt opposé. Source : Assemblée nationale, 8 juillet 2025"><span class="visage" style="--c:#F2B705;--ct:#121212"><img src="/programmes-2027/img/candidats/attal.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Attal</span><span class="vh"> (source : Assemblée nationale, 8 juillet 2025)</span></a></li><li><a class="qpq__item" href="https://www.edouardphilippe.fr/programme/adaptation-climatique" target="_blank" rel="noopener" title="Édouard Philippe : Plutôt opposé. Source : Avec Édouard 2027 (site officiel de campagne), 12 novembre 2026"><span class="visage" style="--c:#1D3E8F;--ct:#ffffff"><img src="/programmes-2027/img/candidats/philippe.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Philippe</span><span class="vh"> (source : Avec Édouard 2027 (site officiel de campagne), 12 novembre 2026)</span></a></li><li><a class="qpq__item" href="https://www.unenouvelleenergie.fr/questions/quel-candidat-defend-les-agriculteurs/" target="_blank" rel="noopener" title="David Lisnard : Plutôt opposé. Source : Nouvelle Énergie (parti de David Lisnard), 16 octobre 2026"><span class="visage" style="--c:#2E86DE;--ct:#ffffff"><img src="/programmes-2027/img/candidats/lisnard.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Lisnard</span><span class="vh"> (source : Nouvelle Énergie (parti de David Lisnard), 16 octobre 2026)</span></a></li></ul></li>
+            <li class="qpq__niveau qpq__niveau--m2"><span class="niveau niveau--m2">Opposition nette</span><ul class="qpq__visages"><li><a class="qpq__item" href="https://www.terre-net.fr/election-presidentielle/article/903597/retailleau-denonce-l-ecologie-dogmatique" target="_blank" rel="noopener" title="Bruno Retailleau : Opposition nette. Source : Terre-net (dépêche AFP), 17 septembre 2026"><span class="visage" style="--c:#0066CC;--ct:#ffffff"><img src="/programmes-2027/img/candidats/retailleau.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Retailleau</span><span class="vh"> (source : Terre-net (dépêche AFP), 17 septembre 2026)</span></a></li><li><a class="qpq__item" href="https://www.assemblee-nationale.fr/dyn/17/amendements/2117/AN/5.pdf" target="_blank" rel="noopener" title="Marine Le Pen : Opposition nette. Source : Assemblée nationale, 20 novembre 2025"><span class="visage" style="--c:#0D2F6E;--ct:#ffffff"><img src="/programmes-2027/img/candidats/le-pen.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Le Pen</span><span class="vh"> (source : Assemblée nationale, 20 novembre 2025)</span></a></li></ul></li>
+          </ol>
+          <div class="qpq__sans"><p class="qpq__sans-titre">Pas de position sourcée (22)</p><ul class="qpq__visages qpq__visages--gris"><li><span class="qpq__item"><span class="visage" style="--c:#B5001B;--ct:#ffffff"><img src="/programmes-2027/img/candidats/arthaud.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Arthaud</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#E4002B;--ct:#ffffff"><img src="/programmes-2027/img/candidats/kazib.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Kazib</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#C8102E;--ct:#ffffff"><span class="visage__init">SL</span></span><span class="qpq__nom">Labib</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#F0457E;--ct:#ffffff"><img src="/programmes-2027/img/candidats/glucksmann.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Glucksmann</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#C2185B;--ct:#ffffff"><img src="/programmes-2027/img/candidats/cazeneuve.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Cazeneuve</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#00A3E0;--ct:#ffffff"><img src="/programmes-2027/img/candidats/becht.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Becht</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#3A5FCD;--ct:#ffffff"><img src="/programmes-2027/img/candidats/bertrand.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Bertrand</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#5B7DB1;--ct:#ffffff"><img src="/programmes-2027/img/candidats/platret.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Platret</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#0082C4;--ct:#ffffff"><img src="/programmes-2027/img/candidats/dupont-aignan.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Dupont-Aignan</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#1E3A8A;--ct:#ffffff"><img src="/programmes-2027/img/candidats/philippot.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Philippot</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#2B2D42;--ct:#ffffff"><img src="/programmes-2027/img/candidats/zemmour.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Zemmour</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#7A5C99;--ct:#ffffff"><img src="/programmes-2027/img/candidats/polony.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Polony</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#1F5F99;--ct:#ffffff"><img src="/programmes-2027/img/candidats/riner.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Riner</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#8E44AD;--ct:#ffffff"><img src="/programmes-2027/img/candidats/egger.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Egger</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#0F1822;--ct:#ffffff"><img src="/programmes-2027/img/candidats/villepin.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">de Villepin</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#3E8E41;--ct:#ffffff"><img src="/programmes-2027/img/candidats/rohou.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Rohou</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#16A085;--ct:#ffffff"><span class="visage__init">MM</span></span><span class="qpq__nom">Markovic</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#F39C12;--ct:#121212"><img src="/programmes-2027/img/candidats/mikolajczak.png" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Mikolajczak</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#95A5A6;--ct:#121212"><img src="/programmes-2027/img/candidats/lalanne.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Lalanne</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#BDC3C7;--ct:#121212"><img src="/programmes-2027/img/candidats/durif.jpg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Durif</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#A0A0A0;--ct:#ffffff"><span class="visage__init">BM</span></span><span class="qpq__nom">Mathieu</span></span></li><li><span class="qpq__item"><span class="visage" style="--c:#6C7A89;--ct:#ffffff"><img src="/programmes-2027/img/candidats/mlekuz.png" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="qpq__nom">Mlekuz</span></span></li></ul></div>
+        </li></ol>
+      <p class="mono small credit">Positions&nbsp;: <a href="https://www.france-vote.fr/donnees" target="_blank" rel="noopener">France-Vote</a>, licence CC BY 4.0, données du 16 décembre 2026, et positions relevées par Programmes 2027 pour les candidats que France-Vote n'évalue pas. Seules les positions dont la source est publiée sont placées.</p>
+    </section>
+
+    <section class="section" id="mesures" aria-labelledby="titre-mesures">
+      <h2 class="section-titre" id="titre-mesures">Les mesures, candidat par candidat <a class="aide" href="/programmes-2027/methodo/#sources" title="D'où viennent les mesures ?"><span class="vh">D'où viennent les mesures</span> ?</a></h2>
       
-        <div class="ligne-cand">
-          <span class="avatar avatar--sm" style="--c:#E4002B;--ct:#ffffff" role="img" aria-label="Photo de Anasse Kazib"><img src="/programmes-2027/img/candidats/kazib.jpg" alt="Anasse Kazib" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
-          <div class="ligne-cand__corps">
-            <a class="ligne-cand__nom" href="/programmes-2027/candidat/kazib/">Anasse Kazib</a> <span class="parti" style="--c:#E4002B;--ct:#ffffff">RP</span>
-            <div style="margin-top:8px"><strong>Planification écologique</strong> — Production planifiée et démocratique respectueuse de l'environnement ; comités de travailleurs, scientifiques et habitants pour dépolluer sols et eaux. <a class="source" href="https://anasse2027.fr/programme" target="_blank" rel="noopener">source ↗</a></div>
+      <div class="filtres mesures__filtres" role="group" aria-label="Filtrer par bord politique" data-js-seulement="" hidden="">
+        <button class="filtre" type="button" data-bord-mesures="" aria-pressed="true">Tous</button><button class="filtre" type="button" data-bord-mesures="extreme-gauche" aria-pressed="false"><span class="pastille" style="background:#B5001B"></span>Extrême gauche</button><button class="filtre" type="button" data-bord-mesures="gauche-radicale" aria-pressed="false"><span class="pastille" style="background:#CC2443"></span>Gauche radicale</button><button class="filtre" type="button" data-bord-mesures="gauche" aria-pressed="false"><span class="pastille" style="background:#F0457E"></span>Gauche</button><button class="filtre" type="button" data-bord-mesures="centre-gauche" aria-pressed="false"><span class="pastille" style="background:#C2185B"></span>Centre gauche</button><button class="filtre" type="button" data-bord-mesures="centre" aria-pressed="false"><span class="pastille" style="background:#F2B705"></span>Centre</button><button class="filtre" type="button" data-bord-mesures="centre-droit" aria-pressed="false"><span class="pastille" style="background:#1D3E8F"></span>Centre droit</button><button class="filtre" type="button" data-bord-mesures="droite" aria-pressed="false"><span class="pastille" style="background:#0066CC"></span>Droite</button><button class="filtre" type="button" data-bord-mesures="droite-souverainiste" aria-pressed="false"><span class="pastille" style="background:#0082C4"></span>Droite souverainiste</button><button class="filtre" type="button" data-bord-mesures="extreme-droite" aria-pressed="false"><span class="pastille" style="background:#0D2F6E"></span>Extrême droite</button><button class="filtre" type="button" data-bord-mesures="autre" aria-pressed="false"><span class="pastille" style="background:#7A5C99"></span>Hors clivage / divers</button>
+      </div>
+      <div class="mesures__ligne">
+        <p class="mesures__compte" aria-live="polite" data-total-cands="21"><b>21 candidats</b> · 62 mesures, chacune avec sa source</p>
+        <button type="button" class="lien-bouton mesures__tout" aria-pressed="false" data-js-seulement="" hidden="">Tout ouvrir</button>
+      </div>
+      <div class="cartes-mesures">
+        
+        <details class="carte-mesures" data-bord="extreme-gauche" style="--c:#E4002B;--ct:#ffffff">
+          <summary>
+            <span class="avatar avatar--sm" style="--c:#E4002B;--ct:#ffffff" role="img" aria-label="Photo de Anasse Kazib"><img src="/programmes-2027/img/candidats/kazib.jpg" alt="Anasse Kazib" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
+            <span class="carte-mesures__qui"><span class="carte-mesures__nom">Anasse Kazib</span><span class="carte-mesures__meta"><span class="parti" style="--c:#E4002B;--ct:#ffffff">RP</span><span class="carte-mesures__nb">1 mesure</span></span></span>
+          </summary>
+          <div class="carte-mesures__corps">
+            <div class="prop">
+    <h4>Planification écologique</h4>
+    <p>Production planifiée et démocratique respectueuse de l'environnement ; comités de travailleurs, scientifiques et habitants pour dépolluer sols et eaux.</p>
+    <a class="source" href="https://anasse2027.fr/programme" target="_blank" rel="noopener">source : anasse2027.fr ↗</a>
+    
+  </div>
+            <p class="carte-mesures__fiche"><a href="/programmes-2027/candidat/kazib/">Tout le programme d'Anasse Kazib →</a></p>
           </div>
-        </div>
-        <div class="ligne-cand">
-          <span class="avatar avatar--sm" style="--c:#CC2443;--ct:#ffffff" role="img" aria-label="Photo de Jean-Luc Mélenchon"><img src="/programmes-2027/img/candidats/melenchon.jpg" alt="Jean-Luc Mélenchon" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
-          <div class="ligne-cand__corps">
-            <a class="ligne-cand__nom" href="/programmes-2027/candidat/melenchon/">Jean-Luc Mélenchon</a> <span class="parti" style="--c:#CC2443;--ct:#ffffff">LFI</span>
-            <div style="margin-top:8px"><strong>Règle verte dans la Constitution</strong> — Inscrire la « règle verte » dans la Constitution, ainsi qu'une « règle bleue » reposant sur le même principe. <a class="source" href="https://www.publicsenat.fr/actualites/politique/presidentielle-2027-avec-la-nouvelle-france-jean-luc-melenchon-fait-de-lecologie-la-cle-de-voute-de-son-programme" target="_blank" rel="noopener">source ↗</a></div><div style="margin-top:8px"><strong>Climat : −65 % d'émissions en 2033</strong> — Réduction de 65 % des émissions de gaz à effet de serre d'ici 2033 et 100 % d'énergies renouvelables en 2060 au plus tard. <a class="source" href="https://lcp.fr/actualites/presidentielle-2027-ce-qui-change-dans-le-nouveau-programme-de-jean-luc-melenchon-444841" target="_blank" rel="noopener">source ↗</a></div><div style="margin-top:8px"><strong>Sortie du nucléaire</strong> — Sortie « progressive » du nucléaire, avec passage aux énergies renouvelables. <a class="source" href="https://lcp.fr/actualites/presidentielle-2027-ce-qui-change-dans-le-nouveau-programme-de-jean-luc-melenchon-444841" target="_blank" rel="noopener">source ↗</a></div><div style="margin-top:8px"><strong>Rénovation des logements</strong> — Isoler 700 000 logements par an ; interdiction effective de la location des passoires thermiques ; sortie du chauffage au fioul et au gaz. <a class="source" href="https://melenchon2027.fr/programme/livre/pour-une-bifurcation-ecologique-et-sociale/chapitre3" target="_blank" rel="noopener">source ↗</a></div><div style="margin-top:8px"><strong>Transports</strong> — Renationaliser la SNCF, limiter les SUV, supprimer les vols intérieurs quand le train fait le trajet en moins de 4 heures ; interdiction des vols de nuit entre 23 h et 6 h. <a class="source" href="https://melenchon2027.fr/programme/livre/pour-une-bifurcation-ecologique-et-sociale/chapitre3" target="_blank" rel="noopener">source ↗</a></div><div style="margin-top:8px"><strong>Agriculture</strong> — Prix planchers pour les agriculteurs, réforme agraire, encadrement des prix alimentaires par des coefficients multiplicateurs. <a class="source" href="https://melenchon2027.fr/programme/livre/pour-une-bifurcation-ecologique-et-sociale/chapitre3" target="_blank" rel="noopener">source ↗</a></div><div style="margin-top:8px"><strong>Conscription citoyenne écologique</strong> — « Conscription citoyenne écologique » obligatoire, rémunérée au SMIC. <a class="source" href="https://lcp.fr/actualites/presidentielle-2027-ce-qui-change-dans-le-nouveau-programme-de-jean-luc-melenchon-444841" target="_blank" rel="noopener">source ↗</a></div><div style="margin-top:8px"><strong>Eau en Guadeloupe et en Martinique</strong> — « Le chantier de la rénovation des réseaux d'eau en Guadeloupe et en Martinique sera déclaré d'intérêt national » ; « la régie comme mode de gestion de l'eau et de l'assainissement ». <a class="source" href="https://melenchon2027.fr/programme/plans-thematiques/outre-mer/" target="_blank" rel="noopener">source ↗</a></div>
+        </details>
+        <details class="carte-mesures" data-bord="gauche-radicale" style="--c:#CC2443;--ct:#ffffff">
+          <summary>
+            <span class="avatar avatar--sm" style="--c:#CC2443;--ct:#ffffff" role="img" aria-label="Photo de Jean-Luc Mélenchon"><img src="/programmes-2027/img/candidats/melenchon.jpg" alt="Jean-Luc Mélenchon" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
+            <span class="carte-mesures__qui"><span class="carte-mesures__nom">Jean-Luc Mélenchon</span><span class="carte-mesures__meta"><span class="parti" style="--c:#CC2443;--ct:#ffffff">LFI</span><span class="carte-mesures__nb">8 mesures</span></span></span>
+          </summary>
+          <div class="carte-mesures__corps">
+            <div class="prop">
+    <h4>Règle verte dans la Constitution</h4>
+    <p>Inscrire la « règle verte » dans la Constitution, ainsi qu'une « règle bleue » reposant sur le même principe.</p>
+    <a class="source" href="https://www.publicsenat.fr/actualites/politique/presidentielle-2027-avec-la-nouvelle-france-jean-luc-melenchon-fait-de-lecologie-la-cle-de-voute-de-son-programme" target="_blank" rel="noopener">source : publicsenat.fr ↗</a>
+    
+  </div><div class="prop">
+    <h4>Climat : −65 % d'émissions en 2033</h4>
+    <p>Réduction de 65 % des émissions de gaz à effet de serre d'ici 2033 et 100 % d'énergies renouvelables en 2060 au plus tard.</p>
+    <a class="source" href="https://lcp.fr/actualites/presidentielle-2027-ce-qui-change-dans-le-nouveau-programme-de-jean-luc-melenchon-444841" target="_blank" rel="noopener">source : lcp.fr ↗</a>
+    
+  </div><div class="prop">
+    <h4>Sortie du nucléaire</h4>
+    <p>Sortie « progressive » du nucléaire, avec passage aux énergies renouvelables.</p>
+    <a class="source" href="https://lcp.fr/actualites/presidentielle-2027-ce-qui-change-dans-le-nouveau-programme-de-jean-luc-melenchon-444841" target="_blank" rel="noopener">source : lcp.fr ↗</a>
+    
+  </div><div class="prop">
+    <h4>Rénovation des logements</h4>
+    <p>Isoler 700 000 logements par an ; interdiction effective de la location des passoires thermiques ; sortie du chauffage au fioul et au gaz.</p>
+    <a class="source" href="https://melenchon2027.fr/programme/livre/pour-une-bifurcation-ecologique-et-sociale/chapitre3" target="_blank" rel="noopener">source : melenchon2027.fr ↗</a>
+    
+  </div><div class="prop">
+    <h4>Transports</h4>
+    <p>Renationaliser la SNCF, limiter les SUV, supprimer les vols intérieurs quand le train fait le trajet en moins de 4 heures ; interdiction des vols de nuit entre 23 h et 6 h.</p>
+    <a class="source" href="https://melenchon2027.fr/programme/livre/pour-une-bifurcation-ecologique-et-sociale/chapitre3" target="_blank" rel="noopener">source : melenchon2027.fr ↗</a>
+    
+  </div><div class="prop">
+    <h4>Agriculture</h4>
+    <p>Prix planchers pour les agriculteurs, réforme agraire, encadrement des prix alimentaires par des coefficients multiplicateurs.</p>
+    <a class="source" href="https://melenchon2027.fr/programme/livre/pour-une-bifurcation-ecologique-et-sociale/chapitre3" target="_blank" rel="noopener">source : melenchon2027.fr ↗</a>
+    
+  </div><div class="prop">
+    <h4>Conscription citoyenne écologique</h4>
+    <p>« Conscription citoyenne écologique » obligatoire, rémunérée au SMIC.</p>
+    <a class="source" href="https://lcp.fr/actualites/presidentielle-2027-ce-qui-change-dans-le-nouveau-programme-de-jean-luc-melenchon-444841" target="_blank" rel="noopener">source : lcp.fr ↗</a>
+    
+  </div><div class="prop">
+    <h4>Eau en Guadeloupe et en Martinique</h4>
+    <p>« Le chantier de la rénovation des réseaux d'eau en Guadeloupe et en Martinique sera déclaré d'intérêt national » ; « la régie comme mode de gestion de l'eau et de l'assainissement ».</p>
+    <a class="source" href="https://melenchon2027.fr/programme/plans-thematiques/outre-mer/" target="_blank" rel="noopener">source : melenchon2027.fr ↗</a>
+    
+  </div>
+            <p class="carte-mesures__fiche"><a href="/programmes-2027/candidat/melenchon/">Tout le programme de Jean-Luc Mélenchon →</a></p>
           </div>
-        </div>
-        <div class="ligne-cand">
-          <span class="avatar avatar--sm" style="--c:#DD0000;--ct:#ffffff" role="img" aria-label="Photo de Fabien Roussel"><img src="/programmes-2027/img/candidats/roussel.jpg" alt="Fabien Roussel" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
-          <div class="ligne-cand__corps">
-            <a class="ligne-cand__nom" href="/programmes-2027/candidat/roussel/">Fabien Roussel</a> <span class="parti" style="--c:#DD0000;--ct:#ffffff">PCF</span>
-            <div style="margin-top:8px"><strong>Doubler la production d'électricité nucléaire, renouvelable, hydraulique</strong> — « Le doublement de la production d'électricité nucléaire, renouvelable, hydraulique ». <a class="source" href="https://www.france24.com/fr/france/20260906-pr%C3%A9sidentielle-2027-fabien-roussel-officialise-sa-candidature-avec-le-pcf" target="_blank" rel="noopener">source ↗</a></div><div style="margin-top:8px"><strong>5 Md€ par an pour la rénovation énergétique</strong> — 5 milliards d'euros supplémentaires par an pour la rénovation énergétique, et des subventions à l'installation de pompes à chaleur. <a class="source" href="https://www.journaldelagence.com/1415225-congres-de-la-fnaim-les-candidats-a-la-presidentielle-devoilent-leurs-propositions-logement" target="_blank" rel="noopener">source ↗</a></div>
+        </details>
+        <details class="carte-mesures" data-bord="gauche-radicale" style="--c:#DD0000;--ct:#ffffff">
+          <summary>
+            <span class="avatar avatar--sm" style="--c:#DD0000;--ct:#ffffff" role="img" aria-label="Photo de Fabien Roussel"><img src="/programmes-2027/img/candidats/roussel.jpg" alt="Fabien Roussel" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
+            <span class="carte-mesures__qui"><span class="carte-mesures__nom">Fabien Roussel</span><span class="carte-mesures__meta"><span class="parti" style="--c:#DD0000;--ct:#ffffff">PCF</span><span class="carte-mesures__nb">2 mesures</span></span></span>
+          </summary>
+          <div class="carte-mesures__corps">
+            <div class="prop">
+    <h4>Doubler la production d'électricité nucléaire, renouvelable, hydraulique</h4>
+    <p>« Le doublement de la production d'électricité nucléaire, renouvelable, hydraulique ».</p>
+    <a class="source" href="https://www.france24.com/fr/france/20260906-pr%C3%A9sidentielle-2027-fabien-roussel-officialise-sa-candidature-avec-le-pcf" target="_blank" rel="noopener">source : france24.com ↗</a>
+    
+  </div><div class="prop">
+    <h4>5 Md€ par an pour la rénovation énergétique</h4>
+    <p>5 milliards d'euros supplémentaires par an pour la rénovation énergétique, et des subventions à l'installation de pompes à chaleur.</p>
+    <a class="source" href="https://www.journaldelagence.com/1415225-congres-de-la-fnaim-les-candidats-a-la-presidentielle-devoilent-leurs-propositions-logement" target="_blank" rel="noopener">source : journaldelagence.com ↗</a>
+    
+  </div>
+            <p class="carte-mesures__fiche"><a href="/programmes-2027/candidat/roussel/">Tout le programme de Fabien Roussel →</a></p>
           </div>
-        </div>
-        <div class="ligne-cand">
-          <span class="avatar avatar--sm" style="--c:#E8A317;--ct:#121212" role="img" aria-label="Photo de Juan Branco"><img src="/programmes-2027/img/candidats/branco.jpg" alt="Juan Branco" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
-          <div class="ligne-cand__corps">
-            <a class="ligne-cand__nom" href="/programmes-2027/candidat/branco/">Juan Branco</a> <span class="parti" style="--c:#E8A317;--ct:#121212">Ruches</span>
-            <div style="margin-top:8px"><strong>14 EPR2</strong> — « Construction de 14 EPR 2 » ; nationalisation de la distribution d'électricité et sortie du marché européen de l'électricité. <a class="source" href="https://ruches.org/le-projet" target="_blank" rel="noopener">source ↗</a></div>
+        </details>
+        <details class="carte-mesures" data-bord="gauche-radicale" style="--c:#E8A317;--ct:#121212">
+          <summary>
+            <span class="avatar avatar--sm" style="--c:#E8A317;--ct:#121212" role="img" aria-label="Photo de Juan Branco"><img src="/programmes-2027/img/candidats/branco.jpg" alt="Juan Branco" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
+            <span class="carte-mesures__qui"><span class="carte-mesures__nom">Juan Branco</span><span class="carte-mesures__meta"><span class="parti" style="--c:#E8A317;--ct:#121212">Ruches</span><span class="carte-mesures__nb">1 mesure</span></span></span>
+          </summary>
+          <div class="carte-mesures__corps">
+            <div class="prop">
+    <h4>14 EPR2</h4>
+    <p>« Construction de 14 EPR 2 » ; nationalisation de la distribution d'électricité et sortie du marché européen de l'électricité.</p>
+    <a class="source" href="https://ruches.org/le-projet" target="_blank" rel="noopener">source : ruches.org ↗</a>
+    
+  </div>
+            <p class="carte-mesures__fiche"><a href="/programmes-2027/candidat/branco/">Tout le programme de Juan Branco →</a></p>
           </div>
-        </div>
-        <div class="ligne-cand">
-          <span class="avatar avatar--sm" style="--c:#F0457E;--ct:#ffffff" role="img" aria-label="Photo de Raphaël Glucksmann"><img src="/programmes-2027/img/candidats/glucksmann.jpg" alt="Raphaël Glucksmann" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
-          <div class="ligne-cand__corps">
-            <a class="ligne-cand__nom" href="/programmes-2027/candidat/glucksmann/">Raphaël Glucksmann</a> <span class="parti" style="--c:#F0457E;--ct:#ffffff">PP</span>
-            <div style="margin-top:8px"><strong>Voiture électrique à 100 € par mois</strong> — Accès des ménages modestes à une voiture électrique « contre un loyer de 100 euros par mois ». <a class="source" href="https://lcp.fr/actualites/gagner-en-2027-raphael-glucksmann-lance-sa-campagne-et-veut-ramener-la-gauche-au-pouvoir" target="_blank" rel="noopener">source ↗</a></div><div style="margin-top:8px"><strong>200 Md€ pour la révolution écologique</strong> — 200 milliards d'euros d'argent public sur le quinquennat ; état d'urgence écologique inscrit à l'article 1 de la Constitution ; loi de programmation écologique ; neutralité carbone en 2050. <a class="source" href="https://glucks2027.fr/wp-content/uploads/2026/11/livret_progr_revolution_ecologique_2027.pdf" target="_blank" rel="noopener">source ↗</a></div><div style="margin-top:8px"><strong>Renouvelables et nucléaire</strong> — Au moins doubler d'ici 2035 les capacités de production renouvelable ; prolonger et sécuriser les réacteurs nucléaires existants ; retrait d'EDF, Framatome et Orano des partenariats avec Rosatom. <a class="source" href="https://glucks2027.fr/wp-content/uploads/2026/11/livret_progr_revolution_ecologique_2027.pdf" target="_blank" rel="noopener">source ↗</a></div><div style="margin-top:8px"><strong>Leasing social et pompes à chaleur</strong> — 1 million de voitures électriques sur cinq ans en leasing à 100 € par mois sans apport ; 1 million de pompes à chaleur à 1 € par jour. <a class="source" href="https://glucks2027.fr/wp-content/uploads/2026/11/livret_progr_revolution_ecologique_2027.pdf" target="_blank" rel="noopener">source ↗</a></div><div style="margin-top:8px"><strong>Programme de nouveaux réacteurs</strong> — Prolonger et sécuriser les réacteurs existants et lancer « un programme de nouveaux réacteurs » ; « avant de décider de l'ampleur du programme, on a besoin de l'expertise de la cour des Comptes ». <a class="source" href="https://www.france24.com/fr/info-en-continu/20261109-rapha%C3%ABl-glucksmann-veut-embarquer-les-verts-dans-sa-r%C3%A9volution-%C3%A9cologique" target="_blank" rel="noopener">source ↗</a></div>
+        </details>
+        <details class="carte-mesures" data-bord="gauche" style="--c:#F0457E;--ct:#ffffff">
+          <summary>
+            <span class="avatar avatar--sm" style="--c:#F0457E;--ct:#ffffff" role="img" aria-label="Photo de Raphaël Glucksmann"><img src="/programmes-2027/img/candidats/glucksmann.jpg" alt="Raphaël Glucksmann" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
+            <span class="carte-mesures__qui"><span class="carte-mesures__nom">Raphaël Glucksmann</span><span class="carte-mesures__meta"><span class="parti" style="--c:#F0457E;--ct:#ffffff">PP</span><span class="carte-mesures__nb">5 mesures</span></span></span>
+          </summary>
+          <div class="carte-mesures__corps">
+            <div class="prop">
+    <h4>Voiture électrique à 100 € par mois</h4>
+    <p>Accès des ménages modestes à une voiture électrique « contre un loyer de 100 euros par mois ».</p>
+    <a class="source" href="https://lcp.fr/actualites/gagner-en-2027-raphael-glucksmann-lance-sa-campagne-et-veut-ramener-la-gauche-au-pouvoir" target="_blank" rel="noopener">source : lcp.fr ↗</a>
+    
+  </div><div class="prop">
+    <h4>200 Md€ pour la révolution écologique</h4>
+    <p>200 milliards d'euros d'argent public sur le quinquennat ; état d'urgence écologique inscrit à l'article 1 de la Constitution ; loi de programmation écologique ; neutralité carbone en 2050.</p>
+    <a class="source" href="https://glucks2027.fr/wp-content/uploads/2026/11/livret_progr_revolution_ecologique_2027.pdf" target="_blank" rel="noopener">source : glucks2027.fr ↗</a>
+    
+  </div><div class="prop">
+    <h4>Renouvelables et nucléaire</h4>
+    <p>Au moins doubler d'ici 2035 les capacités de production renouvelable ; prolonger et sécuriser les réacteurs nucléaires existants ; retrait d'EDF, Framatome et Orano des partenariats avec Rosatom.</p>
+    <a class="source" href="https://glucks2027.fr/wp-content/uploads/2026/11/livret_progr_revolution_ecologique_2027.pdf" target="_blank" rel="noopener">source : glucks2027.fr ↗</a>
+    
+  </div><div class="prop">
+    <h4>Leasing social et pompes à chaleur</h4>
+    <p>1 million de voitures électriques sur cinq ans en leasing à 100 € par mois sans apport ; 1 million de pompes à chaleur à 1 € par jour.</p>
+    <a class="source" href="https://glucks2027.fr/wp-content/uploads/2026/11/livret_progr_revolution_ecologique_2027.pdf" target="_blank" rel="noopener">source : glucks2027.fr ↗</a>
+    
+  </div><div class="prop">
+    <h4>Programme de nouveaux réacteurs</h4>
+    <p>Prolonger et sécuriser les réacteurs existants et lancer « un programme de nouveaux réacteurs » ; « avant de décider de l'ampleur du programme, on a besoin de l'expertise de la cour des Comptes ».</p>
+    <a class="source" href="https://www.france24.com/fr/info-en-continu/20261109-rapha%C3%ABl-glucksmann-veut-embarquer-les-verts-dans-sa-r%C3%A9volution-%C3%A9cologique" target="_blank" rel="noopener">source : france24.com ↗</a>
+    
+  </div>
+            <p class="carte-mesures__fiche"><a href="/programmes-2027/candidat/glucksmann/">Tout le programme de Raphaël Glucksmann →</a></p>
           </div>
-        </div>
-        <div class="ligne-cand">
-          <span class="avatar avatar--sm" style="--c:#7BC043;--ct:#121212" role="img" aria-label="Photo de Delphine Batho"><img src="/programmes-2027/img/candidats/batho.jpg" alt="Delphine Batho" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
-          <div class="ligne-cand__corps">
-            <a class="ligne-cand__nom" href="/programmes-2027/candidat/batho/">Delphine Batho</a> <span class="parti" style="--c:#7BC043;--ct:#121212">GE</span>
-            <div style="margin-top:8px"><strong>Sortir des pesticides en cinq ans</strong> — « Sauver notre agriculture et sortir des pesticides en cinq ans » : retrait immédiat des autorisations des pesticides « cancérigènes, mutagènes, reprotoxiques et perturbateurs endocriniens ». <a class="source" href="https://delphinebatho.fr/priorites/la-pleine-sante/" target="_blank" rel="noopener">source ↗</a></div><div style="margin-top:8px"><strong>Plan d'urgence pour l'eau</strong> — Un plan d'urgence pour l'eau ; « créer dans les territoires des conseils citoyens de l'eau ». <a class="source" href="https://delphinebatho.fr/priorites/la-pleine-sante/" target="_blank" rel="noopener">source ↗</a></div><div style="margin-top:8px"><strong>Fin des écrans publicitaires</strong> — Publicités dans l'espace public remplacées progressivement par des œuvres d'art, « en commençant par supprimer les écrans publicitaires numériques ». <a class="source" href="https://delphinebatho.fr/priorites/la-beaute-pour-vivre-mieux/" target="_blank" rel="noopener">source ↗</a></div><div style="margin-top:8px"><strong>Sécurité sociale climatique</strong> — « Face aux inégalités liées aux dommages des catastrophes, j'engagerai la création d'une sécurité sociale climatique. » <a class="source" href="https://delphinebatho.fr/priorites/la-securite-climatique-et-la-paix/" target="_blank" rel="noopener">source ↗</a></div><div style="margin-top:8px"><strong>Géothermie et autoconsommation</strong> — « Je veux développer massivement la géothermie et l'autoconsommation collective pour se chauffer l'hiver autant que se rafraîchir l'été. » <a class="source" href="https://delphinebatho.fr/priorites/la-securite-climatique-et-la-paix/" target="_blank" rel="noopener">source ↗</a></div>
+        </details>
+        <details class="carte-mesures" data-bord="gauche" style="--c:#7BC043;--ct:#121212">
+          <summary>
+            <span class="avatar avatar--sm" style="--c:#7BC043;--ct:#121212" role="img" aria-label="Photo de Delphine Batho"><img src="/programmes-2027/img/candidats/batho.jpg" alt="Delphine Batho" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
+            <span class="carte-mesures__qui"><span class="carte-mesures__nom">Delphine Batho</span><span class="carte-mesures__meta"><span class="parti" style="--c:#7BC043;--ct:#121212">GE</span><span class="carte-mesures__nb">5 mesures</span></span></span>
+          </summary>
+          <div class="carte-mesures__corps">
+            <div class="prop">
+    <h4>Sortir des pesticides en cinq ans</h4>
+    <p>« Sauver notre agriculture et sortir des pesticides en cinq ans » : retrait immédiat des autorisations des pesticides « cancérigènes, mutagènes, reprotoxiques et perturbateurs endocriniens ».</p>
+    <a class="source" href="https://delphinebatho.fr/priorites/la-pleine-sante/" target="_blank" rel="noopener">source : delphinebatho.fr ↗</a>
+    
+  </div><div class="prop">
+    <h4>Plan d'urgence pour l'eau</h4>
+    <p>Un plan d'urgence pour l'eau ; « créer dans les territoires des conseils citoyens de l'eau ».</p>
+    <a class="source" href="https://delphinebatho.fr/priorites/la-pleine-sante/" target="_blank" rel="noopener">source : delphinebatho.fr ↗</a>
+    
+  </div><div class="prop">
+    <h4>Fin des écrans publicitaires</h4>
+    <p>Publicités dans l'espace public remplacées progressivement par des œuvres d'art, « en commençant par supprimer les écrans publicitaires numériques ».</p>
+    <a class="source" href="https://delphinebatho.fr/priorites/la-beaute-pour-vivre-mieux/" target="_blank" rel="noopener">source : delphinebatho.fr ↗</a>
+    
+  </div><div class="prop">
+    <h4>Sécurité sociale climatique</h4>
+    <p>« Face aux inégalités liées aux dommages des catastrophes, j'engagerai la création d'une sécurité sociale climatique. »</p>
+    <a class="source" href="https://delphinebatho.fr/priorites/la-securite-climatique-et-la-paix/" target="_blank" rel="noopener">source : delphinebatho.fr ↗</a>
+    
+  </div><div class="prop">
+    <h4>Géothermie et autoconsommation</h4>
+    <p>« Je veux développer massivement la géothermie et l'autoconsommation collective pour se chauffer l'hiver autant que se rafraîchir l'été. »</p>
+    <a class="source" href="https://delphinebatho.fr/priorites/la-securite-climatique-et-la-paix/" target="_blank" rel="noopener">source : delphinebatho.fr ↗</a>
+    
+  </div>
+            <p class="carte-mesures__fiche"><a href="/programmes-2027/candidat/batho/">Tout le programme de Delphine Batho →</a></p>
           </div>
-        </div>
-        <div class="ligne-cand">
-          <span class="avatar avatar--sm" style="--c:#C2185B;--ct:#ffffff" role="img" aria-label="Photo de Bernard Cazeneuve"><img src="/programmes-2027/img/candidats/cazeneuve.jpg" alt="Bernard Cazeneuve" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
-          <div class="ligne-cand__corps">
-            <a class="ligne-cand__nom" href="/programmes-2027/candidat/cazeneuve/">Bernard Cazeneuve</a> <span class="parti" style="--c:#C2185B;--ct:#ffffff">LC</span>
-            <div style="margin-top:8px"><strong>Filière nucléaire</strong> — Filière électronucléaire « assumée », renouvellement du parc planifié, rationalisation des renouvelables, électrification des usages. <a class="source" href="https://www.la-convention.fr/lettre" target="_blank" rel="noopener">source ↗</a></div><div style="margin-top:8px"><strong>Plan École-Climat-Solidarité</strong> — Engagement sur dix ans pour rénover les établissements scolaires ; DATAR du climat rattachée au Premier ministre. <a class="source" href="https://www.la-convention.fr/lettre" target="_blank" rel="noopener">source ↗</a></div>
+        </details>
+        <details class="carte-mesures" data-bord="centre-gauche" style="--c:#C2185B;--ct:#ffffff">
+          <summary>
+            <span class="avatar avatar--sm" style="--c:#C2185B;--ct:#ffffff" role="img" aria-label="Photo de Bernard Cazeneuve"><img src="/programmes-2027/img/candidats/cazeneuve.jpg" alt="Bernard Cazeneuve" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
+            <span class="carte-mesures__qui"><span class="carte-mesures__nom">Bernard Cazeneuve</span><span class="carte-mesures__meta"><span class="parti" style="--c:#C2185B;--ct:#ffffff">LC</span><span class="carte-mesures__nb">2 mesures</span></span></span>
+          </summary>
+          <div class="carte-mesures__corps">
+            <div class="prop">
+    <h4>Filière nucléaire</h4>
+    <p>Filière électronucléaire « assumée », renouvellement du parc planifié, rationalisation des renouvelables, électrification des usages.</p>
+    <a class="source" href="https://www.la-convention.fr/lettre" target="_blank" rel="noopener">source : la-convention.fr ↗</a>
+    
+  </div><div class="prop">
+    <h4>Plan École-Climat-Solidarité</h4>
+    <p>Engagement sur dix ans pour rénover les établissements scolaires ; DATAR du climat rattachée au Premier ministre.</p>
+    <a class="source" href="https://www.la-convention.fr/lettre" target="_blank" rel="noopener">source : la-convention.fr ↗</a>
+    
+  </div>
+            <p class="carte-mesures__fiche"><a href="/programmes-2027/candidat/cazeneuve/">Tout le programme de Bernard Cazeneuve →</a></p>
           </div>
-        </div>
-        <div class="ligne-cand">
-          <span class="avatar avatar--sm" style="--c:#F2B705;--ct:#121212" role="img" aria-label="Photo de Gabriel Attal"><img src="/programmes-2027/img/candidats/attal.jpg" alt="Gabriel Attal" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
-          <div class="ligne-cand__corps">
-            <a class="ligne-cand__nom" href="/programmes-2027/candidat/attal/">Gabriel Attal</a> <span class="parti" style="--c:#F2B705;--ct:#121212">RE</span>
-            <div style="margin-top:8px"><strong>Ministère de l'Eau</strong> — « Un ministère de plein exercice consacré à l'eau », « chargé de coordonner tous les acteurs » ; il pilotera le plan eau, de la réparation des 500 réseaux les plus vétustes au dépistage des PFAS dans les captages. <a class="source" href="https://attalpresident.fr/programme/mesures/ministere-de-l-eau" target="_blank" rel="noopener">source ↗</a></div><div style="margin-top:8px"><strong>Prix planchers agricoles</strong> — Prix planchers indexés sur les coûts de production. <a class="source" href="https://attalpresident.fr/programme/mesures/prix-planchers-agricoles" target="_blank" rel="noopener">source ↗</a></div><div style="margin-top:8px"><strong>Géoénergie</strong> — Multiplier par cinq les capacités de production en géoénergie d'ici 2035 ; subventions doublées ; réponse aux demandes en moins de 90 jours. <a class="source" href="https://attalpresident.fr/programme/mesures/quintupler-capacites-geoenergie" target="_blank" rel="noopener">source ↗</a></div><div style="margin-top:8px"><strong>Plan Messmer II</strong> — « Un plan Messmer II pour ramener la part des énergies fossiles de près de 60 % à 30 % en 2035 » ; « sécuriser le programme de 14 EPR », avec « l'objectif d'atteindre un réacteur construit par an ». <a class="source" href="https://attalpresident.fr/programme/mesures/plan-messmer-2" target="_blank" rel="noopener">source ↗</a></div><div style="margin-top:8px"><strong>Eau</strong> — Plan Eau sans impôts nouveaux ; réparer les 500 réseaux les plus vétustes ; dépistage automatique des PFAS dans les captages d'eau potable. <a class="source" href="https://attalpresident.fr/programme" target="_blank" rel="noopener">source ↗</a></div><div style="margin-top:8px"><strong>Agriculture</strong> — Renforcer la PAC ; contractualisation pluriannuelle obligatoire ; extension des bâtiments d'élevage simplifiée. <a class="source" href="https://attalpresident.fr/programme" target="_blank" rel="noopener">source ↗</a></div><div style="margin-top:8px"><strong>Bien-être animal</strong> — Amende dès le premier acte de maltraitance ; fichier national des personnes interdites de détenir un animal ; ventes en ligne encadrées. <a class="source" href="https://attalpresident.fr/programme" target="_blank" rel="noopener">source ↗</a></div><div style="margin-top:8px"><strong>Voiture électrique à 10 000 €</strong> — Pour sortir des énergies fossiles, outre le nucléaire et les renouvelables, il prévoit « une voiture électrique à 10 000 € ». <a class="source" href="https://attalpresident.fr/actualites/gabriel-attal-hec-debats-etudiants" target="_blank" rel="noopener">source ↗</a></div><div style="margin-top:8px"><strong>Renouvellement des agriculteurs</strong> — Pour le renouvellement des générations agricoles : « chaque agriculteur qui part doit être remplacé par un jeune ». <a class="source" href="https://attalpresident.fr/actualites/gabriel-attal-manche-libre-agriculture-nucleaire" target="_blank" rel="noopener">source ↗</a></div>
+        </details>
+        <details class="carte-mesures" data-bord="centre" style="--c:#F2B705;--ct:#121212">
+          <summary>
+            <span class="avatar avatar--sm" style="--c:#F2B705;--ct:#121212" role="img" aria-label="Photo de Gabriel Attal"><img src="/programmes-2027/img/candidats/attal.jpg" alt="Gabriel Attal" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
+            <span class="carte-mesures__qui"><span class="carte-mesures__nom">Gabriel Attal</span><span class="carte-mesures__meta"><span class="parti" style="--c:#F2B705;--ct:#121212">RE</span><span class="carte-mesures__nb">9 mesures</span></span></span>
+          </summary>
+          <div class="carte-mesures__corps">
+            <div class="prop">
+    <h4>Ministère de l'Eau</h4>
+    <p>« Un ministère de plein exercice consacré à l'eau », « chargé de coordonner tous les acteurs » ; il pilotera le plan eau, de la réparation des 500 réseaux les plus vétustes au dépistage des PFAS dans les captages.</p>
+    <a class="source" href="https://attalpresident.fr/programme/mesures/ministere-de-l-eau" target="_blank" rel="noopener">source : attalpresident.fr ↗</a>
+    
+  </div><div class="prop">
+    <h4>Prix planchers agricoles</h4>
+    <p>Prix planchers indexés sur les coûts de production.</p>
+    <a class="source" href="https://attalpresident.fr/programme/mesures/prix-planchers-agricoles" target="_blank" rel="noopener">source : attalpresident.fr ↗</a>
+    
+  </div><div class="prop">
+    <h4>Géoénergie</h4>
+    <p>Multiplier par cinq les capacités de production en géoénergie d'ici 2035 ; subventions doublées ; réponse aux demandes en moins de 90 jours.</p>
+    <a class="source" href="https://attalpresident.fr/programme/mesures/quintupler-capacites-geoenergie" target="_blank" rel="noopener">source : attalpresident.fr ↗</a>
+    
+  </div><div class="prop">
+    <h4>Plan Messmer II</h4>
+    <p>« Un plan Messmer II pour ramener la part des énergies fossiles de près de 60 % à 30 % en 2035 » ; « sécuriser le programme de 14 EPR », avec « l'objectif d'atteindre un réacteur construit par an ».</p>
+    <a class="source" href="https://attalpresident.fr/programme/mesures/plan-messmer-2" target="_blank" rel="noopener">source : attalpresident.fr ↗</a>
+    
+  </div><div class="prop">
+    <h4>Eau</h4>
+    <p>Plan Eau sans impôts nouveaux ; réparer les 500 réseaux les plus vétustes ; dépistage automatique des PFAS dans les captages d'eau potable.</p>
+    <a class="source" href="https://attalpresident.fr/programme" target="_blank" rel="noopener">source : attalpresident.fr ↗</a>
+    
+  </div><div class="prop">
+    <h4>Agriculture</h4>
+    <p>Renforcer la PAC ; contractualisation pluriannuelle obligatoire ; extension des bâtiments d'élevage simplifiée.</p>
+    <a class="source" href="https://attalpresident.fr/programme" target="_blank" rel="noopener">source : attalpresident.fr ↗</a>
+    
+  </div><div class="prop">
+    <h4>Bien-être animal</h4>
+    <p>Amende dès le premier acte de maltraitance ; fichier national des personnes interdites de détenir un animal ; ventes en ligne encadrées.</p>
+    <a class="source" href="https://attalpresident.fr/programme" target="_blank" rel="noopener">source : attalpresident.fr ↗</a>
+    
+  </div><div class="prop">
+    <h4>Voiture électrique à 10 000 €</h4>
+    <p>Pour sortir des énergies fossiles, outre le nucléaire et les renouvelables, il prévoit « une voiture électrique à 10 000 € ».</p>
+    <a class="source" href="https://attalpresident.fr/actualites/gabriel-attal-hec-debats-etudiants" target="_blank" rel="noopener">source : attalpresident.fr ↗</a>
+    
+  </div><div class="prop">
+    <h4>Renouvellement des agriculteurs</h4>
+    <p>Pour le renouvellement des générations agricoles : « chaque agriculteur qui part doit être remplacé par un jeune ».</p>
+    <a class="source" href="https://attalpresident.fr/actualites/gabriel-attal-manche-libre-agriculture-nucleaire" target="_blank" rel="noopener">source : attalpresident.fr ↗</a>
+    
+  </div>
+            <p class="carte-mesures__fiche"><a href="/programmes-2027/candidat/attal/">Tout le programme de Gabriel Attal →</a></p>
           </div>
-        </div>
-        <div class="ligne-cand">
-          <span class="avatar avatar--sm" style="--c:#00A3E0;--ct:#ffffff" role="img" aria-label="Photo de Olivier Becht"><img src="/programmes-2027/img/candidats/becht.jpg" alt="Olivier Becht" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
-          <div class="ligne-cand__corps">
-            <a class="ligne-cand__nom" href="/programmes-2027/candidat/becht/">Olivier Becht</a> <span class="parti" style="--c:#00A3E0;--ct:#ffffff">Agir</span>
-            <div style="margin-top:8px"><strong>Sortir des énergies fossiles</strong> — Sortir des énergies fossiles « grâce à un mix associant nucléaire, énergies renouvelables et nouvelles technologies de stockage » ; neutralité carbone « en avance de phase » sur les objectifs européens ; carburants de synthèse. <a class="source" href="https://becht2027.fr/projet-france/les-5-refondations/refondation-energie/" target="_blank" rel="noopener">source ↗</a></div><div style="margin-top:8px"><strong>Plan ferroviaire de 10 Md€</strong> — « Grand plan ferroviaire de 10 milliards d'euros » pour rénover et entretenir les lignes. <a class="source" href="https://becht2027.fr/projet-france/les-5-refondations/refondation-democratique-territoriale/" target="_blank" rel="noopener">source ↗</a></div>
+        </details>
+        <details class="carte-mesures" data-bord="centre" style="--c:#00A3E0;--ct:#ffffff">
+          <summary>
+            <span class="avatar avatar--sm" style="--c:#00A3E0;--ct:#ffffff" role="img" aria-label="Photo de Olivier Becht"><img src="/programmes-2027/img/candidats/becht.jpg" alt="Olivier Becht" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
+            <span class="carte-mesures__qui"><span class="carte-mesures__nom">Olivier Becht</span><span class="carte-mesures__meta"><span class="parti" style="--c:#00A3E0;--ct:#ffffff">Agir</span><span class="carte-mesures__nb">2 mesures</span></span></span>
+          </summary>
+          <div class="carte-mesures__corps">
+            <div class="prop">
+    <h4>Sortir des énergies fossiles</h4>
+    <p>Sortir des énergies fossiles « grâce à un mix associant nucléaire, énergies renouvelables et nouvelles technologies de stockage » ; neutralité carbone « en avance de phase » sur les objectifs européens ; carburants de synthèse.</p>
+    <a class="source" href="https://becht2027.fr/projet-france/les-5-refondations/refondation-energie/" target="_blank" rel="noopener">source : becht2027.fr ↗</a>
+    
+  </div><div class="prop">
+    <h4>Plan ferroviaire de 10 Md€</h4>
+    <p>« Grand plan ferroviaire de 10 milliards d'euros » pour rénover et entretenir les lignes.</p>
+    <a class="source" href="https://becht2027.fr/projet-france/les-5-refondations/refondation-democratique-territoriale/" target="_blank" rel="noopener">source : becht2027.fr ↗</a>
+    
+  </div>
+            <p class="carte-mesures__fiche"><a href="/programmes-2027/candidat/becht/">Tout le programme d'Olivier Becht →</a></p>
           </div>
-        </div>
-        <div class="ligne-cand">
-          <span class="avatar avatar--sm" style="--c:#1D3E8F;--ct:#ffffff" role="img" aria-label="Photo de Édouard Philippe"><img src="/programmes-2027/img/candidats/philippe.jpg" alt="Édouard Philippe" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
-          <div class="ligne-cand__corps">
-            <a class="ligne-cand__nom" href="/programmes-2027/candidat/philippe/">Édouard Philippe</a> <span class="parti" style="--c:#1D3E8F;--ct:#ffffff">HOR</span>
-            <div style="margin-top:8px"><strong>14 nouveaux EPR</strong> — Lancer 8 EPR supplémentaires en plus des 6 prévus ; renouvelables « là où elles sont efficaces » ; électrification massive ; capture du carbone. <a class="source" href="https://www.edouardphilippe.fr/programme/energie" target="_blank" rel="noopener">source ↗</a></div><div style="margin-top:8px"><strong>Adaptation au climat</strong> — Fonds d'adaptation de 2 Md€ par an (Fonds Barnier et Fonds vert fusionnés) ; plan baignade national ; 10 % de réutilisation des eaux usées traitées ; « Canadairs » fabriqués en France. <a class="source" href="https://www.edouardphilippe.fr/programme/adaptation-climatique" target="_blank" rel="noopener">source ↗</a></div><div style="margin-top:8px"><strong>Agriculture</strong> — Zéro surtransposition agricole ; « super Dutreil agricole » pour les transmissions ; 100 territoires de souveraineté alimentaire ; stockage de l'eau accéléré. <a class="source" href="https://www.edouardphilippe.fr/programme/adaptation-climatique" target="_blank" rel="noopener">source ↗</a></div><div style="margin-top:8px"><strong>Outre-mer : sargasses et renouvelables</strong> — « Relancer une conférence régionale sur les sargasses dans les Antilles », « lancer un plan de protection des mangroves et des coraux » et « développer les énergies renouvelables et l'économie bleue ». <a class="source" href="https://www.edouardphilippe.fr/programme/outre-mer" target="_blank" rel="noopener">source ↗</a></div>
+        </details>
+        <details class="carte-mesures" data-bord="centre-droit" style="--c:#1D3E8F;--ct:#ffffff">
+          <summary>
+            <span class="avatar avatar--sm" style="--c:#1D3E8F;--ct:#ffffff" role="img" aria-label="Photo de Édouard Philippe"><img src="/programmes-2027/img/candidats/philippe.jpg" alt="Édouard Philippe" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
+            <span class="carte-mesures__qui"><span class="carte-mesures__nom">Édouard Philippe</span><span class="carte-mesures__meta"><span class="parti" style="--c:#1D3E8F;--ct:#ffffff">HOR</span><span class="carte-mesures__nb">4 mesures</span></span></span>
+          </summary>
+          <div class="carte-mesures__corps">
+            <div class="prop">
+    <h4>14 nouveaux EPR</h4>
+    <p>Lancer 8 EPR supplémentaires en plus des 6 prévus ; renouvelables « là où elles sont efficaces » ; électrification massive ; capture du carbone.</p>
+    <a class="source" href="https://www.edouardphilippe.fr/programme/energie" target="_blank" rel="noopener">source : edouardphilippe.fr ↗</a>
+    
+  </div><div class="prop">
+    <h4>Adaptation au climat</h4>
+    <p>Fonds d'adaptation de 2 Md€ par an (Fonds Barnier et Fonds vert fusionnés) ; plan baignade national ; 10 % de réutilisation des eaux usées traitées ; « Canadairs » fabriqués en France.</p>
+    <a class="source" href="https://www.edouardphilippe.fr/programme/adaptation-climatique" target="_blank" rel="noopener">source : edouardphilippe.fr ↗</a>
+    
+  </div><div class="prop">
+    <h4>Agriculture</h4>
+    <p>Zéro surtransposition agricole ; « super Dutreil agricole » pour les transmissions ; 100 territoires de souveraineté alimentaire ; stockage de l'eau accéléré.</p>
+    <a class="source" href="https://www.edouardphilippe.fr/programme/adaptation-climatique" target="_blank" rel="noopener">source : edouardphilippe.fr ↗</a>
+    
+  </div><div class="prop">
+    <h4>Outre-mer : sargasses et renouvelables</h4>
+    <p>« Relancer une conférence régionale sur les sargasses dans les Antilles », « lancer un plan de protection des mangroves et des coraux » et « développer les énergies renouvelables et l'économie bleue ».</p>
+    <a class="source" href="https://www.edouardphilippe.fr/programme/outre-mer" target="_blank" rel="noopener">source : edouardphilippe.fr ↗</a>
+    
+  </div>
+            <p class="carte-mesures__fiche"><a href="/programmes-2027/candidat/philippe/">Tout le programme d'Édouard Philippe →</a></p>
           </div>
-        </div>
-        <div class="ligne-cand">
-          <span class="avatar avatar--sm" style="--c:#0066CC;--ct:#ffffff" role="img" aria-label="Photo de Bruno Retailleau"><img src="/programmes-2027/img/candidats/retailleau.jpg" alt="Bruno Retailleau" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
-          <div class="ligne-cand__corps">
-            <a class="ligne-cand__nom" href="/programmes-2027/candidat/retailleau/">Bruno Retailleau</a> <span class="parti" style="--c:#0066CC;--ct:#ffffff">LR</span>
-            <div style="margin-top:8px"><strong>EPR2 et relance d'Astrid</strong> — « Je poursuis le programme EPR2, déjà avec la première tranche de 6 réacteurs » ; relancer Astrid pour « faire de l'économie circulaire du nucléaire une réalité » ; « je pousse au maximum la trajectoire de durée de vie des réacteurs ». <a class="source" href="https://www.sfen.org/rgn/presidentielle-2027-au-colloque-de-lufe-les-grands-partis-listent-leurs-positions-sur-le-nucleaire/" target="_blank" rel="noopener">source ↗</a></div>
+        </details>
+        <details class="carte-mesures" data-bord="droite" style="--c:#0066CC;--ct:#ffffff">
+          <summary>
+            <span class="avatar avatar--sm" style="--c:#0066CC;--ct:#ffffff" role="img" aria-label="Photo de Bruno Retailleau"><img src="/programmes-2027/img/candidats/retailleau.jpg" alt="Bruno Retailleau" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
+            <span class="carte-mesures__qui"><span class="carte-mesures__nom">Bruno Retailleau</span><span class="carte-mesures__meta"><span class="parti" style="--c:#0066CC;--ct:#ffffff">LR</span><span class="carte-mesures__nb">1 mesure</span></span></span>
+          </summary>
+          <div class="carte-mesures__corps">
+            <div class="prop">
+    <h4>EPR2 et relance d'Astrid</h4>
+    <p>« Je poursuis le programme EPR2, déjà avec la première tranche de 6 réacteurs » ; relancer Astrid pour « faire de l'économie circulaire du nucléaire une réalité » ; « je pousse au maximum la trajectoire de durée de vie des réacteurs ».</p>
+    <a class="source" href="https://www.sfen.org/rgn/presidentielle-2027-au-colloque-de-lufe-les-grands-partis-listent-leurs-positions-sur-le-nucleaire/" target="_blank" rel="noopener">source : sfen.org ↗</a>
+    
+  </div>
+            <p class="carte-mesures__fiche"><a href="/programmes-2027/candidat/retailleau/">Tout le programme de Bruno Retailleau →</a></p>
           </div>
-        </div>
-        <div class="ligne-cand">
-          <span class="avatar avatar--sm" style="--c:#2E86DE;--ct:#ffffff" role="img" aria-label="Photo de David Lisnard"><img src="/programmes-2027/img/candidats/lisnard.jpg" alt="David Lisnard" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
-          <div class="ligne-cand__corps">
-            <a class="ligne-cand__nom" href="/programmes-2027/candidat/lisnard/">David Lisnard</a> <span class="parti" style="--c:#2E86DE;--ct:#ffffff">NE</span>
-            <div style="margin-top:8px"><strong>Fin des surtranspositions agricoles</strong> — « Nous proposons d'en finir avec les surtranspositions françaises » ; « oui aux bassines, lorsqu'elles sont techniquement justifiées et localement décidées ». <a class="source" href="https://www.unenouvelleenergie.fr/notre-programme/agriculture/" target="_blank" rel="noopener">source ↗</a></div><div style="margin-top:8px"><strong>EPR de nouvelle génération</strong> — Le programme qu'il porte prévoit la « prolongation de la durée de vie des réacteurs jusqu'à 60 ans », la « construction d'EPR de nouvelle génération » et le « déploiement de mini-réacteurs ». <a class="source" href="https://www.unenouvelleenergie.fr/questions/quel-candidat-veut-construire-de-nouveaux-reacteurs-nucleaires/" target="_blank" rel="noopener">source ↗</a></div>
+        </details>
+        <details class="carte-mesures" data-bord="droite" style="--c:#2E86DE;--ct:#ffffff">
+          <summary>
+            <span class="avatar avatar--sm" style="--c:#2E86DE;--ct:#ffffff" role="img" aria-label="Photo de David Lisnard"><img src="/programmes-2027/img/candidats/lisnard.jpg" alt="David Lisnard" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
+            <span class="carte-mesures__qui"><span class="carte-mesures__nom">David Lisnard</span><span class="carte-mesures__meta"><span class="parti" style="--c:#2E86DE;--ct:#ffffff">NE</span><span class="carte-mesures__nb">2 mesures</span></span></span>
+          </summary>
+          <div class="carte-mesures__corps">
+            <div class="prop">
+    <h4>Fin des surtranspositions agricoles</h4>
+    <p>« Nous proposons d'en finir avec les surtranspositions françaises » ; « oui aux bassines, lorsqu'elles sont techniquement justifiées et localement décidées ».</p>
+    <a class="source" href="https://www.unenouvelleenergie.fr/notre-programme/agriculture/" target="_blank" rel="noopener">source : unenouvelleenergie.fr ↗</a>
+    
+  </div><div class="prop">
+    <h4>EPR de nouvelle génération</h4>
+    <p>Le programme qu'il porte prévoit la « prolongation de la durée de vie des réacteurs jusqu'à 60 ans », la « construction d'EPR de nouvelle génération » et le « déploiement de mini-réacteurs ».</p>
+    <a class="source" href="https://www.unenouvelleenergie.fr/questions/quel-candidat-veut-construire-de-nouveaux-reacteurs-nucleaires/" target="_blank" rel="noopener">source : unenouvelleenergie.fr ↗</a>
+    
+  </div>
+            <p class="carte-mesures__fiche"><a href="/programmes-2027/candidat/lisnard/">Tout le programme de David Lisnard →</a></p>
           </div>
-        </div>
-        <div class="ligne-cand">
-          <span class="avatar avatar--sm" style="--c:#5B7DB1;--ct:#ffffff" role="img" aria-label="Photo de Gilles Platret"><img src="/programmes-2027/img/candidats/platret.jpg" alt="Gilles Platret" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
-          <div class="ligne-cand__corps">
-            <a class="ligne-cand__nom" href="/programmes-2027/candidat/platret/">Gilles Platret</a> <span class="parti" style="--c:#5B7DB1;--ct:#ffffff">DVD</span>
-            <div style="margin-top:8px"><strong>Souveraineté alimentaire</strong> — « Accroissement du soutien à l'agriculture française pour sauver notre souveraineté alimentaire ». <a class="source" href="https://linformateurdebourgogne.com/presidentielles-2027-gilles-platret-une-candidature-de-combat-de-verite/" target="_blank" rel="noopener">source ↗</a></div>
+        </details>
+        <details class="carte-mesures" data-bord="droite" style="--c:#5B7DB1;--ct:#ffffff">
+          <summary>
+            <span class="avatar avatar--sm" style="--c:#5B7DB1;--ct:#ffffff" role="img" aria-label="Photo de Gilles Platret"><img src="/programmes-2027/img/candidats/platret.jpg" alt="Gilles Platret" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
+            <span class="carte-mesures__qui"><span class="carte-mesures__nom">Gilles Platret</span><span class="carte-mesures__meta"><span class="parti" style="--c:#5B7DB1;--ct:#ffffff">DVD</span><span class="carte-mesures__nb">1 mesure</span></span></span>
+          </summary>
+          <div class="carte-mesures__corps">
+            <div class="prop">
+    <h4>Souveraineté alimentaire</h4>
+    <p>« Accroissement du soutien à l'agriculture française pour sauver notre souveraineté alimentaire ».</p>
+    <a class="source" href="https://linformateurdebourgogne.com/presidentielles-2027-gilles-platret-une-candidature-de-combat-de-verite/" target="_blank" rel="noopener">source : linformateurdebourgogne.com ↗</a>
+    
+  </div>
+            <p class="carte-mesures__fiche"><a href="/programmes-2027/candidat/platret/">Tout le programme de Gilles Platret →</a></p>
           </div>
-        </div>
-        <div class="ligne-cand">
-          <span class="avatar avatar--sm" style="--c:#0082C4;--ct:#ffffff" role="img" aria-label="Photo de Nicolas Dupont-Aignan"><img src="/programmes-2027/img/candidats/dupont-aignan.jpg" alt="Nicolas Dupont-Aignan" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
-          <div class="ligne-cand__corps">
-            <a class="ligne-cand__nom" href="/programmes-2027/candidat/dupont-aignan/">Nicolas Dupont-Aignan</a> <span class="parti" style="--c:#0082C4;--ct:#ffffff">DLF</span>
-            <div style="margin-top:8px"><strong>Nucléaire</strong> — « Le nucléaire est l'avenir de l'électricité » ; programmes EPR2 et petits réacteurs modulaires « accélérés ». <a class="source" href="https://www.debout-la-france.fr/projet/economie-travail/" target="_blank" rel="noopener">source ↗</a></div>
+        </details>
+        <details class="carte-mesures" data-bord="droite-souverainiste" style="--c:#0082C4;--ct:#ffffff">
+          <summary>
+            <span class="avatar avatar--sm" style="--c:#0082C4;--ct:#ffffff" role="img" aria-label="Photo de Nicolas Dupont-Aignan"><img src="/programmes-2027/img/candidats/dupont-aignan.jpg" alt="Nicolas Dupont-Aignan" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
+            <span class="carte-mesures__qui"><span class="carte-mesures__nom">Nicolas Dupont-Aignan</span><span class="carte-mesures__meta"><span class="parti" style="--c:#0082C4;--ct:#ffffff">DLF</span><span class="carte-mesures__nb">1 mesure</span></span></span>
+          </summary>
+          <div class="carte-mesures__corps">
+            <div class="prop">
+    <h4>Nucléaire</h4>
+    <p>« Le nucléaire est l'avenir de l'électricité » ; programmes EPR2 et petits réacteurs modulaires « accélérés ».</p>
+    <a class="source" href="https://www.debout-la-france.fr/projet/economie-travail/" target="_blank" rel="noopener">source : debout-la-france.fr ↗</a>
+    
+  </div>
+            <p class="carte-mesures__fiche"><a href="/programmes-2027/candidat/dupont-aignan/">Tout le programme de Nicolas Dupont-Aignan →</a></p>
           </div>
-        </div>
-        <div class="ligne-cand">
-          <span class="avatar avatar--sm" style="--c:#1E3A8A;--ct:#ffffff" role="img" aria-label="Photo de Florian Philippot"><img src="/programmes-2027/img/candidats/philippot.jpg" alt="Florian Philippot" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
-          <div class="ligne-cand__corps">
-            <a class="ligne-cand__nom" href="/programmes-2027/candidat/philippot/">Florian Philippot</a> <span class="parti" style="--c:#1E3A8A;--ct:#ffffff">LP</span>
-            <div style="margin-top:8px"><strong>Énergie</strong> — Quitter le marché européen de l'électricité ; rétablir le monopole public d'EDF ; investir massivement dans le nucléaire ; moratoire total et démantèlement des éoliennes ; voiture thermique préservée au-delà de 2035. <a class="source" href="https://les-patriotes.fr/wp-content/uploads/2026/09/Projet-pour-la-France-2026-v2.pdf" target="_blank" rel="noopener">source ↗</a></div>
+        </details>
+        <details class="carte-mesures" data-bord="droite-souverainiste" style="--c:#1E3A8A;--ct:#ffffff">
+          <summary>
+            <span class="avatar avatar--sm" style="--c:#1E3A8A;--ct:#ffffff" role="img" aria-label="Photo de Florian Philippot"><img src="/programmes-2027/img/candidats/philippot.jpg" alt="Florian Philippot" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
+            <span class="carte-mesures__qui"><span class="carte-mesures__nom">Florian Philippot</span><span class="carte-mesures__meta"><span class="parti" style="--c:#1E3A8A;--ct:#ffffff">LP</span><span class="carte-mesures__nb">1 mesure</span></span></span>
+          </summary>
+          <div class="carte-mesures__corps">
+            <div class="prop">
+    <h4>Énergie</h4>
+    <p>Quitter le marché européen de l'électricité ; rétablir le monopole public d'EDF ; investir massivement dans le nucléaire ; moratoire total et démantèlement des éoliennes ; voiture thermique préservée au-delà de 2035.</p>
+    <a class="source" href="https://les-patriotes.fr/wp-content/uploads/2026/09/Projet-pour-la-France-2026-v2.pdf" target="_blank" rel="noopener">source : les-patriotes.fr ↗</a>
+    
+  </div>
+            <p class="carte-mesures__fiche"><a href="/programmes-2027/candidat/philippot/">Tout le programme de Florian Philippot →</a></p>
           </div>
-        </div>
-        <div class="ligne-cand">
-          <span class="avatar avatar--sm" style="--c:#0D2F6E;--ct:#ffffff" role="img" aria-label="Photo de Marine Le Pen"><img src="/programmes-2027/img/candidats/le-pen.jpg" alt="Marine Le Pen" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
-          <div class="ligne-cand__corps">
-            <a class="ligne-cand__nom" href="/programmes-2027/candidat/le-pen/">Marine Le Pen</a> <span class="parti" style="--c:#0D2F6E;--ct:#ffffff">RN</span>
-            <div style="margin-top:8px"><strong>Fin des aides aux renouvelables</strong> — Supprimer les aides publiques aux énergies renouvelables ; MaPrimeRénov intégrée à un plan « 100 % rénov' » (isolation et climatisation) ; neutralité carbone « avant 2050 ». <a class="source" href="https://vert.eco/chaleurs-actuelles/marine-le-pen-presente-le-contre-budget-du-rn-pour-2027-une-attaque-contre-les-renouvelables-et-les-agences-environnementales/" target="_blank" rel="noopener">source ↗</a></div>
+        </details>
+        <details class="carte-mesures" data-bord="extreme-droite" style="--c:#0D2F6E;--ct:#ffffff">
+          <summary>
+            <span class="avatar avatar--sm" style="--c:#0D2F6E;--ct:#ffffff" role="img" aria-label="Photo de Marine Le Pen"><img src="/programmes-2027/img/candidats/le-pen.jpg" alt="Marine Le Pen" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
+            <span class="carte-mesures__qui"><span class="carte-mesures__nom">Marine Le Pen</span><span class="carte-mesures__meta"><span class="parti" style="--c:#0D2F6E;--ct:#ffffff">RN</span><span class="carte-mesures__nb">1 mesure</span></span></span>
+          </summary>
+          <div class="carte-mesures__corps">
+            <div class="prop">
+    <h4>Fin des aides aux renouvelables</h4>
+    <p>Supprimer les aides publiques aux énergies renouvelables ; MaPrimeRénov intégrée à un plan « 100 % rénov' » (isolation et climatisation) ; neutralité carbone « avant 2050 ».</p>
+    <a class="source" href="https://vert.eco/chaleurs-actuelles/marine-le-pen-presente-le-contre-budget-du-rn-pour-2027-une-attaque-contre-les-renouvelables-et-les-agences-environnementales/" target="_blank" rel="noopener">source : vert.eco ↗</a>
+    
+  </div>
+            <p class="carte-mesures__fiche"><a href="/programmes-2027/candidat/le-pen/">Tout le programme de Marine Le Pen →</a></p>
           </div>
-        </div>
-        <div class="ligne-cand">
-          <span class="avatar avatar--sm" style="--c:#7A5C99;--ct:#ffffff" role="img" aria-label="Photo de Natacha Polony"><img src="/programmes-2027/img/candidats/polony.jpg" alt="Natacha Polony" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
-          <div class="ligne-cand__corps">
-            <a class="ligne-cand__nom" href="/programmes-2027/candidat/polony/">Natacha Polony</a> <span class="parti" style="--c:#7A5C99;--ct:#ffffff">SE</span>
-            <div style="margin-top:8px"><strong>EDF et concurrence</strong> — « Redonner à EDF les moyens d'investir et de produire, sans être contraint de rémunérer des intermédiaires qui ne produisent rien » ; les EPR2, « une infrastructure indispensable à notre économie, à notre indépendance et à notre décarbonation ». <a class="source" href="https://api.napo2027.fr/api/v1/presse/public/communiques/7fa1dc1e-1f0b-4439-a5aa-f1b441a0d348.pdf" target="_blank" rel="noopener">source ↗</a></div><div style="margin-top:8px"><strong>Réutilisation des eaux usées</strong> — « Nous multiplierons par dix la réutilisation des eaux usées traitées d'ici 2030 ». <a class="source" href="https://www.npolony.fr/projet/mesures" target="_blank" rel="noopener">source ↗</a></div>
+        </details>
+        <details class="carte-mesures" data-bord="autre" style="--c:#7A5C99;--ct:#ffffff">
+          <summary>
+            <span class="avatar avatar--sm" style="--c:#7A5C99;--ct:#ffffff" role="img" aria-label="Photo de Natacha Polony"><img src="/programmes-2027/img/candidats/polony.jpg" alt="Natacha Polony" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
+            <span class="carte-mesures__qui"><span class="carte-mesures__nom">Natacha Polony</span><span class="carte-mesures__meta"><span class="parti" style="--c:#7A5C99;--ct:#ffffff">SE</span><span class="carte-mesures__nb">2 mesures</span></span></span>
+          </summary>
+          <div class="carte-mesures__corps">
+            <div class="prop">
+    <h4>EDF et concurrence</h4>
+    <p>« Redonner à EDF les moyens d'investir et de produire, sans être contraint de rémunérer des intermédiaires qui ne produisent rien » ; les EPR2, « une infrastructure indispensable à notre économie, à notre indépendance et à notre décarbonation ».</p>
+    <a class="source" href="https://api.napo2027.fr/api/v1/presse/public/communiques/7fa1dc1e-1f0b-4439-a5aa-f1b441a0d348.pdf" target="_blank" rel="noopener">source : api.napo2027.fr ↗</a>
+    
+  </div><div class="prop">
+    <h4>Réutilisation des eaux usées</h4>
+    <p>« Nous multiplierons par dix la réutilisation des eaux usées traitées d'ici 2030 ».</p>
+    <a class="source" href="https://www.npolony.fr/projet/mesures" target="_blank" rel="noopener">source : npolony.fr ↗</a>
+    
+  </div>
+            <p class="carte-mesures__fiche"><a href="/programmes-2027/candidat/polony/">Tout le programme de Natacha Polony →</a></p>
           </div>
-        </div>
-        <div class="ligne-cand">
-          <span class="avatar avatar--sm" style="--c:#8E44AD;--ct:#ffffff" role="img" aria-label="Photo de Clara Egger"><img src="/programmes-2027/img/candidats/egger.jpg" alt="Clara Egger" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
-          <div class="ligne-cand__corps">
-            <a class="ligne-cand__nom" href="/programmes-2027/candidat/egger/">Clara Egger</a> <span class="parti" style="--c:#8E44AD;--ct:#ffffff">SD</span>
-            <div style="margin-top:8px"><strong>Politiques environnementales soumises à référendum</strong> — « Les principales politiques environnementales du gouvernement et du parlement, comme les traités dans ce domaine », « seront systématiquement soumises à référendum ». <a class="source" href="https://solutiondemocratique.fr/presidentielle-2027-solution-democratique-devoile-son-programme-pour-rendre-aux-francais-le-pouvoir-de-decider/" target="_blank" rel="noopener">source ↗</a></div><div style="margin-top:8px"><strong>Place du nucléaire soumise à référendum</strong> — « En l'absence d'initiative citoyenne, le président soumettra à référendum un projet de loi d'orientation proposé par le gouvernement » sur la place du nucléaire ; « il ne prendra pas lui-même position ». <a class="source" href="https://solutiondemocratique.fr/wp-content/uploads/2026/11/Programme-de-Solution-Democratique-a-lelection-presidentielle-2027.pdf" target="_blank" rel="noopener">source ↗</a></div>
+        </details>
+        <details class="carte-mesures" data-bord="autre" style="--c:#8E44AD;--ct:#ffffff">
+          <summary>
+            <span class="avatar avatar--sm" style="--c:#8E44AD;--ct:#ffffff" role="img" aria-label="Photo de Clara Egger"><img src="/programmes-2027/img/candidats/egger.jpg" alt="Clara Egger" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
+            <span class="carte-mesures__qui"><span class="carte-mesures__nom">Clara Egger</span><span class="carte-mesures__meta"><span class="parti" style="--c:#8E44AD;--ct:#ffffff">SD</span><span class="carte-mesures__nb">2 mesures</span></span></span>
+          </summary>
+          <div class="carte-mesures__corps">
+            <div class="prop">
+    <h4>Politiques environnementales soumises à référendum</h4>
+    <p>« Les principales politiques environnementales du gouvernement et du parlement, comme les traités dans ce domaine », « seront systématiquement soumises à référendum ».</p>
+    <a class="source" href="https://solutiondemocratique.fr/presidentielle-2027-solution-democratique-devoile-son-programme-pour-rendre-aux-francais-le-pouvoir-de-decider/" target="_blank" rel="noopener">source : solutiondemocratique.fr ↗</a>
+    
+  </div><div class="prop">
+    <h4>Place du nucléaire soumise à référendum</h4>
+    <p>« En l'absence d'initiative citoyenne, le président soumettra à référendum un projet de loi d'orientation proposé par le gouvernement » sur la place du nucléaire ; « il ne prendra pas lui-même position ».</p>
+    <a class="source" href="https://solutiondemocratique.fr/wp-content/uploads/2026/11/Programme-de-Solution-Democratique-a-lelection-presidentielle-2027.pdf" target="_blank" rel="noopener">source : solutiondemocratique.fr ↗</a>
+    
+  </div>
+            <p class="carte-mesures__fiche"><a href="/programmes-2027/candidat/egger/">Tout le programme de Clara Egger →</a></p>
           </div>
-        </div>
-        <div class="ligne-cand">
-          <span class="avatar avatar--sm" style="--c:#0F1822;--ct:#ffffff" role="img" aria-label="Photo de Dominique de Villepin"><img src="/programmes-2027/img/candidats/villepin.jpg" alt="Dominique de Villepin" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
-          <div class="ligne-cand__corps">
-            <a class="ligne-cand__nom" href="/programmes-2027/candidat/villepin/">Dominique de Villepin</a> <span class="parti" style="--c:#0F1822;--ct:#ffffff">LFH</span>
-            <div style="margin-top:8px"><strong>Électricité décarbonée</strong> — « C'est nucléaire et renouvelable contre les énergies fossiles. » ; « poursuivre le programme des six EPR2 » en prenant en compte « l'ensemble des coûts et options avant de lancer les tranches suivantes ». <a class="source" href="https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-1.html" target="_blank" rel="noopener">source ↗</a></div><div style="margin-top:8px"><strong>Prix du carbone</strong> — « En fixant un prix au carbone en France, et autant que possible, dans le monde ». <a class="source" href="https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-1.html" target="_blank" rel="noopener">source ↗</a></div><div style="margin-top:8px"><strong>Phytosanitaires</strong> — « Réduire de moitié l'usage des phytosanitaires d'ici 2030 et restaurer haies, bandes enherbées et mares ». <a class="source" href="https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-22.html" target="_blank" rel="noopener">source ↗</a></div><div style="margin-top:8px"><strong>Neutralité carbone dans la Constitution</strong> — « En inscrivant l'objectif de la neutralité carbone en 2050 » « dans la Constitution dans le cadre d'une mise à jour de la Charte de l'Environnement ». <a class="source" href="https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-1.html" target="_blank" rel="noopener">source ↗</a></div>
+        </details>
+        <details class="carte-mesures" data-bord="autre" style="--c:#0F1822;--ct:#ffffff">
+          <summary>
+            <span class="avatar avatar--sm" style="--c:#0F1822;--ct:#ffffff" role="img" aria-label="Photo de Dominique de Villepin"><img src="/programmes-2027/img/candidats/villepin.jpg" alt="Dominique de Villepin" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
+            <span class="carte-mesures__qui"><span class="carte-mesures__nom">Dominique de Villepin</span><span class="carte-mesures__meta"><span class="parti" style="--c:#0F1822;--ct:#ffffff">LFH</span><span class="carte-mesures__nb">4 mesures</span></span></span>
+          </summary>
+          <div class="carte-mesures__corps">
+            <div class="prop">
+    <h4>Électricité décarbonée</h4>
+    <p>« C'est nucléaire et renouvelable contre les énergies fossiles. » ; « poursuivre le programme des six EPR2 » en prenant en compte « l'ensemble des coûts et options avant de lancer les tranches suivantes ».</p>
+    <a class="source" href="https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-1.html" target="_blank" rel="noopener">source : lafrancehumaniste.fr ↗</a>
+    
+  </div><div class="prop">
+    <h4>Prix du carbone</h4>
+    <p>« En fixant un prix au carbone en France, et autant que possible, dans le monde ».</p>
+    <a class="source" href="https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-1.html" target="_blank" rel="noopener">source : lafrancehumaniste.fr ↗</a>
+    
+  </div><div class="prop">
+    <h4>Phytosanitaires</h4>
+    <p>« Réduire de moitié l'usage des phytosanitaires d'ici 2030 et restaurer haies, bandes enherbées et mares ».</p>
+    <a class="source" href="https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-22.html" target="_blank" rel="noopener">source : lafrancehumaniste.fr ↗</a>
+    
+  </div><div class="prop">
+    <h4>Neutralité carbone dans la Constitution</h4>
+    <p>« En inscrivant l'objectif de la neutralité carbone en 2050 » « dans la Constitution dans le cadre d'une mise à jour de la Charte de l'Environnement ».</p>
+    <a class="source" href="https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-1.html" target="_blank" rel="noopener">source : lafrancehumaniste.fr ↗</a>
+    
+  </div>
+            <p class="carte-mesures__fiche"><a href="/programmes-2027/candidat/villepin/">Tout le programme de Dominique de Villepin →</a></p>
           </div>
-        </div>
-        <div class="ligne-cand">
-          <span class="avatar avatar--sm" style="--c:#3E8E41;--ct:#ffffff" role="img" aria-label="Photo de Erwan Rohou"><img src="/programmes-2027/img/candidats/rohou.jpg" alt="Erwan Rohou" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
-          <div class="ligne-cand__corps">
-            <a class="ligne-cand__nom" href="/programmes-2027/candidat/rohou/">Erwan Rohou</a> <span class="parti" style="--c:#3E8E41;--ct:#ffffff">MEI</span>
-            <div style="margin-top:8px"><strong>Pas de nouvelles capacités intermittentes</strong> — Pour Erwan Rohou, « la France n'a pas besoin d'ajouter encore des capacités intermittentes » : « elle peut attendre sereinement la mise en service des 14 EPR2 ». <a class="source" href="https://les-ecologistes-mei.org/decarboner-sans-denaturer-refonder-la-politique-energetique-francaise/" target="_blank" rel="noopener">source ↗</a></div><div style="margin-top:8px"><strong>Politique énergétique sur bases techniques</strong> — Repenser le système énergétique implique « de publier les capacités réellement en portefeuille pour chaque filière », « de définir les objectifs sur des bases techniques indiscutables » et « de respecter pleinement la convention d'Aarhus ». <a class="source" href="https://les-ecologistes-mei.org/decarboner-sans-denaturer-refonder-la-politique-energetique-francaise/" target="_blank" rel="noopener">source ↗</a></div><div style="margin-top:8px"><strong>Moratoire sur les infrastructures non indispensables</strong> — « Je plaide en faveur d'un moratoire sur les nouvelles infrastructures non indispensables » ; « consolider l'offre ferroviaire partout où cela est possible ». <a class="source" href="https://les-ecologistes-mei.org/reponses-aux-questions-du-collectif-la-colere-des-sans-trains/" target="_blank" rel="noopener">source ↗</a></div><div style="margin-top:8px"><strong>Pesticides : sortie à l'horizon 2040</strong> — Une sortie des pesticides qui « peut ainsi se concevoir à l'horizon 2040 » ; « Les produits les plus dangereux ou pour lesquels il persiste un doute sérieux doivent cependant être interdits immédiatement, sans dérogation » ; une « TVA non avantageuse pour les produits phytosanitaires ». <a class="source" href="https://les-ecologistes-mei.org/pesticides-accompagner-les-agriculteurs-plutot-que-contraindre/" target="_blank" rel="noopener">source ↗</a></div><div style="margin-top:8px"><strong>Vieillissement des forêts</strong> — « Je défends notamment un plan national de vieillissement des forêts » et « la réduction des coupes rases ». <a class="source" href="https://les-ecologistes-mei.org/reponse-au-syndicat-des-exploitants-de-la-filiere-bois/" target="_blank" rel="noopener">source ↗</a></div>
+        </details>
+        <details class="carte-mesures" data-bord="autre" style="--c:#3E8E41;--ct:#ffffff">
+          <summary>
+            <span class="avatar avatar--sm" style="--c:#3E8E41;--ct:#ffffff" role="img" aria-label="Photo de Erwan Rohou"><img src="/programmes-2027/img/candidats/rohou.jpg" alt="Erwan Rohou" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
+            <span class="carte-mesures__qui"><span class="carte-mesures__nom">Erwan Rohou</span><span class="carte-mesures__meta"><span class="parti" style="--c:#3E8E41;--ct:#ffffff">MEI</span><span class="carte-mesures__nb">5 mesures</span></span></span>
+          </summary>
+          <div class="carte-mesures__corps">
+            <div class="prop">
+    <h4>Pas de nouvelles capacités intermittentes</h4>
+    <p>Pour Erwan Rohou, « la France n'a pas besoin d'ajouter encore des capacités intermittentes » : « elle peut attendre sereinement la mise en service des 14 EPR2 ».</p>
+    <a class="source" href="https://les-ecologistes-mei.org/decarboner-sans-denaturer-refonder-la-politique-energetique-francaise/" target="_blank" rel="noopener">source : les-ecologistes-mei.org ↗</a>
+    
+  </div><div class="prop">
+    <h4>Politique énergétique sur bases techniques</h4>
+    <p>Repenser le système énergétique implique « de publier les capacités réellement en portefeuille pour chaque filière », « de définir les objectifs sur des bases techniques indiscutables » et « de respecter pleinement la convention d'Aarhus ».</p>
+    <a class="source" href="https://les-ecologistes-mei.org/decarboner-sans-denaturer-refonder-la-politique-energetique-francaise/" target="_blank" rel="noopener">source : les-ecologistes-mei.org ↗</a>
+    
+  </div><div class="prop">
+    <h4>Moratoire sur les infrastructures non indispensables</h4>
+    <p>« Je plaide en faveur d'un moratoire sur les nouvelles infrastructures non indispensables » ; « consolider l'offre ferroviaire partout où cela est possible ».</p>
+    <a class="source" href="https://les-ecologistes-mei.org/reponses-aux-questions-du-collectif-la-colere-des-sans-trains/" target="_blank" rel="noopener">source : les-ecologistes-mei.org ↗</a>
+    
+  </div><div class="prop">
+    <h4>Pesticides : sortie à l'horizon 2040</h4>
+    <p>Une sortie des pesticides qui « peut ainsi se concevoir à l'horizon 2040 » ; « Les produits les plus dangereux ou pour lesquels il persiste un doute sérieux doivent cependant être interdits immédiatement, sans dérogation » ; une « TVA non avantageuse pour les produits phytosanitaires ».</p>
+    <a class="source" href="https://les-ecologistes-mei.org/pesticides-accompagner-les-agriculteurs-plutot-que-contraindre/" target="_blank" rel="noopener">source : les-ecologistes-mei.org ↗</a>
+    
+  </div><div class="prop">
+    <h4>Vieillissement des forêts</h4>
+    <p>« Je défends notamment un plan national de vieillissement des forêts » et « la réduction des coupes rases ».</p>
+    <a class="source" href="https://les-ecologistes-mei.org/reponse-au-syndicat-des-exploitants-de-la-filiere-bois/" target="_blank" rel="noopener">source : les-ecologistes-mei.org ↗</a>
+    
+  </div>
+            <p class="carte-mesures__fiche"><a href="/programmes-2027/candidat/rohou/">Tout le programme d'Erwan Rohou →</a></p>
           </div>
-        </div>
-        <div class="ligne-cand">
-          <span class="avatar avatar--sm" style="--c:#F39C12;--ct:#121212" role="img" aria-label="Photo de Antoine Mikolajczak"><img src="/programmes-2027/img/candidats/mikolajczak.png" alt="Antoine Mikolajczak" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
-          <div class="ligne-cand__corps">
-            <a class="ligne-cand__nom" href="/programmes-2027/candidat/mikolajczak/">Antoine Mikolajczak</a> <span class="parti" style="--c:#F39C12;--ct:#121212">EQX</span>
-            <div style="margin-top:8px"><strong>Chambre citoyenne pour le climat</strong> — « Une Chambre citoyenne de 150 personnes tirées au sort, avec un droit de veto sur les lois qui la contredisent » ; « Ce veto ne peut être activé que lorsque la Chambre propose en retour un autre consensus sur le sujet bloqué ». <a class="source" href="https://parti-equinoxe.fr/programme-2027/proteger-le-climat-au-dela-dun-mandat/" target="_blank" rel="noopener">source ↗</a></div><div style="margin-top:8px"><strong>Taxe carbone redistribuée</strong> — Objectif minimal de 100 €/tCO2e d'ici 2030 ; « 80% des bénéfices de cette taxe sont redistribués aux ménages sous forme d'un revenu carbone mensuel ». <a class="source" href="https://parti-equinoxe.fr/programme-2027/recompenser-les-menages-les-plus-sobres/" target="_blank" rel="noopener">source ↗</a></div><div style="margin-top:8px"><strong>Nucléaire et EPR2</strong> — « Nous investissons dans le nucléaire (0,6 milliard d'euros) » ; « nous prêtons deux milliards d'euros à EDF pour les EPR2 et apportons 0,3 milliard aux petits réacteurs modulaires ». <a class="source" href="https://parti-equinoxe.fr/contre-budget-2027/" target="_blank" rel="noopener">source ↗</a></div>
+        </details>
+        <details class="carte-mesures" data-bord="autre" style="--c:#F39C12;--ct:#121212">
+          <summary>
+            <span class="avatar avatar--sm" style="--c:#F39C12;--ct:#121212" role="img" aria-label="Photo de Antoine Mikolajczak"><img src="/programmes-2027/img/candidats/mikolajczak.png" alt="Antoine Mikolajczak" width="44" height="44" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>
+            <span class="carte-mesures__qui"><span class="carte-mesures__nom">Antoine Mikolajczak</span><span class="carte-mesures__meta"><span class="parti" style="--c:#F39C12;--ct:#121212">EQX</span><span class="carte-mesures__nb">3 mesures</span></span></span>
+          </summary>
+          <div class="carte-mesures__corps">
+            <div class="prop">
+    <h4>Chambre citoyenne pour le climat</h4>
+    <p>« Une Chambre citoyenne de 150 personnes tirées au sort, avec un droit de veto sur les lois qui la contredisent » ; « Ce veto ne peut être activé que lorsque la Chambre propose en retour un autre consensus sur le sujet bloqué ».</p>
+    <a class="source" href="https://parti-equinoxe.fr/programme-2027/proteger-le-climat-au-dela-dun-mandat/" target="_blank" rel="noopener">source : parti-equinoxe.fr ↗</a>
+    
+  </div><div class="prop">
+    <h4>Taxe carbone redistribuée</h4>
+    <p>Objectif minimal de 100 €/tCO2e d'ici 2030 ; « 80% des bénéfices de cette taxe sont redistribués aux ménages sous forme d'un revenu carbone mensuel ».</p>
+    <a class="source" href="https://parti-equinoxe.fr/programme-2027/recompenser-les-menages-les-plus-sobres/" target="_blank" rel="noopener">source : parti-equinoxe.fr ↗</a>
+    
+  </div><div class="prop">
+    <h4>Nucléaire et EPR2</h4>
+    <p>« Nous investissons dans le nucléaire (0,6 milliard d'euros) » ; « nous prêtons deux milliards d'euros à EDF pour les EPR2 et apportons 0,3 milliard aux petits réacteurs modulaires ».</p>
+    <a class="source" href="https://parti-equinoxe.fr/contre-budget-2027/" target="_blank" rel="noopener">source : parti-equinoxe.fr ↗</a>
+    
+  </div>
+            <p class="carte-mesures__fiche"><a href="/programmes-2027/candidat/mikolajczak/">Tout le programme d'Antoine Mikolajczak →</a></p>
           </div>
-        </div>
+        </details>
+      </div>
     </section>
     <p class="small mono">Rien de publié sur ce thème : Arthaud, Labib, Bertrand, Asselineau, Zemmour, Riner, Markovic, Lalanne, Durif, Mathieu, Mlekuz.</p></main>
 
@@ -219,11 +666,11 @@
     <ul class="footer-liens"><li><a href="/programmes-2027/candidat/arthaud/">Nathalie Arthaud</a></li><li><a href="/programmes-2027/candidat/kazib/">Anasse Kazib</a></li><li><a href="/programmes-2027/candidat/labib/">Selma Labib</a></li><li><a href="/programmes-2027/candidat/melenchon/">Jean-Luc Mélenchon</a></li><li><a href="/programmes-2027/candidat/roussel/">Fabien Roussel</a></li><li><a href="/programmes-2027/candidat/branco/">Juan Branco</a></li><li><a href="/programmes-2027/candidat/glucksmann/">Raphaël Glucksmann</a></li><li><a href="/programmes-2027/candidat/batho/">Delphine Batho</a></li><li><a href="/programmes-2027/candidat/cazeneuve/">Bernard Cazeneuve</a></li><li><a href="/programmes-2027/candidat/attal/">Gabriel Attal</a></li><li><a href="/programmes-2027/candidat/becht/">Olivier Becht</a></li><li><a href="/programmes-2027/candidat/philippe/">Édouard Philippe</a></li><li><a href="/programmes-2027/candidat/retailleau/">Bruno Retailleau</a></li><li><a href="/programmes-2027/candidat/lisnard/">David Lisnard</a></li><li><a href="/programmes-2027/candidat/bertrand/">Xavier Bertrand</a></li><li><a href="/programmes-2027/candidat/platret/">Gilles Platret</a></li><li><a href="/programmes-2027/candidat/dupont-aignan/">Nicolas Dupont-Aignan</a></li><li><a href="/programmes-2027/candidat/philippot/">Florian Philippot</a></li><li><a href="/programmes-2027/candidat/asselineau/">François Asselineau</a></li><li><a href="/programmes-2027/candidat/le-pen/">Marine Le Pen</a></li><li><a href="/programmes-2027/candidat/zemmour/">Éric Zemmour</a></li><li><a href="/programmes-2027/candidat/polony/">Natacha Polony</a></li><li><a href="/programmes-2027/candidat/riner/">Teddy Riner</a></li><li><a href="/programmes-2027/candidat/egger/">Clara Egger</a></li><li><a href="/programmes-2027/candidat/villepin/">Dominique de Villepin</a></li><li><a href="/programmes-2027/candidat/rohou/">Erwan Rohou</a></li><li><a href="/programmes-2027/candidat/markovic/">Mira Markovic</a></li><li><a href="/programmes-2027/candidat/mikolajczak/">Antoine Mikolajczak</a></li><li><a href="/programmes-2027/candidat/lalanne/">Francis Lalanne</a></li><li><a href="/programmes-2027/candidat/durif/">Sylvain Durif</a></li><li><a href="/programmes-2027/candidat/mathieu/">Benoît Mathieu</a></li><li><a href="/programmes-2027/candidat/mlekuz/">Manolo Mlekuz</a></li></ul>
     <h2>Les thèmes</h2>
     <ul class="footer-liens"><li><a href="/programmes-2027/theme/economie/">Économie &amp; fiscalité</a></li><li><a href="/programmes-2027/theme/travail/">Travail &amp; retraites</a></li><li><a href="/programmes-2027/theme/pouvoir-achat/">Salaires &amp; pouvoir d'achat</a></li><li><a href="/programmes-2027/theme/ecologie/">Écologie &amp; énergie</a></li><li><a href="/programmes-2027/theme/immigration/">Immigration</a></li><li><a href="/programmes-2027/theme/securite/">Sécurité &amp; justice</a></li><li><a href="/programmes-2027/theme/sante/">Santé &amp; social</a></li><li><a href="/programmes-2027/theme/education/">Éducation &amp; jeunesse</a></li><li><a href="/programmes-2027/theme/europe/">Europe &amp; international</a></li><li><a href="/programmes-2027/theme/institutions/">Institutions &amp; démocratie</a></li></ul>
-    <p class="mono small" id="footer-update">Dernière mise à jour : 13 décembre 2026</p>
+    <p class="mono small" id="footer-update">Dernière mise à jour : 16 décembre 2026</p>
     <p class="small"><a href="/programmes-2027/methodo/">Méthodo &amp; sources</a> · Photos : Wikimedia Commons · <a href="https://github.com/Lingelo/programmes-2027">Données ouvertes sur GitHub</a></p>
   </footer>
 
-  <script type="module" src="/programmes-2027/js/app.js?v=dc874a4c"></script>
+  <script type="module" src="/programmes-2027/js/app.js?v=839375d4"></script>
 
 
 </body></html>

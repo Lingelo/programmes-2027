@@ -3,7 +3,7 @@
  "licence": "CC BY 4.0",
  "page": "https://www.france-vote.fr/donnees",
  "avertissement": "Lecture éditoriale et indicative des positions connues de chaque mouvement. Les candidatures et les programmes de 2027 ne sont pas arrêtés.",
- "recupereLe": "2026-12-13",
+ "recupereLe": "2026-12-16",
  "echelle": {
   "0": "Position nuancée, non tranchée ou absente",
   "1": "Plutôt favorable",
@@ -1219,7 +1219,12 @@
      "date": "2022-11-09"
     },
     "sec4": null,
-    "env1": null,
+    "env1": {
+     "url": "https://www.pcf.fr/journee_industrie_fr",
+     "titre": "Une nouvelle industrialisation pour la France - discours de Fabien Roussel",
+     "editeur": "PCF",
+     "date": "2025-05-21"
+    },
     "env2": {
      "url": "https://www.publicsenat.fr/actualites/politique/sortie-du-nucleaire-melenchon-et-jadot-ne-vivent-pas-dans-le-meme-monde-que",
      "titre": "Sortie du nucléaire : Mélenchon et Jadot « ne vivent pas dans le même monde que nous », tacle Fabien Roussel",
@@ -1347,7 +1352,7 @@
     "ins2": 1,
     "ins3": 2,
     "ins4": 1,
-    "env1": 1,
+    "env1": 2,
     "env2": 0,
     "env3": 0,
     "env4": 1,
@@ -1392,7 +1397,12 @@
      "date": "2026"
     },
     "sec4": null,
-    "env1": null,
+    "env1": {
+     "url": "https://ruches.org/le-projet",
+     "titre": "Le Projet 2027 — Programme en 6 piliers",
+     "editeur": "Ruches Françaises",
+     "date": "2026"
+    },
     "env2": {
      "url": "https://ruches.org/le-projet",
      "titre": "Le Projet 2027 — Programme en 6 piliers",
@@ -1420,7 +1430,12 @@
      "editeur": "Ruches Françaises",
      "date": "2026"
     },
-    "int1": null,
+    "int1": {
+     "url": "https://ruches.org/le-projet",
+     "titre": "La Voie — Programme de Juan Branco pour 2027",
+     "editeur": "Ruches Françaises",
+     "date": "2026"
+    },
     "int2": {
      "url": "https://ruches.org/le-projet",
      "titre": "Le Projet 2027 — Programme en 6 piliers",
@@ -1571,10 +1586,10 @@
     "sec3": null,
     "sec4": null,
     "env1": {
-     "url": "https://lesecologistes.fr/pages/358vv7W974UgosGhCBbIPT/notre-projet",
-     "titre": "Notre projet — texte d’orientation du Mouvement",
-     "editeur": "Les Écologistes (site officiel du parti)",
-     "date": "2025-04-19"
+     "url": "https://www.lejdd.fr/politique/nucleaire-que-proposent-les-candidats-a-la-presidentielle-190899",
+     "titre": "Nucléaire : que proposent les candidats à la présidentielle ?",
+     "editeur": "Le Journal du Dimanche",
+     "date": "2026-12-09"
     },
     "env2": null,
     "env3": {
@@ -1920,10 +1935,10 @@
      "date": "2024-11-22"
     },
     "int1": {
-     "url": "https://www.publicsenat.fr/actualites/politique/europeennes-2024-raphael-glucksmann-prone-dans-son-programme-une-revolution-ecologique",
-     "titre": "Européennes 2024 : Raphaël Glucksmann prône dans son programme une « révolution écologique »",
+     "url": "https://www.publicsenat.fr/actualites/international/aide-a-lukraine-que-proposent-les-candidats-a-la-presidentielle",
+     "titre": "Aide à l’Ukraine : que proposent les candidats à la présidentielle ?",
      "editeur": "Public Sénat",
-     "date": "2024-05-15"
+     "date": "2026-11-16"
     },
     "int2": null,
     "int3": null,
@@ -2468,7 +2483,12 @@
      "editeur": "Assemblée nationale",
      "date": "2024-10-15"
     },
-    "env1": null,
+    "env1": {
+     "url": "https://attalpresident.fr/programme/mesures/plan-messmer-2",
+     "titre": "Un plan Messmer II pour atteindre la neutralité carbone en 2050",
+     "editeur": "Attal Président (site officiel de campagne)",
+     "date": "2026-12-12"
+    },
     "env2": {
      "url": "https://www.linfodurable.fr/passe-darmes-retailleau-attal-sur-les-energies-renouvelables-51902",
      "titre": "Passe d'armes Retailleau-Attal sur les énergies renouvelables",
@@ -2506,7 +2526,12 @@
      "editeur": "Assemblée nationale (analyse du scrutin, 17e législature)",
      "date": "2024-11-26"
     },
-    "int1": null,
+    "int1": {
+     "url": "https://attalpresident.fr/actualites/gabriel-attal-dans-politico-europe-ukraine-ia-et-finances-publiques-quatre-priorites-pour-preparer-la-france-de-demain",
+     "titre": "Gabriel Attal dans POLITICO : Europe, Ukraine, IA et finances publiques, quatre priorités pour préparer la France de demain",
+     "editeur": "Attal président (site officiel de campagne)",
+     "date": "2026-09-24"
+    },
     "int2": null,
     "int3": {
      "url": "https://attalpresident.fr/programme/mesures/sanctuariser-budgets-regaliens",
@@ -2560,10 +2585,10 @@
      "date": "2024-01-30"
     },
     "edu2": {
-     "url": "https://lcp.fr/actualites/presidentielle-retour-du-certificat-d-etudes-revalorisation-des-salaires-ce-que-propose",
-     "titre": "Présidentielle: retour du certificat d’études, revalorisation des salaires… Ce que propose Gabriel Attal pour l’école",
-     "editeur": "LCP",
-     "date": "2026-08-25"
+     "url": "https://attalpresident.fr/programme/mesures/groupes-de-niveau-college",
+     "titre": "Rétablir les groupes de niveau au collège",
+     "editeur": "Gabriel Attal 2027 (site officiel de campagne)",
+     "date": "2026-09-09"
     },
     "edu3": {
      "url": "https://www.senat.fr/compte-rendu-commissions/20231009/cult.html",
@@ -2601,7 +2626,7 @@
     "san3": 0,
     "san4": -2,
     "edu1": 1,
-    "edu2": 1,
+    "edu2": 0,
     "edu3": -1,
     "edu4": 2,
     "imm1": 2,
@@ -2725,7 +2750,7 @@
      "url": "https://www.edouardphilippe.fr/programme/energie",
      "titre": "Le programme — Énergie",
      "editeur": "Édouard Philippe 2027 (site officiel de campagne)",
-     "date": "2026-11-12"
+     "date": "2026-11-18"
     },
     "env2": {
      "url": "https://www.edouardphilippe.fr/programme/energie",
@@ -2764,7 +2789,12 @@
      "date": "2026-11-18"
     },
     "eur4": null,
-    "int1": null,
+    "int1": {
+     "url": "https://www.edouardphilippe.fr/programme/defense",
+     "titre": "Le programme — Défense",
+     "editeur": "Édouard Philippe 2027 (site officiel de campagne)",
+     "date": "2026-11-18"
+    },
     "int2": null,
     "int3": {
      "url": "https://www.edouardphilippe.fr/programme/defense",
@@ -2822,7 +2852,12 @@
      "editeur": "Édouard Philippe 2027 (site officiel de campagne)",
      "date": "2026-11-12"
     },
-    "edu2": null,
+    "edu2": {
+     "url": "https://www.edouardphilippe.fr/programme/ecole",
+     "titre": "École — Le programme",
+     "editeur": "Avec Édouard 2027 (site officiel de campagne d’Édouard Philippe)",
+     "date": "2026-11-18"
+    },
     "edu3": null,
     "edu4": {
      "url": "https://www.edouardphilippe.fr/programme/ecole",
@@ -2833,7 +2868,7 @@
    },
    "boussole": {
     "eco": 79,
-    "soc": 5
+    "soc": 2
    }
   },
   "villepin": {
@@ -2877,7 +2912,7 @@
     "eur2": 0,
     "eur3": -2,
     "eur4": 1,
-    "int1": 0,
+    "int1": 2,
     "int2": 1,
     "int3": 1,
     "int4": -1
@@ -2919,7 +2954,12 @@
      "date": "2025-11-28"
     },
     "sec4": null,
-    "env1": null,
+    "env1": {
+     "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-1.html",
+     "titre": "Réussir à nouveau — Projet France 2027, chapitre 1 : Et si on se disait tout ?",
+     "editeur": "La France humaniste",
+     "date": "2026-11-20"
+    },
     "env2": {
      "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-1.html",
      "titre": "Réussir à nouveau — Projet France 2027, chapitre 1 : Et si on se disait tout ?",
@@ -2952,7 +2992,12 @@
      "editeur": "Public Sénat (avec AFP)",
      "date": "2019-07-04"
     },
-    "int1": null,
+    "int1": {
+     "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-11.html",
+     "titre": "Réussir à nouveau — Projet France 2027, chapitre 11 : Protégeons les Français, portons la voix de la France au service d’un ordre mondial multilatéral",
+     "editeur": "La France humaniste",
+     "date": "2026-11-20"
+    },
     "int2": null,
     "int3": {
      "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-6.html",
@@ -3006,7 +3051,7 @@
    },
    "boussole": {
     "eco": -21,
-    "soc": -27
+    "soc": -32
    }
   },
   "bertrand": {
@@ -3205,7 +3250,7 @@
     "san3": -1,
     "san4": -2,
     "edu1": 1,
-    "edu2": 2,
+    "edu2": 1,
     "edu3": -2,
     "edu4": 2,
     "imm1": 2,
@@ -3300,7 +3345,12 @@
      "editeur": "Nouvelle Énergie (mouvement de David Lisnard)",
      "date": "2026"
     },
-    "env1": null,
+    "env1": {
+     "url": "https://www.unenouvelleenergie.fr/questions/quel-candidat-veut-construire-de-nouveaux-reacteurs-nucleaires/",
+     "titre": "Quel candidat à la présidentielle 2027 veut construire de nouveaux réacteurs nucléaires ?",
+     "editeur": "Nouvelle Énergie (parti de David Lisnard)",
+     "date": "2026-11-27"
+    },
     "env2": {
      "url": "https://www.unenouvelleenergie.fr/questions/quel-candidat-defend-une-ecologie-pragmatique-et-non-punitive/",
      "titre": "Quel candidat à la présidentielle 2027 défend une écologie pragmatique et non punitive ?",
@@ -3333,7 +3383,12 @@
      "date": "2026-06-17"
     },
     "eur4": null,
-    "int1": null,
+    "int1": {
+     "url": "https://www.unenouvelleenergie.fr/questions/quelle-est-la-position-de-david-lisnard-sur-la-guerre-en-ukraine/",
+     "titre": "Quelle est la position de David Lisnard sur la guerre en Ukraine ?",
+     "editeur": "Nouvelle Énergie (parti de David Lisnard)",
+     "date": "2026-11-27"
+    },
     "int2": null,
     "int3": {
      "url": "https://www.unenouvelleenergie.fr/questions/quel-candidat-veut-renforcer-l-armee/",
@@ -3396,7 +3451,12 @@
      "editeur": "Nouvelle Énergie",
      "date": "2026-10-16"
     },
-    "edu2": null,
+    "edu2": {
+     "url": "https://www.unenouvelleenergie.fr/questions/quelles-sont-les-propositions-de-david-lisnard-pour-l-ecole/",
+     "titre": "Quelles sont les propositions de David Lisnard pour l’école ?",
+     "editeur": "Nouvelle Énergie (parti de David Lisnard)",
+     "date": "2026-12-11"
+    },
     "edu3": {
      "url": "https://www.unenouvelleenergie.fr/questions/quel-candidat-propose-le-cheque-education/",
      "titre": "Quel candidat à la présidentielle 2027 propose le chèque éducation ?",
@@ -3412,7 +3472,7 @@
    },
    "boussole": {
     "eco": 92,
-    "soc": 57
+    "soc": 55
    }
   },
   "retailleau": {
@@ -3456,7 +3516,7 @@
     "eur2": 2,
     "eur3": -2,
     "eur4": 2,
-    "int1": 1,
+    "int1": 2,
     "int2": -1,
     "int3": 2,
     "int4": 2
@@ -3549,10 +3609,10 @@
      "date": "2023-11-29"
     },
     "env1": {
-     "url": "https://republicains.fr/nos-propositions/",
-     "titre": "Nos propositions — Une électricité décarbonée bon marché pour tous les Français",
-     "editeur": "Les Républicains (site officiel du parti)",
-     "date": "2026"
+     "url": "https://www.avecretailleau.fr/projet/mesure/construire-les-epr2-dans-les-couts-et-delais-prevus",
+     "titre": "Mesure 84 — Construire les EPR2 dans les coûts et délais prévus",
+     "editeur": "Bruno Retailleau 2027 (site officiel de campagne)",
+     "date": "2026-09-22"
     },
     "env2": {
      "url": "https://www.linfodurable.fr/passe-darmes-retailleau-attal-sur-les-energies-renouvelables-51902",
@@ -3597,10 +3657,10 @@
      "date": "2026-01-07"
     },
     "int1": {
-     "url": "https://www.publicsenat.fr/actualites/international/direct-guerre-en-ukraine-suivez-le-debat-et-le-vote-au-senat-sur-laccord-de-securite",
-     "titre": "Le Sénat approuve massivement l’accord de sécurité entre la France et l’Ukraine",
+     "url": "https://www.publicsenat.fr/actualites/international/aide-a-lukraine-que-proposent-les-candidats-a-la-presidentielle",
+     "titre": "Aide à l’Ukraine : que proposent les candidats à la présidentielle ?",
      "editeur": "Public Sénat",
-     "date": "2024-03-13"
+     "date": "2026-11-16"
     },
     "int2": null,
     "int3": {
@@ -3685,7 +3745,7 @@
    },
    "boussole": {
     "eco": 96,
-    "soc": 70
+    "soc": 68
    }
   },
   "dupont-aignan": {
@@ -3729,7 +3789,7 @@
     "eur2": 2,
     "eur3": 2,
     "eur4": 2,
-    "int1": -1,
+    "int1": -2,
     "int2": 2,
     "int3": 1,
     "int4": 2
@@ -3781,7 +3841,12 @@
      "editeur": "Debout la France",
      "date": "2026-10-12"
     },
-    "env1": null,
+    "env1": {
+     "url": "https://www.debout-la-france.fr/projet/environnement-energie/",
+     "titre": "Environnement et Énergie",
+     "editeur": "Debout la France (site officiel du parti)",
+     "date": "2025-10-29"
+    },
     "env2": {
      "url": "https://www.debout-la-france.fr/projet/environnement-energie/",
      "titre": "Environnement et Énergie",
@@ -3815,10 +3880,10 @@
      "date": "2026-11-25"
     },
     "int1": {
-     "url": "https://www.debout-la-france.fr/projet/defense/",
-     "titre": "Notre projet — Défense nationale",
-     "editeur": "Debout la France (site officiel du parti)",
-     "date": "2026"
+     "url": "https://www.sudradio.fr/linvite-politique/ukraine-nous-avons-la-chance-davoir-donald-trump-qui-veut-la-paix-affirme-nicolas-dupont-aignan",
+     "titre": "Ukraine : « Nous avons la chance d'avoir Donald Trump qui veut la paix » affirme Nicolas Dupont-Aignan",
+     "editeur": "Sud Radio",
+     "date": "2025-03-04"
     },
     "int2": {
      "url": "https://www.debout-la-france.fr/projet/defense/",
@@ -3893,7 +3958,7 @@
    },
    "boussole": {
     "eco": -8,
-    "soc": 89
+    "soc": 91
    }
   },
   "asselineau": {
@@ -3914,7 +3979,7 @@
     "san3": 0,
     "san4": 1,
     "edu1": 0,
-    "edu2": 0,
+    "edu2": 1,
     "edu3": 0,
     "edu4": 0,
     "imm1": 1,
@@ -4040,13 +4105,18 @@
     "san3": null,
     "san4": null,
     "edu1": null,
-    "edu2": null,
+    "edu2": {
+     "url": "https://www.letudiant.fr/etudes/francois-asselineau-je-veux-un-erasmus-planetaire.html",
+     "titre": "François Asselineau : « Je veux un Erasmus planétaire ! »",
+     "editeur": "L’Étudiant (entretien, par Natacha Lefauconnier)",
+     "date": "2017-04-18"
+    },
     "edu3": null,
     "edu4": null
    },
    "boussole": {
     "eco": -29,
-    "soc": 50
+    "soc": 52
    }
   },
   "philippot": {
@@ -4137,7 +4207,12 @@
      "editeur": "Les Patriotes",
      "date": "2026"
     },
-    "env1": null,
+    "env1": {
+     "url": "https://les-patriotes.fr/wp-content/uploads/2026/09/Projet-pour-la-France-2026-v2.pdf",
+     "titre": "Grandes orientations pour un projet patriote (édition 2026-2027)",
+     "editeur": "Les Patriotes",
+     "date": "2026"
+    },
     "env2": {
      "url": "https://les-patriotes.fr/wp-content/uploads/2026/09/Projet-pour-la-France-2026-v2.pdf",
      "titre": "Grandes orientations pour un projet patriote (édition 2026-2027)",
@@ -4170,7 +4245,12 @@
      "editeur": "Les Patriotes",
      "date": "2026"
     },
-    "int1": null,
+    "int1": {
+     "url": "https://les-patriotes.fr/wp-content/uploads/2026/09/Projet-pour-la-France-2026-v2.pdf",
+     "titre": "Grandes orientations pour un projet patriote (édition 2026-2027)",
+     "editeur": "Les Patriotes",
+     "date": "2026"
+    },
     "int2": {
      "url": "https://les-patriotes.fr/wp-content/uploads/2026/09/Projet-pour-la-France-2026-v2.pdf",
      "titre": "Grandes orientations pour un projet patriote (édition 2026-2027)",
@@ -4253,7 +4333,7 @@
     "eur2": 2,
     "eur3": -1,
     "eur4": 2,
-    "int1": 0,
+    "int1": 1,
     "int2": 1,
     "int3": 1,
     "int4": 2
@@ -4356,10 +4436,10 @@
      "date": "2024-05-29"
     },
     "env1": {
-     "url": "https://rassemblementnational.fr/22-mesures",
-     "titre": "22 mesures pour 2022",
-     "editeur": "Rassemblement national",
-     "date": "2026-07-21"
+     "url": "https://www.lejdd.fr/politique/nucleaire-que-proposent-les-candidats-a-la-presidentielle-190899",
+     "titre": "Nucléaire : que proposent les candidats à la présidentielle ?",
+     "editeur": "Le Journal du Dimanche",
+     "date": "2026-12-09"
     },
     "env2": {
      "url": "https://rassemblementnational.fr/22-mesures",
@@ -4404,10 +4484,10 @@
      "date": "2025-02-19"
     },
     "int1": {
-     "url": "https://www.assemblee-nationale.fr/dyn/16/scrutins/3461",
-     "titre": "Analyse du scrutin public n° 3461 sur la déclaration du Gouvernement relative au débat sur l’accord de sécurité franco-ukrainien et la situation en Ukraine",
-     "editeur": "Assemblée nationale",
-     "date": "2024-03-12"
+     "url": "https://www.publicsenat.fr/actualites/international/aide-a-lukraine-que-proposent-les-candidats-a-la-presidentielle",
+     "titre": "Aide à l’Ukraine : que proposent les candidats à la présidentielle ?",
+     "editeur": "Public Sénat",
+     "date": "2026-11-16"
     },
     "int2": {
      "url": "https://www.assemblee-nationale.fr/dyn/16/amendements/1234/AN/1731.pdf",
@@ -4497,7 +4577,7 @@
    },
    "boussole": {
     "eco": 0,
-    "soc": 84
+    "soc": 82
    }
   },
   "zemmour": {
@@ -4705,10 +4785,10 @@
      "date": "2022-01-10"
     },
     "edu2": {
-     "url": "https://xn--ambitionsant2022-mqb.fhf.fr/medias/ez-programme-2022-final6-compressed-623218e2a2ef4036050815.pdf",
-     "titre": "Pour que la France reste la France — Mon programme",
-     "editeur": "Reconquête (document de campagne, hébergé par la Fédération hospitalière de France)",
-     "date": "2022-03-16"
+     "url": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-sante-justice-education-cultureque-retenir-du-grand-oral-des-candidats-sur-les-services-publics",
+     "titre": "Présidentielle 2027 : santé, justice, éducation, culture… Que retenir du grand oral des candidats sur les services publics",
+     "editeur": "Public Sénat (par Emma Bador-Fritche)",
+     "date": "2026-11-12"
     },
     "edu3": null,
     "edu4": null

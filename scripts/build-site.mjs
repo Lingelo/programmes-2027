@@ -281,6 +281,11 @@ async function rendre(p) {
     e.querySelectorAll('.compte').forEach((c) => { c.classList.remove('compte--parti', 'compte--fini'); c.style.removeProperty('--nv'); if (!c.getAttribute('style')) c.removeAttribute('style'); });
     e.querySelectorAll('.cand--entree').forEach((c) => { c.classList.remove('cand--entree'); c.style.removeProperty('--retard'); });
   });
+  // Commandes qui ne fonctionnent qu'avec JavaScript (filtre des mesures d'une page thème…) : masquées dans la page
+  // générée, affichées par js/app.js. Scène animée du « qui pense quoi » : jamais dans la page générée (axe statique).
+  doc.querySelectorAll('[data-js-seulement]').forEach((e) => e.setAttribute('hidden', ''));
+  doc.querySelectorAll('.qpq__piste').forEach((e) => e.remove());
+  doc.querySelectorAll('.qpq').forEach((e) => { e.classList.remove('qpq--anime'); e.querySelector('.qpq__etapes')?.removeAttribute('hidden'); });
   doc.querySelectorAll('.hero__aller').forEach((a) => a.classList.remove('appel'));
   doc.querySelectorAll('.moment').forEach((m) => m.classList.remove('moment--gl'));
   doc.querySelectorAll('.moment__fond').forEach((f) => { f.replaceChildren(); f.className = 'moment__fond'; for (const k of ['fond', 'raison', 'intervalle', 'palier', 'extremes']) delete f.dataset[k]; });

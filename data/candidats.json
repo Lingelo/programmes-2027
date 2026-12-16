@@ -66,52 +66,112 @@
     {
       "id": "economie",
       "label": "Économie & fiscalité",
-      "emoji": "💶"
+      "couleur": "#4FD3EE",
+      "grille": [
+        "eco1",
+        "eco2",
+        "eco3",
+        "eco4"
+      ]
     },
     {
       "id": "travail",
       "label": "Travail & retraites",
-      "emoji": "🛠️"
+      "couleur": "#F49852",
+      "grille": [
+        "soc1",
+        "soc3",
+        "soc4"
+      ]
     },
     {
       "id": "pouvoir-achat",
       "label": "Salaires & pouvoir d'achat",
-      "emoji": "🛒"
+      "couleur": "#F18474",
+      "grille": [
+        "soc2"
+      ]
     },
     {
       "id": "ecologie",
       "label": "Écologie & énergie",
-      "emoji": "🌱"
+      "couleur": "#66DA62",
+      "grille": [
+        "env1",
+        "env2",
+        "env3",
+        "env4"
+      ]
     },
     {
       "id": "immigration",
       "label": "Immigration",
-      "emoji": "🛂"
+      "couleur": "#B07EF1",
+      "grille": [
+        "imm1",
+        "imm2",
+        "imm3",
+        "imm4"
+      ]
     },
     {
       "id": "securite",
       "label": "Sécurité & justice",
-      "emoji": "🚓"
+      "couleur": "#6AA9F0",
+      "grille": [
+        "sec1",
+        "sec2",
+        "sec3",
+        "sec4"
+      ]
     },
     {
       "id": "sante",
       "label": "Santé & social",
-      "emoji": "🩺"
+      "couleur": "#6CE5B8",
+      "grille": [
+        "san1",
+        "san2",
+        "san3",
+        "san4"
+      ]
     },
     {
       "id": "education",
       "label": "Éducation & jeunesse",
-      "emoji": "🎓"
+      "couleur": "#D8ED6E",
+      "grille": [
+        "edu1",
+        "edu2",
+        "edu3",
+        "edu4"
+      ]
     },
     {
       "id": "europe",
       "label": "Europe & international",
-      "emoji": "🇪🇺"
+      "couleur": "#888FF2",
+      "grille": [
+        "eur1",
+        "eur2",
+        "eur3",
+        "eur4",
+        "int1",
+        "int2",
+        "int3",
+        "int4"
+      ]
     },
     {
       "id": "institutions",
       "label": "Institutions & démocratie",
-      "emoji": "🏛️"
+      "couleur": "#E277EE",
+      "grille": [
+        "ins1",
+        "ins2",
+        "ins3",
+        "ins4"
+      ]
     }
   ],
   "enjeux": [
@@ -4094,6 +4154,7 @@
       "photoCredit": "https://commons.wikimedia.org/wiki/File:David_Lisnard_en_2026.jpg",
       "biographie": {
         "paragraphes": [
+          "Cette page est l’objet d’un important désaccord entre participants et ne peut temporairement pas être modifiée.",
           "Les contributeurs sont tenus de ne pas participer à une guerre d’édition sous peine de blocage.",
           "David Lisnard (/da.vid lis.naʁ/), né le 2 février 1969 à Limoges (Haute-Vienne), est un homme politique français.",
           "Successivement membre du Rassemblement pour la République, de l'Union pour un mouvement populaire (UMP) puis des Républicains (LR), il est président-fondateur du parti libéral-conservateur Nouvelle Énergie (NE).",
@@ -4139,7 +4200,7 @@
             "fin": null
           }
         ],
-        "majLe": "2026-12-13"
+        "majLe": "2026-12-14"
       }
     },
     {

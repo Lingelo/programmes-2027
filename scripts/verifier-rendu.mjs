@@ -53,7 +53,7 @@ const serveur = createServer(async (req, res) => {
 await new Promise((r) => serveur.listen(0, '127.0.0.1', r));
 const ORIGINE = `http://127.0.0.1:${serveur.address().port}${BASE}`;
 
-const principales = ['', 'candidats/', 'themes/', 'theme/travail/', 'signatures/', 'statistiques/', 'methodo/', 'comparer/', 'comparer/?c=zemmour,polony,becht,egger', 'comparer/?c=arthaud,kazib,melenchon,labib'];
+const principales = ['', 'candidats/', 'themes/', 'theme/travail/', 'theme/ecologie/', 'theme/europe/', 'signatures/', 'statistiques/', 'methodo/', 'comparer/', 'comparer/?c=zemmour,polony,becht,egger', 'comparer/?c=arthaud,kazib,melenchon,labib'];
 let pages = principales;
 if (!rapide) {
   const duels = (await readdir(join(RACINE, 'comparer')).catch(() => [])).filter((d) => d.includes('-vs-')).filter((_, i) => i % 6 === 0);
@@ -234,6 +234,74 @@ async function controlerAccueil(page, w) {
   return out;
 }
 
+// ---------- Page thème : « Qui pense quoi » ----------
+// Scène animée (mouvement permis) : à chaque question, tous les visages sont posés, aucun ne recouvre un autre ni ne
+// sort du plateau, chaque groupe est dans sa colonne. Axe statique (sans animation, sans JavaScript) : aucun visage
+// sur un autre. Longueurs (scène plus haute que l'écran, page très longue) : avertissements seulement.
+const MAX_ECRANS_THEME = 9; // hauteur de page, en écrans, au-delà de laquelle on avertit (mesuré : 7,4 au plus, déc. 2026)
+function etatQpq() {
+  const out = [];
+  const inter = (a, b) => a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1;
+  const piste = document.querySelector('.qpq__piste');
+  const plateau = piste?.querySelector('.qpq__plateau');
+  if (!piste || !plateau) return ['scène absente'];
+  const cadre = plateau.getBoundingClientRect();
+  const faces = [...plateau.querySelectorAll('.qpq__v')].map((b) => ({ id: b.dataset.id, r: b.getBoundingClientRect(), sans: b.classList.contains('qpq__v--sans') }));
+  for (let i = 0; i < faces.length; i++) for (let j = i + 1; j < faces.length; j++)
+    if (inter(faces[i].r, faces[j].r)) out.push(`visages « ${faces[i].id} » et « ${faces[j].id} » superposés`);
+  faces.forEach((f) => { if (f.r.left < cadre.left - 1 || f.r.right > cadre.right + 1 || f.r.top < cadre.top - 1 || f.r.bottom > cadre.bottom + 1) out.push(`visage « ${f.id} » hors du plateau`); });
+  // Chaque visage placé est dans la colonne de son niveau (ordre : soutien net → opposition nette)
+  const colonnes = [...plateau.querySelectorAll('.qpq__colonne')].map((c) => c.getBoundingClientRect());
+  const niveaux = ['Soutien net', 'Plutôt favorable', 'Nuancé', 'Plutôt opposé', 'Opposition nette'];
+  faces.filter((f) => !f.sans).forEach((f) => {
+    const lib = plateau.querySelector(`[data-id="${f.id}"]`).getAttribute('aria-label').split(' : ').pop();
+    const col = colonnes[niveaux.indexOf(lib)];
+    const cx = (f.r.left + f.r.right) / 2;
+    if (!col || cx < col.left || cx > col.right) out.push(`visage « ${f.id} » (${lib}) hors de sa colonne`);
+  });
+  const scene = piste.querySelector('.qpq__scene').getBoundingClientRect();
+  if (scene.height > innerHeight + 1) out.push(`ALERTE : scène plus haute que l'écran (${Math.round(scene.height)} px)`);
+  return out;
+}
+function axeStatique() {
+  const out = [];
+  if (document.querySelector('.qpq__piste')) out.push('scène animée présente sans animation');
+  const etapes = [...document.querySelectorAll('.qpq__etape')];
+  if (!etapes.length) out.push('axe statique absent');
+  etapes.forEach((e, k) => {
+    if (!e.getBoundingClientRect().height) out.push(`question ${k + 1} masquée`);
+    const items = [...e.querySelectorAll('.qpq__item')].map((x) => x.getBoundingClientRect());
+    for (let i = 0; i < items.length; i++) for (let j = i + 1; j < items.length; j++) {
+      const [a, b] = [items[i], items[j]];
+      if (a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1) { out.push(`question ${k + 1} : deux visages superposés`); return; }
+    }
+  });
+  return out;
+}
+async function controlerTheme(page) {
+  const out = [];
+  const ecrans = await page.evaluate(() => document.documentElement.scrollHeight / innerHeight);
+  if (ecrans > MAX_ECRANS_THEME) out.push(`${ALERTE}page thème longue de ${ecrans.toFixed(1)} écrans (au-delà de ${MAX_ECRANS_THEME})`);
+  const n = await page.evaluate(() => +(document.querySelector('.qpq__piste')?.dataset.n || 0));
+  if (!n) return out;
+  for (let i = 0; i < n; i++) {
+    // Défilement jusqu'au milieu de l'étape i, puis attente de la fin du glissement
+    await page.evaluate((k) => {
+      const piste = document.querySelector('.qpq__piste');
+      const haut = parseFloat(getComputedStyle(piste.querySelector('.qpq__scene')).top) || 0;
+      const pas = (piste.offsetHeight - piste.querySelector('.qpq__scene').offsetHeight) / Math.max(1, +piste.dataset.n - 1);
+      scrollTo({ top: Math.round(scrollY + piste.getBoundingClientRect().top - haut + k * pas), behavior: 'instant' });
+    }, i);
+    await page.waitForTimeout(120);
+    await attendreAnimations(page);
+    const etape = await page.evaluate(() => +document.querySelector('.qpq__piste').dataset.etape);
+    if (etape !== i) out.push(`qui pense quoi : étape ${etape + 1} affichée au lieu de ${i + 1}`);
+    out.push(...(await page.evaluate(etatQpq)).map((x) => (x.startsWith(ALERTE) ? x.replace(ALERTE, `${ALERTE}qui pense quoi, question ${i + 1} : `) : `qui pense quoi, question ${i + 1} : ${x}`)));
+  }
+  await page.evaluate(() => scrollTo(0, 0));
+  return out;
+}
+
 const { chromium } = await chargerPlaywright();
 const navigateur = await chromium.launch();
 const problemes = [];
@@ -286,6 +354,7 @@ for (const w of largeurs) {
       return out;
     });
     if (u === '') trouves.push(...await controlerAccueil(page, w));
+    if (u.startsWith('theme/')) trouves.push(...await controlerTheme(page));
     for (const x of [...new Set([...erreursJs.map((e) => `erreur JS : ${e}`), ...trouves])]) {
       const ligne = `${String(w).padEnd(5)} /${u.padEnd(44)} ${x.replace(ALERTE, '')}`;
       (x.startsWith(ALERTE) ? avertissements : problemes).push(ligne);
@@ -319,6 +388,25 @@ for (const w of [390, 1280]) {
     if (mode !== 'sans WebGL') for (const x of await page.evaluate(etatFinalAccueil)) problemes.push(`${etiquette} ${x}`);
     if (opts.javaScriptEnabled !== false) for (const x of await page.evaluate(contrasteAccueil)) problemes.push(`${etiquette} ${x}`);
     for (const e of erreurs) problemes.push(`${etiquette} erreur JS : ${e}`);
+    await ctx.close();
+  }
+}
+// Page thème sans animation (prefers-reduced-motion) et sans JavaScript : axe statique par question, lisible ;
+// filtre des mesures masqué sans JavaScript (il ne fonctionnerait pas).
+for (const w of [390, 1280]) {
+  for (const [mode, opts] of [['reduced-motion', { reducedMotion: 'reduce' }], ['sans JavaScript', { javaScriptEnabled: false }]]) {
+    const ctx = await navigateur.newContext({ viewport: { width: w, height: 900 }, ...opts });
+    const page = await ctx.newPage();
+    const erreurs = [];
+    page.on('pageerror', (e) => erreurs.push(e.message));
+    for (const u of ['theme/ecologie/', 'theme/europe/']) {
+      await page.goto(ORIGINE + u, { waitUntil: 'load' });
+      if (opts.javaScriptEnabled !== false) await page.waitForFunction(() => document.documentElement.dataset.rendu, null, { timeout: 5000 }).catch(() => erreurs.push('rendu jamais terminé'));
+      const etiquette = `${String(w).padEnd(5)} /${u} ${mode} :`;
+      for (const x of await page.evaluate(axeStatique)) problemes.push(`${etiquette} ${x}`);
+      if (opts.javaScriptEnabled === false && await page.evaluate(() => !!document.querySelector('.mesures__filtres:not([hidden])'))) problemes.push(`${etiquette} filtre des mesures visible sans JavaScript`);
+    }
+    for (const e of erreurs) problemes.push(`${String(w).padEnd(5)} /theme/ ${mode} : erreur JS : ${e}`);
     await ctx.close();
   }
 }

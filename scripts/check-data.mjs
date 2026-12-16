@@ -87,6 +87,37 @@ for (const c of d.candidats) {
   }
 }
 
+// Thèmes : couleur (code le thème, jamais un parti) et questions de la grille rattachées.
+// Couleur : #rrggbb, texte encre (#121212) lisible dessus (WCAG AA, 4,5:1) — erreur, seul un humain modifie les thèmes.
+// Rattachements à data/francevote.json et proximité avec la couleur d'un candidat : avertissements, car le fichier
+// France-Vote est synchronisé automatiquement et le robot quotidien ne doit jamais échouer pour une question de design.
+{
+  const lin = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; };
+  const rgb = (h) => { const n = parseInt(h.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; };
+  const lum = (h) => rgb(h).reduce((s, v, i) => s + lin(v) * [0.2126, 0.7152, 0.0722][i], 0);
+  const contraste = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+  // Écart perceptuel approximatif (« redmean ») : en dessous de 60, deux couleurs se confondent à l'œil
+  const ecart = (a, b) => { const [x, y] = [rgb(a), rgb(b)]; const rm = (x[0] + y[0]) / 2; return Math.sqrt((2 + rm / 256) * (x[0] - y[0]) ** 2 + 4 * (x[1] - y[1]) ** 2 + (2 + (255 - rm) / 256) * (x[2] - y[2]) ** 2); };
+  const fv = JSON.parse(await readFile(new URL('../data/francevote.json', import.meta.url), 'utf8').catch(() => 'null'));
+  const propsFV = new Set((fv?.propositions || []).map((p) => p.id));
+  const rattachees = new Set();
+  for (const t of d.themes) {
+    if (!/^[a-z0-9-]+$/.test(t.id || '')) erreurs.push(`thème « ${t.id} » : identifiant invalide (minuscules, chiffres, tirets)`);
+    if (!/^#[0-9a-f]{6}$/i.test(t.couleur || '')) { erreurs.push(`thème « ${t.id} » : couleur manquante ou invalide (#rrggbb attendu)`); continue; }
+    const r = contraste(t.couleur, '#121212');
+    if (r < 4.5) erreurs.push(`thème « ${t.id} » : texte encre peu lisible sur ${t.couleur} (${r.toFixed(2)}:1, 4,5:1 au moins)`);
+    for (const c of d.candidats) {
+      if (c.statut !== 'retiré' && /^#[0-9a-f]{6}$/i.test(c.couleur) && ecart(t.couleur, c.couleur) < 60) avertissements.push(`thème « ${t.id} » : couleur ${t.couleur} proche de celle de ${c.id} (${c.couleur}) ; la couleur d'un thème ne doit pas évoquer un parti`);
+    }
+    if (t.grille !== undefined && !Array.isArray(t.grille)) erreurs.push(`thème « ${t.id} » : « grille » doit être une liste d'identifiants de propositions`);
+    for (const pid of Array.isArray(t.grille) ? t.grille : []) {
+      rattachees.add(pid);
+      if (propsFV.size && !propsFV.has(pid)) avertissements.push(`thème « ${t.id} » : proposition « ${pid} » absente de data/francevote.json (ignorée sur la page du thème)`);
+    }
+  }
+  for (const pid of propsFV) if (!rattachees.has(pid)) avertissements.push(`proposition « ${pid} » de la grille rattachée à aucun thème (themes[].grille) : absente des pages thème`);
+}
+
 // Positions complémentaires (40 propositions) : candidats et propositions existants, sources précises
 try {
   const comp = JSON.parse(await readFile(new URL('../data/positions-complementaires.json', import.meta.url), 'utf8'));
