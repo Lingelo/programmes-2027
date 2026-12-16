@@ -3,7 +3,7 @@
  "licence": "CC BY 4.0",
  "page": "https://www.france-vote.fr/donnees",
  "avertissement": "Lecture éditoriale et indicative des positions connues de chaque mouvement. Les candidatures et les programmes de 2027 ne sont pas arrêtés.",
- "recupereLe": "2026-12-15",
+ "recupereLe": "2026-12-16",
  "echelle": {
   "0": "Position nuancée, non tranchée ou absente",
   "1": "Plutôt favorable",
@@ -2585,10 +2585,10 @@
      "date": "2024-01-30"
     },
     "edu2": {
-     "url": "https://lcp.fr/actualites/presidentielle-retour-du-certificat-d-etudes-revalorisation-des-salaires-ce-que-propose",
-     "titre": "Présidentielle: retour du certificat d’études, revalorisation des salaires… Ce que propose Gabriel Attal pour l’école",
-     "editeur": "LCP",
-     "date": "2026-08-25"
+     "url": "https://attalpresident.fr/programme/mesures/groupes-de-niveau-college",
+     "titre": "Rétablir les groupes de niveau au collège",
+     "editeur": "Gabriel Attal 2027 (site officiel de campagne)",
+     "date": "2026-09-09"
     },
     "edu3": {
      "url": "https://www.senat.fr/compte-rendu-commissions/20231009/cult.html",
@@ -2626,7 +2626,7 @@
     "san3": 0,
     "san4": -2,
     "edu1": 1,
-    "edu2": 1,
+    "edu2": 0,
     "edu3": -1,
     "edu4": 2,
     "imm1": 2,
@@ -2852,7 +2852,12 @@
      "editeur": "Édouard Philippe 2027 (site officiel de campagne)",
      "date": "2026-11-12"
     },
-    "edu2": null,
+    "edu2": {
+     "url": "https://www.edouardphilippe.fr/programme/ecole",
+     "titre": "École — Le programme",
+     "editeur": "Avec Édouard 2027 (site officiel de campagne d’Édouard Philippe)",
+     "date": "2026-11-18"
+    },
     "edu3": null,
     "edu4": {
      "url": "https://www.edouardphilippe.fr/programme/ecole",
@@ -2863,7 +2868,7 @@
    },
    "boussole": {
     "eco": 79,
-    "soc": 5
+    "soc": 2
    }
   },
   "villepin": {
@@ -3245,7 +3250,7 @@
     "san3": -1,
     "san4": -2,
     "edu1": 1,
-    "edu2": 2,
+    "edu2": 1,
     "edu3": -2,
     "edu4": 2,
     "imm1": 2,
@@ -3446,7 +3451,12 @@
      "editeur": "Nouvelle Énergie",
      "date": "2026-10-16"
     },
-    "edu2": null,
+    "edu2": {
+     "url": "https://www.unenouvelleenergie.fr/questions/quelles-sont-les-propositions-de-david-lisnard-pour-l-ecole/",
+     "titre": "Quelles sont les propositions de David Lisnard pour l’école ?",
+     "editeur": "Nouvelle Énergie (parti de David Lisnard)",
+     "date": "2026-12-11"
+    },
     "edu3": {
      "url": "https://www.unenouvelleenergie.fr/questions/quel-candidat-propose-le-cheque-education/",
      "titre": "Quel candidat à la présidentielle 2027 propose le chèque éducation ?",
@@ -3462,7 +3472,7 @@
    },
    "boussole": {
     "eco": 92,
-    "soc": 57
+    "soc": 55
    }
   },
   "retailleau": {
@@ -3969,7 +3979,7 @@
     "san3": 0,
     "san4": 1,
     "edu1": 0,
-    "edu2": 0,
+    "edu2": 1,
     "edu3": 0,
     "edu4": 0,
     "imm1": 1,
@@ -4095,13 +4105,18 @@
     "san3": null,
     "san4": null,
     "edu1": null,
-    "edu2": null,
+    "edu2": {
+     "url": "https://www.letudiant.fr/etudes/francois-asselineau-je-veux-un-erasmus-planetaire.html",
+     "titre": "François Asselineau : « Je veux un Erasmus planétaire ! »",
+     "editeur": "L’Étudiant (entretien, par Natacha Lefauconnier)",
+     "date": "2017-04-18"
+    },
     "edu3": null,
     "edu4": null
    },
    "boussole": {
     "eco": -29,
-    "soc": 50
+    "soc": 52
    }
   },
   "philippot": {
@@ -4770,10 +4785,10 @@
      "date": "2022-01-10"
     },
     "edu2": {
-     "url": "https://xn--ambitionsant2022-mqb.fhf.fr/medias/ez-programme-2022-final6-compressed-623218e2a2ef4036050815.pdf",
-     "titre": "Pour que la France reste la France — Mon programme",
-     "editeur": "Reconquête (document de campagne, hébergé par la Fédération hospitalière de France)",
-     "date": "2022-03-16"
+     "url": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-sante-justice-education-cultureque-retenir-du-grand-oral-des-candidats-sur-les-services-publics",
+     "titre": "Présidentielle 2027 : santé, justice, éducation, culture… Que retenir du grand oral des candidats sur les services publics",
+     "editeur": "Public Sénat (par Emma Bador-Fritche)",
+     "date": "2026-11-12"
     },
     "edu3": null,
     "edu4": null
