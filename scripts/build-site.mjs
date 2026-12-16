@@ -206,6 +206,16 @@ ajouter({
   jsonld: [fil({ name: 'Méthodo', chemin: 'methodo/' })],
 });
 
+// Date de mise à jour (<lastmod>) : celle affichée par la page (MENTIONS_MAJ dans js/app.js), lue après le rendu.
+ajouter({
+  chemin: 'mentions-legales/',
+  titre: 'Mentions légales | Programmes 2027',
+  description: 'Mentions légales du comparatif des programmes 2027 : éditeur, hébergeur, données personnelles et cookies, sources et licences.',
+  priorite: '0.2', frequence: 'yearly',
+  lastmodDepuisPage: /<time id="mentions-maj" datetime="(\d{4}-\d{2}-\d{2})"/,
+  jsonld: [fil({ name: 'Mentions légales', chemin: 'mentions-legales/' })],
+});
+
 // ---------- En-tête <head> d'une page ----------
 const siteJsonld = { '@type': 'WebSite', name: SITE_NOM, url: SITE, inLanguage: 'fr-FR', description: 'Comparatif non partisan des programmes de l\'élection présidentielle 2027.' };
 
@@ -324,6 +334,10 @@ for (const p of pages) {
     const manquantes = ANCRES_METHODO.filter((a) => !html.includes(`id="${a}"`));
     if (manquantes.length) throw new Error(`Méthodo : ancre(s) stable(s) disparue(s) : ${manquantes.join(', ')}`);
   }
+  if (p.lastmodDepuisPage) {
+    p.lastmod = html.match(p.lastmodDepuisPage)?.[1];
+    if (!p.lastmod) throw new Error(`/${p.chemin} : date de mise à jour introuvable dans la page générée (route absente de js/app.js ?)`);
+  }
   const dest = p.chemin ? `${p.chemin}index.html` : 'index.html';
   await mkdir(new URL('.', fichier(dest)), { recursive: true });
   await writeFile(fichier(dest), html);
@@ -335,7 +349,7 @@ await writeFile(fichier('404.html'), await rendre({ chemin: '404/', titre: 'Page
 // Plan du site
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${pages.map((p) => `  <url><loc>${absolu(p.chemin)}</loc><lastmod>${p.chemin.startsWith('signatures') ? (parrainages?.verifieLe || aujourdhui) : data.meta.contenuMisAJour}</lastmod><changefreq>${p.frequence}</changefreq><priority>${p.priorite}</priority></url>`).join('\n')}
+${pages.map((p) => `  <url><loc>${absolu(p.chemin)}</loc><lastmod>${p.lastmod || (p.chemin.startsWith('signatures') ? (parrainages?.verifieLe || aujourdhui) : data.meta.contenuMisAJour)}</lastmod><changefreq>${p.frequence}</changefreq><priority>${p.priorite}</priority></url>`).join('\n')}
 </urlset>
 `;
 await writeFile(fichier('sitemap.xml'), sitemap);

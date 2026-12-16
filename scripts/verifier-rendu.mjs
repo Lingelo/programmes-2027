@@ -53,7 +53,7 @@ const serveur = createServer(async (req, res) => {
 await new Promise((r) => serveur.listen(0, '127.0.0.1', r));
 const ORIGINE = `http://127.0.0.1:${serveur.address().port}${BASE}`;
 
-const principales = ['', 'candidats/', 'themes/', 'theme/travail/', 'theme/ecologie/', 'theme/europe/', 'signatures/', 'statistiques/', 'methodo/', 'comparer/', 'comparer/?c=zemmour,polony,becht,egger', 'comparer/?c=arthaud,kazib,melenchon,labib'];
+const principales = ['', 'candidats/', 'themes/', 'theme/travail/', 'theme/ecologie/', 'theme/europe/', 'signatures/', 'statistiques/', 'methodo/', 'mentions-legales/', 'comparer/', 'comparer/?c=zemmour,polony,becht,egger', 'comparer/?c=arthaud,kazib,melenchon,labib'];
 let pages = principales;
 if (!rapide) {
   const duels = (await readdir(join(RACINE, 'comparer')).catch(() => [])).filter((d) => d.includes('-vs-')).filter((_, i) => i % 6 === 0);
