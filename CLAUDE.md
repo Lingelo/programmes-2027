@@ -39,7 +39,7 @@ Langue : tout (code, commentaires, commits, PR, textes du site) est en **frança
 | `data/reference.json` | chiffres de référence (« Aujourd'hui : … ») et leurs rattachements aux mesures | `sync-reference.mjs` pour les indicateurs `auto` ; valeurs légales, statistiques manuelles et rattachements : humain / tâche du lundi |
 | `data/francevote.json` | données ouvertes France-Vote | **automatique** (`sync-francevote.mjs`), ne pas éditer |
 | `data/parrainages.json`, `data/liste-officielle.json`, `data/veille.json` | Conseil constitutionnel, veille | **automatique**, ne pas éditer |
-| `index.html`, `candidat/`, `candidats/`, `theme/`, `themes/`, `comparer/`, `signatures/`, `statistiques/`, `methodo/`, `404.html`, `sitemap.xml`, `robots.txt`, `manifest.webmanifest` | **pages générées** | **jamais à la main** : `node scripts/build-site.mjs` |
+| `index.html`, `candidat/`, `candidats/`, `theme/`, `themes/`, `comparer/`, `signatures/`, `statistiques/`, `methodo/`, `mentions-legales/`, `404.html`, `sitemap.xml`, `robots.txt`, `manifest.webmanifest` | **pages générées** | **jamais à la main** : `node scripts/build-site.mjs` |
 | `js/app.js`, `css/style.css`, `templates/page.html` | application (rendu navigateur + génération) | code |
 
 ## Commandes
@@ -47,7 +47,7 @@ Langue : tout (code, commentaires, commits, PR, textes du site) est en **frança
 ```bash
 npm install                          # une fois (jsdom pour la génération)
 node scripts/check-data.mjs          # valide les données — obligatoire avant tout commit (un hook le fait)
-node scripts/build-site.mjs          # régénère les 126 pages statiques
+node scripts/build-site.mjs          # régénère toutes les pages statiques (401 au 16/12/2026)
 node scripts/verifier-rendu.mjs      # contrôle de rendu (chevauchements, débordements, erreurs JS) ; --rapide
 node scripts/og-images.mjs           # images de partage et icônes (Playwright), après ajout de candidat
 ```

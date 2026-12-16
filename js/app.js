@@ -15,6 +15,7 @@ const URLS = {
   methodo: () => lien('methodo/'),
   candidats: () => lien('candidats/'),
   statistiques: () => lien('statistiques/'),
+  mentions: () => lien('mentions-legales/'),
 };
 const MAX_COMPARE = 4;
 
@@ -2784,6 +2785,64 @@ function vueMethodo() {
   }
 }
 
+// ---------- Mentions légales ----------
+// Chaque phrase sur les données décrit le code réel : stockage local (lireCompare / photoCache), polices Google Fonts
+// (templates/page.html), photo Wikipédia de repli (photoWiki). Si l'un change, mettre cette page à jour dans la même PR,
+// ainsi que MENTIONS_MAJ (date affichée et <lastmod> du plan du site, lu par scripts/build-site.mjs).
+const MENTIONS_MAJ = '2026-12-16';
+function vueMentions() {
+  const ext = (url, texte) => `<a href="${esc(url)}" target="_blank" rel="noopener">${texte}</a>`;
+  const g = (s) => `«&nbsp;${s}&nbsp;»`;
+  const titre = (id, texte) => `<h2 id="titre-${id}">${texte}</h2>`;
+  const section = (id, contenu) => `<section class="section carte prose methodo-bloc" id="${id}" aria-labelledby="titre-${id}">${contenu}</section>`;
+  app.innerHTML = `
+    <section class="hero">
+      <span class="pill">Mentions légales</span>
+      <h1>Mentions <span class="surligne-rose">légales</span></h1>
+      <p class="chapo">Qui publie ce site, qui l'héberge, et ce qu'il fait de vos données.</p>
+    </section>
+
+    ${section('editeur', `
+      ${titre('editeur', 'Éditeur')}
+      <p>Ce site est édité par <strong>Angelo Lima</strong>, à titre personnel. C'est un site non commercial, réalisé bénévolement, sans lien avec un parti, un candidat ou un média.</p>
+      <p>Directeur de la publication&nbsp;: Angelo Lima.</p>
+      <p>Contact&nbsp;: par un ticket (${g('issue')}) sur ${ext(`${DEPOT}/issues`, 'le dépôt GitHub public du site')}. Les tickets sont publics et demandent un compte GitHub (gratuit).</p>`)}
+
+    ${section('hebergeur', `
+      ${titre('hebergeur', 'Hébergeur')}
+      <p>GitHub, Inc. (service GitHub Pages)<br>88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis<br>${ext('https://github.com', 'github.com')}</p>`)}
+
+    ${section('donnees', `
+      ${titre('donnees', 'Données personnelles et cookies')}
+      <p>Le site est fait de pages fixes, sans compte ni inscription. Il ne dépose <strong>aucun cookie</strong>, n'utilise <strong>aucune mesure d'audience</strong> et n'affiche aucune publicité. Le site n'envoie aucune donnée à un serveur de l'éditeur, sauf ce que vous écrivez vous-même dans le formulaire de signalement (voir plus bas).</p>
+      <h3>Ce que garde votre navigateur</h3>
+      <p>Deux informations peuvent être enregistrées dans le stockage local de votre navigateur (${g('localStorage')}). Elles ne quittent pas votre appareil&nbsp;:</p>
+      <ul>
+        <li>les candidats que vous ajoutez au comparateur (${MAX_COMPARE} au plus), pour les retrouver d'une page à l'autre&nbsp;;</li>
+        <li>quand un candidat n'a pas encore de photo sur le site, l'adresse de l'image de son article Wikipédia, gardée ${PHOTO_TTL / 86400000}&nbsp;jours.</li>
+      </ul>
+      <p>Vous pouvez les effacer à tout moment en supprimant les données du site dans les réglages de votre navigateur.</p>
+      <h3>Ce qui passe par d'autres services</h3>
+      <ul>
+        <li><strong>GitHub</strong>, l'hébergeur, enregistre l'adresse IP des visiteurs du site pour des raisons de sécurité (${ext('https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages', 'documentation de GitHub Pages')}, rubrique ${g('Data collection')}). Voir la ${ext('https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement', 'déclaration de confidentialité de GitHub')}.</li>
+        <li><strong>Google Fonts</strong>&nbsp;: les polices de caractères du site sont chargées depuis les serveurs de Google (fonts.googleapis.com et fonts.gstatic.com). Votre navigateur s'y connecte lors de vos visites, et Google reçoit donc votre adresse IP. Voir les ${ext('https://policies.google.com/privacy?hl=fr', 'règles de confidentialité de Google')}.</li>
+        <li><strong>Wikipédia</strong>&nbsp;: les photos des candidats sont servies par le site lui-même. Seulement quand un candidat n'en a pas encore, votre navigateur demande l'image de son article à Wikipédia, puis la charge depuis les serveurs de la Fondation Wikimédia, qui reçoit alors votre adresse IP. Voir la ${ext('https://foundation.wikimedia.org/wiki/Policy:Privacy_policy/fr', 'politique de confidentialité de la Fondation Wikimédia')}.</li>
+      </ul>
+      <p>Les liens vers d'autres sites (sources des mesures, France-Vote, GitHub…) ne chargent rien tant que vous ne les ouvrez pas. Le formulaire de signalement proposé sur la page Méthodo est un formulaire Google Forms&nbsp;: ce que vous y écrivez est transmis à Google et à l'éditeur.</p>`)}
+
+    ${section('contenus', `
+      ${titre('contenus', 'Contenus et licences')}
+      <p>D'où viennent les mesures et les positions (sites de campagne, presse, Wikipédia, France-Vote), le rôle de l'intelligence artificielle Claude (Anthropic) dans les mises à jour, toujours relues par un humain, et les règles de neutralité&nbsp;: tout est expliqué sur la page <a href="${URLS.methodo()}">Méthodo</a> (<a href="${URLS.methodo()}#sources">sources</a>, <a href="${URLS.methodo()}#mise-a-jour">mises à jour</a>, <a href="${URLS.methodo()}#neutralite">neutralité</a>).</p>
+      <h3>Corrections et droit de réponse</h3>
+      <p>Une erreur, une mesure contestée, une demande de réponse&nbsp;: voir <a href="${URLS.methodo()}#corrections">${g('Signaler une erreur ou contester')}</a>, par ${ext(`${DEPOT}/issues`, 'ticket GitHub')} ou par le formulaire de signalement. Les mêmes règles s'appliquent à toutes les campagnes.</p>
+      <h3>Licences</h3>
+      <p>Le code du site est sous licence MIT (${ext(`${DEPOT}/blob/main/LICENSE`, 'fichier <code>LICENSE</code>')}). Les données reprises gardent leur licence&nbsp;: France-Vote (CC BY 4.0), textes de Wikipédia (CC BY-SA 4.0), chiffres de référence (Licence Ouverte 2.0 pour les sources françaises, CC BY 4.0 pour Eurostat).</p>
+      <h3>Photos des candidats</h3>
+      <p>Les photos viennent de Wikimedia Commons, sous licence libre. Chaque fiche avec photo renvoie au fichier d'origine sur Commons&nbsp;: la licence est indiquée sur chaque fichier.</p>`)}
+
+    <p class="mono small credit">Dernière mise à jour des mentions légales&nbsp;: <time id="mentions-maj" datetime="${MENTIONS_MAJ}">${esc(dateFr(MENTIONS_MAJ))}</time></p>`;
+}
+
 function vue404() {
   app.innerHTML = `<section class="hero"><h1>Oups, <span class="surligne-rose">page introuvable</span>.</h1><p class="chapo"><a href="${URLS.accueil()}">Retour aux candidats</a></p></section>`;
 }
@@ -2834,6 +2893,7 @@ function router() {
     case 'candidats': vueCandidatures(); break;
     case 'signatures': vueParrainages(); break;
     case 'statistiques': vueStatistiques(); break;
+    case 'mentions-legales': vueMentions(); break;
     default: vue404();
   }
   majTray();
