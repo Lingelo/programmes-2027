@@ -3,7 +3,7 @@
  "licence": "CC BY 4.0",
  "page": "https://www.france-vote.fr/donnees",
  "avertissement": "Lecture éditoriale et indicative des positions connues de chaque mouvement. Les candidatures et les programmes de 2027 ne sont pas arrêtés.",
- "recupereLe": "2026-12-16",
+ "recupereLe": "2026-12-17",
  "echelle": {
   "0": "Position nuancée, non tranchée ou absente",
   "1": "Plutôt favorable",
@@ -1022,7 +1022,12 @@
     },
     "imm3": null,
     "imm4": null,
-    "sec1": null,
+    "sec1": {
+     "url": "https://www.assemblee-nationale.fr/dyn/17/amendements/3476/AN/51.pdf",
+     "titre": "Amendement nº 51 à la proposition de loi visant à garantir l’exécution effective d’une peine minimale dès la première condamnation pour violences volontaires (nº 3476)",
+     "editeur": "Assemblée nationale",
+     "date": "2026-11-23"
+    },
     "sec2": null,
     "sec3": {
      "url": "https://www.assemblee-nationale.fr/dyn/17/amendements/0324C/CION_FIN/CF1608.pdf",
@@ -1136,7 +1141,7 @@
     "imm2": -2,
     "imm3": 2,
     "imm4": -2,
-    "sec1": -1,
+    "sec1": -2,
     "sec2": 1,
     "sec3": 2,
     "sec4": -1,
@@ -1205,7 +1210,12 @@
      "date": "2022-02-02"
     },
     "imm4": null,
-    "sec1": null,
+    "sec1": {
+     "url": "https://www.bfmtv.com/replay-emissions/bfm-politique/peines-planchers-qu-il-y-ait-une-automaticite-des-peines-je-n-y-suis-pas-favorable-declare-fabien-roussel-pcf_VN-202506080181.html",
+     "titre": "Peines planchers : « Qu’il y ait une automaticité des peines, je n’y suis pas favorable », déclare Fabien Roussel (PCF)",
+     "editeur": "BFMTV (BFM Politique)",
+     "date": "2025-06-08"
+    },
     "sec2": {
      "url": "https://www.radiofrance.fr/franceinter/podcasts/un-candidat-face-au-7-9/un-candidat-face-au-7-9-du-mardi-15-fevrier-2022-2852092",
      "titre": "« Je dis basta aux réformes punitives, je veux des réformes heureuses » : Fabien Roussel face au 7/9",
@@ -1316,7 +1326,7 @@
    },
    "boussole": {
     "eco": -96,
-    "soc": -36
+    "soc": -39
    }
   },
   "branco": {
@@ -1744,7 +1754,12 @@
     },
     "imm3": null,
     "imm4": null,
-    "sec1": null,
+    "sec1": {
+     "url": "https://www.assemblee-nationale.fr/13/pdf/cri/2006-2007-extra/20071018.pdf",
+     "titre": "Compte rendu intégral de la séance du mercredi 18 juillet 2007 (projet de loi renforçant la lutte contre la récidive des majeurs et des mineurs)",
+     "editeur": "Assemblée nationale (13e législature)",
+     "date": "2007-07-18"
+    },
     "sec2": null,
     "sec3": null,
     "sec4": null,
@@ -2469,7 +2484,12 @@
      "date": "2023-02-01"
     },
     "imm4": null,
-    "sec1": null,
+    "sec1": {
+     "url": "https://attalpresident.fr/programme/mesures/supprimer-juge-application-peines",
+     "titre": "Supprimer les remises de peine et les aménagements des multirécidivistes",
+     "editeur": "Gabriel Attal 2027 (site officiel de campagne)",
+     "date": "2026-08-02"
+    },
     "sec2": {
      "url": "https://www.publicsenat.fr/actualites/politique/cannabis-attal-favorable-a-un-debat-autour-de-la-legalisation-149169",
      "titre": "Cannabis : Attal « favorable » à un débat autour de la légalisation",
@@ -2728,10 +2748,10 @@
      "date": "2026-11-18"
     },
     "sec1": {
-     "url": "https://www.edouardphilippe.fr/programme/securite",
-     "titre": "Le programme — Sécurité",
-     "editeur": "Édouard Philippe 2027 (site officiel de campagne)",
-     "date": "2026-11-12"
+     "url": "https://www.edouardphilippe.fr/programme/justice",
+     "titre": "Justice — Le programme",
+     "editeur": "Avec Édouard 2027 (site officiel de campagne d’Édouard Philippe)",
+     "date": "2026-11-18"
     },
     "sec2": {
      "url": "https://www.edouardphilippe.fr/programme/sante",
@@ -2945,7 +2965,12 @@
     },
     "imm3": null,
     "imm4": null,
-    "sec1": null,
+    "sec1": {
+     "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-3.html",
+     "titre": "Réussir à nouveau — Projet France 2027, chapitre 3 : Allons à l’essentiel !",
+     "editeur": "La France humaniste",
+     "date": "2026-11-20"
+    },
     "sec2": null,
     "sec3": {
      "url": "https://lafrancehumaniste.fr/articles/recoudre-la-france.html",
@@ -3336,7 +3361,12 @@
      "editeur": "Nouvelle Énergie",
      "date": "2026"
     },
-    "sec1": null,
+    "sec1": {
+     "url": "https://www.unenouvelleenergie.fr/questions/quelles-sont-les-propositions-de-david-lisnard-sur-la-securite/",
+     "titre": "Quelles sont les propositions de David Lisnard sur la sécurité ?",
+     "editeur": "Nouvelle Énergie (parti de David Lisnard)",
+     "date": "2026-11-27"
+    },
     "sec2": null,
     "sec3": null,
     "sec4": {
