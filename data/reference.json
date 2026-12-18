@@ -194,12 +194,12 @@
     {
       "id": "dette-publique",
       "libelle": "Dette publique",
-      "valeur": 119,
+      "valeur": 119.6,
       "decimales": 1,
       "unite": "% du PIB",
       "precision": "Dette brute des administrations publiques au sens de Maastricht (État, collectivités locales, sécurité sociale), en pourcentage du produit intérieur brut.",
       "nature": "stock",
-      "periode": "2026-Q2",
+      "periode": "2026-Q3",
       "source": {
         "editeur": "INSEE",
         "titre": "Dette trimestrielle des administrations publiques au sens de Maastricht, en point de PIB (série 010777608)",
@@ -211,7 +211,7 @@
         "serie": "010777608"
       },
       "verifieLe": "2026-12-08",
-      "recupereLe": "2026-12-08"
+      "recupereLe": "2026-12-18"
     },
     {
       "id": "emploi-public",

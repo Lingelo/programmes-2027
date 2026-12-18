@@ -3,7 +3,7 @@
  "licence": "CC BY 4.0",
  "page": "https://www.france-vote.fr/donnees",
  "avertissement": "Lecture éditoriale et indicative des positions connues de chaque mouvement. Les candidatures et les programmes de 2027 ne sont pas arrêtés.",
- "recupereLe": "2026-12-17",
+ "recupereLe": "2026-12-18",
  "echelle": {
   "0": "Position nuancée, non tranchée ou absente",
   "1": "Plutôt favorable",
@@ -1472,7 +1472,12 @@
      "date": "2026"
     },
     "ins3": null,
-    "ins4": null,
+    "ins4": {
+     "url": "https://ruches.org/le-projet",
+     "titre": "La Voie — Programme de Juan Branco pour 2027",
+     "editeur": "Ruches Françaises",
+     "date": "2026"
+    },
     "san1": null,
     "san2": null,
     "san3": null,
@@ -2573,7 +2578,12 @@
      "editeur": "CNews",
      "date": "2026-08-02"
     },
-    "ins4": null,
+    "ins4": {
+     "url": "https://www.franceinfo.fr/internet/reseaux-sociaux/une-course-contre-la-montre-a-demarre-gabriel-attal-appelle-a-un-referendum-sur-l-interdiction-des-reseaux-aux-moins-de-15-ans_8149565.html",
+     "titre": "« Une course contre la montre a démarré » : Gabriel Attal appelle à un référendum sur l'interdiction des réseaux aux moins de 15 ans",
+     "editeur": "franceinfo (avec AFP)",
+     "date": "2026-08-16"
+    },
     "san1": {
      "url": "https://attalpresident.fr/programme/mesures/financement-sante-cinq-ans",
      "titre": "Fixer pour cinq ans les règles de financement de la santé",
@@ -2923,7 +2933,7 @@
     "ins1": 1,
     "ins2": 1,
     "ins3": -1,
-    "ins4": -1,
+    "ins4": 0,
     "env1": 1,
     "env2": 0,
     "env3": 1,
@@ -3039,7 +3049,12 @@
     },
     "ins2": null,
     "ins3": null,
-    "ins4": null,
+    "ins4": {
+     "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-2.html",
+     "titre": "Réussir à nouveau — Projet France 2027, chapitre 2 : Un peu de sérieux !",
+     "editeur": "La France humaniste",
+     "date": "2026-11-20"
+    },
     "san1": {
      "url": "https://lafrancehumaniste.fr/articles/protection-sociale.html",
      "titre": "Vers une protection sociale rénovée",
@@ -3076,7 +3091,7 @@
    },
    "boussole": {
     "eco": -21,
-    "soc": -32
+    "soc": -30
    }
   },
   "bertrand": {
@@ -3951,7 +3966,12 @@
      "editeur": "Debout la France (site officiel du parti)",
      "date": "2026-06-09"
     },
-    "ins4": null,
+    "ins4": {
+     "url": "https://www.debout-la-france.fr/projet/immigration-et-assimilation/",
+     "titre": "Immigration et assimilation",
+     "editeur": "Debout la France (site officiel du parti)",
+     "date": "2026-12-15"
+    },
     "san1": {
      "url": "https://cardiologie.lequotidiendumedecin.fr/actus-medicales/politique-de-sante/nicolas-dupont-aignan-debout-la-france-la-t2a-cest-le-poison-de-lhopital-public",
      "titre": "Nicolas Dupont-Aignan (Debout la France) : « La T2A, c’est le poison de l’hôpital public ! »",
@@ -4181,7 +4201,7 @@
     "ins1": 2,
     "ins2": 2,
     "ins3": 0,
-    "ins4": 2,
+    "ins4": 1,
     "env1": 2,
     "env2": -2,
     "env3": -2,
@@ -4297,7 +4317,12 @@
     },
     "ins2": null,
     "ins3": null,
-    "ins4": null,
+    "ins4": {
+     "url": "https://les-patriotes.fr/wp-content/uploads/2026/09/Projet-pour-la-France-2026-v2.pdf",
+     "titre": "Grandes orientations pour un projet patriote (édition 2026-2027)",
+     "editeur": "Les Patriotes",
+     "date": "2026"
+    },
     "san1": null,
     "san2": null,
     "san3": null,
@@ -4319,7 +4344,7 @@
    },
    "boussole": {
     "eco": -46,
-    "soc": 84
+    "soc": 82
    }
   },
   "le-pen": {
@@ -4556,10 +4581,10 @@
      "date": "2022-04-12"
     },
     "ins4": {
-     "url": "https://www.assemblee-nationale.fr/dyn/16/textes/l16b2120_proposition-loi.pdf",
-     "titre": "Proposition de loi constitutionnelle Citoyenneté-Identité-Immigration (nº 2120)",
-     "editeur": "Assemblée nationale",
-     "date": "2024-01-25"
+     "url": "https://www.publicsenat.fr/actualites/politique/revision-de-la-constitution-110-constitutionnalistes-rappellent-a-marine-le-pen-et-jean-luc-melenchon-quils-ne-pourront-pas-avoir-recours-au-referendum-via-larticle-11",
+     "titre": "Révision de la Constitution : 110 constitutionnalistes rappellent à Marine Le Pen et Jean-Luc Mélenchon qu’ils ne pourront pas avoir recours au référendum via l’article 11",
+     "editeur": "Public Sénat",
+     "date": "2026-11-12"
     },
     "san1": {
      "url": "https://www.publicsenat.fr/actualites/politique/duel-macron-le-pen-quelles-sont-les-propositions-des-candidats-en-matiere-de-sante",
