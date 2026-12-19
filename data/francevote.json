@@ -3,7 +3,7 @@
  "licence": "CC BY 4.0",
  "page": "https://www.france-vote.fr/donnees",
  "avertissement": "Lecture éditoriale et indicative des positions connues de chaque mouvement. Les candidatures et les programmes de 2027 ne sont pas arrêtés.",
- "recupereLe": "2026-12-18",
+ "recupereLe": "2026-12-19",
  "echelle": {
   "0": "Position nuancée, non tranchée ou absente",
   "1": "Plutôt favorable",
@@ -1620,7 +1620,12 @@
      "editeur": "Le Grand Continent (texte signé par Marine Tondelier, série « Doctrines françaises »)",
      "date": "2026-11-09"
     },
-    "eur2": null,
+    "eur2": {
+     "url": "https://legrandcontinent.eu/fr/2026/11/09/tondelier-europe-quil-nous-faut/",
+     "titre": "L’Europe qu’il nous faut",
+     "editeur": "Le Grand Continent (texte signé par Marine Tondelier, série « Doctrines françaises »)",
+     "date": "2026-11-09"
+    },
     "eur3": {
      "url": "https://legrandcontinent.eu/fr/2026/11/09/tondelier-europe-quil-nous-faut/",
      "titre": "L’Europe qu’il nous faut",
@@ -3684,10 +3689,10 @@
      "date": "2026-02-13"
     },
     "eur2": {
-     "url": "https://www.senat.fr/leg/ppl22-646.html",
-     "titre": "Proposition de loi constitutionnelle relative à la souveraineté de la France, à la nationalité, à l’immigration et à l’asile (nº 646 rect.)",
-     "editeur": "Sénat",
-     "date": "2023-05-25"
+     "url": "https://www.avecretailleau.fr/projet/mesure/investir-toutes-les-autorites-publiques-francaises-du",
+     "titre": "Écarter le droit européen lorsqu’il excède ses compétences (mesure 01.04 du projet)",
+     "editeur": "Bruno Retailleau 2027 (site officiel de campagne)",
+     "date": "2026-09-22"
     },
     "eur3": {
      "url": "https://www.publicsenat.fr/actualites/politique/immigration-cest-parce-que-cette-question-est-sensible-quil-faut-faire-un-referendum-demande-bruno-retailleau",
