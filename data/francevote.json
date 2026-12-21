@@ -3,7 +3,7 @@
  "licence": "CC BY 4.0",
  "page": "https://www.france-vote.fr/donnees",
  "avertissement": "Lecture éditoriale et indicative des positions connues de chaque mouvement. Les candidatures et les programmes de 2027 ne sont pas arrêtés.",
- "recupereLe": "2026-12-19",
+ "recupereLe": "2026-12-21",
  "echelle": {
   "0": "Position nuancée, non tranchée ou absente",
   "1": "Plutôt favorable",
@@ -2659,7 +2659,7 @@
     "san1": 1,
     "san2": -1,
     "san3": 0,
-    "san4": -2,
+    "san4": 0,
     "edu1": 1,
     "edu2": 0,
     "edu3": -1,
@@ -2880,7 +2880,12 @@
      "date": "2024-02-16"
     },
     "san3": null,
-    "san4": null,
+    "san4": {
+     "url": "https://www.edouardphilippe.fr/questions-reponses/sante",
+     "titre": "Questions-réponses — Santé",
+     "editeur": "Édouard Philippe 2027 (site officiel de campagne, réponses à la première personne)",
+     "date": "2026-12-10"
+    },
     "edu1": {
      "url": "https://www.edouardphilippe.fr/programme/ecole",
      "titre": "Le programme — École",
@@ -2902,7 +2907,7 @@
     }
    },
    "boussole": {
-    "eco": 79,
+    "eco": 71,
     "soc": 2
    }
   },
