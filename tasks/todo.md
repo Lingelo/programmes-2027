@@ -1,0 +1,90 @@
+# Tâches : le robot de données pousse sur `main` avec sa propre clé
+
+Spec : `SPEC.md` · Plan : `tasks/plan.md`
+
+## Phase 1 : socle
+
+- [ ] **T1 : socle de tests structurels des workflows** (S)
+  - Description : ajouter `yaml` en devDependency exacte, créer `tests/workflows.test.mjs` (helpers
+    `charger`, `poussent`, `etapeCheckout`) avec les tests de **caractérisation** : C3 (aucune référence
+    à `DATA_PUSH_KEY` dans `refresh-programmes.yml`), C5 (déclencheurs, `permissions`, `concurrency`),
+    C6 (ligne `git push` seule, `GH_TOKEN: ${{ github.token }}`) et C7 partie 2 (`user.name`
+    `programmes-2027-bot`). Ajouter `node --test tests/` à `verify.test` de `.kaizen/config.json`
+    (outil Edit, la commande devient `node --test tests/ && node scripts/check-data.mjs`).
+  - Acceptation :
+    - [ ] `node --test tests/` est vert sur les workflows actuels, inchangés.
+    - [ ] Retirer temporairement une ligne `workflow_dispatch:` fait échouer C5 (vérifier, puis `git restore`).
+    - [ ] `git diff package-lock.json` n'ajoute que `yaml`.
+  - Vérification : `node --test tests/` ; `node /opt/data/.claude/plugins/cache/dojo/kaizen/1.5.0/scripts/kaizen.mjs verify`
+  - Dépendances : aucune
+  - Fichiers : `package.json`, `package-lock.json`, `tests/workflows.test.mjs`, `.kaizen/config.json`
+
+## Phase 2 : workflows
+
+- [ ] **T2 : `sync.yml` pousse avec `DATA_PUSH_KEY`** (XS)
+  - Description : écrire d'abord les tests C1 et C4 pour `sync.sync` et le test du contrôle de présence
+    (étape avant le checkout, `env.DATA_PUSH_KEY`, `exit 1` si vide, message `::error::` qui renvoie au
+    README). Constater le rouge. Puis ajouter l'étape de contrôle, `ssh-key: ${{ secrets.DATA_PUSH_KEY }}`
+    et `persist-credentials: true` (avec commentaire) au checkout. Rien d'autre ne change.
+  - Acceptation :
+    - [ ] Les nouveaux tests sont rouges avant la modification et verts après.
+    - [ ] `git diff origin/main -- .github/workflows/sync.yml` ne montre que l'étape de contrôle et les deux clés du checkout.
+  - Vérification : `node --test tests/`
+  - Dépendances : T1
+  - Fichiers : `.github/workflows/sync.yml`, `tests/workflows.test.mjs`
+
+- [ ] **T3 : `verifier.yml` pousse avec la clé, jamais sur PR, sans se relancer** (S)
+  - Description : écrire d'abord les tests C1, C2 (expression exacte
+    `${{ github.event_name != 'pull_request' && secrets.DATA_PUSH_KEY || '' }}`), C4, C7 (garde de job
+    exacte `github.event_name != 'push' || github.event.head_commit.author.name != 'programmes-2027-bot'`)
+    et celui du contrôle de présence (`if: github.event_name != 'pull_request'`). Constater le rouge.
+    Puis modifier `verifier.yml`. Mettre à jour le commentaire d'en-tête : la clé sert seulement hors PR,
+    et la garde explique pourquoi les push du robot ne relancent pas le workflow.
+  - Acceptation :
+    - [ ] Les nouveaux tests sont rouges avant la modification et verts après.
+    - [ ] `git diff origin/main -- .github/workflows/verifier.yml` ne montre que la garde `if`, l'étape de contrôle, les clés du checkout et le commentaire.
+  - Vérification : `node --test tests/` ; `node scripts/check-data.mjs`
+  - Dépendances : T1
+  - Fichiers : `.github/workflows/verifier.yml`, `tests/workflows.test.mjs`
+
+### Point de contrôle : après T1 à T3
+- [ ] `node --test tests/` vert, `node scripts/check-data.mjs` vert
+- [ ] `grep -rn "secrets.DATA_PUSH_KEY" .github/workflows/` : exactement quatre occurrences (deux `ssh-key`, deux `env` de contrôle) ; le nom nu `DATA_PUSH_KEY` n'apparaît en plus que dans le `test -z "$DATA_PUSH_KEY"` et le message `::error::`
+- [ ] `git diff --quiet origin/main -- .github/workflows/refresh-programmes.yml`
+
+## Phase 3 : documentation et clôture
+
+- [ ] **T4 : section README « Clé de déploiement du robot »** (XS)
+  - Description : sous « Mise à jour automatique », expliquer :
+    - pourquoi la clé existe : protection de `main` et jeton par défaut non exemptable ;
+    - où elle est : secret Actions `DATA_PUSH_KEY`, Settings → Deploy keys (écriture) ;
+    - qui l'utilise : `sync.yml`, et `verifier.yml` hors PR seulement ;
+    - qu'une exemption DeployKey couvre toutes les deploy keys en écriture, d'où une seule clé ;
+    - la procédure de remplacement : `ssh-keygen -t ed25519 -N "" -C "programmes-2027 robot" -f <fichier hors dépôt>`,
+      puis deploy key « Allow write access », puis `gh secret set DATA_PUSH_KEY < <fichier>`, puis
+      `gh workflow run sync.yml` et vérification du log, puis suppression de l'ancienne deploy key et des
+      fichiers locaux, puis vérification de l'exemption dans la règle.
+
+    Ajouter un point à « Mise en route ». Pas de diagramme Mermaid.
+  - Acceptation :
+    - [ ] C8 satisfait.
+    - [ ] Typographie du projet respectée (espaces avant `:`, guillemets « »).
+    - [ ] Aucune valeur de clé, ni réelle ni d'exemple.
+  - Vérification : `grep -n "DATA_PUSH_KEY" README.md` ; relecture
+  - Dépendances : T2, T3
+  - Fichiers : `README.md`
+
+- [ ] **T5 : vérification finale** (XS)
+  - Description : dérouler C1 à C11 sauf C9 (post-fusion), puis consigner les résultats dans le compte
+    rendu de build.
+  - Acceptation :
+    - [ ] `node --test tests/ && node scripts/check-data.mjs && node scripts/build-site.mjs && git status --short` : aucune page modifiée.
+    - [ ] `git diff --name-only origin/main` conforme à C11.
+    - [ ] `kaizen verify` vert.
+  - Vérification : les commandes ci-dessus
+  - Dépendances : T4
+  - Fichiers : aucun (sauf `tasks/todo.md` coché)
+
+### Point de contrôle final
+- [ ] Tous les critères C1 à C11 sont vérifiés, sauf C9, laissé explicitement post-fusion, manuel
+- [ ] Prêt pour `/kaizen:review` (lancé par l'usine)
