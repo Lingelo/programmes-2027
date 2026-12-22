@@ -91,17 +91,19 @@ Spec : `SPEC.md` · Plan : `tasks/plan.md`
   - Dépendances : T2, T3
   - Fichiers : `README.md`
 
-- [ ] **T5 : vérification finale** (XS)
+- [x] **T5 : vérification finale** (XS)
   - Description : dérouler C1 à C11 sauf C9 (post-fusion), puis consigner les résultats dans le compte
     rendu de build.
   - Acceptation :
-    - [ ] `node --test tests/ && node scripts/check-data.mjs && node scripts/build-site.mjs && git status --short` : aucune page modifiée.
-    - [ ] `git diff --name-only origin/main` conforme à C11.
-    - [ ] `kaizen verify` vert.
+    - [x] `node --test tests/ && node scripts/check-data.mjs && node scripts/build-site.mjs && git status --short` : aucune page modifiée
+      (15/15 tests, 35 candidats et 599 propositions valides, 401 pages, `git status` vide).
+    - [x] `git diff --name-only origin/main` conforme à C11 (12 fichiers, tous dans la liste).
+    - [x] `kaizen verify` vert (il ne lance que `check-data` : voir l'écart de T1).
   - Vérification : les commandes ci-dessus
   - Dépendances : T4
   - Fichiers : aucun (sauf `tasks/todo.md` coché)
 
 ### Point de contrôle final
-- [ ] Tous les critères C1 à C11 sont vérifiés, sauf C9, laissé explicitement post-fusion, manuel
-- [ ] Prêt pour `/kaizen:review` (lancé par l'usine)
+- [x] Tous les critères C1 à C11 sont vérifiés, sauf C9, laissé explicitement post-fusion, manuel
+  (C10 : la CI verte de la PR reste à constater après push)
+- [x] Prêt pour `/kaizen:review` (lancé par l'usine)
