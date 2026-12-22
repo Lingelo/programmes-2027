@@ -200,3 +200,25 @@ test('choix 4 : sync.yml échoue tôt si la clé est absente', () => {
 test('C4 : sync.yml ne référence la clé qu’au checkout et au contrôle', () => {
   verifierUsagesCle('sync.yml', '${{ secrets.DATA_PUSH_KEY }}');
 });
+
+// verifier.yml tourne aussi sur les PR (code non fusionné) : la clé n'y est chargée que pour un run
+// sur main qui n'est pas une PR (choix 1 de la spec). Chaînes recopiées de SPEC.md, C2 et C7.
+const SUR_MAIN_HORS_PR = "github.event_name != 'pull_request' && github.ref == 'refs/heads/main'";
+const SSH_KEY_VERIFIER = "${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && secrets.DATA_PUSH_KEY || '' }}";
+const GARDE_ROBOT = "github.event_name != 'push' || github.event.head_commit.author.name != 'programmes-2027-bot'";
+
+test('C1/C2 : verifier.yml charge la clé seulement sur main hors PR', () => {
+  verifierCheckoutCle(verifier().jobs.construire, 'verifier.construire', SSH_KEY_VERIFIER);
+});
+
+test('choix 4 : verifier.yml contrôle la clé seulement sur main hors PR', () => {
+  verifierControleCle(verifier().jobs.construire, 'verifier.construire', SUR_MAIN_HORS_PR);
+});
+
+test('C4 : verifier.yml ne référence la clé qu’au checkout et au contrôle', () => {
+  verifierUsagesCle('verifier.yml', SSH_KEY_VERIFIER);
+});
+
+test('C7 : le job construire est ignoré sur un push du robot', () => {
+  assert.equal(verifier().jobs.construire.if, GARDE_ROBOT);
+});

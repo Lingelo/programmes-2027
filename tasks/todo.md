@@ -42,7 +42,7 @@ Spec : `SPEC.md` · Plan : `tasks/plan.md`
   - Dépendances : T1
   - Fichiers : `.github/workflows/sync.yml`, `tests/workflows.test.mjs`
 
-- [ ] **T3 : `verifier.yml` pousse avec la clé, jamais sur PR, sans se relancer** (S)
+- [x] **T3 : `verifier.yml` pousse avec la clé, jamais sur PR, sans se relancer** (S)
   - Description : écrire d'abord les tests C1, C2 (expression exacte
     `${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && secrets.DATA_PUSH_KEY || '' }}`),
     C4, C7 (garde de job exacte
@@ -53,16 +53,18 @@ Spec : `SPEC.md` · Plan : `tasks/plan.md`
     hors PR,
     et la garde explique pourquoi les push du robot ne relancent pas le workflow.
   - Acceptation :
-    - [ ] Les nouveaux tests sont rouges avant la modification et verts après.
-    - [ ] `git diff origin/main -- .github/workflows/verifier.yml` ne montre que la garde `if`, l'étape de contrôle, les clés du checkout et le commentaire.
+    - [x] Les nouveaux tests sont rouges avant la modification (4 échecs : C1/C2, C4, C7, choix 4, tous
+      sur `verifier`) et verts après (15/15).
+    - [x] `git diff origin/main -- .github/workflows/verifier.yml` ne montre que la garde `if`, l'étape de contrôle, les clés du checkout et les commentaires.
   - Vérification : `node --test tests/` ; `node scripts/check-data.mjs`
   - Dépendances : T1
   - Fichiers : `.github/workflows/verifier.yml`, `tests/workflows.test.mjs`
 
 ### Point de contrôle : après T1 à T3
-- [ ] `node --test tests/` vert, `node scripts/check-data.mjs` vert
-- [ ] `grep -rn "secrets.DATA_PUSH_KEY" .github/workflows/` : exactement quatre occurrences (deux `ssh-key`, deux `env` de contrôle) ; le nom nu `DATA_PUSH_KEY` n'apparaît en plus que dans le `test -z "$DATA_PUSH_KEY"` et le message `::error::`
-- [ ] `git diff --quiet origin/main -- .github/workflows/refresh-programmes.yml`
+- [x] `node --test tests/` vert (15/15), `node scripts/check-data.mjs` vert
+- [x] `grep -rn "secrets.DATA_PUSH_KEY" .github/workflows/` : exactement quatre occurrences (deux `ssh-key`, deux `env` de contrôle) ; le nom nu `DATA_PUSH_KEY` n'apparaît en plus que dans le `test -z "$DATA_PUSH_KEY"` et le message `::error::`
+- [x] `git diff --quiet origin/main -- .github/workflows/refresh-programmes.yml`
+- [x] Chaînes exactes C2 et C7 : `grep -cF` les trouve une fois dans `SPEC.md` et une fois dans `verifier.yml`.
 
 ## Phase 3 : documentation et clôture
 

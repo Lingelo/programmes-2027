@@ -204,7 +204,14 @@ Tests : `node:test` + `node:assert/strict`, messages d'assertion en français, u
    niveau du dépôt.
 4. **Garde basée sur le nom d'auteur** : si quelqu'un change `git config user.name` dans un workflow, la
    garde ne joue plus. Le test C7 fige le nom des deux côtés.
-5. **Retour arrière** : revert de la PR. Tant que la règle n'est pas posée, le jeton fonctionne à nouveau.
+5. **Run robot ignoré dans le groupe `concurrency`** (relevé pendant la construction) : chaque push
+   par clé crée un run de `verifier.yml`, ignoré par la garde mais membre du groupe
+   `construction-refs/heads/main`. GitHub ne garde qu'un run en attente par groupe. Si un run humain
+   attend derrière un run en cours, le run robot qui arrive peut le remplacer et ne rien faire. Impact
+   faible : la synchro a déjà régénéré et vérifié les pages sur un `main` qui contient ce commit. On perd
+   seulement le contrôle de rendu après fusion de ce commit humain. `concurrency` est figé par C5 et
+   reste inchangé.
+6. **Retour arrière** : revert de la PR. Tant que la règle n'est pas posée, le jeton fonctionne à nouveau.
 
 ## Pour Hermes, après fusion
 
