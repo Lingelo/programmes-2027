@@ -15,6 +15,7 @@ Spec : `SPEC.md` · Plan : `tasks/plan.md`
     - [ ] `node --test tests/` est vert sur les workflows actuels, inchangés.
     - [ ] Retirer temporairement une ligne `workflow_dispatch:` fait échouer C5 (vérifier, puis `git restore`).
     - [ ] `git diff package-lock.json` n'ajoute que `yaml`.
+    - [ ] `npm ci --no-audit --no-fund` réussit sur le lockfile modifié : c'est ce que lancent les deux workflows, une casse arrêterait la synchro.
   - Vérification : `node --test tests/` ; `node /opt/data/.claude/plugins/cache/dojo/kaizen/1.5.0/scripts/kaizen.mjs verify`
   - Dépendances : aucune
   - Fichiers : `package.json`, `package-lock.json`, `tests/workflows.test.mjs`, `.kaizen/config.json`
@@ -35,10 +36,13 @@ Spec : `SPEC.md` · Plan : `tasks/plan.md`
 
 - [ ] **T3 : `verifier.yml` pousse avec la clé, jamais sur PR, sans se relancer** (S)
   - Description : écrire d'abord les tests C1, C2 (expression exacte
-    `${{ github.event_name != 'pull_request' && secrets.DATA_PUSH_KEY || '' }}`), C4, C7 (garde de job
-    exacte `github.event_name != 'push' || github.event.head_commit.author.name != 'programmes-2027-bot'`)
-    et celui du contrôle de présence (`if: github.event_name != 'pull_request'`). Constater le rouge.
-    Puis modifier `verifier.yml`. Mettre à jour le commentaire d'en-tête : la clé sert seulement hors PR,
+    `${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && secrets.DATA_PUSH_KEY || '' }}`),
+    C4, C7 (garde de job exacte
+    `github.event_name != 'push' || github.event.head_commit.author.name != 'programmes-2027-bot'`)
+    et celui du contrôle de présence
+    (`if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'`). Constater le rouge.
+    Puis modifier `verifier.yml`. Mettre à jour le commentaire d'en-tête : la clé ne sert que sur `main`
+    hors PR,
     et la garde explique pourquoi les push du robot ne relancent pas le workflow.
   - Acceptation :
     - [ ] Les nouveaux tests sont rouges avant la modification et verts après.
@@ -58,7 +62,7 @@ Spec : `SPEC.md` · Plan : `tasks/plan.md`
   - Description : sous « Mise à jour automatique », expliquer :
     - pourquoi la clé existe : protection de `main` et jeton par défaut non exemptable ;
     - où elle est : secret Actions `DATA_PUSH_KEY`, Settings → Deploy keys (écriture) ;
-    - qui l'utilise : `sync.yml`, et `verifier.yml` hors PR seulement ;
+    - qui l'utilise : `sync.yml`, et `verifier.yml` seulement sur `main` hors PR ;
     - qu'une exemption DeployKey couvre toutes les deploy keys en écriture, d'où une seule clé ;
     - la procédure de remplacement : `ssh-keygen -t ed25519 -N "" -C "programmes-2027 robot" -f <fichier hors dépôt>`,
       puis deploy key « Allow write access », puis `gh secret set DATA_PUSH_KEY < <fichier>`, puis

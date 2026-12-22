@@ -26,7 +26,8 @@ T1 socle de tests (yaml + helpers + tests de caractérisation, verts sur origin/
 
 ## Décisions d'architecture (rappel de la spec, détail dans « Choix tranchés »)
 
-- La clé n'est jamais posée sur un run `pull_request` (choix 1).
+- La clé n'est posée que sur un run de `main` qui n'est pas une PR. Jamais sur PR, jamais sur un
+  dispatch lancé depuis une autre branche (choix 1).
 - `persist-credentials: true` explicite (choix 2).
 - Une garde de job dans `verifier.yml` sur `head_commit.author.name == 'programmes-2027-bot'` rend le
   comportement de déclenchement identique à aujourd'hui (choix 3).
@@ -68,7 +69,7 @@ Le détail se trouve dans `tasks/todo.md`.
 | Risque | Impact | Parade |
 |---|---|---|
 | `npm install --save-dev --save-exact yaml` modifie d'autres entrées du lockfile (`@anthropic-ai/sdk: latest`) | Moyen | Relire `git diff package-lock.json` : seul `node_modules/yaml` doit apparaître. Sinon, `git restore` du lockfile et retenter avec `npm install --save-dev --save-exact --no-audit --no-fund yaml@<version>`. Si le réseau npm est indisponible, l'écrire et passer par des assertions textuelles (repli noté dans la spec). |
-| Expression `ssh-key` mal évaluée par GitHub (priorité `&&` / `\|\|`) | Haut | Forme documentée « ternaire » des expressions GitHub. Le test fige la chaîne exacte. La PR elle-même prouve la branche `pull_request` (CI verte avec le jeton). La branche `push` est prouvée en C9. |
+| Expression `ssh-key` mal évaluée par GitHub (priorité `&&` / `\|\|`), ou clé chargée sur un dispatch hors `main` | Haut | Forme documentée « ternaire » des expressions GitHub, avec double condition (`event_name != 'pull_request' && ref == 'refs/heads/main'`). Le test fige la chaîne exacte. La CI verte de la PR prouve la branche « jeton ». La branche « clé » est prouvée en C9, après fusion. |
 | La garde `if` de job casse le check requis sur les PR | Moyen | Sur `pull_request`, `github.event_name != 'push'` vaut vrai : le job tourne. On le constate sur la CI de la PR. |
 | Exemption DeployKey indisponible dans l'interface | Moyen | Hors de ce code : signalé à Hermes (passer par l'API `bypass_actors`). |
 | Hook `check-data` avant commit | Faible | Données intactes : il doit passer. Sinon, chercher la cause et ne pas contourner le hook. |

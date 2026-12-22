@@ -43,9 +43,9 @@ seule l'API REST le fait). C'est la tâche d'Hermes ; le risque est noté plus b
                      AUJOURD'HUI                         APRÈS
 sync.yml       checkout (jeton) ─ git push (HTTPS)   checkout (DATA_PUSH_KEY) ─ git push (SSH)
   schedule ×2, dispatch                                 + contrôle « clé présente » en tête de job
-verifier.yml   checkout (jeton) ─ git push (HTTPS)   checkout (clé si event ≠ pull_request,
-  push main, PR, dispatch                               sinon jeton) ─ git push (SSH sur main)
-                                                        + contrôle « clé présente » hors PR
+verifier.yml   checkout (jeton) ─ git push (HTTPS)   checkout (clé si event ≠ pull_request ET
+  push main, PR, dispatch                               ref = main, sinon jeton) ─ git push (SSH sur main)
+                                                        + contrôle « clé présente » dans ce même cas
                                                         + garde : job ignoré si le push vient du robot
 refresh-       peter-evans (jeton) → branche          inchangé (ne pousse pas sur main)
 programmes.yml maj-programmes
@@ -53,12 +53,16 @@ programmes.yml maj-programmes
 
 ## Choix tranchés (mode headless, à relire par Angelo)
 
-1. **Clé jamais chargée dans un run de pull request** (`verifier.yml`).
-   `ssh-key: ${{ github.event_name != 'pull_request' && secrets.DATA_PUSH_KEY || '' }}`.
+1. **Clé chargée seulement pour un run sur `main` qui n'est pas une PR** (`verifier.yml`).
+   `ssh-key: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && secrets.DATA_PUSH_KEY || '' }}`.
    Le workflow tourne aussi sur les PR des branches du dépôt (agents, `maj-programmes`), qui exécutent
-   `npm ci` et les scripts de la PR. Une clé exemptée de la règle posée sur le disque de ces runs
-   annulerait la protection. Sur PR, la chaîne vide fait retomber checkout sur le jeton, comme aujourd'hui.
-   Compromis : l'expression est un peu moins lisible qu'un `secrets.DATA_PUSH_KEY` nu.
+   `npm ci` et les scripts de la PR. Une clé exemptée de la règle, posée sur le disque de ces runs,
+   annulerait la protection. Même chose pour un `workflow_dispatch` lancé depuis une autre branche : il
+   exécute le code de cette branche. Les deux conditions sont redondantes à dessein. Sur `pull_request`,
+   `github.ref` vaut `refs/pull/<n>/merge` : c'est la doc du contexte `github`, lue via un résumé et non
+   mot à mot, d'où le test explicite de l'événement en plus. Hors de ce cas, la chaîne vide fait
+   retomber checkout sur le jeton, comme aujourd'hui.
+   Compromis : l'expression est moins lisible qu'un `secrets.DATA_PUSH_KEY` nu.
 2. **`persist-credentials: true` explicite** sur les checkouts qui poussent. C'est la valeur par défaut,
    mais l'écrire documente qu'elle est requise par le `git push` SSH.
    Compromis : la clé reste lisible par les étapes suivantes du job (`npm ci`, scripts de synchro). Ces
@@ -72,8 +76,8 @@ programmes.yml maj-programmes
    une fois. La boucle est bornée grâce au build déterministe. La garde restitue exactement le
    comportement actuel (« rien d'autre ne change »).
    Compromis : on renonce à un contrôle de rendu gratuit après chaque synchro (option reportée).
-4. **Contrôle explicite « clé présente »** en première étape des jobs qui poussent (hors PR pour
-   `verifier.yml`) : `::error::` avec un renvoi au README, puis échec. Sans lui, un secret manquant ou
+4. **Contrôle explicite « clé présente »** en première étape des jobs qui poussent (pour `verifier.yml`,
+   avec la même condition que la clé : `if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'`) : `::error::` avec un renvoi au README, puis échec. Sans lui, un secret manquant ou
    renommé ferait retomber silencieusement sur le jeton : ça marche avant la règle, puis le push échoue
    avec un message obscur après. On ne teste que la vacuité, la valeur n'est jamais affichée.
 5. **Pas de relance de push ajoutée.** La demande parle de « relances existantes » : il n'y en a pas.
@@ -147,7 +151,7 @@ Tests : `node:test` + `node:assert/strict`, messages d'assertion en français, u
 | # | Critère | Vérification |
 |---|---|---|
 | C1 | Dans chaque job qui pousse (`sync.sync`, `verifier.construire`), l'étape `actions/checkout` reçoit `ssh-key` référençant `secrets.DATA_PUSH_KEY`, avec `persist-credentials` absent ou `true` | `node --test tests/` |
-| C2 | Dans `verifier.yml`, `ssh-key` vaut exactement `${{ github.event_name != 'pull_request' && secrets.DATA_PUSH_KEY \|\| '' }}` (jamais la clé sur PR) | `node --test tests/` |
+| C2 | Dans `verifier.yml`, `ssh-key` vaut exactement `${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && secrets.DATA_PUSH_KEY \|\| '' }}` et l'étape de contrôle porte `if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'` (jamais la clé sur PR ni hors `main`) | `node --test tests/` ; la CI verte de la PR prouve la branche « jeton » |
 | C3 | Aucun job qui ne pousse pas sur `main` ne référence `DATA_PUSH_KEY` ; `refresh-programmes.yml` est identique à `origin/main` | `node --test tests/` et `git diff --quiet origin/main -- .github/workflows/refresh-programmes.yml` |
 | C4 | `secrets.DATA_PUSH_KEY` n'est référencé que dans `ssh-key:` et dans l'`env` du contrôle de présence (4 occurrences) ; la variable `$DATA_PUSH_KEY` n'est utilisée que dans un test de vacuité (`[ -z "$DATA_PUSH_KEY" ]`), jamais passée à `echo`/`cat`/`printf` ; aucun `--force` / `-f` sur `git push` | `node --test tests/` ; `grep -rn "DATA_PUSH_KEY" .github/workflows/` (relecture) |
 | C5 | Déclencheurs inchangés : `sync.yml` = 2 `schedule` (`17 5 * * *`, `23 18 * * *`) + `workflow_dispatch` ; `verifier.yml` = `push` sur `main` (`paths-ignore: README.md`) + `pull_request` + `workflow_dispatch` ; `permissions` et `concurrency` inchangés | `node --test tests/` |
@@ -201,6 +205,17 @@ Tests : `node:test` + `node:assert/strict`, messages d'assertion en français, u
 4. **Garde basée sur le nom d'auteur** : si quelqu'un change `git config user.name` dans un workflow, la
    garde ne joue plus. Le test C7 fige le nom des deux côtés.
 5. **Retour arrière** : revert de la PR. Tant que la règle n'est pas posée, le jeton fonctionne à nouveau.
+
+## Pour Hermes, après fusion
+
+1. Lancer `gh workflow run sync.yml` et vérifier C9 avant de poser la règle. Tant qu'elle n'est pas posée,
+   un échec de clé reste rattrapable.
+2. Poser la règle : PR obligatoire, check « Construction du site » obligatoire, pas de force-push, avec
+   exemption DeployKey. Si l'interface ne la propose pas, passer par l'API `bypass_actors`
+   (`actor_type: DeployKey`, `actor_id: null`).
+3. Ne garder **qu'une** deploy key en écriture : l'exemption les couvre toutes.
+4. La PR de `refresh-programmes.yml`, ouverte avec le jeton par défaut, ne déclenchera pas la CI requise.
+5. Envisager de déplacer `DATA_PUSH_KEY` dans un Environment restreint à `main` (risque 3).
 
 ## Questions ouvertes
 
