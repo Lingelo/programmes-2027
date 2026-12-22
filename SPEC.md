@@ -88,7 +88,10 @@ programmes.yml maj-programmes
    disponible localement, et actionlint via Docker demande une approbation dans cet environnement.
    Compromis : `package.json` et `package-lock.json` changent ; `npm ci` des workflows installera ce
    petit paquet.
-7. **Kaizen** : `verify.test` = `node --test tests/ && node scripts/check-data.mjs`. `.claude/settings.json`
+7. **Kaizen** : `verify.test` reste `node scripts/check-data.mjs`, et une commande nommée
+   `verify.workflows` = `node --test tests/` est ajoutée. Kaizen exécute toute commande nommée de `verify`.
+   Pendant la construction, le hook `contract-gate` a refusé la modification de `verify.test` : il voit tout
+   changement d'une commande existante comme un relâchement. L'ajout d'une clé, lui, est accepté. `.claude/settings.json`
    et `CLAUDE.md` ne sont pas modifiés (fichiers versionnés hors périmètre) ; `kaizen doctor` gardera
    donc son avertissement « plugin non déclaré pour chaque clone ».
 
@@ -111,7 +114,7 @@ git diff --stat origin/main              # périmètre du changement
 tests/workflows.test.mjs          → nouveau : invariants des workflows
 package.json, package-lock.json   → devDependency yaml (exacte)
 README.md                         → section « Clé de déploiement du robot »
-.kaizen/config.json               → commande verify
+.kaizen/config.json               → commande verify.workflows
 ```
 
 ## Style

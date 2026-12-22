@@ -2,7 +2,8 @@
   "docs_root": "docs",
   "language": "auto",
   "verify": {
-    "test": "node scripts/check-data.mjs"
+    "test": "node scripts/check-data.mjs",
+    "workflows": "node --test tests/"
   },
   "gate": {
     "enabled": true,

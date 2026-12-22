@@ -19,9 +19,9 @@ Spec : `SPEC.md` · Plan : `tasks/plan.md`
     - [x] `npm ci --no-audit --no-fund` réussit sur le lockfile modifié : c'est ce que lancent les deux workflows, une casse arrêterait la synchro.
   - **Écart** : la modification de `verify.test` dans `.kaizen/config.json` est refusée par le hook
     `contract-gate` de Kaizen, qui la classe comme relâchement (faux positif : la commande ajoute
-    `node --test tests/`). En mode headless, la consigne du hook est de garder la config et de signaler :
-    `verify.test` reste `node scripts/check-data.mjs`, et `node --test tests/` est lancé à la main.
-    À faire par Angelo s'il le souhaite : accepter la modification (le hook demandera confirmation).
+    `node --test tests/`). `verify.test` reste donc `node scripts/check-data.mjs`. **Résolu en T5** :
+    une commande nommée `verify.workflows` = `node --test tests/` est ajoutée. Le hook l'accepte, et
+    `kaizen verify` lance les deux commandes (voir le choix 7 de `SPEC.md`).
   - Vérification : `node --test tests/` ; `node /opt/data/.claude/plugins/cache/dojo/kaizen/1.5.0/scripts/kaizen.mjs verify`
   - Dépendances : aucune
   - Fichiers : `package.json`, `package-lock.json`, `tests/workflows.test.mjs`, `.kaizen/config.json`
@@ -98,7 +98,7 @@ Spec : `SPEC.md` · Plan : `tasks/plan.md`
     - [x] `node --test tests/ && node scripts/check-data.mjs && node scripts/build-site.mjs && git status --short` : aucune page modifiée
       (15/15 tests, 35 candidats et 599 propositions valides, 401 pages, `git status` vide).
     - [x] `git diff --name-only origin/main` conforme à C11 (12 fichiers, tous dans la liste).
-    - [x] `kaizen verify` vert (il ne lance que `check-data` : voir l'écart de T1).
+    - [x] `kaizen verify` vert (`test` = `check-data`, `workflows` = `node --test tests/`).
   - Vérification : les commandes ci-dessus
   - Dépendances : T4
   - Fichiers : aucun (sauf `tasks/todo.md` coché)

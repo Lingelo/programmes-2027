@@ -64,7 +64,8 @@ cd .. && python3 -m http.server 8080
 
 ### Clé de déploiement du robot
 
-**Pourquoi.** La branche `main` est protégée : pull request et CI obligatoires, pas de force-push. Les
+**Pourquoi.** La branche `main` est protégée : pull request et CI obligatoires, pas de force-push
+(règle posée après l'arrivée de cette clé ; avant, le jeton par défaut suffisait). Les
 robots `sync.yml` et `verifier.yml` doivent pourtant y pousser les données et les pages régénérées. Le
 jeton par défaut de GitHub Actions ne peut pas être exempté d'une règle sur un compte personnel. Ces robots
 poussent donc avec une **clé SSH de déploiement**, la seule exemptée de la règle.
