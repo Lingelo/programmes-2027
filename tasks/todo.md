@@ -68,7 +68,7 @@ Spec : `SPEC.md` · Plan : `tasks/plan.md`
 
 ## Phase 3 : documentation et clôture
 
-- [ ] **T4 : section README « Clé de déploiement du robot »** (XS)
+- [x] **T4 : section README « Clé de déploiement du robot »** (XS)
   - Description : sous « Mise à jour automatique », expliquer :
     - pourquoi la clé existe : protection de `main` et jeton par défaut non exemptable ;
     - où elle est : secret Actions `DATA_PUSH_KEY`, Settings → Deploy keys (écriture) ;
@@ -81,9 +81,12 @@ Spec : `SPEC.md` · Plan : `tasks/plan.md`
 
     Ajouter un point à « Mise en route ». Pas de diagramme Mermaid.
   - Acceptation :
-    - [ ] C8 satisfait.
-    - [ ] Typographie du projet respectée (espaces avant `:`, guillemets « »).
-    - [ ] Aucune valeur de clé, ni réelle ni d'exemple.
+    - [x] C8 satisfait (pourquoi, où, qui, une seule clé, procédure en 6 étapes, point 5 de « Mise en route »).
+    - [x] Typographie du projet respectée (espaces avant `:`, guillemets « ») ; seules exceptions, dans du
+      code : `actor_type: DeployKey`, `on: push`.
+    - [x] Aucune valeur de clé, ni réelle ni d'exemple.
+    - Note : l'aide de `gh repo deploy-key add` n'a pas pu être lue (approbation requise) ; la pose de la
+      deploy key passe donc par l'interface, seul `gh secret set` (prévu au plan) est en ligne de commande.
   - Vérification : `grep -n "DATA_PUSH_KEY" README.md` ; relecture
   - Dépendances : T2, T3
   - Fichiers : `README.md`
