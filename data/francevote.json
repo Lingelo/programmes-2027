@@ -3,7 +3,7 @@
  "licence": "CC BY 4.0",
  "page": "https://www.france-vote.fr/donnees",
  "avertissement": "Lecture éditoriale et indicative des positions connues de chaque mouvement. Les candidatures et les programmes de 2027 ne sont pas arrêtés.",
- "recupereLe": "2026-12-21",
+ "recupereLe": "2026-12-22",
  "echelle": {
   "0": "Position nuancée, non tranchée ou absente",
   "1": "Plutôt favorable",
@@ -1598,7 +1598,12 @@
      "editeur": "Public Sénat",
      "date": "2025-11-18"
     },
-    "sec3": null,
+    "sec3": {
+     "url": "https://www.lecourrierdelatlas.com/cinq-choses-a-savoir-marine-tondelier/",
+     "titre": "Présidentielles 2027 : cinq choses à savoir sur Marine Tondelier",
+     "editeur": "Le Courrier de l’Atlas",
+     "date": "2026-10-19"
+    },
     "sec4": null,
     "env1": {
      "url": "https://www.lejdd.fr/politique/nucleaire-que-proposent-les-candidats-a-la-presidentielle-190899",
@@ -4489,10 +4494,10 @@
      "date": "2022-01-19"
     },
     "sec3": {
-     "url": "https://www.publicsenat.fr/actualites/politique/presidentielle-l-essentiel-du-programme-de-marine-le-pen-59168",
-     "titre": "Présidentielle : l’essentiel du programme de Marine Le Pen",
-     "editeur": "Public Sénat",
-     "date": "2017-04-23"
+     "url": "https://lcp.fr/actualites/presomption-de-legitime-defense-des-forces-de-l-ordre-retour-d-un-texte-sensible-a-l",
+     "titre": "Présomption de légitime défense des forces de l'ordre : retour d'un texte sensible à l'Assemblée",
+     "editeur": "LCP",
+     "date": "2026-07-03"
     },
     "sec4": {
      "url": "https://www.politis.fr/articles/2024/05/le-pen-en-revait-macron-la-fait/",
