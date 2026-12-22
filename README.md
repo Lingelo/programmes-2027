@@ -59,6 +59,47 @@ cd .. && python3 -m http.server 8080
 3. (Optionnel, pour la mise à jour des programmes) **Settings → Secrets → Actions** : ajouter `ANTHROPIC_API_KEY`.
    Sans ce secret, le robot hebdomadaire s'arrête proprement.
 4. **Settings → Actions → General** : cocher « Allow GitHub Actions to create and approve pull requests ».
+5. **Clé de déploiement du robot** : créer la deploy key en écriture et le secret `DATA_PUSH_KEY`
+   (procédure ci-dessous). Sans ce secret, la synchro échoue dès sa première étape avec un message explicite.
+
+### Clé de déploiement du robot
+
+**Pourquoi.** La branche `main` est protégée : pull request et CI obligatoires, pas de force-push
+(règle posée après l'arrivée de cette clé ; avant, le jeton par défaut suffisait). Les
+robots `sync.yml` et `verifier.yml` doivent pourtant y pousser les données et les pages régénérées. Le
+jeton par défaut de GitHub Actions ne peut pas être exempté d'une règle sur un compte personnel. Ces robots
+poussent donc avec une **clé SSH de déploiement**, la seule exemptée de la règle.
+
+**Où.**
+- Clé privée : secret Actions `DATA_PUSH_KEY` (**Settings → Secrets and variables → Actions**).
+  Personne ne la relit ; les workflows vérifient seulement qu'elle n'est pas vide.
+- Clé publique : **Settings → Deploy keys**, avec « Allow write access ».
+- Exemption : dans la règle de protection de `main` (**Settings → Rules → Rulesets**), liste
+  d'exemption (« Bypass list »), type « Deploy key ». Si l'interface ne la propose pas, passer par l'API
+  (`bypass_actors`, `actor_type: DeployKey`).
+
+**Qui l'utilise.**
+- `sync.yml` : à chaque synchro.
+- `verifier.yml` : seulement pour un run sur `main` qui n'est pas une pull request. Une PR exécute du
+  code non fusionné : elle garde le jeton par défaut et ne voit jamais la clé.
+- Un push fait avec cette clé relance les workflows `on: push`. `verifier.yml` ignore donc les commits
+  signés `programmes-2027-bot`.
+
+L'exemption « Deploy key » couvre **toutes** les deploy keys en écriture du dépôt : n'en garder qu'une.
+
+**Remplacer la clé** (fuite suspectée, rotation) :
+
+1. Générer une paire de clés hors du dépôt, sans phrase de passe (le robot ne peut pas en saisir) :
+   `ssh-keygen -t ed25519 -N "" -C "programmes-2027 robot" -f /chemin/hors/depot/programmes-2027-robot`
+2. **Settings → Deploy keys → Add deploy key** : coller le contenu du fichier `.pub` et cocher
+   « Allow write access ».
+3. Mettre à jour le secret avec la clé privée :
+   `gh secret set DATA_PUSH_KEY < /chemin/hors/depot/programmes-2027-robot`
+   (ou **Settings → Secrets and variables → Actions → `DATA_PUSH_KEY` → Update**).
+4. Tester : `gh workflow run sync.yml`, puis lire le log de l'étape « Commit ». Le run doit être vert.
+   Le log contient soit « Rien de nouveau. », soit `To github.com:…` (push par SSH).
+5. Supprimer l'ancienne deploy key (**Settings → Deploy keys**), puis les deux fichiers locaux.
+6. Vérifier que la règle de `main` exempte toujours le type « Deploy key ».
 
 ## Modifier les données
 

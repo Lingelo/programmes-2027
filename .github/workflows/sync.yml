@@ -14,9 +14,21 @@ jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
+      # Le push sur main passe par la clé de déploiement du robot, exemptée de la protection
+      # de main (le jeton par défaut ne peut pas l'être). Voir README, « Clé de déploiement du robot ».
+      - name: Clé de déploiement présente ?
+        env:
+          DATA_PUSH_KEY: ${{ secrets.DATA_PUSH_KEY }}
+        run: |
+          if [ -z "$DATA_PUSH_KEY" ]; then
+            echo "::error::Secret DATA_PUSH_KEY absent : le robot ne peut pas pousser sur main (voir README, « Clé de déploiement du robot »)."
+            exit 1
+          fi
       - uses: actions/checkout@v4
         with:
           ref: main
+          ssh-key: ${{ secrets.DATA_PUSH_KEY }}
+          persist-credentials: true   # requis : le git push de l'étape « Commit » passe par cette clé
       - uses: actions/setup-node@v4
         with:
           node-version: 22
