@@ -28,14 +28,16 @@ Spec : `SPEC.md` · Plan : `tasks/plan.md`
 
 ## Phase 2 : workflows
 
-- [ ] **T2 : `sync.yml` pousse avec `DATA_PUSH_KEY`** (XS)
+- [x] **T2 : `sync.yml` pousse avec `DATA_PUSH_KEY`** (XS)
   - Description : écrire d'abord les tests C1 et C4 pour `sync.sync` et le test du contrôle de présence
     (étape avant le checkout, `env.DATA_PUSH_KEY`, `exit 1` si vide, message `::error::` qui renvoie au
     README). Constater le rouge. Puis ajouter l'étape de contrôle, `ssh-key: ${{ secrets.DATA_PUSH_KEY }}`
     et `persist-credentials: true` (avec commentaire) au checkout. Rien d'autre ne change.
   - Acceptation :
-    - [ ] Les nouveaux tests sont rouges avant la modification et verts après.
-    - [ ] `git diff origin/main -- .github/workflows/sync.yml` ne montre que l'étape de contrôle et les deux clés du checkout.
+    - [x] Les nouveaux tests sont rouges avant la modification (3 échecs : C1, C4, choix 4, tous sur
+      `sync`) et verts après (11/11).
+    - [x] `git diff origin/main -- .github/workflows/sync.yml` ne montre que l'étape de contrôle (avec un
+      commentaire de deux lignes) et les deux clés du checkout.
   - Vérification : `node --test tests/`
   - Dépendances : T1
   - Fichiers : `.github/workflows/sync.yml`, `tests/workflows.test.mjs`

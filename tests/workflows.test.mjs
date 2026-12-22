@@ -144,3 +144,59 @@ test('C4 : aucun push forcé dans les workflows', () => {
     assert.ok(!/git push[^\n]*\s-f\b/.test(brut), `${nom} : git push -f interdit`);
   }
 });
+
+// ── Clé de déploiement DATA_PUSH_KEY (C1, C2, C4, choix 4 de la spec) ──────────────────────────
+
+const MESSAGE_CLE_ABSENTE =
+  'echo "::error::Secret DATA_PUSH_KEY absent : le robot ne peut pas pousser sur main (voir README, « Clé de déploiement du robot »)."';
+
+/** Étape « Clé de déploiement présente ? » : placée avant le checkout, ne fait que tester la vacuité. */
+function verifierControleCle(job, nom, ifAttendu) {
+  const liste = etapes(job, nom);
+  const i = liste.findIndex((e) => e.name === 'Clé de déploiement présente ?');
+  assert.ok(i >= 0, `${nom} : étape « Clé de déploiement présente ? » absente`);
+  const iCheckout = liste.indexOf(etapeCheckout(job, nom));
+  assert.ok(i < iCheckout, `${nom} : le contrôle de la clé doit précéder le checkout`);
+  const ctrl = liste[i];
+  assert.equal(ctrl.if, ifAttendu, `${nom} : condition du contrôle de la clé`);
+  assert.deepEqual(ctrl.env, { DATA_PUSH_KEY: '${{ secrets.DATA_PUSH_KEY }}' });
+  const lignes = ctrl.run.trim().split('\n').map((l) => l.trim());
+  assert.deepEqual(lignes, ['if [ -z "$DATA_PUSH_KEY" ]; then', MESSAGE_CLE_ABSENTE, 'exit 1', 'fi']);
+}
+
+/** Le checkout du job qui pousse charge la clé et la garde pour le git push. */
+function verifierCheckoutCle(job, nom, sshKeyAttendue) {
+  const co = etapeCheckout(job, nom);
+  assert.equal(co.with?.['ssh-key'], sshKeyAttendue, `${nom} : ssh-key du checkout`);
+  const persist = co.with?.['persist-credentials'];
+  assert.ok(persist === undefined || persist === true, `${nom} : persist-credentials doit rester true (git push par SSH)`);
+}
+
+/** C4 : la clé n'est référencée qu'aux deux endroits permis, et jamais affichée. */
+function verifierUsagesCle(nom, sshKeyAttendue) {
+  const brut = texte(nom);
+  const refs = brut.match(/secrets\.DATA_PUSH_KEY/g) ?? [];
+  assert.equal(refs.length, 2, `${nom} : secrets.DATA_PUSH_KEY doit apparaître 2 fois (ssh-key + contrôle), trouvé ${refs.length}`);
+  assert.equal(brut.split(`ssh-key: ${sshKeyAttendue}`).length - 1, 1, `${nom} : une seule ligne ssh-key avec la clé`);
+  assert.equal(brut.split(`DATA_PUSH_KEY: \${{ secrets.DATA_PUSH_KEY }}`).length - 1, 1, `${nom} : un seul env de contrôle`);
+  const usagesVariable = brut.split('\n').filter((l) => l.includes('$DATA_PUSH_KEY'));
+  assert.deepEqual(usagesVariable.map((l) => l.trim()), ['if [ -z "$DATA_PUSH_KEY" ]; then'],
+    `${nom} : $DATA_PUSH_KEY ne sert qu'au test de vacuité`);
+  for (const l of brut.split('\n')) {
+    if (/\b(echo|cat|printf)\b/.test(l) && /\$\{?DATA_PUSH_KEY|secrets\.DATA_PUSH_KEY/.test(l)) {
+      assert.fail(`${nom} : la clé ne doit jamais être affichée : ${l.trim()}`);
+    }
+  }
+}
+
+test('C1 : sync.yml pousse avec la clé DATA_PUSH_KEY', () => {
+  verifierCheckoutCle(sync().jobs.sync, 'sync.sync', '${{ secrets.DATA_PUSH_KEY }}');
+});
+
+test('choix 4 : sync.yml échoue tôt si la clé est absente', () => {
+  verifierControleCle(sync().jobs.sync, 'sync.sync', undefined);
+});
+
+test('C4 : sync.yml ne référence la clé qu’au checkout et au contrôle', () => {
+  verifierUsagesCle('sync.yml', '${{ secrets.DATA_PUSH_KEY }}');
+});
