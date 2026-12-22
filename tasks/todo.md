@@ -4,7 +4,7 @@ Spec : `SPEC.md` · Plan : `tasks/plan.md`
 
 ## Phase 1 : socle
 
-- [ ] **T1 : socle de tests structurels des workflows** (S)
+- [x] **T1 : socle de tests structurels des workflows** (S)
   - Description : ajouter `yaml` en devDependency exacte, créer `tests/workflows.test.mjs` (helpers
     `charger`, `poussent`, `etapeCheckout`) avec les tests de **caractérisation** : C3 (aucune référence
     à `DATA_PUSH_KEY` dans `refresh-programmes.yml`), C5 (déclencheurs, `permissions`, `concurrency`),
@@ -12,10 +12,16 @@ Spec : `SPEC.md` · Plan : `tasks/plan.md`
     `programmes-2027-bot`). Ajouter `node --test tests/` à `verify.test` de `.kaizen/config.json`
     (outil Edit, la commande devient `node --test tests/ && node scripts/check-data.mjs`).
   - Acceptation :
-    - [ ] `node --test tests/` est vert sur les workflows actuels, inchangés.
-    - [ ] Retirer temporairement une ligne `workflow_dispatch:` fait échouer C5 (vérifier, puis `git restore`).
-    - [ ] `git diff package-lock.json` n'ajoute que `yaml`.
-    - [ ] `npm ci --no-audit --no-fund` réussit sur le lockfile modifié : c'est ce que lancent les deux workflows, une casse arrêterait la synchro.
+    - [x] `node --test tests/` est vert sur les workflows actuels, inchangés (8 tests).
+    - [x] Retirer temporairement une ligne `workflow_dispatch:` fait échouer C5 (vérifié, puis restauré).
+    - [x] `git diff package-lock.json` n'ajoute que `yaml` (plus `"license": "MIT"` à la racine du lockfile,
+      recopié de `package.json` par npm 11 : métadonnée sans effet sur l'installation).
+    - [x] `npm ci --no-audit --no-fund` réussit sur le lockfile modifié : c'est ce que lancent les deux workflows, une casse arrêterait la synchro.
+  - **Écart** : la modification de `verify.test` dans `.kaizen/config.json` est refusée par le hook
+    `contract-gate` de Kaizen, qui la classe comme relâchement (faux positif : la commande ajoute
+    `node --test tests/`). En mode headless, la consigne du hook est de garder la config et de signaler :
+    `verify.test` reste `node scripts/check-data.mjs`, et `node --test tests/` est lancé à la main.
+    À faire par Angelo s'il le souhaite : accepter la modification (le hook demandera confirmation).
   - Vérification : `node --test tests/` ; `node /opt/data/.claude/plugins/cache/dojo/kaizen/1.5.0/scripts/kaizen.mjs verify`
   - Dépendances : aucune
   - Fichiers : `package.json`, `package-lock.json`, `tests/workflows.test.mjs`, `.kaizen/config.json`
