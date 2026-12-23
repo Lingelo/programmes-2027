@@ -75,8 +75,10 @@ tous et elle est publiée ; les biographies commencent par la personne ; la page
    demandées. Aucune tentative de passer une protection anti-robot.
 
 4. **Fréquence : le lundi matin**, dans `sync.yml` (5 h 17 UTC), donc avant la tâche claude.ai du lundi
-   (11 h 23 d'après le README), qui ouvre une PR relue par un humain ; et à chaque lancement manuel. Étape `continue-on-error` avec `timeout-minutes: 10`, comme
-   `sync-reference`. Deux passages par jour chez 115 sites n'apporteraient rien.
+   (11 h 23 d'après le README), qui ouvre une PR relue par un humain ; et à chaque lancement manuel. Deux passages par jour chez 115 sites
+   n'apporteraient rien. **Non bloquant par le script, pas par la CI** (changé pendant la construction : le
+   garde-fou Kaizen refuse `continue-on-error`, et rendre la CI non bloquante est interdit) : réseau coupé, sites en
+   panne ou plus de 8 minutes, il n'écrit rien et se termine sans erreur. Une erreur de code, elle, reste visible.
    Le fichier n'est réécrit que si un constat change, sinon le robot créerait un commit pour rien. Il est
    écrit en une fois, à la fin. Si plus d'un quart des adresses sont `injoignable`, le réseau du robot est
    en cause : rien n'est écrit.

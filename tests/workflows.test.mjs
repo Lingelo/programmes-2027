@@ -4,6 +4,7 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { parse } from 'yaml';
@@ -221,4 +222,35 @@ test('C4 : verifier.yml ne référence la clé qu’au checkout et au contrôle'
 
 test('C7 : le job construire est ignoré sur un push du robot', () => {
   assert.equal(verifier().jobs.construire.if, GARDE_ROBOT);
+});
+
+// ── Contrôle des adresses de sources (SPEC.md, choix 4) ─────────────────────────────────────────
+
+const etapeLiens = () => {
+  const liste = etapes(sync().jobs.sync, 'sync.sync');
+  const i = liste.findIndex((e) => typeof e.run === 'string' && e.run.includes('controler-liens.mjs'));
+  assert.ok(i >= 0, 'sync.yml : étape controler-liens.mjs absente');
+  return { liste, i, etape: liste[i] };
+};
+
+test('adresses de sources : après les synchros, avant check-data, sans masquer d’erreur', () => {
+  const { liste, i, etape } = etapeLiens();
+  const rang = (script) => liste.findIndex((e) => typeof e.run === 'string' && e.run.includes(script));
+  for (const s of ['sync-wikipedia.mjs', 'sync-francevote.mjs', 'sync-reference.mjs']) assert.ok(rang(s) >= 0 && rang(s) < i, `${s} doit précéder le contrôle`);
+  assert.ok(i < rang('check-data.mjs'), 'le contrôle doit précéder check-data');
+  // Non bloquant par construction : le script rend la main sans erreur (tests/liens.test.mjs), la CI ne masque rien
+  assert.equal(etape['continue-on-error'], undefined);
+  assert.deepEqual(etape.env, { CRENEAU: '${{ github.event.schedule }}' });
+});
+
+test('adresses de sources : lundi matin ou lancement manuel, pas les autres passages', () => {
+  const { etape } = etapeLiens();
+  const [matin, soir] = sync().on.schedule.map((s) => s.cron);
+  // Le vrai script de l'étape, avec un jour choisi et une commande node factice
+  const passe = (evenement, creneau, jour) => execFileSync('bash', ['-e', '-c', `date() { echo ${jour}; }\nnode() { echo "LANCE $*"; }\n${etape.run}`],
+    { env: { PATH: process.env.PATH, GITHUB_EVENT_NAME: evenement, CRENEAU: creneau }, encoding: 'utf8' }).includes('LANCE scripts/controler-liens.mjs');
+  assert.equal(passe('schedule', matin, 1), true, 'lundi matin');
+  assert.equal(passe('schedule', soir, 1), false, 'lundi soir');
+  for (const jour of [2, 3, 4, 5, 6, 7]) assert.equal(passe('schedule', matin, jour), false, `jour ${jour}`);
+  assert.equal(passe('workflow_dispatch', '', 4), true, 'lancement manuel');
 });

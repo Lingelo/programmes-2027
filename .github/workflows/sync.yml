@@ -45,6 +45,15 @@ jobs:
       - name: Chiffres de référence (INSEE, Eurostat) — un échec ne bloque pas la synchro
         continue-on-error: true
         run: node scripts/sync-reference.mjs
+      - name: Adresses des sources (lundi matin ou lancement manuel) — réseau coupé ou trop lent, la synchro continue
+        env:
+          CRENEAU: ${{ github.event.schedule }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "schedule" ] && { [ "$CRENEAU" != "17 5 * * *" ] || [ "$(date -u +%u)" != "1" ]; }; then
+            echo "Adresses des sources : contrôle le lundi matin seulement."
+            exit 0
+          fi
+          node scripts/controler-liens.mjs
       - name: Vérifier les données
         run: node scripts/check-data.mjs
       - name: Régénérer les pages

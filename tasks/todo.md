@@ -121,7 +121,8 @@ Avant chaque commit : `node scripts/check-data.mjs` et `node --test tests/` vert
   - Description : une étape dans `sync.yml`, après les synchros et avant `check-data` (choix 4). Les déclencheurs sont figés
     par les tests : le créneau se lit avec `github.event.schedule`, le jour dans le script avec `date -u +%u`.
   - Acceptation :
-    - [ ] Test : `continue-on-error`, `timeout-minutes`, ordre des étapes, passage du lundi matin et manuel (C5).
+    - [ ] Test : fin sans erreur si le réseau est coupé ou la durée dépassée, ordre des étapes, passage du lundi matin
+      et manuel (C5). Pas de `continue-on-error` : voir le choix 4.
     - [ ] Tests existants des workflows non modifiés et verts.
   - Vérification : `node --test tests/workflows.test.mjs`
   - Dépendances : T9

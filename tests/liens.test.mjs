@@ -300,7 +300,7 @@ test('relus : aucune erreur, quoi qu’écrive le robot dans liens-controle.json
 const executer = promisify(execFile);
 const RACINE = fileURLToPath(new URL('../', import.meta.url));
 const RELUS = join(RACINE, 'data/liens-relus.json');
-const commande = (dossier) => executer(process.execPath, ['scripts/controler-liens.mjs', '--sortie', join(dossier, 'controle.json'), '--adresses', join(dossier, 'adresses.json')], { cwd: RACINE });
+const commande = (dossier, ...options) => executer(process.execPath, ['scripts/controler-liens.mjs', '--sortie', join(dossier, 'controle.json'), '--adresses', join(dossier, 'adresses.json'), ...options], { cwd: RACINE });
 
 test('C4 : la commande écrit une fois, puis plus rien ; liens-relus.json n’est jamais modifié', async () => {
   const dossier = await mkdtemp(join(tmpdir(), 'programmes-liens-'));
@@ -317,6 +317,19 @@ test('C4 : la commande écrit une fois, puis plus rien ; liens-relus.json n’es
     assert.equal(await readFile(join(dossier, 'controle.json'), 'utf8'), un);
     assert.equal((await stat(join(dossier, 'controle.json'))).mtimeMs, mtimeMs, 'fichier réécrit');
     assert.equal(await readFile(RELUS, 'utf8').catch(() => null), relusAvant);
+  } finally { await s.fermer(); await rm(dossier, { recursive: true, force: true }); }
+});
+
+test('C5 : durée dépassée, rien n’est écrit et la commande se termine sans erreur', async () => {
+  const dossier = await mkdtemp(join(tmpdir(), 'programmes-liens-'));
+  const s = await serveur(() => {}); // accepte la requête, ne répond jamais
+  try {
+    await writeFile(join(dossier, 'adresses.json'), JSON.stringify([`${s.base}/x`]));
+    const debut = Date.now();
+    const { stderr } = await commande(dossier, '--limite', '1');
+    assert.ok(Date.now() - debut < 8000, 'la limite doit couper avant le délai d’une requête');
+    assert.match(stderr, /plus de 1 s : rien n'est écrit/);
+    await assert.rejects(readFile(join(dossier, 'controle.json')), { code: 'ENOENT' });
   } finally { await s.fermer(); await rm(dossier, { recursive: true, force: true }); }
 });
 

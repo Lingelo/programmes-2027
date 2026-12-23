@@ -7,6 +7,7 @@
 // Usage : node scripts/controler-liens.mjs            (environ 2 minutes, une requête par seconde et par site au plus)
 //   --sortie <fichier>    écrire ailleurs que dans data/liens-controle.json
 //   --adresses <fichier>  ne contrôler que ces adresses (liste JSON) ; sert aux tests
+//   --limite <secondes>    durée maximale (480) : au-delà, rien n'est écrit et la synchro continue
 
 import { readFile, writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
@@ -28,7 +29,13 @@ const inv = inventaire({
 const adresses = option('--adresses') ? await lireJson(option('--adresses'), true) : [...inv.keys()];
 
 const debut = Date.now();
+const limite = Number(option('--limite')) || 480;
+const minuteur = setTimeout(() => {
+  console.warn('Contrôle interrompu, plus de ' + limite + ' s : rien n\'est écrit.');
+  process.exit(0);
+}, limite * 1000);
 const constats = await controler(adresses);
+clearTimeout(minuteur);
 console.log(`${adresses.length} adresses contrôlées en ${Math.round((Date.now() - debut) / 1000)} s.`);
 
 if (reseauEnCause(constats, adresses.length)) {
