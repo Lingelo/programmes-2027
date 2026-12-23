@@ -10,7 +10,7 @@ import { promisify } from 'node:util';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { AGENT, aRelire, classer, construireControle, controler, inventaire, memeDocument, reseauEnCause } from '../scripts/lib-liens.mjs';
+import { AGENT, aRelire, classer, construireControle, controler, controlerRelus, inventaire, memeDocument, reseauEnCause } from '../scripts/lib-liens.mjs';
 
 const lireJson = (p) => JSON.parse(readFileSync(new URL(`../${p}`, import.meta.url), 'utf8'));
 
@@ -233,6 +233,68 @@ test('aRelire : sans décision, destination changée ou absente, constat plus r�
   const relus = { adresses: { 'u:perdue': { decision: 'perdue', reluLe: '2026-12-24' }, 'u:ok': v('https://x.fr/b'), 'u:change': v('https://x.fr/b'), 'u:sansvers': v(), 'u:500vue': v(), 'u:500neuve': v() } };
   assert.deepEqual(aRelire(controle, relus).map((x) => x.url), ['u:sans', 'u:change', 'u:sansvers', 'u:500neuve']);
   for (const casse of [null, {}, { aVerifier: 'x' }, { aVerifier: [null, 3, {}] }]) assert.deepEqual(aRelire(casse, null), []);
+});
+
+// ── check-data : décisions relues et pages générées (choix 10) ─────────────────────────────────
+
+const P = 'https://exemple.fr/doc?a=1&b=l\'"x"'; // esc() et le navigateur ne codent pas « & », « ' » et « " » pareil
+const V = 'https://exemple.fr/renomme';
+const cas = () => ({
+  relus: { adresses: {
+    [P]: { decision: 'perdue', reluLe: '2026-12-24', constat: 'x', citation: { titre: 'T', editeur: 'E', date: '2026-05' } },
+    [V]: { decision: 'verifiee', reluLe: '2026-12-24', constat: 'x', vers: 'https://exemple.fr/nouveau' },
+  } },
+  controle: { aVerifier: [
+    { url: P, constat: 'erreur', code: 404, vers: null, depuis: '2026-12-24' },
+    { url: V, constat: 'autre-page', code: 200, vers: 'https://exemple.fr/nouveau', depuis: '2026-12-24' },
+  ], nonVerifiables: [] },
+  inventaire: new Map([[P, ['a/eco1']], [V, ['b/eco1']]]),
+  pages: [{ chemin: 'index.html', html: `<a href="${V}">source</a> <p>${P}</p>` }],
+});
+const controlerCas = (modifier = () => {}) => { const c = cas(); modifier(c); return controlerRelus(c); };
+
+test('relus : données saines, ni erreur ni avertissement', () => assert.deepEqual(controlerCas(), { erreurs: [], avertissements: [] }));
+
+for (const [nom, modifier, motif] of [
+  ['fichier absent ou illisible', (c) => { c.relus = null; }, /liens-relus\.json/],
+  ['« adresses » n’est pas un objet', (c) => { c.relus = { adresses: [] }; }, /adresses/],
+  ['décision vide', (c) => { c.relus.adresses[V] = null; }, /renomme.*décision/],
+  ['décision inconnue', (c) => { c.relus.adresses[V].decision = 'morte'; }, /renomme.*« morte »/],
+  ['date absente', (c) => { delete c.relus.adresses[V].reluLe; }, /renomme.*reluLe/],
+  ['date impossible', (c) => { c.relus.adresses[V].reluLe = '2026-02-30'; }, /renomme.*reluLe/],
+  ['date de citation invalide', (c) => { c.relus.adresses[P].citation.date = 'mai 2026'; }, /doc.*citation\.date/],
+  ['perdue sans citation', (c) => { delete c.relus.adresses[P].citation; }, /doc.*citation\.editeur/],
+  ['perdue sans éditeur', (c) => { c.relus.adresses[P].citation.editeur = ' '; }, /doc.*citation\.editeur/],
+  ['lien resté dans une page, codé par esc()', (c) => { c.pages.push({ chemin: 'candidat/a/index.html', html: '<a href="https://exemple.fr/doc?a=1&amp;b=l&#39;&quot;x&quot;">' }); }, /candidat\/a\/index\.html.*build-site/],
+  ['lien resté dans une page, codé par le navigateur', (c) => { c.pages.push({ chemin: 'theme/x/index.html', html: '<a href="https://exemple.fr/doc?a=1&amp;b=l\'&quot;x&quot;">' }); }, /theme\/x\/index\.html.*build-site/],
+]) test(`relus, erreur : ${nom}`, () => {
+  const { erreurs } = controlerCas(modifier);
+  assert.equal(erreurs.length, 1, JSON.stringify(erreurs));
+  assert.match(erreurs[0], motif);
+});
+
+for (const [nom, modifier, motif] of [
+  ['adresse à vérifier sans décision', (c) => { c.controle.aVerifier.push({ url: 'https://z.fr/a', constat: 'erreur', code: 404, vers: null, depuis: '2026-12-24' }); }, /z\.fr\/a.*à relire/],
+  ['destination changée', (c) => { c.controle.aVerifier[1].vers = 'https://exemple.fr/'; }, /renomme.*à relire/],
+  ['« vers » absent', (c) => { delete c.relus.adresses[V].vers; }, /renomme.*à relire/],
+  ['contrôle absent ou illisible', (c) => { c.controle = null; }, /liens-controle\.json/],
+  ['contrôle mal formé', (c) => { c.controle = { aVerifier: 'x' }; }, /liens-controle\.json/],
+  ['adresse qui n’est plus citée', (c) => { c.inventaire.delete(V); }, /renomme.*plus citée/],
+  ['perdue qui répond à nouveau', (c) => { c.controle.aVerifier.shift(); }, /doc.*répond/],
+  ['titre inconnu', (c) => { c.relus.adresses[P].citation.titre = null; }, /doc.*titre/],
+  ['date inconnue', (c) => { c.relus.adresses[P].citation.date = null; }, /doc.*date/],
+]) test(`relus, avertissement : ${nom}`, () => {
+  const { erreurs, avertissements } = controlerCas(modifier);
+  assert.deepEqual(erreurs, []);
+  assert.equal(avertissements.length, 1, JSON.stringify(avertissements));
+  assert.match(avertissements[0], motif);
+});
+
+test('relus : aucune erreur, quoi qu’écrive le robot dans liens-controle.json ou France-Vote (C5)', () => {
+  for (const controle of [undefined, null, 3, 'x', [], {}, { aVerifier: null }, { aVerifier: [null, 3, {}, { url: 4 }, { url: V }] }, { aVerifier: [{ url: V, vers: 12, depuis: {} }], nonVerifiables: 'x' }]) {
+    assert.deepEqual(controlerCas((c) => { c.controle = controle; }).erreurs, [], JSON.stringify(controle));
+  }
+  assert.deepEqual(controlerCas((c) => { c.inventaire = new Map(); }).erreurs, []);
 });
 
 const executer = promisify(execFile);

@@ -89,6 +89,8 @@ export async function controler(adresses, { pause = 1000, delai = 15000, paralle
         r = await fetch(ici, { redirect: 'manual', signal: AbortSignal.timeout(delai), headers: { 'User-Agent': agent, Accept: '*/*', 'Accept-Language': 'fr' } });
         await r.body?.cancel();
       } catch (e) { return { url, erreur: e.cause?.code || e.name || 'panne' }; }
+      // La pause court depuis la fin de la requête : sinon, une requête arrivée en retard serait suivie de trop près
+      finally { prochain.set(siteDe(ici), Math.max(prochain.get(siteDe(ici)), Date.now() + pause)); }
       const cible = [301, 302, 303, 307, 308].includes(r.status) && r.headers.get('location');
       const suite = cible ? enUrl(cible, ici)?.href : null;
       if (!suite || !estHttp(suite)) return { url, code: r.status, vers: ici, type: r.headers.get('content-type') || '' };
@@ -152,4 +154,53 @@ export function aRelire(controle, relus) {
     else if (!vers && depuis > d.reluLe) out.push({ url, raison: `${quoi}, constaté le ${depuis}, après la relecture du ${d.reluLe}` });
   }
   return out;
+}
+
+const dateValide = (s) => { const x = new Date(`${s}T00:00:00Z`); return /^\d{4}-\d{2}-\d{2}$/.test(s) && !isNaN(x) && x.toISOString().startsWith(s); };
+const dateCitation = (s) => /^\d{4}$/.test(s) || dateValide(/^\d{4}-\d{2}$/.test(s) ? `${s}-01` : s);
+const CODES = { amp: '&', '#39': "'", quot: '"', lt: '<', gt: '>' };
+const decoderAttribut = (s) => s.replace(/&(amp|#39|quot|lt|gt);/g, (_, c) => CODES[c]);
+
+/**
+ * Contrôle de check-data : { erreurs, avertissements }. Les erreurs ne dépendent que du fichier humain et des pages
+ * générées : le robot écrit liens-controle.json juste avant check-data, une erreur arrêterait toute la synchro.
+ * relus et controle : null si absents ou illisibles ; pages : [{ chemin, html }].
+ */
+export function controlerRelus({ relus, controle, inventaire: inv, pages }) {
+  const erreurs = [], avertissements = [];
+  const adresses = relus?.adresses;
+  if (!adresses || typeof adresses !== 'object' || Array.isArray(adresses)) {
+    erreurs.push('data/liens-relus.json : fichier absent, illisible ou sans objet « adresses » (voir README, « Relire les adresses de sources »)');
+    return { erreurs, avertissements };
+  }
+  const constats = Array.isArray(controle?.aVerifier) ? new Set([...liste(controle.aVerifier), ...liste(controle.nonVerifiables)].map((e) => e.url)) : null;
+  const perdues = new Set();
+  for (const [url, d] of Object.entries(adresses)) {
+    const qui = `source relue ${url}`;
+    if (!['perdue', 'verifiee'].includes(d?.decision)) { erreurs.push(`${qui} : décision ${d?.decision ? `inconnue « ${d.decision} »` : 'absente'} (attendu : perdue / verifiee)`); continue; }
+    if (!dateValide(d.reluLe)) erreurs.push(`${qui} : « reluLe » absent ou invalide (AAAA-MM-JJ)`);
+    if (!inv.has(url)) avertissements.push(`${qui} : adresse qui n'est plus citée, décision à retirer de data/liens-relus.json`);
+    if (d.decision !== 'perdue') continue;
+    perdues.add(url);
+    const c = d.citation || {};
+    if (typeof c.editeur !== 'string' || !c.editeur.trim()) erreurs.push(`${qui} : « citation.editeur » obligatoire pour un document perdu`);
+    if (c.date && !dateCitation(c.date)) erreurs.push(`${qui} : « citation.date » invalide (AAAA, AAAA-MM ou AAAA-MM-JJ, ou null)`);
+    const manque = d.citation ? ['titre', 'date'].filter((k) => !c[k]) : [];
+    if (manque.length) avertissements.push(`${qui} : ${manque.join(' et ')} du document perdu à compléter si on les retrouve`);
+    if (constats && !constats.has(url)) avertissements.push(`${qui} : « perdue », mais l'adresse répond à nouveau : la rouvrir et revoir la décision`);
+  }
+
+  // Une page générée avant la décision garde le lien trompeur
+  const liens = new Map();
+  for (const { chemin, html } of perdues.size ? pages : []) {
+    for (const [, href] of html.matchAll(/\shref="([^"]*)"/g)) {
+      const url = decoderAttribut(href);
+      if (perdues.has(url)) liens.set(url, (liens.get(url) || new Set()).add(chemin));
+    }
+  }
+  for (const [url, ou] of liens) erreurs.push(`source perdue encore en lien sur ${ou.size} page(s), dont ${[...ou][0]} : ${url} (relancer node scripts/build-site.mjs)`);
+
+  if (!constats) avertissements.push('data/liens-controle.json absent ou illisible : lancer node scripts/controler-liens.mjs');
+  else for (const { url, raison } of aRelire(controle, relus)) avertissements.push(`source ${url} à relire : ${raison}`);
+  return { erreurs, avertissements };
 }
