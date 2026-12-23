@@ -1,7 +1,7 @@
 # Programmes 2027 — règles du projet
 
 Comparateur **non partisan** des programmes de l'élection présidentielle française 2027
-(1er tour 18 avril 2027, 2nd tour 2 mai 2027). Site statique publié par GitHub Pages
+(dates : `meta.election` dans `data/candidats.json`). Site statique publié par GitHub Pages
 (mode « Deploy from a branch », branche `main`, racine) : https://lingelo.github.io/programmes-2027/
 
 Langue : tout (code, commentaires, commits, PR, textes du site) est en **français**.
@@ -29,6 +29,9 @@ Langue : tout (code, commentaires, commits, PR, textes du site) est en **frança
    « Qui pense quoi » (pages thème) : une question n'est sur l'axe qu'avec au moins `SEUIL_QPQ` positions sourcées
    (`js/app.js`, seule valeur) ; les autres sont listées sous l'axe. Contrôles de design = avertissements, jamais bloquants.
 9. Typographie : élision (« d'Édouard Philippe »), espaces avant `:` `?` `!`, guillemets « ».
+10. **Calendrier de l'élection : une seule source**, `meta.election` dans `data/candidats.json` (tours, clôture des
+    parrainages, date limite du décret). Ne jamais écrire ces dates ailleurs, même en commentaire : `check-data` le
+    refuse. Pour les changer : README, « Changer une date du calendrier ».
 
 ## Fichiers
 
