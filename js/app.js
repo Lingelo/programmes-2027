@@ -27,6 +27,7 @@ const state = {
   fv: null,
   complements: null,
   reference: null,
+  liensRelus: null,
   filtreBord: null,
   recherche: '',
   avecProgramme: false,
@@ -229,6 +230,43 @@ const lienMethodo = (ancre) => `${URLS.methodo()}#${ancre}`;
 const aide = (ancre, texte) => `<a class="aide" href="${lienMethodo(ancre)}" title="${esc(texte)}"><span class="vh">${esc(texte.replace(/\s*\?$/, ''))}</span> ?</a>`;
 const aideTexte = (ancre, texte = 'Comment c\'est calculé ?') => `<a class="aide-texte" href="${lienMethodo(ancre)}">${esc(texte)}</a>`;
 
+// ---------- Sources : lien, ou citation sans lien quand le document n'est plus en ligne ----------
+// data/liens-relus.json est écrit à la main, après relecture. Seule cette décision change l'affichage : un constat
+// du robot (data/liens-controle.json) ne retire jamais un lien. Même règle pour tous les candidats. La position
+// reste, et les calculs ne bougent pas : estSourcee() ne regarde pas ce fichier.
+const MENTION_PERDUE = 'document plus en ligne à cette adresse';
+const relu = (url) => state.liensRelus?.adresses?.[url] || null;
+const estPerdue = (url) => relu(url)?.decision === 'perdue';
+// « Titre », éditeur, date. Ce que publie la source elle-même (France-Vote, position relevée, chiffre de référence)
+// passe d'abord ; sinon la citation relevée à la relecture. Un titre ou une date inconnus ne sont pas affichés.
+function citation(url, src) {
+  const c = relu(url)?.citation || {};
+  const titre = src?.titre || c.titre, date = src?.date || c.date;
+  let editeur = src?.editeur || c.editeur;
+  if (!editeur) try { editeur = new URL(url).hostname.replace(/^www\./, ''); } catch { /* adresse invalide : rien */ }
+  return [titre && (/«/.test(titre) ? titre : `«\u00a0${titre}\u00a0»`), editeur, date && dateFr(String(date))].filter(Boolean).join(', ');
+}
+// Tout lien vers une source passe par ici.
+//   src : { titre, editeur, date } si la source les publie ; attrs : attributs du lien ;
+//   notes : forme compacte (case de tableau), la citation est reportée sous le bloc.
+function sourceHtml(url, contenu, { src = null, classe = 'source', attrs = '', prefixe = 'source&nbsp;: ', notes = null } = {}) {
+  if (!estPerdue(url)) return `<a${classe ? ` class="${classe}"` : ''} href="${esc(url)}" target="_blank" rel="noopener"${attrs}>${contenu}</a>`;
+  if (notes) return `<span class="source-perdue">${MENTION_PERDUE}</span>${notes.appel(url, src)}`;
+  return `<span class="source-perdue">${prefixe}${esc(citation(url, src))} — ${MENTION_PERDUE}</span>`;
+}
+// Notes d'un tableau ou d'une question : un numéro par document, cité une seule fois dessous.
+// bloc() s'écrit après les cases, qui attribuent les numéros.
+function notesPerdues() {
+  const docs = new Map();
+  return {
+    appel(url, src) {
+      if (!docs.has(url)) docs.set(url, src);
+      return `<sup class="appel-note"><span class="vh"> note </span>${[...docs.keys()].indexOf(url) + 1}</sup>`;
+    },
+    bloc: () => (docs.size ? `<ol class="notes-perdues">${[...docs].map(([url, src]) => `<li>${sourceHtml(url, '', { src })}</li>`).join('')}</ol>` : ''),
+  };
+}
+
 // ---------- Chiffres de référence (data/reference.json) ----------
 // « Aujourd'hui : … » : la situation actuelle, tirée d'une source officielle, à côté des mesures qui portent
 // sur le même objet. Le rattachement est explicite (table « rattachements » du fichier, revue à la main) :
@@ -252,7 +290,7 @@ function quandRef(i) {
 }
 const sourceRefCourte = (i) => i.source.editeur.replace(/\s*\(.*\)$/, '').replace(/\.gouv\.fr$/, '');
 const infobulleRef = (i) => `${i.libelle} : ${valeurRef(i)}${i.complement ? ` (${i.complement})` : ''}, ${quandRef(i)}${i.provisoire ? ', donnée provisoire' : ''}. ${i.precision} Source : ${i.source.editeur}, « ${i.source.titre} », licence ${i.source.licence}.`;
-const lienSourceRef = (i) => `<a class="ref__source" href="${esc(i.source.url)}" target="_blank" rel="noopener" title="${esc(infobulleRef(i))}">${esc(sourceRefCourte(i))} ↗</a>`;
+const lienSourceRef = (i) => sourceHtml(i.source.url, `${esc(sourceRefCourte(i))} ↗`, { src: i.source, classe: 'ref__source', attrs: ` title="${esc(infobulleRef(i))}"` });
 // Une ligne « Aujourd'hui : … » pour une liste d'indicateurs (ids inconnus ignorés). sombre : sur fond noir.
 function ligneRef(ids, { sombre = false } = {}) {
   const inds = [...new Set(ids || [])].map(indicateurRef).filter(Boolean);
@@ -710,7 +748,7 @@ function vueCandidat(id) {
           ${c.slogan ? `<p class="fiche__slogan">« ${esc(c.slogan)} »</p>` : ''}
           <p class="fiche__bio">${esc(c.bio)}</p>
           ${c.photoCredit ? `<p class="mono small">Photo : <a href="${esc(c.photoCredit)}" target="_blank" rel="noopener">Wikimedia Commons ↗</a></p>` : '<p class="mono small">Pas encore de photo libre de droits : elle sera ajoutée automatiquement dès qu\'elle existera.</p>'}
-          <p class="mono small">${esc(c.statut[0].toUpperCase() + c.statut.slice(1))}${c.declaration ? ` le ${esc(dateFr(c.declaration))}` : ''}${c.site ? ` · <a href="${esc(c.site)}" target="_blank" rel="noopener">site officiel ↗</a>` : ''}</p>
+          <p class="mono small">${esc(c.statut[0].toUpperCase() + c.statut.slice(1))}${c.declaration ? ` le ${esc(dateFr(c.declaration))}` : ''}${c.site ? ` · ${sourceHtml(c.site, 'site officiel ↗', { classe: '', prefixe: 'site officiel&nbsp;: ' })}` : ''}</p>
           <div class="actions">
             <button type="button" class="btn btn--rouge" data-compare="${c.id}" data-libelle="grand" aria-pressed="${on}">${libelleCompare(on, true)}</button>
             <a class="btn" href="${URLS.comparer()}">Voir le comparateur →</a>
@@ -732,7 +770,7 @@ function vueCandidat(id) {
           <div class="panneau__titre"><span>EN UN COUP D'ŒIL ${aide('coup-d-oeil', 'D\'où viennent les résumés « en un coup d\'œil » ?')}</span></div>
           <hr>
           <div class="panneau__stats" style="grid-template-columns:1fr">
-            ${positions.map((e) => `<div><span>${esc(e.label)} :</span> <b>${esc(c.positions[e.id].valeur)}</b> <a class="source source--sombre" href="${esc(c.positions[e.id].source)}" target="_blank" rel="noopener">source ↗</a>${ligneRef(refsPosition(c, e.id), { sombre: true })}</div>`).join('')}
+            ${positions.map((e) => `<div><span>${esc(e.label)} :</span> <b>${esc(c.positions[e.id].valeur)}</b> ${sourceHtml(c.positions[e.id].source, 'source ↗', { classe: 'source source--sombre' })}${ligneRef(refsPosition(c, e.id), { sombre: true })}</div>`).join('')}
           </div>
         </div>
       </section>` : ''}
@@ -759,7 +797,7 @@ function vueCandidat(id) {
       ${blocBio(c)}
 
       <section class="section alerte small">
-        <b>SOURCES</b> — ${(c.sources || []).map((s) => `<a class="source" href="${esc(s)}" target="_blank" rel="noopener">${esc(new URL(s).hostname)}</a>`).join(' · ')}
+        <b>SOURCES</b> — ${(c.sources || []).map((s) => sourceHtml(s, esc(new URL(s).hostname), { prefixe: '' })).join(' · ')}
         <br>${esc(d.meta.avertissement)}
       </section>
     </article>`;
@@ -890,16 +928,16 @@ function blocBio(c) {
 const FV = () => state.fv;
 // Enjeux du tableau « en un coup d'œil » -> proposition équivalente parmi les 40
 const ENJEU_VERS_PROP = { retraite: 'soc1', smic: 'soc2', fortune: 'eco1', nucleaire: 'env1', immigration: 'imm1', europe: 'eur1' };
-function celluleEnjeu(c, e) {
+function celluleEnjeu(c, e, notes) {
   const p = c.positions?.[e.id];
-  if (p) return `${esc(p.valeur)} <a class="source" href="${esc(p.source)}" target="_blank" rel="noopener" aria-label="source">↗</a>`;
+  if (p) return `${esc(p.valeur)} ${sourceHtml(p.source, '↗', { attrs: ' aria-label="source"', notes })}`;
   const f = fvDe(c), pid = ENJEU_VERS_PROP[e.id], v = f?.brutes?.[pid];
   const prop = FV()?.propositions.find((x) => x.id === pid);
   if (typeof v !== 'number' || !prop) return '<span class="inconnu">non précisé</span>';
   const src = f.sources?.[pid];
   // Lecture indicative de France-Vote (sans source publiée) : affichée telle quelle, mais grisée et nommée comme telle
   if (!estSourcee(f, pid)) return `<span class="indicatif">${chip(v)}<br><span class="small" title="${esc(prop.texte)}">${esc(prop.court)}</span> <span class="mono small">(France-Vote, lecture indicative sans source)</span></span>`;
-  return `${chip(v)}<br><span class="small" title="${esc(prop.texte)}">${esc(prop.court)}</span> <span class="mono small">(${f.origine === 'francevote' ? 'France-Vote' : 'relevé'}, <a class="source" href="${esc(src.url)}" target="_blank" rel="noopener">source</a>)</span>`;
+  return `${chip(v)}<br><span class="small" title="${esc(prop.texte)}">${esc(prop.court)}</span> <span class="mono small">(${f.origine === 'francevote' ? 'France-Vote' : 'relevé'}, ${sourceHtml(src.url, 'source', { src, notes })})</span>`;
 }
 
 // ---------- Positions sourcées : la seule base des calculs ----------
@@ -1423,7 +1461,7 @@ function lignePosition(p, f) {
   const sourcee = estSourcee(f, p.id);
   return `<div class="pos${sourcee ? '' : ' pos--indicatif'}" data-pos="${p.id}"${sourcee ? '' : ' data-indicatif=""'}>
     <div class="pos__texte"><strong>${esc(p.court)}</strong><span>${esc(p.texte)}</span>
-      ${sourcee ? `<a class="source" href="${esc(src.url)}" target="_blank" rel="noopener">source : ${esc(src.editeur || new URL(src.url).hostname)}${src.date ? `, ${esc(dateFr(src.date))}` : ''} ↗</a>` : '<span class="pos__indicatif">lecture indicative, sans source publiée</span>'}</div>
+      ${sourcee ? sourceHtml(src.url, `source : ${esc(src.editeur || new URL(src.url).hostname)}${src.date ? `, ${esc(dateFr(src.date))}` : ''} ↗`, { src }) : '<span class="pos__indicatif">lecture indicative, sans source publiée</span>'}</div>
     ${chip(v)}
   </div>`;
 }
@@ -1476,12 +1514,13 @@ function blocPositionsComparees(choisis) {
   if (!avec.length) return `<section class="section alerte"><b>${nb} PROPOSITIONS</b> — Aucun des candidats choisis n'a encore de position relevée sur les ${nb} propositions.</section>`;
   const proxi = choisis.length === 2 ? proximiteDetail(choisis[0], choisis[1]) : null;
   const avecSite = choisis.some((c) => fvDe(c)?.origine === 'site');
+  const notes = notesPerdues();
   // Une case : position sourcée (lien vers la source), lecture indicative (grisée, en pointillés, hors calculs) ou non évaluée
   const cellule = (c, p) => {
     const f = fvDe(c), v = f?.brutes?.[p.id];
     if (typeof v !== 'number') return `<td>${chip(undefined)}</td>`;
     if (!estSourcee(f, p.id)) return `<td class="case-indicative" data-indicatif=""><span class="indicatif" title="Lecture indicative de France-Vote, sans source publiée : hors calculs">${chip(v)}</span><span class="vh"> (lecture indicative, sans source)</span></td>`;
-    return `<td>${chip(v)} <a class="source" href="${esc(f.sources[p.id].url)}" target="_blank" rel="noopener" aria-label="source">↗</a></td>`;
+    return `<td>${chip(v)} ${sourceHtml(f.sources[p.id].url, '↗', { src: f.sources[p.id], attrs: ' aria-label="source"', notes })}</td>`;
   };
   // Les propositions où au moins un des candidats choisis a une position sourcée d'abord ;
   // celles où aucun n'en a sont regroupées dans un bloc replié (lectures indicatives seulement, ou rien).
@@ -1510,7 +1549,7 @@ function blocPositionsComparees(choisis) {
           <tbody>${corps(auMoinsUne)}
           </tbody>
         </table>
-      </div>` : `<p class="small">Aucune position sourcée pour ces candidats sur les ${nb} propositions.</p>`}
+      </div>${notes.bloc()}` : `<p class="small">Aucune position sourcée pour ces candidats sur les ${nb} propositions.</p>`}
       ${nbReste ? `
       <details class="theme-bloc bloc-indicatif">
         <summary>${resteIndicatif ? titreIndicatives(nbReste) : `Propositions sans position sourcée (${nbReste})`}</summary>
@@ -1733,7 +1772,7 @@ function prop(p, c = null) {
   return `<div class="prop">
     <h4>${esc(p.titre)}</h4>
     <p>${esc(p.detail)}</p>
-    ${p.source ? `<a class="source" href="${esc(p.source)}" target="_blank" rel="noopener">source : ${esc(host)} ↗</a>` : ''}
+    ${p.source ? sourceHtml(p.source, `source : ${esc(host)} ↗`) : ''}
     ${ligneRef(refsMesure(c, p))}
   </div>`;
 }
@@ -1747,6 +1786,7 @@ function vueComparer(param) {
   const choisis = state.compare.map(parId).filter(Boolean);
   const themesDispo = d.themes.filter((t) => choisis.some((c) => c.propositions?.[t.id]?.length));
   if (!themesDispo.find((t) => t.id === state.themeCompare)) state.themeCompare = themesDispo[0]?.id || null;
+  const notes = notesPerdues();
 
   app.innerHTML = `
     <section class="hero">
@@ -1775,10 +1815,10 @@ function vueComparer(param) {
         <table class="matrice">
           <thead><tr><th scope="col">Enjeu</th>${choisis.map((c) => `<th scope="col"><span class="th-cand">${avatar(c, 'sm')}${esc(c.nom)}</span></th>`).join('')}</tr></thead>
           <tbody>
-            ${d.enjeux.map((e) => { const t = themeDEnjeu(e.id); return `<tr><th scope="row"${t ? ` class="th-theme" style="${styleTheme(t)}"` : ''}>${t ? picto(t) : ''}${esc(e.label)}${refEnTete(e.id)}</th>${choisis.map((c) => `<td>${celluleEnjeu(c, e)}</td>`).join('')}</tr>`; }).join('')}
+            ${d.enjeux.map((e) => { const t = themeDEnjeu(e.id); return `<tr><th scope="row"${t ? ` class="th-theme" style="${styleTheme(t)}"` : ''}>${t ? picto(t) : ''}${esc(e.label)}${refEnTete(e.id)}</th>${choisis.map((c) => `<td>${celluleEnjeu(c, e, notes)}</td>`).join('')}</tr>`; }).join('')}
           </tbody>
         </table>
-      </div>
+      </div>${notes.bloc()}
     </section>
 
     ${blocChiffresCompare(choisis)}
@@ -2036,26 +2076,28 @@ function blocQuiPenseQuoi(t) {
   if (!axe.length) return ''; // aucune position sourcée sur aucune question du thème
   const cands = candidatsTries();
   const n = axe.length;
-  const lienSource = (c, p, v, contenu) => {
+  // Document plus en ligne : le visage n'est plus un lien, son numéro renvoie à la citation sous la question
+  const lienSource = (c, p, v, contenu, notes) => {
     const s = sourcePosition(c, p.id);
+    if (estPerdue(s.url)) return `<span class="qpq__item" title="${esc(`${c.prenom} ${c.nom} : ${NIVEAUX[v]}. Source : ${citation(s.url, s)} — ${MENTION_PERDUE}`)}">${contenu}${notes.appel(s.url, s)}</span>`;
     return `<a class="qpq__item" href="${esc(s.url)}" target="_blank" rel="noopener" title="${esc(`${c.prenom} ${c.nom} : ${NIVEAUX[v]}. Source : ${libelleSource(s)}`)}">${contenu}<span class="vh"> (source : ${esc(libelleSource(s))})</span></a>`;
   };
-  const place = (c, p, v) => `<li>${lienSource(c, p, v, `${visage(c)}<span class="qpq__nom">${esc(c.nom)}</span>`)}</li>`;
-  const etape = (r, i) => `
+  const place = (c, p, v, notes) => `<li>${lienSource(c, p, v, `${visage(c)}<span class="qpq__nom">${esc(c.nom)}</span>`, notes)}</li>`;
+  const etape = (r, i, _, notes = notesPerdues()) => `
         <li class="qpq__etape" data-prop="${r.p.id}">
           <p class="qpq__num">${n > 1 ? `Question ${i + 1} sur ${n} · ` : ''}${esc(r.p.court)} · ${texteNbSourcees(r.nb)}</p>
           <h3 class="qpq__question">${esc(r.p.texte)}</h3>
           <p class="qpq__sens" aria-hidden="true"><span>← Pour</span><span>Contre →</span></p>
           <ol class="qpq__niveaux">${r.groupes.map((g) => `
-            <li class="qpq__niveau qpq__niveau--${classeNiveau(g.v)}">${chip(g.v)}${g.cs.length ? `<ul class="qpq__visages">${g.cs.map((c) => place(c, r.p, g.v)).join('')}</ul>` : '<span class="qpq__vide">personne</span>'}</li>`).join('')}
+            <li class="qpq__niveau qpq__niveau--${classeNiveau(g.v)}">${chip(g.v)}${g.cs.length ? `<ul class="qpq__visages">${g.cs.map((c) => place(c, r.p, g.v, notes)).join('')}</ul>` : '<span class="qpq__vide">personne</span>'}</li>`).join('')}
           </ol>
-          ${blocSansPosition(r.sans)}
+          ${notes.bloc()}${blocSansPosition(r.sans)}
         </li>`;
   // Questions sous le seuil : texte, nombre de positions et chaque position sourcée (nom + lien vers la source)
-  const autre = (r) => `
+  const autre = (r, i, _, notes = notesPerdues()) => `
           <li class="qpq__autre" data-prop="${r.p.id}">
             <p class="qpq__autre-q"><strong>${esc(r.p.court)}</strong> · ${esc(r.p.texte)} <span class="qpq__autre-nb">(${texteNbSourcees(r.nb)})</span></p>
-            ${r.nb ? `<ul class="qpq__autre-pos">${r.groupes.filter((g) => g.cs.length).map((g) => `<li>${chip(g.v)} ${g.cs.map((c) => lienSource(c, r.p, g.v, esc(`${c.prenom} ${c.nom}`))).join(', ')}</li>`).join('')}</ul>` : ''}
+            ${r.nb ? `<ul class="qpq__autre-pos">${r.groupes.filter((g) => g.cs.length).map((g) => `<li>${chip(g.v)} ${g.cs.map((c) => lienSource(c, r.p, g.v, esc(`${c.prenom} ${c.nom}`), notes)).join(', ')}</li>`).join('')}</ul>${notes.bloc()}` : ''}
           </li>`;
   const intro = repli
     ? `<strong>Peu de positions sourcées sur ce thème</strong>&nbsp;: aucune question n'en réunit ${SEUIL_QPQ}. ${n > 1 ? `Voici les ${n} questions les plus renseignées` : 'Voici la question la plus renseignée'} de la grille des ${nbPropsGrille()} propositions&nbsp;: une lecture très partielle (nombre de positions sourcées indiqué pour chaque question).`
@@ -2207,7 +2249,7 @@ function activerQuiPenseQuoi() {
     const s = sourcePosition(c, p.id);
     return `<p class="qpq__info-tete">${visage(c)}<a href="${URLS.candidat(c.id)}">${esc(c.prenom)} ${esc(c.nom)}</a>${pastilleParti(c)}</p>
           <p class="qpq__info-pos">${typeof v === 'number' && s
-    ? `${chip(v)} <a class="source" href="${esc(s.url)}" target="_blank" rel="noopener">source&nbsp;: ${esc(libelleSource(s))} ↗</a>`
+    ? `${chip(v)} ${sourceHtml(s.url, `source&nbsp;: ${esc(libelleSource(s))} ↗`, { src: s })}`
     : 'Pas de position sourcée sur cette question.'}</p>`;
   }
   function choisir(id, { garder = true } = {}) {
@@ -2454,7 +2496,7 @@ function blocChiffresReference() {
             <th scope="row">${esc(i.libelle)}</th>
             <td><b>${esc(valeurRef(i))}</b>${i.complement ? `<br><span class="small">${esc(i.complement)}</span>` : ''}<br><span class="small">${esc(i.precision)}</span></td>
             <td>${esc(quandRef(i))}${i.provisoire ? '<br><span class="small">provisoire</span>' : ''}<br><span class="small">${i.auto ? 'mise à jour automatique' : 'vérifié'} le ${esc(dateFr(i.auto ? i.recupereLe : i.verifieLe))}</span></td>
-            <td><a href="${esc(i.source.url)}" target="_blank" rel="noopener">${esc(i.source.editeur)} ↗</a><br><span class="small">${esc(i.source.titre)} · ${esc(i.source.licence)}</span></td>
+            <td>${sourceHtml(i.source.url, `${esc(i.source.editeur)} ↗`, { src: i.source, classe: '', prefixe: '' })}<br><span class="small">${estPerdue(i.source.url) ? '' : `${esc(i.source.titre)} · `}${esc(i.source.licence)}</span></td>
             <td class="mono">${nb(i.id)}</td>
           </tr>`).join('')}</tbody>
         </table>
@@ -2557,7 +2599,7 @@ function vueMethodo() {
       ${titre('inclusion', 'Qui a une fiche&nbsp;?')}
       <p>Un candidat a une fiche s'il figure dans l'une de ces deux listes publiques&nbsp;:</p>
       <ul>
-        <li>les candidats déclarés (ou désignés) de la page Wikipédia ${ext(PAGE_WIKI_CANDIDATURES, g('Candidatures à l\'élection présidentielle française de 2027'))}&nbsp;;</li>
+        <li>les candidats déclarés (ou désignés) de la page Wikipédia ${sourceHtml(PAGE_WIKI_CANDIDATURES, g('Candidatures à l\'élection présidentielle française de 2027'), { src: { titre: 'Candidatures à l\'élection présidentielle française de 2027' }, classe: '', prefixe: '' })}&nbsp;;</li>
         <li>les candidatures déclarées de ${ext('https://www.france-vote.fr/candidats', 'France-Vote')}.</li>
       </ul>
       <p>Le site ne juge pas lui-même si une candidature est sérieuse. Il suit ces deux listes.</p>
@@ -2683,7 +2725,7 @@ function vueMethodo() {
       <p>Sous certaines mesures, et dans ${g('En un coup d\'œil')}, une ligne ${g('Aujourd\'hui')} donne la situation actuelle&nbsp;: le SMIC en vigueur sous une proposition de SMIC, l'âge légal de départ sous une proposition d'âge de départ, le déficit public sous un objectif de déficit. Elle sert à mesurer l'ampleur du changement proposé. Elle ne dit pas si la mesure est bonne, chiffrée ou réalisable.</p>
       <h3>D'où viennent les chiffres</h3>
       <p>Uniquement de sources officielles, en données ouvertes, citées avec leur date, leur lien et leur licence&nbsp;:</p>
-      <ul>${refSources().map((s) => `<li>${esc(s.editeur)} — ${esc(s.licence)}&nbsp;: ${s.items.map((i) => ext(i.source.url, esc(i.libelle))).join(', ')}.</li>`).join('') || '<li>aucun chiffre de référence publié pour l\'instant.</li>'}</ul>
+      <ul>${refSources().map((s) => `<li>${esc(s.editeur)} — ${esc(s.licence)}&nbsp;: ${s.items.map((i) => sourceHtml(i.source.url, esc(i.libelle), { src: i.source, classe: '', prefixe: `${esc(i.libelle)}&nbsp;: ` })).join(', ')}.</li>`).join('') || '<li>aucun chiffre de référence publié pour l\'instant.</li>'}</ul>
       <p>Les valeurs saisies à la main ont été vérifiées en ouvrant leur source. Les valeurs mises à jour automatiquement sont lues dans les données ouvertes de l'INSEE ou d'Eurostat, sans retouche. La page <a href="${URLS.statistiques()}#chiffres-reference">Statistiques</a> les liste toutes, avec leur périmètre exact (net ou brut, France entière ou métropolitaine, génération concernée…). Sur ordinateur, le survol du lien de la source donne aussi cette précision.</p>
       <h3>Quelles mesures ont une ligne ${g('Aujourd\'hui')}&nbsp;?</h3>
       <p>Une mesure ou un résumé est relié à un chiffre quand il porte sur le même objet, avec le même périmètre, qu'il soit chiffré ou non. Une proposition de SMIC <em>net</em> est reliée au SMIC net, une proposition de SMIC <em>brut</em> au SMIC brut. Une proposition sur l'âge de départ est reliée à l'âge légal&nbsp;; une proposition sur la durée de cotisation, à la durée d'assurance pour le taux plein. La règle est la même pour tous les candidats.</p>
@@ -2957,7 +2999,7 @@ async function init() {
   if (!app.children.length) app.innerHTML = '<p class="chargement">Chargement des programmes…</p>';
   try {
     const optionnel = (u) => fetch(u, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
-    const [data, veille, parrainages, listeOfficielle, fv, complements, reference] = await Promise.all([
+    const [data, veille, parrainages, listeOfficielle, fv, complements, reference, liensRelus] = await Promise.all([
       fetch(lien('data/candidats.json'), { cache: 'no-cache' }).then((r) => r.json()),
       optionnel(lien('data/veille.json')),
       optionnel(lien('data/parrainages.json')),
@@ -2965,7 +3007,9 @@ async function init() {
       optionnel(lien('data/francevote.json')),
       optionnel(lien('data/positions-complementaires.json')),
       optionnel(lien('data/reference.json')),
+      optionnel(lien('data/liens-relus.json')),
     ]);
+    state.liensRelus = liensRelus;
     state.fv = fv;
     state.reference = Array.isArray(reference?.indicateurs) ? reference : null;
     state.complements = complements;

@@ -290,6 +290,13 @@ main { display: block; max-width: 1100px; margin: 0 auto; padding: 22px 16px 120
 .prop h4 { margin: 0; font-size: 1.02rem; }
 .prop p { margin: 4px 0 0; }
 .source { font-family: var(--mono); font-size: .75rem; color: var(--gris); text-decoration: underline; word-break: break-all; display: inline-block; margin-top: 4px; }
+/* Document plus en ligne : la source reste citée, en texte (pas de soulignement : ce n'est plus un lien) */
+.source-perdue, .pos__texte .source-perdue { font-family: var(--mono); font-size: .75rem; font-weight: 400; line-height: 1.4; color: var(--gris); text-transform: none; letter-spacing: 0; overflow-wrap: anywhere; }
+.panneau .source-perdue { color: #c9b77a; }
+.prop > .source-perdue { display: block; margin-top: 4px; }
+.appel-note { position: relative; font-family: var(--mono); font-size: .7rem; font-weight: 700; line-height: 1; margin-left: 2px; }
+.notes-perdues { margin: 10px 0 0; padding-left: 1.7em; font-family: var(--mono); font-size: .75rem; color: var(--gris); }
+.notes-perdues li + li { margin-top: 4px; }
 .vide { font-family: var(--mono); font-size: .85rem; color: var(--gris); padding: 14px; }
 
 /* ---------- Comparateur ---------- */
@@ -1018,6 +1025,7 @@ a.qpq__item:hover .visage { box-shadow: 0 0 0 3px var(--encre); }
 .qpq__autre-nb { font-family: var(--mono); font-size: .78rem; white-space: nowrap; }
 .qpq__autre-pos { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: .9rem; }
 .qpq__autre-pos .qpq__item { display: inline; min-width: 0; font-size: inherit; font-weight: 500; text-decoration: underline; }
+.qpq__autre-pos span.qpq__item { text-decoration: none; }
 .qpq__autres > .small { margin: 10px 0 0; }
 @media (min-width: 720px) {
   .qpq { padding: 30px 24px 22px; }

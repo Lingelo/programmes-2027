@@ -1,0 +1,16 @@
+{
+  "adresses": {
+    "https://rassemblementnational.fr/22-mesures": {
+      "decision": "perdue",
+      "reluLe": "2026-12-23",
+      "constat": "Ouverte dans un navigateur par le propriétaire du site : l'adresse renvoie à l'accueil du Rassemblement national. Pour un robot, elle répond par une redirection (307) sans destination lisible.",
+      "citation": { "titre": "22 mesures pour 2022", "editeur": "Rassemblement national", "date": "2026-07-21" }
+    },
+    "https://xn--ambitionsant2022-mqb.fhf.fr/medias/ez-programme-2022-final6-compressed-623218e2a2ef4036050815.pdf": {
+      "decision": "perdue",
+      "reluLe": "2026-12-24",
+      "constat": "Redirige vers l'accueil d'un autre site (pourunerepubliquedelasante.fr), en maintenance le 23/12/2026 ; le PDF n'est plus servi.",
+      "citation": { "titre": "Pour que la France reste la France — Mon programme", "editeur": "Reconquête (document de campagne, hébergé par la Fédération hospitalière de France)", "date": "2022-03-16" }
+    }
+  }
+}
