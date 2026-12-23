@@ -3,7 +3,7 @@
  "licence": "CC BY 4.0",
  "page": "https://www.france-vote.fr/donnees",
  "avertissement": "Lecture éditoriale et indicative des positions connues de chaque mouvement. Les candidatures et les programmes de 2027 ne sont pas arrêtés.",
- "recupereLe": "2026-12-22",
+ "recupereLe": "2026-12-23",
  "echelle": {
   "0": "Position nuancée, non tranchée ou absente",
   "1": "Plutôt favorable",
@@ -3329,7 +3329,7 @@
     "eur3": -2,
     "eur4": 1,
     "int1": 1,
-    "int2": 0,
+    "int2": -2,
     "int3": 1,
     "int4": 2
    },
@@ -3449,7 +3449,12 @@
      "editeur": "Nouvelle Énergie (parti de David Lisnard)",
      "date": "2026-11-27"
     },
-    "int2": null,
+    "int2": {
+     "url": "https://www.unenouvelleenergie.fr/dans-lexpress-david-lisnard-devoile-sa-vision-de-la-politique-etrangere/",
+     "titre": "Dans L’Express, David Lisnard dévoile sa vision de la politique étrangère",
+     "editeur": "Nouvelle Énergie (parti de David Lisnard), entretien accordé à L’Express",
+     "date": "2026-12-18"
+    },
     "int3": {
      "url": "https://www.unenouvelleenergie.fr/questions/quel-candidat-veut-renforcer-l-armee/",
      "titre": "Quel candidat à la présidentielle 2027 veut renforcer l’armée ?",
@@ -3532,7 +3537,7 @@
    },
    "boussole": {
     "eco": 92,
-    "soc": 55
+    "soc": 50
    }
   },
   "retailleau": {
