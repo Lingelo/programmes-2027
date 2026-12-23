@@ -2,231 +2,218 @@
 risk: routine
 ---
 
-# Spec : le robot de données pousse sur `main` avec sa propre clé — V1
+# Spec : le calendrier suit les nouvelles dates de la présidentielle (11 et 25 avril 2027) — V1
+
+Remplace la spec précédente (clé de déploiement du robot), livrée par la PR #31 et conservée dans git.
 
 ## Objectif
 
-Angelo veut protéger `main` (PR obligatoire, CI obligatoire, pas de force-push) pour que plus personne,
-ni agent ni jeton égaré, n'y pousse sans PR. Les workflows `sync.yml` et `verifier.yml` poussent
-aujourd'hui sur `main` avec le jeton par défaut (`GITHUB_TOKEN`), qu'on ne peut pas exempter d'une règle
-sur un compte personnel. La protection bloquerait donc les mises à jour de données.
+Le 23/12/2026, l'Élysée a avancé l'élection d'une semaine. Le site publie encore l'ancien calendrier et
+son compte à rebours est faux de sept jours.
 
-Ce changement fait pousser ces deux workflows avec la **clé de déploiement** du secret Actions
-`DATA_PUSH_KEY` (clé SSH ed25519 en écriture, déjà enregistrée comme deploy key par Hermes). Après la
-fusion, Hermes posera la règle avec cette clé en exemption (l'API documente `actor_type: DeployKey` dans
-`bypass_actors`, https://docs.github.com/en/rest/repos/rules).
+Pour qui : les visiteurs, qui s'y fient pour savoir quand voter.
 
-Pour qui : Angelo (mainteneur) ; les visiteurs, qui doivent continuer à voir des données à jour deux fois
-par jour.
+Le succès : partout où le site parle du calendrier, il donne les dates ci-dessous. Le robot quotidien ne
+peut pas ramener les anciennes. Si le décret fixait un autre calendrier, on ne modifierait à la main
+qu'un seul bloc de données.
 
-Le succès : après fusion et pose de la règle, la synchro quotidienne et la régénération des pages
-continuent de publier sur `main` ; un push direct par jeton ou par un agent est refusé.
+| Échéance | Ancienne date | Date à publier |
+|---|---|---|
+| Décret de convocation des électeurs | au plus tard début février 2027 | au plus tard le 31 janvier 2027 (**pas encore publié**) |
+| Clôture des parrainages | 12 mars 2027 | 5 mars 2027 au plus tard |
+| 1er tour | 18 avril 2027 | dimanche 11 avril 2027 |
+| 2nd tour | 2 mai 2027 | dimanche 25 avril 2027 |
 
-## Faits vérifiés (sources lues pendant la conception)
+## Faits et sources
 
-| Fait | Source |
+| Fait | Statut |
 |---|---|
-| `actions/checkout@v4` : avec `ssh-key` non vide, l'URL de fetch devient `git@github.com:owner/repo.git` ; avec une chaîne vide, HTTPS + jeton | `src/url-helper.ts` (`getFetchUrl`), `src/git-auth-helper.ts` (v4) |
-| `core.sshCommand` n'est écrit dans la config git locale que si `persist-credentials: true` : c'est ce qui permet au `git push` d'une étape suivante de passer par SSH | `src/git-auth-helper.ts` (`configureSsh`) |
-| La clé d'hôte de github.com est toujours ajoutée ; `ssh-strict` vaut `true` par défaut ; l'étape post supprime la clé | `action.yml` (v4) |
-| Le jeton reste aussi configuré (`extraheader` HTTPS) même avec `ssh-key` : il sert encore au `curl` de republication Pages | `src/git-auth-helper.ts` (`configureToken`) |
-| Un push fait avec `GITHUB_TOKEN` ne crée pas de nouveau run de workflow | https://docs.github.com/en/actions/using-workflows/triggering-a-workflow#triggering-a-workflow-from-a-workflow |
-| Un push fait avec une clé de déploiement **déclenche** les workflows `on: push` | https://github.com/peter-evans/create-pull-request/blob/main/docs/concepts-guidelines.md (section « Push using SSH (deploy keys) ») |
-| `node scripts/build-site.mjs` est déterministe : régénérer sur l'état de `origin/main` (91445fd5e) ne modifie aucun fichier suivi | mesuré le 22/12/2026, `git status --short` vide après le build |
-
-Non vérifié : l'interface « Bypass list » des rulesets (la page UI lue ne mentionne pas les deploy keys,
-seule l'API REST le fait). C'est la tâche d'Hermes ; le risque est noté plus bas.
+| Tours les 11 et 25 avril ; décret « fin janvier 2027 » ; parrainages à partir du « lendemain de la publication du décret » | **Lu** : [Élysée, 23/12/2026](https://www.elysee.fr/emmanuel-macron/2026/12/23/communique-de-presse-1) |
+| Date limite des parrainages « fixée au 5 mars 2027 » | **Lu** : [ICI, 23/12/2026](https://ici.fr/infos/elections/presidentielle-2027-l-election-aura-finalement-lieu-les-dimanches-11-et-25-avril-3393255) |
+| La page service-public déjà citée par le site (`meta.election.source`) affiche les 11 et 25 avril, « Mise à jour le 23 décembre 2026 » : le lien reste bon | **Lu** : [A15053](https://www.service-public.gouv.fr/particuliers/actualites/A15053) |
+| Second tour « le quatorzième jour suivant » | **Lu** : Constitution, article 7 |
+| Décret au plus tard le **31 janvier** | Donné par la demande. L'Élysée écrit seulement « fin janvier » |
+| Le 5 mars est le 6e vendredi avant le 11 avril, comme le 12 mars l'était pour le 18 avril ; le 31 janvier est 70 jours avant le 11 avril | **Calculé**. Règle légale non vérifiée : Légifrance a refusé la lecture (403) |
+| Pages info.gouv.fr et vie-publique.fr de la demande | **Non lues** : 403 pour l'une, contenu vide pour l'autre |
 
 ## État actuel → état visé
 
 ```
-                     AUJOURD'HUI                         APRÈS
-sync.yml       checkout (jeton) ─ git push (HTTPS)   checkout (DATA_PUSH_KEY) ─ git push (SSH)
-  schedule ×2, dispatch                                 + contrôle « clé présente » en tête de job
-verifier.yml   checkout (jeton) ─ git push (HTTPS)   checkout (clé si event ≠ pull_request ET
-  push main, PR, dispatch                               ref = main, sinon jeton) ─ git push (SSH sur main)
-                                                        + contrôle « clé présente » dans ce même cas
-                                                        + garde : job ignoré si le push vient du robot
-refresh-       peter-evans (jeton) → branche          inchangé (ne pousse pas sur main)
-programmes.yml maj-programmes
+AUJOURD'HUI                                    APRÈS
+candidats.json  meta.election (tours)          candidats.json  meta.election  ◄── seul endroit à modifier
+app.js          '2027-03-12' ×2                      │
+build-site      « 12 mars 2027 »                     ├─► app.js (frise, signatures, fiches, bandeau)
+og-images       « 18 avril 2027 »                    ├─► build-site (FAQ, JSON-LD) ─► pages générées
+sync-parrain.   '2027-03-12' ×2                      ├─► og-images (exécuté par Hermes)
+parrainages.json  copie écrite par le robot          └─► sync-parrainages ─► parrainages.json (copie)
+README, CLAUDE.md  dates recopiées
+                                               check-data compare tout cela à meta.election
+```
+
+Bloc visé dans `data/candidats.json` :
+
+```json
+"election": {
+  "tour1": "2027-04-11",
+  "tour2": "2027-04-25",
+  "source": "https://www.service-public.gouv.fr/particuliers/actualites/A15053",
+  "convocationAuPlusTard": "2027-01-31",
+  "clotureParrainages": "2027-03-05",
+  "sourceCloture": "https://ici.fr/infos/elections/presidentielle-2027-l-election-aura-finalement-lieu-les-dimanches-11-et-25-avril-3393255"
+}
 ```
 
 ## Choix tranchés (mode headless, à relire par Angelo)
 
-1. **Clé chargée seulement pour un run sur `main` qui n'est pas une PR** (`verifier.yml`).
-   `ssh-key: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && secrets.DATA_PUSH_KEY || '' }}`.
-   Le workflow tourne aussi sur les PR des branches du dépôt (agents, `maj-programmes`), qui exécutent
-   `npm ci` et les scripts de la PR. Une clé exemptée de la règle, posée sur le disque de ces runs,
-   annulerait la protection. Même chose pour un `workflow_dispatch` lancé depuis une autre branche : il
-   exécute le code de cette branche. Les deux conditions sont redondantes à dessein. Sur `pull_request`,
-   `github.ref` vaut `refs/pull/<n>/merge` : c'est la doc du contexte `github`, lue via un résumé et non
-   mot à mot, d'où le test explicite de l'événement en plus. Hors de ce cas, la chaîne vide fait
-   retomber checkout sur le jeton, comme aujourd'hui.
-   Compromis : l'expression est moins lisible qu'un `secrets.DATA_PUSH_KEY` nu.
-2. **`persist-credentials: true` explicite** sur les checkouts qui poussent. C'est la valeur par défaut,
-   mais l'écrire documente qu'elle est requise par le `git push` SSH.
-   Compromis : la clé reste lisible par les étapes suivantes du job (`npm ci`, scripts de synchro). Ces
-   étapes exécutent le code de `main`, déjà passé par PR et CI, avec un `package-lock.json` figé. Une
-   option plus stricte, charger la clé seulement dans l'étape de push, s'écarte de la demande
-   (`actions/checkout` + `ssh-key`) : elle est reportée.
-3. **Garde anti-déclenchement dans `verifier.yml`** :
-   `if: github.event_name != 'push' || github.event.head_commit.author.name != 'programmes-2027-bot'`.
-   Un push par clé déclenche `on: push`, contrairement au jeton. Sans garde, chaque synchro relancerait
-   « Construction du site » (Playwright compris), et chaque publication de pages relancerait le workflow
-   une fois. La boucle est bornée grâce au build déterministe. La garde restitue exactement le
-   comportement actuel (« rien d'autre ne change »).
-   Compromis : on renonce à un contrôle de rendu gratuit après chaque synchro (option reportée).
-4. **Contrôle explicite « clé présente »** en première étape des jobs qui poussent (pour `verifier.yml`,
-   avec la même condition que la clé : `if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'`) : `::error::` avec un renvoi au README, puis échec. Sans lui, un secret manquant ou
-   renommé ferait retomber silencieusement sur le jeton : ça marche avant la règle, puis le push échoue
-   avec un message obscur après. On ne teste que la vacuité, la valeur n'est jamais affichée.
-5. **Pas de relance de push ajoutée.** La demande parle de « relances existantes » : il n'y en a pas.
-   Les deux étapes de commit font un `git push` simple. La course existante est seulement atténuée par
-   `concurrency: construction-${{ github.ref }}` dans `verifier.yml`. On conserve tel quel.
-6. **Tests structurels des workflows** avec `node:test` (Node 22, déjà requis) et le paquet `yaml`
-   (eemeli/yaml, aucune dépendance) en `devDependency` à version exacte. Aucun parseur YAML n'est
-   disponible localement, et actionlint via Docker demande une approbation dans cet environnement.
-   Compromis : `package.json` et `package-lock.json` changent ; `npm ci` des workflows installera ce
-   petit paquet.
-7. **Kaizen** : `verify.test` reste `node scripts/check-data.mjs`, et une commande nommée
-   `verify.workflows` = `node --test tests/` est ajoutée. Kaizen exécute toute commande nommée de `verify`.
-   Pendant la construction, le hook `contract-gate` a refusé la modification de `verify.test` : il voit tout
-   changement d'une commande existante comme un relâchement. L'ajout d'une clé, lui, est accepté. `.claude/settings.json`
-   et `CLAUDE.md` ne sont pas modifiés (fichiers versionnés hors périmètre) ; `kaizen doctor` gardera
-   donc son avertissement « plugin non déclaré pour chaque clone ».
+1. **Source unique : `meta.election`.** Le navigateur charge toujours `candidats.json` et les scripts
+   concernés le lisent déjà. Les deux replis `'2027-03-12'` de `js/app.js` disparaissent : sans ce
+   fichier, aucune page ne s'affiche.
+   Les dates restent écrites, pas calculées depuis le 1er tour : le décret fait foi, pas une règle.
+2. **`data/parrainages.json` garde un `calendrier`, copie écrite par le robot**
+   (`{ "convocationAuPlusTard", "cloture" }`). Le site ne la lit plus. Elle reste parce que la demande la
+   cite et que ce fichier public doit rester lisible seul.
+   Compromis : après un changement de dates, il faut relancer `sync-parrainages`. `check-data` le dit.
+3. **Le robot réécrit `calendrier` dans toutes ses sorties.** Aujourd'hui, si la source est
+   indisponible pendant la collecte, `{ ...precedent }` (ligne 94) recopie l'ancien calendrier. Même
+   correction pour la sortie « fichier ignoré », qui n'écrit rien.
+4. **Texte d'ouverture** : « le lendemain de la publication du décret de convocation des électeurs, au
+   plus tard le 31 janvier 2027 » (le 31 janvier porte sur le décret). Pas de « attendu fin janvier » :
+   la phrase deviendrait fausse dès la parution, alors que la page reste affichée jusqu'aux premiers
+   parrainages publiés.
+5. **README et CLAUDE.md ne recopient plus les dates.** Ils renvoient à `meta.election` et donnent la
+   procédure. Sinon il y aurait trois endroits à modifier.
+6. **Contrôle dans `check-data`, logique dans `scripts/lib-calendrier.mjs`** (fonctions pures,
+   testables). Aucune liste noire des anciennes dates : tout est comparé à `meta.election`, donc le
+   contrôle servira aussi au prochain changement.
+
+   | Contrôle | Portée | Résultat |
+   |---|---|---|
+   | Cohérence | dates réelles ; convocation < clôture < tour1 ; tour2 = tour1 + 14 jours ; sources précises | erreur |
+   | Clôture ≠ 6e vendredi avant le 1er tour | règle non relue dans la loi | avertissement |
+   | Copie du robot | `parrainages.json.calendrier` | erreur « relancer sync-parrainages » |
+   | Recherche de la liste officielle | `periode` couvre de la clôture au 2nd tour | erreur |
+   | Dates écrites en dur | `js/`, `scripts/`, `templates/`, `.claude/skills/`, `.claude/agents/`, `README.md`, `CLAUDE.md` : tout jour de janvier à mai 2027, avec ou sans année, qui n'est pas dans `meta.election` | erreur, avec fichier et ligne |
+   | Dates affichées | pages générées, zones ciblées (ci-dessous) | erreur « relancer build-site » |
+
+   Formats reconnus : `2027-04-18`, `18/04/2027`, `18 avril 2027`, `18 avril`, `1er avril`. Une date suivie
+   d'une autre année est ignorée. Exceptions nommées une par une, avec leur raison : les trois dates de
+   `sync-liste-officielle.mjs` (`2027-02-01`, `2027-05-31`, `2027-01-01`).
+
+   Zones des pages : bandeau (toutes les pages), pastille, frise et `startDate` (accueil), réponses de la
+   FAQ (`candidats/`, `signatures/`), Ouverture et Clôture (`signatures/`), encart Parrainages (fiches).
+   Le bandeau, `startDate` et la FAQ sont **obligatoires** : ne pas les trouver est une erreur. Les autres
+   zones disparaissent normalement avec le temps (jalon passé, collecte ouverte) : on ne les compare que
+   si elles sont présentes.
+7. **Pas de recherche globale dans les pages ni dans le contenu des candidats.** Une mesure ou une
+   biographie peut citer un 18 avril légitime. Un faux positif bloquerait le robot deux fois par jour.
+8. **Pages périmées = erreur de `check-data`.** Compromis : une PR qui change `meta.election` sans
+   régénérer les pages sera rouge, avec la commande à lancer. Le robot n'est pas concerné, car il ne
+   modifie jamais `meta.election`.
+9. **`data/liste-officielle.json` ne change pas.** La période du 1er février au 31 mai couvre la clôture
+   (5 mars) et le 2nd tour (25 avril). « mars 2027 » pour la liste officielle et « début 2027 » pour la
+   collecte restent cohérents : textes conservés.
+10. **`meta.contenuMisAJour` ne change pas** : le site l'affiche comme « Programmes vérifiés le ».
 
 ## Commandes
 
 ```bash
-npm ci                                   # installe aussi la devDependency yaml
-node --test tests/                       # tests structurels des workflows (nouveau)
-node scripts/check-data.mjs              # validation des données (inchangé, hook de commit)
-node scripts/build-site.mjs              # régénération (doit rester sans diff)
-git diff --stat origin/main              # périmètre du changement
+node scripts/check-data.mjs          # données + calendrier (hook de commit)
+node --test tests/                   # tests, dont le nouveau tests/calendrier.test.mjs
+node scripts/build-site.mjs          # régénère les pages
+node scripts/verifier-rendu.mjs      # rendu réel (Playwright)
 ```
 
-## Structure du projet (touchée par ce changement)
+Procédure si le décret change une date, à écrire dans le README : modifier `meta.election`, puis lancer
+`node scripts/sync-parrainages.mjs`, `node scripts/build-site.mjs` et `node scripts/check-data.mjs`.
+
+## Structure touchée
 
 ```
-.github/workflows/sync.yml        → checkout avec clé + contrôle de présence
-.github/workflows/verifier.yml    → checkout avec clé conditionnelle + contrôle + garde de job
-.github/workflows/refresh-programmes.yml → inchangé (contrôlé par test)
-tests/workflows.test.mjs          → nouveau : invariants des workflows
-package.json, package-lock.json   → devDependency yaml (exacte)
-README.md                         → section « Clé de déploiement du robot »
-.kaizen/config.json               → commande verify.workflows
+data/candidats.json             → bloc meta.election seulement
+data/parrainages.json           → calendrier (écrit par le script)
+js/app.js                       → lecture de meta.election
+scripts/lib-calendrier.mjs      → nouveau : contrôles et format des dates
+scripts/check-data.mjs          → appel des contrôles
+scripts/build-site.mjs, scripts/og-images.mjs, scripts/sync-parrainages.mjs → dates dérivées
+tests/calendrier.test.mjs       → nouveau
+README.md, CLAUDE.md            → renvoi à la source et procédure
+pages générées, sitemap.xml     → build-site
 ```
 
 ## Style
 
-YAML existant : indentation 2 espaces, commentaires en français, noms d'étapes en français. Exemple visé :
+Code et commentaires en français, modules ES sans dépendance ajoutée, messages d'erreur qui disent quoi
+faire :
 
-```yaml
-      - name: Clé de déploiement présente ?
-        env:
-          DATA_PUSH_KEY: ${{ secrets.DATA_PUSH_KEY }}
-        run: |
-          if [ -z "$DATA_PUSH_KEY" ]; then
-            echo "::error::Secret DATA_PUSH_KEY absent : le robot ne peut pas pousser sur main (voir README, « Clé de déploiement du robot »)."
-            exit 1
-          fi
-      - uses: actions/checkout@v4
-        with:
-          ref: main
-          ssh-key: ${{ secrets.DATA_PUSH_KEY }}
-          persist-credentials: true   # requis : le git push de l'étape « Commit » passe par cette clé
+```js
+// Toutes les dates viennent de meta.election : aucune date du calendrier n'est écrite dans ce fichier.
+const calendrier = { convocationAuPlusTard: election.convocationAuPlusTard, cloture: election.clotureParrainages };
 ```
-
-Tests : `node:test` + `node:assert/strict`, messages d'assertion en français, un `test()` par invariant.
 
 ## Stratégie de test
 
-- **Niveau unitaire / structurel** (`tests/workflows.test.mjs`) : on parse chaque fichier de
-  `.github/workflows/`. Un job « pousse » si une de ses étapes `run` contient `git push`. Un test qui ne
-  trouve pas la structure attendue (fichier, job, étape checkout) échoue, il ne passe jamais à vide.
-- **Vérification d'intégration impossible localement** : le push SSH réel n'est prouvable que sur
-  GitHub, après fusion (critère manuel C9, signalé comme tel).
-- Rouge d'abord : les tests sont écrits avant la modification des workflows et doivent échouer sur
-  `origin/main`.
+`node:test` et `node:assert/strict`, messages en français, rouge d'abord.
+
+- **Unitaire** : chaque contrôle de `lib-calendrier.mjs`, cas valide et cas en échec. Un contrôle qui ne
+  trouve pas sa zone obligatoire échoue.
+- **Script** : `sync-parrainages.mjs` lancé avec `--sortie` temporaire, sans réseau externe. Une URL
+  locale injoignable teste l'absence de source ; une URL `data:` fournit des parrainages (`fetch` de Node
+  la lit, vérifié).
+- **Rendu** : `js/app.js` exécuté dans jsdom avec d'autres dates (`valeursCalculees`, paramètres
+  `donnees` et `extraction`). L'affichage doit suivre.
+- **Bout en bout** : copie temporaire du dépôt, autre calendrier dans `meta.election`, puis synchro,
+  build et `check-data`.
+
+Aucun test ne fige « J-N » : la valeur dépend du jour.
 
 ## Critères de réussite
 
 | # | Critère | Vérification |
 |---|---|---|
-| C1 | Dans chaque job qui pousse (`sync.sync`, `verifier.construire`), l'étape `actions/checkout` reçoit `ssh-key` référençant `secrets.DATA_PUSH_KEY`, avec `persist-credentials` absent ou `true` | `node --test tests/` |
-| C2 | Dans `verifier.yml`, `ssh-key` vaut exactement `${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && secrets.DATA_PUSH_KEY \|\| '' }}` et l'étape de contrôle porte `if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'` (jamais la clé sur PR ni hors `main`) | `node --test tests/` ; la CI verte de la PR prouve la branche « jeton » |
-| C3 | Aucun job qui ne pousse pas sur `main` ne référence `DATA_PUSH_KEY` ; `refresh-programmes.yml` est identique à `origin/main` | `node --test tests/` et `git diff --quiet origin/main -- .github/workflows/refresh-programmes.yml` |
-| C4 | `secrets.DATA_PUSH_KEY` n'est référencé que dans `ssh-key:` et dans l'`env` du contrôle de présence (4 occurrences) ; la variable `$DATA_PUSH_KEY` n'est utilisée que dans un test de vacuité (`[ -z "$DATA_PUSH_KEY" ]`), jamais passée à `echo`/`cat`/`printf` ; aucun `--force` / `-f` sur `git push` | `node --test tests/` ; `grep -rn "DATA_PUSH_KEY" .github/workflows/` (relecture) |
-| C5 | Déclencheurs inchangés : `sync.yml` = 2 `schedule` (`17 5 * * *`, `23 18 * * *`) + `workflow_dispatch` ; `verifier.yml` = `push` sur `main` (`paths-ignore: README.md`) + `pull_request` + `workflow_dispatch` ; `permissions` et `concurrency` inchangés | `node --test tests/` |
-| C6 | Étapes de commit, de push et de republication Pages identiques à `origin/main` (mêmes `git add`, messages de commit, `git push` simple, `curl` avec `github.token`) | `node --test tests/` (ligne `git push` seule, sans option ; `GH_TOKEN: ${{ github.token }}`) — le test ne dépend pas de git, `origin/main` étant absent d'un clone superficiel — et `git diff origin/main -- .github/workflows/` (relecture : seuls checkout, contrôle de présence et garde changent) |
-| C7 | Le job `construire` est ignoré sur un push dont `head_commit.author.name` est `programmes-2027-bot`, et tourne sur PR, dispatch et push humain ; les deux workflows qui poussent configurent bien `git config user.name "programmes-2027-bot"` | `node --test tests/` (assertion sur l'`if` exact et sur le nom configuré) |
-| C8 | README : une section « Clé de déploiement du robot » dit pourquoi la clé existe, où elle est (secret `DATA_PUSH_KEY`, Settings → Deploy keys), quels workflows l'utilisent, et comment la remplacer (générer, poser en écriture, mettre à jour le secret, tester, supprimer l'ancienne, vérifier l'exemption) | `grep -n "DATA_PUSH_KEY" README.md` + relecture |
-| C9 | **Post-fusion, manuel (hors de portée de cette session)** : `gh workflow run sync.yml`, puis log de l'étape « Commit » avec `To github.com:Lingelo/programmes-2027.git` (SSH) ou « Rien de nouveau. », run vert | `gh run list --workflow sync.yml -L 1` puis `gh run view --log <id>` |
-| C10 | Aucune régression : données valides, build sans diff, CI « Construction du site » verte sur la PR | `node scripts/check-data.mjs && node scripts/build-site.mjs && git status --short` (vide hors fichiers de la PR) ; statut de la PR |
-| C11 | Périmètre : `git diff --name-only origin/main` ne liste que `SPEC.md`, `tasks/*`, `.kaizen/config.json`, `.gitignore`, `docs/learnings/*`, `.github/workflows/sync.yml`, `.github/workflows/verifier.yml`, `tests/workflows.test.mjs`, `package.json`, `package-lock.json`, `README.md` ; `package-lock.json` n'ajoute que `yaml` | `git diff --name-only origin/main` ; `git diff origin/main -- package-lock.json` |
+| C1 | `meta.election` contient les quatre dates du tableau « Date à publier » et les deux sources | `node --test tests/` |
+| C2 | Les pages générées affichent les nouvelles dates dans toutes les zones du choix 6 | `node scripts/build-site.mjs` puis `node scripts/check-data.mjs` |
+| C3 | Aucune ancienne date du calendrier dans les sources ni dans les pages (`18 avril`, `2 mai`, `12 mars`, formes ISO et `JJ/MM/AAAA`, « début février 2027 »). Exclus : `SPEC.md`, `tasks/`, `tests/`, `node_modules/` et les données de candidats | recherche avec l'outil Grep, chaque résultat restant justifié |
+| C4 | Compte à rebours : frise, bandeau et en-tête visent le 11 avril et donnent le même nombre de jours | `node scripts/verifier-rendu.mjs` |
+| C5 | `sync-parrainages` écrit le calendrier de `meta.election` dans ses quatre cas : pas de source ; précédent `en-cours` avec l'ancienne clôture ; parrainages reçus ; fichier d'une élection passée | `node --test tests/` |
+| C6 | `check-data` échoue, en nommant le fichier, si on introduit une date divergente dans : `js/app.js`, un script, `README.md`, `CLAUDE.md`, `parrainages.json`, une page générée, `meta.election` (tour2 ≠ tour1 + 14 jours) | `node --test tests/` |
+| C7 | Un seul endroit à modifier : avec d'autres dates dans `meta.election`, synchro et build suffisent à rendre `check-data` vert, sans toucher au code ni à la documentation | `node --test tests/` |
+| C8 | Aucun texte ne dit que le décret est publié ; « 31 janvier 2027 » apparaît sur `signatures/` et dans sa FAQ | `node --test tests/` et relecture |
+| C9 | Pas de faux positif : un « 18 avril 2027 » dans une mesure de candidat, ou un « 18 avril 2025 » dans un script, laisse `check-data` vert | `node --test tests/` |
+| C10 | `check-data` reste sous 20 s (le hook d'édition coupe à 30 s) | durée mesurée et notée dans `tasks/todo.md` |
+| C11 | Périmètre : `candidats.json` ne change que dans `meta.election` ; `data/liste-officielle.json`, `img/`, `css/` et `.github/` intacts ; tests existants verts et inchangés | `git diff --stat main`, `node --test tests/` |
 
 ## Limites
 
-- **Toujours** : `node --test tests/` et `node scripts/check-data.mjs` avant commit ; tests rouges avant
-  la modification des workflows ; français partout.
-- **Demander d'abord** (ici : noté pour Angelo, pas fait) : déplacer le secret vers un Environment,
-  réduire `permissions`, modifier `.claude/settings.json` ou `CLAUDE.md`.
-- **Jamais** : lire, afficher ou journaliser la valeur de `DATA_PUSH_KEY` ; pousser sur `main` ; `--force` ;
-  toucher aux données, au site ou aux scripts de données ; affaiblir la CI.
+- **Toujours** : `check-data` et `node --test tests/` verts avant chaque commit ; pages produites par
+  `build-site`, jamais à la main.
+- **Demander d'abord** (noté pour Angelo, pas fait) : changer la mise en page, les workflows ou les hooks.
+- **Jamais** : écrire que le décret est publié ; commenter le changement de dates ; modifier un candidat ou
+  un programme ; lancer `og-images` ; affaiblir un contrôle existant.
 
 ## Hors périmètre (reporté)
 
-- **Pose de la règle de protection** (PR + CI obligatoires, exemption DeployKey) : Hermes, après fusion.
-- **Secret dans un Environment restreint à `main`** : une PR ouverte depuis une branche du dépôt peut
-  modifier `verifier.yml` et lire les secrets du dépôt sur `pull_request`. La condition du choix 1 ne
-  protège que contre du code de PR honnête. Il faudrait séparer le job de publication et lui attacher un
-  Environment à règle de branche. Reporté : changement de structure du workflow et réglage GitHub.
-- **Clé chargée seulement dans l'étape de push** (au lieu du checkout) : moins d'exposition aux
-  dépendances npm. Reporté : s'écarte de la forme demandée.
-- **Réduire `contents: write` à `read`** dans les jobs qui poussent par clé : durcissement, hors
-  « rien d'autre ne change ».
-- **Relance automatique du push** (`git pull --rebase` + nouvel essai) en cas de course : n'existe pas
-  aujourd'hui, non ajoutée.
-- **Lancer le contrôle de rendu après chaque synchro** (retirer la garde du choix 3) : option de qualité
-  à décider séparément.
-- **Supprimer le `curl` de republication Pages**, devenu redondant si le push par clé déclenche Pages :
-  conservé, inoffensif.
-- **Lancer `node --test tests/` dans la CI « Construction du site »** : protégerait les invariants à
-  chaque PR. Reporté : modification de la CI au-delà de la demande. À proposer à Angelo.
+- **Images de partage** : `img/og/accueil.png` affiche « 18 avril 2027 » jusqu'à ce qu'Hermes lance
+  `node scripts/og-images.mjs` après la fusion. Le script sera corrigé ici.
+- **Vote le samedi** (10 et 24 avril) dans plusieurs territoires d'outre-mer et pour certains électeurs :
+  annoncé par l'Élysée et service-public, absent du site aujourd'hui. Utile aux visiteurs concernés, à
+  proposer à part.
+- **Lien vers la source du 5 mars sur la page Signatures** : la frise y renvoie comme source, mais la page
+  n'en affiche pas. `sourceCloture` est mis dans les données pour le permettre.
+- **`data/candidats.json` ligne 4847** : « avant le premier tour (au plus tard début avril 2027) » est le
+  contenu d'une fiche. Pas contredit par le 11 avril, mais à relire à la tâche du lundi.
+- **Date réelle du décret** une fois publié : le site dira toujours « au plus tard le 31 janvier ».
 
 ## Risques
 
-1. **Exemption DeployKey non vérifiée dans l'interface** sur un dépôt personnel. Si elle n'est pas
-   disponible, la règle bloquera aussi la clé. Hermes devra passer par l'API (`bypass_actors` avec
-   `actor_type: DeployKey`). Une exemption DeployKey couvre **toutes** les deploy keys en écriture : il
-   ne faut en garder qu'une.
-2. **`refresh-programmes.yml`** ouvre sa PR avec le jeton par défaut, donc sans déclencher la CI. Avec
-   « CI obligatoire », cette PR ne pourra pas être fusionnée sans relancer la CI à la main. Le problème
-   existe déjà, mais la règle le rendra bloquant. À signaler à Hermes.
-3. **Exfiltration par PR** (voir Hors périmètre) : risque résiduel principal tant que le secret reste au
-   niveau du dépôt.
-4. **Garde basée sur le nom d'auteur** : si quelqu'un change `git config user.name` dans un workflow, la
-   garde ne joue plus. Le test C7 fige le nom des deux côtés.
-5. **Run robot ignoré dans le groupe `concurrency`** (relevé pendant la construction) : chaque push
-   par clé crée un run de `verifier.yml`, ignoré par la garde mais membre du groupe
-   `construction-refs/heads/main`. GitHub ne garde qu'un run en attente par groupe. Si un run humain
-   attend derrière un run en cours, le run robot qui arrive peut le remplacer et ne rien faire. Impact
-   faible : la synchro a déjà régénéré et vérifié les pages sur un `main` qui contient ce commit. On perd
-   seulement le contrôle de rendu après fusion de ce commit humain. `concurrency` est figé par C5 et
-   reste inchangé.
-6. **Retour arrière** : revert de la PR. Tant que la règle n'est pas posée, le jeton fonctionne à nouveau.
-
-## Pour Hermes, après fusion
-
-1. Lancer `gh workflow run sync.yml` et vérifier C9 avant de poser la règle. Tant qu'elle n'est pas posée,
-   un échec de clé reste rattrapable.
-2. Poser la règle : PR obligatoire, check « Construction du site » obligatoire, pas de force-push, avec
-   exemption DeployKey. Si l'interface ne la propose pas, passer par l'API `bypass_actors`
-   (`actor_type: DeployKey`, `actor_id: null`).
-3. Ne garder **qu'une** deploy key en écriture : l'exemption les couvre toutes.
-4. La PR de `refresh-programmes.yml`, ouverte avec le jeton par défaut, ne déclenchera pas la CI requise.
-5. Envisager de déplacer `DATA_PUSH_KEY` dans un Environment restreint à `main` (risque 3).
+1. **Conflit avec le robot** : il pousse deux fois par jour sur `main` des pages régénérées et
+   `parrainages.json`. Cette PR modifie les mêmes fichiers. Si `main` a avancé, il faut l'intégrer dans la
+   branche et relancer la synchro et le build, pas fusionner ces fichiers à la main.
+2. **Faux positif qui bloque la synchro** : `check-data` tourne avant chaque publication du robot. D'où la
+   recherche limitée aux fichiers que le robot n'écrit pas, et les zones ciblées dans les pages (C9).
+3. **Contrôle non exhaustif** : une date construite en code (`new Date(2027, 3, 18)`) ou un mois seul
+   (« mars 2027 ») n'est pas détecté.
+4. **Décret différent de l'annonce** : la procédure du README s'applique ; C7 prouve qu'elle suffit.
 
 ## Questions ouvertes
 
-Aucune bloquante. Les choix 1 à 7 sont à confirmer ou à défaire par Angelo à la relecture de la PR.
+Aucune bloquante. Les choix 2, 4 et 8 méritent la relecture d'Angelo.

@@ -1,79 +1,83 @@
-# Plan d'implémentation : le robot de données pousse sur `main` avec sa propre clé
+# Plan d'implémentation : le calendrier suit les nouvelles dates (11 et 25 avril 2027)
 
-Spec source : `SPEC.md` (V1, `risk: routine`).
+Spec source : `SPEC.md` (V1, `risk: routine`). Le plan précédent (clé de déploiement) est terminé et
+conservé dans git (PR #31).
 
 ## Vue d'ensemble
 
-Trois fichiers de comportement changent : `sync.yml`, `verifier.yml` et `README.md`. Un fichier de tests
-structurels les protège : `tests/workflows.test.mjs`, avec `node:test` et `yaml` en devDependency.
-Chaque modification de workflow est précédée de tests rouges. Le push SSH réel ne se prouve qu'après
-fusion (C9). Tout le reste se prouve localement.
+On centralise d'abord les dates dans `meta.election` sans changer leur valeur. On corrige ensuite le
+robot, puis on bascule les dates. Le contrôle `check-data` vient après, quand tout est déjà cohérent.
 
 ## Graphe de dépendances
 
 ```
-T1 socle de tests (yaml + helpers + tests de caractérisation, verts sur origin/main)
+T1 source unique (anciennes valeurs) : app.js, build-site, og-images lisent meta.election
  │
- ├──► T2 sync.yml        (tests rouges C1/C4/présence → modification → verts)
+ ├──► T2 sync-parrainages lit meta.election dans toutes ses sorties
  │
- ├──► T3 verifier.yml    (tests rouges C1/C2/C4/C7 → modification → verts)
- │        (T2 et T3 indépendants ; séquentiels ici, même fichier de tests)
- │
- └──► T4 README          (dépend de T2+T3 pour décrire l'état réel)
-           │
-           └──► T5 vérification finale + verify Kaizen
+ └──► T3 README et CLAUDE.md renvoient à la source
+        │
+        ▼
+T4 bascule des dates + pages régénérées       (dépend de T1, T2, T3)
+        │
+        ▼
+T5 lib-calendrier : cohérence, copie, dates en dur   ──► branché dans check-data
+        │
+        ▼
+T6 lib-calendrier : dates affichées dans les pages   ──► branché dans check-data
+        │
+        ▼
+T7 preuve « un seul endroit » + vérification finale
 ```
 
-## Décisions d'architecture (rappel de la spec, détail dans « Choix tranchés »)
+## Décisions d'architecture
 
-- La clé n'est posée que sur un run de `main` qui n'est pas une PR. Jamais sur PR, jamais sur un
-  dispatch lancé depuis une autre branche (choix 1).
-- `persist-credentials: true` explicite (choix 2).
-- Une garde de job dans `verifier.yml` sur `head_commit.author.name == 'programmes-2027-bot'` rend le
-  comportement de déclenchement identique à aujourd'hui (choix 3).
-- Un contrôle « clé présente » échoue tôt avec `::error::`, sans afficher la valeur (choix 4).
-- Pas de relance de push : il n'y en a pas aujourd'hui (choix 5).
-- Les tests ne dépendent pas de git. Ils lisent les fichiers du worktree, donc ils tournent aussi dans un
-  clone superficiel.
+- **Pourquoi centraliser avant de basculer** : la bascule (T4) devient un changement de données, facile à
+  relire. En T1, l'affichage ne change pas : c'est la preuve que la centralisation est neutre.
+- **Pourquoi le contrôle après la bascule** : le hook refuse tout commit si `check-data` est rouge. On
+  constate le rouge en local, par les tests, sans jamais le committer.
+- **`lib-calendrier.mjs` sans accès disque dans les contrôles** : ils reçoivent des textes et des objets, et
+  rendent `{ erreurs, avertissements }`. `check-data` lit les fichiers. Les tests passent des textes.
+- **`js/app.js` n'importe pas cette bibliothèque** : c'est un script de navigateur classique. Il lit
+  `state.data.meta.election` et garde son propre `dateFr`.
+- **Format des dates en français côté Node** : une seule fonction, dans `lib-calendrier.mjs`, utilisée par
+  `build-site` et `og-images`. Calcul en UTC pour ne pas dépendre du fuseau de la machine.
 
-## Conception des tests (`tests/workflows.test.mjs`)
+## Interface de `scripts/lib-calendrier.mjs`
 
-Les helpers, en un seul fichier :
-- `charger(nom)` lit `.github/workflows/<nom>` et le parse avec `yaml.parse`. Un fichier absent fait
-  échouer le test.
-- `poussent(workflow)` renvoie les jobs dont une étape `run` contient `git push`.
-- `etapeCheckout(job)` renvoie l'unique étape `uses: actions/checkout@…`. S'il y en a zéro ou plusieurs,
-  le test échoue explicitement : il ne passe jamais à vide.
+```js
+dateFr(iso)                                    // '2027-04-11' → '11 avril 2027' ; '…-01' → '1er …'
+calendrierParrainages(election)                // copie écrite dans parrainages.json
+controlerCoherence(election)                   // dates, ordre, 14 jours, sources, 6e vendredi
+controlerCopies({ election, parrainages, listeOfficielle })
+controlerSources({ election, fichiers })       // fichiers : [{ chemin, texte }]
+controlerPages({ election, pages })            // pages : [{ chemin, html }]
+```
 
-Les invariants, un `test()` chacun :
-1. Caractérisation (T1, verts avant toute modification) : déclencheurs exacts (C5), `permissions`,
-   `concurrency`, ligne `git push` seule sans option, `GH_TOKEN: ${{ github.token }}` sur le `curl`,
-   `user.name "programmes-2027-bot"` (C6, C7 partie 2), aucune référence à `DATA_PUSH_KEY` dans
-   `refresh-programmes.yml` (C3).
-2. Clé (T2/T3, rouges avant modification) : `ssh-key` et `persist-credentials` (C1), expression exacte
-   pour `verifier.yml` (C2), présence de l'étape de contrôle (choix 4), occurrences de `DATA_PUSH_KEY`
-   limitées aux deux emplacements permis (C4), garde de job exacte (C7).
-3. Balayage global : aucun `--force`, aucun `git push -f`, et aucune étape `run` qui contient à la fois
-   `DATA_PUSH_KEY` et `echo`/`cat`/`printf` ailleurs que dans le test de vacuité (C4).
+Attention : `dateFr` de `js/app.js` n'écrit pas forcément « 1er » pour un premier du mois. Comparer les
+pages en convertissant la date lue vers l'ISO, pas en comparant des chaînes.
 
-## Phases et tâches
+## Vérification
 
-Le détail se trouve dans `tasks/todo.md`.
-
-- Phase 1, socle : T1.
-- Phase 2, workflows : T2, T3. **Point de contrôle** après T3.
-- Phase 3, documentation et clôture : T4, T5. **Point de contrôle final**.
+| Point de contrôle | Ce qui doit être vrai |
+|---|---|
+| Après T3 | Dates affichées identiques à aujourd'hui, plus aucune date du calendrier en dur, tests verts |
+| Après T4 | Nouvelles dates partout ; `check-data` et tests verts |
+| Après T6 | Chaque divergence de C6 est détectée ; aucun faux positif (C9) |
+| Final | C1 à C11 passés en revue un par un |
 
 ## Risques et parades
 
 | Risque | Impact | Parade |
 |---|---|---|
-| `npm install --save-dev --save-exact yaml` modifie d'autres entrées du lockfile (`@anthropic-ai/sdk: latest`) | Moyen | Relire `git diff package-lock.json` : seul `node_modules/yaml` doit apparaître. Sinon, `git restore` du lockfile et retenter avec `npm install --save-dev --save-exact --no-audit --no-fund yaml@<version>`. Si le réseau npm est indisponible, l'écrire et passer par des assertions textuelles (repli noté dans la spec). |
-| Expression `ssh-key` mal évaluée par GitHub (priorité `&&` / `\|\|`), ou clé chargée sur un dispatch hors `main` | Haut | Forme documentée « ternaire » des expressions GitHub, avec double condition (`event_name != 'pull_request' && ref == 'refs/heads/main'`). Le test fige la chaîne exacte. La CI verte de la PR prouve la branche « jeton ». La branche « clé » est prouvée en C9, après fusion. |
-| La garde `if` de job casse le check requis sur les PR | Moyen | Sur `pull_request`, `github.event_name != 'push'` vaut vrai : le job tourne. On le constate sur la CI de la PR. |
-| Exemption DeployKey indisponible dans l'interface | Moyen | Hors de ce code : signalé à Hermes (passer par l'API `bypass_actors`). |
-| Hook `check-data` avant commit | Faible | Données intactes : il doit passer. Sinon, chercher la cause et ne pas contourner le hook. |
+| `main` avance pendant la construction (robot deux fois par jour) | Moyen | Comparer à `origin/main` avant de finir. S'il a bougé : intégrer `main`, puis relancer synchro et build. Pas de fusion manuelle des pages. |
+| `sync-parrainages` sans argument interroge le réseau et change `verifieLe` | Faible | Voulu en T4 (date du jour). Les tests utilisent `--url` et `--sortie`. |
+| Le contrôle bloque le robot à tort | Haut | Le robot n'écrit dans aucun fichier balayé par `controlerSources`. Tester les états futurs : collecte ouverte, clôture passée, liste publiée (sans `periode`), entre les deux tours, après l'élection. |
+| `check-data` trop lent (lecture d'environ 400 pages, hook coupé à 30 s) | Moyen | Mesurer (C10). Au-delà de 20 s, lire le bandeau sur les pages principales et un échantillon, et l'écrire dans la spec. |
+| Test de bout en bout trop long (build complet) | Moyen | Mesurer. Au-delà de 60 s, le sortir de `tests/` en script lancé à la main et le noter. |
+| Playwright absent en local pour `verifier-rendu` | Moyen | Présence non vérifiée (accès refusé). Sinon, dire que C4 sera prouvé par la CI de la PR, qui l'exécute. |
+| Commandes composées refusées par les permissions | Faible | Une commande `node …` simple par appel ; outil Grep pour les recherches. |
 
 ## Questions ouvertes
 
-Aucune bloquante : les choix sont notés dans `SPEC.md` pour la relecture d'Angelo.
+Aucune bloquante : les choix sont notés dans `SPEC.md`.
