@@ -48,8 +48,9 @@ Avant chaque commit : `node scripts/check-data.mjs` et `node --test tests/` vert
 
 ### Point de contrôle : après T1 à T3
 - [ ] `node scripts/check-data.mjs` et `node --test tests/` verts
-- [ ] Aucune date du calendrier en dur dans `js/`, `scripts/`, `templates/` (outil Grep), sauf les trois
-  de `sync-liste-officielle.mjs`
+- [ ] Aucune date du calendrier en dur dans `js/`, `scripts/`, `templates/` (outil Grep) ; les trois dates
+  de période de `sync-liste-officielle.mjs` restent
+- [ ] Dates affichées inchangées, sauf le texte d'ouverture
 
 ## Phase 2 : bascule
 
@@ -76,7 +77,8 @@ Avant chaque commit : `node scripts/check-data.mjs` et `node --test tests/` vert
   - Acceptation :
     - [ ] Tests rouges puis verts : chaque cas de C6 sauf la page générée ; message avec fichier, ligne et
       action.
-    - [ ] C9 : pas d'erreur pour « 18 avril 2025 » dans un script, ni pour une date dans une mesure.
+    - [ ] C9 : pas d'erreur pour « 1er tour du 18 avril 2025 », « mesuré le 12/01/2027 » ou
+      `MENTIONS_MAJ = '2027-02-10'` dans le code, ni pour une date dans une mesure.
     - [ ] Liste officielle publiée (sans `periode`) : pas d'erreur.
   - Vérification : `node --test tests/` ; `node scripts/check-data.mjs`
   - Dépendances : T4
@@ -84,8 +86,9 @@ Avant chaque commit : `node scripts/check-data.mjs` et `node --test tests/` vert
 
 - [ ] **T6 : `check-data` refuse une page générée périmée** (M)
   - Description : ajouter `controlerPages` (zones obligatoires et facultatives du choix 6) et l'appeler
-    dans `check-data.mjs`.
+    dans `check-data.mjs`. Partir des pages présentes sur le disque, pas de `candidats.json`.
   - Acceptation :
+    - [ ] Un candidat ajouté sans page générée ne produit pas d'erreur de calendrier.
     - [ ] Tests rouges puis verts : ancienne date dans le bandeau, la frise, `startDate`, la FAQ, la
       Clôture ; zone obligatoire absente.
     - [ ] États futurs sans faux positif : collecte ouverte, clôture passée, entre les deux tours, après
@@ -109,6 +112,7 @@ Avant chaque commit : `node scripts/check-data.mjs` et `node --test tests/` vert
     - [ ] C4 : `node scripts/verifier-rendu.mjs` vert, ou absence de Playwright signalée.
     - [ ] C11 : périmètre conforme, tests existants inchangés.
     - [ ] Écart avec `origin/main` vérifié ; s'il a avancé, `main` intégré, synchro et build relancés.
+      Si `git fetch` est refusé, l'écrire dans le compte rendu.
   - Vérification : les quatre commandes de la spec ; `git diff --stat main`
   - Dépendances : T6
   - Fichiers : `tests/calendrier.test.mjs`, `tasks/todo.md`
