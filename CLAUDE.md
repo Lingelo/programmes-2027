@@ -40,6 +40,8 @@ Langue : tout (code, commentaires, commits, PR, textes du site) est en **frança
 | `data/candidats.json` | candidats, programmes, positions « en un coup d'œil », bios | humain / tâche du lundi ; bios et photos par la synchro |
 | `data/positions-complementaires.json` | positions sur les 40 propositions pour les candidats absents de France-Vote | humain / tâche du lundi |
 | `data/reference.json` | chiffres de référence (« Aujourd'hui : … ») et leurs rattachements aux mesures | `sync-reference.mjs` pour les indicateurs `auto` ; valeurs légales, statistiques manuelles et rattachements : humain / tâche du lundi |
+| `data/liens-relus.json` | décision sur chaque adresse de source signalée (`perdue` : citée sans lien ; `verifiee` : lien gardé). Seul fichier qui change l'affichage des sources | humain / tâche du lundi (README, « Relire les adresses de sources ») |
+| `data/liens-controle.json` | constats du robot sur les adresses de sources | **automatique** (`controler-liens.mjs`, le lundi), ne pas éditer |
 | `data/francevote.json` | données ouvertes France-Vote | **automatique** (`sync-francevote.mjs`), ne pas éditer |
 | `data/parrainages.json`, `data/liste-officielle.json`, `data/veille.json` | Conseil constitutionnel, veille | **automatique**, ne pas éditer |
 | `index.html`, `candidat/`, `candidats/`, `theme/`, `themes/`, `comparer/`, `signatures/`, `statistiques/`, `methodo/`, `mentions-legales/`, `404.html`, `sitemap.xml`, `robots.txt`, `manifest.webmanifest` | **pages générées** | **jamais à la main** : `node scripts/build-site.mjs` |
@@ -52,6 +54,7 @@ npm install                          # une fois (jsdom pour la génération)
 node scripts/check-data.mjs          # valide les données — obligatoire avant tout commit (un hook le fait)
 node scripts/build-site.mjs          # régénère toutes les pages statiques (401 au 16/12/2026)
 node scripts/verifier-rendu.mjs      # contrôle de rendu (chevauchements, débordements, erreurs JS) ; --rapide
+node scripts/controler-liens.mjs     # adresses des sources : écrit data/liens-controle.json (1 à 2 min, réseau)
 node scripts/og-images.mjs           # images de partage et icônes (Playwright), après ajout de candidat
 ```
 

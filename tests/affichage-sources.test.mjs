@@ -142,6 +142,23 @@ test('C6 : « Qui pense quoi », scène animée : citation complète dans le pan
   }
 });
 
+test('C10 : la Méthodo donne la règle, ses limites et la liste des documents perdus', async () => {
+  const lireSection = async (fichier) => (await rendre(fichier, { methodo: 'vueMethodo()' })).methodo.querySelector('#sources');
+  const vide = compact((await lireSection(null)).textContent);
+  assert.doesNotMatch(vide, /ne vérifie pas automatiquement/);
+  assert.match(vide, /Chaque lundi, un robot/);
+  assert.match(vide, /même pour tous les candidats/);
+  assert.match(vide, /refusent les robots/);
+  assert.match(vide, /Aucun document perdu/);
+  const section = await lireSection(relus([sourceFV.url]));
+  const items = section.querySelectorAll('.documents-perdus > li');
+  assert.equal(items.length, 1);
+  const texte = compact(items[0].textContent), c = actifs.find((x) => x.id === idFV);
+  // Le titre publié par France-Vote passe avant la citation de liens-relus.json, comme partout ailleurs
+  for (const attendu of [sourceFV.titre, sourceFV.editeur, sourceFV.url, `${c.prenom} ${c.nom}`]) assert.ok(texte.includes(compact(attendu)), `« ${attendu} » absent de « ${texte} »`);
+  assert.equal(items[0].querySelector('a'), null);
+});
+
 test('C7 : sans fichier, illisible ou mal formé, le site s’affiche comme avant', async () => {
   // Une page de chaque type suffit : toutes passent par les mêmes fonctions d'affichage
   const noms = ['statistiques', 'methodo', 'comparer', `candidat/${idFV}`, `theme/${themeFV}`];

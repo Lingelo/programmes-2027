@@ -267,6 +267,22 @@ function notesPerdues() {
   };
 }
 
+// Méthodo : tous les documents perdus, avec l'adresse en texte et les fiches qui les citent
+function documentsPerdus() {
+  const docs = Object.keys(state.liensRelus?.adresses || {}).filter(estPerdue).map((url) => {
+    let src = null;
+    const cites = candidatsTries().filter((c) => {
+      const publiees = Object.values(fvDe(c)?.sources || {}).filter((s) => s?.url === url);
+      src ||= publiees[0];
+      return publiees.length || [...(c.sources || []), ...Object.values(c.positions || {}).map((p) => p?.source), ...Object.values(c.propositions || {}).flat().map((p) => p.source)].includes(url);
+    });
+    return { url, texte: citation(url, src), cites };
+  }).sort((a, b) => a.texte.localeCompare(b.texte, 'fr'));
+  if (!docs.length) return '<p>Aucun document perdu à ce jour.</p>';
+  return `<p>${docs.length > 1 ? `Les ${docs.length} documents concernés` : 'Le document concerné'} à ce jour&nbsp;:</p>
+      <ul class="documents-perdus">${docs.map((x) => `<li>${esc(x.texte)}${x.cites.length ? ` (fiche${x.cites.length > 1 ? 's' : ''} ${x.cites.map((c) => esc(de(`${c.prenom} ${c.nom}`))).join(', ')})` : ''}<br><code>${esc(x.url)}</code></li>`).join('')}</ul>`;
+}
+
 // ---------- Chiffres de référence (data/reference.json) ----------
 // « Aujourd'hui : … » : la situation actuelle, tirée d'une source officielle, à côté des mesures qui portent
 // sur le même objet. Le rattachement est explicite (table « rattachements » du fichier, revue à la main) :
@@ -2627,8 +2643,12 @@ function vueMethodo() {
       <p>Chaque mesure porte un lien ${g('source')} vers la page précise qui l'annonce&nbsp;: un article, une fiche, une page du programme. Jamais la page d'accueil d'un site. Un contrôle automatique refuse les pages d'accueil et les adresses liées à une élection passée (2012, 2017, 2022). Avant publication, chaque source est ouverte et lue, pas seulement résumée par un moteur de recherche.</p>
       <h3 id="campagne-2027">Uniquement la campagne 2027</h3>
       <p>${esc(d.meta.regle || '')} La source doit attribuer explicitement la mesure au candidat, pour l'élection de 2027. Une position défendue en 2017 ou en 2022, ou dans le programme du Nouveau Front populaire de 2024, n'est reprise que si une source de la campagne 2027 la confirme.</p>
-      <h3>Source sans date ou disparue</h3>
-      <p>Une source sans date n'est pas acceptée. Le site ne vérifie pas automatiquement que les liens fonctionnent encore. Si une source ne s'ouvre plus, <a href="#corrections">signalez-le</a>&nbsp;: la mesure est alors rattachée à une autre source datée, ou retirée s'il n'en existe pas.</p>
+      <h3>Source sans date, ou document plus en ligne</h3>
+      <p>Une source sans date n'est pas acceptée.</p>
+      <p>Chaque lundi, un robot demande toutes les adresses citées, celles de France-Vote comme celles du site. Il relève celles qui répondent par une erreur ou qui mènent à une autre page. Chaque cas est relu avant publication&nbsp;: le robot ne retire jamais un lien lui-même.</p>
+      <p>Quand le document n'est plus à l'adresse citée, la source reste citée avec son titre, son éditeur et sa date s'ils sont connus. La mention ${g(MENTION_PERDUE)} remplace le lien, qui mènerait ailleurs. La position reste affichée et compte toujours dans les calculs. La règle est la même pour tous les candidats et ne dit rien des raisons de la disparition.</p>
+      <p>Ce contrôle a des limites. Certains sites refusent les robots&nbsp;: leurs liens sont gardés, sans vérification automatique. Une page dont le contenu a été remplacé à la même adresse n'est pas repérée. Si un lien ne mène pas au bon document, <a href="#corrections">signalez-le</a>.</p>
+      ${documentsPerdus()}
       <h3>${g('Non précisé')} et ${g('non évalué')}</h3>
       <p>${g('Non précisé')} signifie qu'aucune source 2027 n'a encore été trouvée sur ce sujet. Cela ne veut pas dire que le candidat n'a pas d'avis. ${g('Non évalué')} a le même sens dans la grille des ${nbProp} propositions. Le site ne déduit jamais une position de l'histoire d'un parti.</p>`)}
 
@@ -2650,7 +2670,7 @@ function vueMethodo() {
       <p>La mention ${g('qualifié')} est calculée par le site&nbsp;: au moins ${regles.seuil} signatures venant d'au moins ${regles.minDepartements} départements, en comptant au plus ${regles.maxParDepartement} signatures par département. Elle est indicative&nbsp;: seule la liste officielle arrêtée par le Conseil constitutionnel fait foi.</p>
       <h3>Photo et biographie</h3>
       <p>Les photos viennent de Wikimedia Commons, sous licence libre, avec un lien vers le fichier d'origine. Le robot prend la photo de l'article Wikipédia du candidat. Sans article, il cherche sur Commons un portrait dont le nom de fichier contient le nom exact du candidat. Une photo en place n'est jamais remplacée automatiquement. En attendant, le navigateur affiche l'image de l'article Wikipédia s'il y en a une, sinon une silhouette.</p>
-      <p>La partie ${g('Qui est-ce ?')} reprend l'introduction de l'article Wikipédia en français (licence CC BY-SA 4.0) et des faits de Wikidata&nbsp;: naissance, formation, métiers, fonctions. Le robot la met à jour chaque jour. Elle décrit le parcours, pas le programme.</p>`)}
+      <p>La partie ${g('Qui est-ce ?')} reprend l'introduction de l'article Wikipédia en français (licence CC BY-SA 4.0) et des faits de Wikidata&nbsp;: naissance, formation, métiers, fonctions. Le robot la met à jour chaque jour et retire les notes que Wikipédia adresse à ses contributeurs ou à ses lecteurs (bandeaux de maintenance, notes ${g('… redirige ici')}), pour tous les candidats. Elle décrit le parcours, pas le programme.</p>`)}
 
     ${section('grille', `
       ${titre('grille', `Les ${nbProp} propositions et la boussole`)}
@@ -2757,6 +2777,7 @@ function vueMethodo() {
         <li>récupère les données ouvertes de France-Vote (${nbProp} propositions)&nbsp;;</li>
         <li>de février à mai 2027, cherche la liste officielle des candidats arrêtée par le Conseil constitutionnel&nbsp;;</li>
         <li>relit les <a href="#chiffres-reference">chiffres de référence</a> publiés par l'INSEE et Eurostat (un échec ne bloque pas le reste)&nbsp;;</li>
+        <li>le lundi matin, contrôle les <a href="#sources">adresses des sources</a>&nbsp;;</li>
         <li>vérifie les données, régénère les pages et les publie.</li>
       </ul>
       <p>Ce robot ne modifie jamais les programmes.</p>
