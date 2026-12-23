@@ -63,7 +63,8 @@ tous et elle est publiée ; les biographies commencent par la personne ; la page
    | Adresse en `.pdf` qui rend une page HTML | `autre-format` | à vérifier |
    | 404, 410, autre 4xx, 5xx, boucle de redirections | `erreur` | à vérifier |
    | Panne réseau, délai dépassé | `injoignable` | à vérifier |
-   | 401, 402, 403, 429, ou 3xx sans destination | `non-verifiable` | à part, jamais « perdue » |
+   | 3xx sans destination (cas du RN) | `redirection-illisible` | à vérifier, dans un navigateur |
+   | 401, 402, 403, 429 | `non-verifiable` | à part, jamais « perdue » |
 
    `erreur` 5xx, `injoignable` : un second essai en fin de passage avant de signaler.
    **Limite** : une page remplacée qui répond 200 sans rediriger n'est pas détectée. La Méthodo le dit.
@@ -73,8 +74,8 @@ tous et elle est publiée ; les biographies commencent par la personne ; la page
    `programmes-2027/1.0 (+https://github.com/lingelo/programmes-2027)`. Seules les adresses `http(s)` sont
    demandées. Aucune tentative de passer une protection anti-robot.
 
-4. **Fréquence : le lundi matin**, dans `sync.yml`, avant la tâche hebdomadaire où un humain relit ; et à
-   chaque lancement manuel. Étape `continue-on-error` avec `timeout-minutes: 10`, comme
+4. **Fréquence : le lundi matin**, dans `sync.yml` (5 h 17 UTC), donc avant la tâche claude.ai du lundi
+   (11 h 23 d'après le README), qui ouvre une PR relue par un humain ; et à chaque lancement manuel. Étape `continue-on-error` avec `timeout-minutes: 10`, comme
    `sync-reference`. Deux passages par jour chez 115 sites n'apporteraient rien.
    Le fichier n'est réécrit que si un constat change, sinon le robot créerait un commit pour rien. Il est
    écrit en une fois, à la fin. Si plus d'un quart des adresses sont `injoignable`, le réseau du robot est
@@ -102,8 +103,9 @@ tous et elle est publiée ; les biographies commencent par la personne ; la page
    ```
 
    `verifiee` : le lien reste affiché tel quel. Si la destination change ensuite, l'adresse redevient à relire.
-   `citation` ne sert que pour les sources de `candidats.json`, qui sont des adresses nues ; France-Vote et les
-   positions relevées ont déjà titre, éditeur et date. Un titre ou une date introuvable vaut `null` et n'est
+   `citation.editeur` est obligatoire pour toute adresse `perdue`. À l'affichage, titre, éditeur et date publiés par
+   France-Vote ou la position relevée passent d'abord ; `citation` sert aux sources de `candidats.json`, qui sont des
+   adresses nues. Un titre ou une date introuvable vaut `null` et n'est
    pas affiché : on n'invente pas.
 
 6. **Affichage d'une source perdue : une seule fonction**, pour tous les endroits qui affichent une source.
@@ -111,7 +113,7 @@ tous et elle est publiée ; les biographies commencent par la personne ; la page
    | Forme | Où | Rendu |
    |---|---|---|
    | Complète | fiche (coup d'œil, mesures, 40 propositions, bloc SOURCES), pages thème (mesures, panneau de la scène), chiffres de référence | « Titre », éditeur, date — **document plus en ligne à cette adresse** |
-   | Compacte | cases du comparateur, « Qui pense quoi » (visages et liste des autres questions) | la mention et un numéro ; la citation complète est juste sous le tableau ou la question, une fois par document |
+   | Compacte | cases du comparateur, « Qui pense quoi » (visages et liste des autres questions) | dans une case : la mention et un numéro ; sous un visage (46 px) : le numéro seul. Mention et citation complètes juste sous le tableau ou la question, une fois par document |
 
    Pourquoi la forme compacte : la citation d'Éric Zemmour, répétée huit fois dans une colonne de 120 px,
    serait illisible. La mention est du texte visible, jamais une infobulle (rien au toucher). Un visage dont la
@@ -125,7 +127,8 @@ tous et elle est publiée ; les biographies commencent par la personne ; la page
    celles de Marine Le Pen et d'Éric Zemmour. Une décision est écrite pour chacune. Parmi elles : une 404 citée
    sur la fiche de Jean-Luc Mélenchon, une 500 (David Lisnard, `san3`) et des redirections pour David Lisnard
    (`edu3`) et Nicolas Dupont-Aignan (`imm2`). Celles qu'on ne peut pas trancher restent « à relire », lien
-   conservé, et figurent dans le compte rendu. Les 18 réponses 401/403 ne demandent pas de décision.
+   conservé, et figurent dans le compte rendu. Les 18 réponses 401/403 ne demandent pas de décision, mais leur liste
+   est donnée dans le compte rendu, « à ouvrir dans un navigateur » : le cas du RN n'a été vu que de cette façon.
 
 9. **Méthodo `#sources`** : le paragraphe « Source sans date ou disparue » est réécrit. Il affirme que les liens
    ne sont pas vérifiés et qu'une mesure sans autre source est retirée, ce qui devient faux. Il donne la règle,
@@ -135,13 +138,15 @@ tous et elle est publiée ; les biographies commencent par la personne ; la page
 
     | Cas | Résultat |
     |---|---|
-    | Décision inconnue, date invalide, `perdue` sans éditeur connu, `verifiee` sans `vers` alors que le robot a vu une redirection | erreur |
+    | Dans `liens-relus.json` : fichier illisible, décision inconnue, date invalide, `perdue` sans `citation.editeur` | erreur |
     | Page générée qui contient encore un lien vers une adresse perdue | erreur « relancer build-site » |
-    | Adresse à vérifier sans décision, ou destination changée depuis la relecture | avertissement |
+    | Adresse à vérifier sans décision ; `verifiee` dont la destination a changé, ou qui redirige alors que `vers` est absent | avertissement « à relire » |
+    | `liens-controle.json` absent ou illisible | avertissement |
     | Décision sur une adresse qui n'est plus citée ; adresse « perdue » qui répond à nouveau ; titre ou date `null` | avertissement |
 
-    Les erreurs ne peuvent venir que du fichier humain ou d'un oubli de génération. Un changement chez
-    France-Vote ou un site en panne ne bloque donc jamais le robot.
+    Les erreurs ne dépendent que du fichier humain et des pages générées, jamais de `liens-controle.json` ni de
+    `francevote.json` : le robot les écrit juste avant `check-data`, et une erreur arrêterait toute la synchro,
+    parrainages compris.
 
 ### Biographies
 
@@ -149,7 +154,8 @@ tous et elle est publiée ; les biographies commencent par la personne ; la page
     du projet, installée par le robot) et retire les bandeaux, notes d'homonymie, encadrés, tableaux et exposants
     avant de lire les paragraphes. Ensuite, une fonction `estNoteWikipedia(texte)` écarte ce qui resterait. Elle
     couvre aussi le résumé de secours et accepte les deux apostrophes (`'` et `’`).
-12. **La synchro nettoie aussi les biographies déjà enregistrées**, même si Wikipédia ne répond pas. Chaque
+12. **La synchro nettoie aussi toutes les biographies déjà enregistrées**, même si Wikipédia ne répond pas, y compris
+    celles des candidats retirés ou sans `wiki`, et enregistre le résultat. Chaque
     paragraphe retiré par le texte est écrit dans le log.
 13. **`check-data` : erreur**, avec la même fonction que la synchro. Le robot ne peut pas se bloquer lui-même,
     puisqu'il vient d'appliquer ce filtre à toutes les biographies ; un test le prouve. Compromis : un nouveau
@@ -222,11 +228,11 @@ Les tests n'exigent pas que telle adresse réelle soit perdue : la liste évolue
 
 | # | Critère | Vérification |
 |---|---|---|
-| C1 | Chaque ligne du tableau du choix 2 donne le constat prévu ; 401, 402, 403 et 429 ne donnent jamais « à vérifier » | `node --test tests/liens.test.mjs` |
+| C1 | Chaque ligne du tableau du choix 2 donne le constat prévu ; 401, 402, 403 et 429 ne donnent jamais « à vérifier », un 3xx sans destination toujours | `node --test tests/liens.test.mjs` |
 | C2 | L'inventaire couvre mesures, coup d'œil, sources de fiche, France-Vote, positions relevées et références, sans doublon | `node --test tests/liens.test.mjs` |
 | C3 | Au moins 1 s entre deux requêtes au même site ; User-Agent exact ; second essai sur 5xx et panne | `node --test tests/liens.test.mjs` |
 | C4 | Deux passages identiques laissent le fichier inchangé ; réseau coupé : rien n'est écrit et la commande se termine sans erreur ; `liens-relus.json` n'est jamais modifié | `node --test tests/liens.test.mjs` |
-| C5 | L'étape de `sync.yml` ne peut pas bloquer le robot, a une durée limite et précède `check-data` ; tests existants des workflows inchangés | `node --test tests/workflows.test.mjs` |
+| C5 | L'étape de `sync.yml` ne peut pas bloquer le robot, a une durée limite et précède `check-data` ; quel que soit `liens-controle.json`, et si France-Vote retire une source, `check-data` ne donne aucune erreur ; tests existants des workflows inchangés | `node --test tests/workflows.test.mjs` et `tests/liens.test.mjs` |
 | C6 | Pour une adresse perdue, aucun lien vers elle sur aucun type de page ; titre, éditeur, date et mention sont visibles ; les autres liens sont inchangés | `node --test tests/affichage-sources.test.mjs` |
 | C7 | Sans `liens-relus.json`, ou s'il est illisible, le site s'affiche comme aujourd'hui | `node --test tests/affichage-sources.test.mjs` |
 | C8 | Boussole, proximités, statistiques et répartition identiques avec et sans `liens-relus.json` | `node --test tests/affichage-sources.test.mjs` |

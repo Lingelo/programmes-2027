@@ -20,7 +20,7 @@ Avant chaque commit : `node scripts/check-data.mjs` et `node --test tests/` vert
 
 - [ ] **T2 : la synchro retire les bandeaux de Wikipédia** (M)
   - Description : `paragraphesIntro(html)` avec jsdom, `estNoteWikipedia(texte)` en second filet, résumé de
-    secours filtré, biographies déjà enregistrées nettoyées à chaque synchro (choix 11 et 12).
+    secours filtré, toutes les biographies enregistrées nettoyées à chaque synchro, candidats retirés compris (choix 11 et 12).
   - Acceptation :
     - [ ] Extraits réels des cinq articles : le premier paragraphe est celui de la personne (C11).
     - [ ] Ni « Écouter », ni appel de note dans le texte.
@@ -50,7 +50,7 @@ Avant chaque commit : `node scripts/check-data.mjs` et `node --test tests/` vert
 - [ ] **T4 : classer les réponses et inventorier les adresses** (M)
   - Description : `scripts/lib-liens.mjs`, fonctions pures puis `controler(...)` (choix 2 et 3).
   - Acceptation :
-    - [ ] Un test par ligne du tableau du choix 2 (C1), dont le 3xx sans destination.
+    - [ ] Un test par ligne du tableau du choix 2 (C1), dont le 3xx sans destination, classé `redirection-illisible`.
     - [ ] Inventaire complet et sans doublon (C2).
     - [ ] Serveur local : espacement d'une seconde, User-Agent, second essai, délai, boucle de redirections (C3).
   - Vérification : `node --test tests/liens.test.mjs`
@@ -62,7 +62,7 @@ Avant chaque commit : `node scripts/check-data.mjs` et `node --test tests/` vert
     afficher un rapport lisible. Options `--sortie` et `--adresses` pour les tests.
   - Acceptation :
     - [ ] C4 : second passage identique sans écriture ; réseau coupé sans écriture ni échec.
-    - [ ] Passage réel terminé ; adresse du RN classée « non vérifiable », PDF `fhf.fr` classé « autre-domaine ».
+    - [ ] Passage réel terminé ; adresse du RN classée `redirection-illisible` (à vérifier), PDF `fhf.fr` classé `autre-domaine`.
   - Vérification : `node --test tests/liens.test.mjs` ; `node scripts/controler-liens.mjs`
   - Dépendances : T4
   - Fichiers : `scripts/controler-liens.mjs`, `data/liens-controle.json`, `tests/liens.test.mjs`
@@ -79,8 +79,8 @@ Avant chaque commit : `node scripts/check-data.mjs` et `node --test tests/` vert
   - Fichiers : `js/app.js`, `css/style.css`, `data/liens-relus.json`, `tests/affichage-sources.test.mjs`
 
 - [ ] **T7 : la forme compacte dans le comparateur et « Qui pense quoi »** (M)
-  - Description : mention et numéro dans la case ou sous le visage, citation complète une fois par document sous
-    le tableau ou la question (choix 6).
+  - Description : mention et numéro dans une case, numéro seul sous un visage ; mention et citation complètes une
+    fois par document sous le tableau ou la question (choix 6).
   - Acceptation :
     - [ ] Aucun type de page ne contient de lien vers une adresse perdue ; autres liens inchangés (C6).
     - [ ] Visage sans lien dans l'axe statique ; citation complète dans le panneau de la scène animée.
@@ -110,14 +110,16 @@ Avant chaque commit : `node scripts/check-data.mjs` et `node --test tests/` vert
     calendrier, puis `build-site`.
   - Acceptation :
     - [ ] Un test par ligne du tableau du choix 10, erreur ou avertissement.
-    - [ ] Une adresse retirée par France-Vote ne donne qu'un avertissement.
+    - [ ] Aucune erreur quel que soit `liens-controle.json` (absent, illisible, nouvelle redirection sur une adresse
+      `verifiee`), ni si France-Vote retire ou change une source (C5).
     - [ ] `check-data` sous 20 s, durée notée ici.
   - Vérification : `node --test tests/liens.test.mjs` ; `node scripts/build-site.mjs` ; `node scripts/check-data.mjs`
   - Dépendances : T7, T8
   - Fichiers : `scripts/lib-liens.mjs`, `scripts/check-data.mjs`, `tests/liens.test.mjs`, pages générées
 
 - [ ] **T10 : le robot contrôle les adresses le lundi** (S)
-  - Description : une étape dans `sync.yml`, après les synchros et avant `check-data` (choix 4).
+  - Description : une étape dans `sync.yml`, après les synchros et avant `check-data` (choix 4). Les déclencheurs sont figés
+    par les tests : le créneau se lit avec `github.event.schedule`, le jour dans le script avec `date -u +%u`.
   - Acceptation :
     - [ ] Test : `continue-on-error`, `timeout-minutes`, ordre des étapes, passage du lundi matin et manuel (C5).
     - [ ] Tests existants des workflows non modifiés et verts.
@@ -152,3 +154,4 @@ Avant chaque commit : `node scripts/check-data.mjs` et `node --test tests/` vert
 - Durée de `check-data` :
 - Durée de `controler-liens` :
 - Adresses non tranchées et raison :
+- Adresses 401/403 à ouvrir dans un navigateur :

@@ -83,7 +83,7 @@ Listes triées par adresse. `depuis` ne change que si le constat change : deux p
 | 255, 2457, 2686 | Chiffres de référence | complète |
 | 895, 902 | Comparateur, « en un coup d'œil » | compacte |
 | 1484 | Comparateur, 40 propositions | compacte |
-| 2041 | « Qui pense quoi », visages et autres questions | compacte |
+| 2041 | « Qui pense quoi », visages (numéro seul) et autres questions | compacte |
 
 Avant de coder, refaire la recherche de `target="_blank"` : la liste vient d'une lecture, pas d'un test.
 Le test C6 la remplace ensuite : aucune page ne doit contenir de lien vers une adresse perdue.
