@@ -3,7 +3,7 @@
 **Site : https://lingelo.github.io/programmes-2027/**
 
 Site non partisan pour comparer les programmes des candidats à l'élection présidentielle 2027
-(1er tour le 18 avril, 2nd tour le 2 mai 2027).
+(dates : `meta.election` dans `data/candidats.json`, voir « Changer une date du calendrier »).
 
 - **Mobile first**, thème jaune / noir inspiré de taxe-au-giga.fr
 - Fiches candidats : photo, **biographie** (naissance, formation, métiers, parcours, intro Wikipédia), parti et couleur, bord politique, slogan, mesures phares, **programme détaillé par thème** avec la source de chaque mesure
@@ -59,6 +59,47 @@ cd .. && python3 -m http.server 8080
 3. (Optionnel, pour la mise à jour des programmes) **Settings → Secrets → Actions** : ajouter `ANTHROPIC_API_KEY`.
    Sans ce secret, le robot hebdomadaire s'arrête proprement.
 4. **Settings → Actions → General** : cocher « Allow GitHub Actions to create and approve pull requests ».
+5. **Clé de déploiement du robot** : créer la deploy key en écriture et le secret `DATA_PUSH_KEY`
+   (procédure ci-dessous). Sans ce secret, la synchro échoue dès sa première étape avec un message explicite.
+
+### Clé de déploiement du robot
+
+**Pourquoi.** La branche `main` est protégée : pull request et CI obligatoires, pas de force-push
+(règle posée après l'arrivée de cette clé ; avant, le jeton par défaut suffisait). Les
+robots `sync.yml` et `verifier.yml` doivent pourtant y pousser les données et les pages régénérées. Le
+jeton par défaut de GitHub Actions ne peut pas être exempté d'une règle sur un compte personnel. Ces robots
+poussent donc avec une **clé SSH de déploiement**, la seule exemptée de la règle.
+
+**Où.**
+- Clé privée : secret Actions `DATA_PUSH_KEY` (**Settings → Secrets and variables → Actions**).
+  Personne ne la relit ; les workflows vérifient seulement qu'elle n'est pas vide.
+- Clé publique : **Settings → Deploy keys**, avec « Allow write access ».
+- Exemption : dans la règle de protection de `main` (**Settings → Rules → Rulesets**), liste
+  d'exemption (« Bypass list »), type « Deploy key ». Si l'interface ne la propose pas, passer par l'API
+  (`bypass_actors`, `actor_type: DeployKey`).
+
+**Qui l'utilise.**
+- `sync.yml` : à chaque synchro.
+- `verifier.yml` : seulement pour un run sur `main` qui n'est pas une pull request. Une PR exécute du
+  code non fusionné : elle garde le jeton par défaut et ne voit jamais la clé.
+- Un push fait avec cette clé relance les workflows `on: push`. `verifier.yml` ignore donc les commits
+  signés `programmes-2027-bot`.
+
+L'exemption « Deploy key » couvre **toutes** les deploy keys en écriture du dépôt : n'en garder qu'une.
+
+**Remplacer la clé** (fuite suspectée, rotation) :
+
+1. Générer une paire de clés hors du dépôt, sans phrase de passe (le robot ne peut pas en saisir) :
+   `ssh-keygen -t ed25519 -N "" -C "programmes-2027 robot" -f /chemin/hors/depot/programmes-2027-robot`
+2. **Settings → Deploy keys → Add deploy key** : coller le contenu du fichier `.pub` et cocher
+   « Allow write access ».
+3. Mettre à jour le secret avec la clé privée :
+   `gh secret set DATA_PUSH_KEY < /chemin/hors/depot/programmes-2027-robot`
+   (ou **Settings → Secrets and variables → Actions → `DATA_PUSH_KEY` → Update**).
+4. Tester : `gh workflow run sync.yml`, puis lire le log de l'étape « Commit ». Le run doit être vert.
+   Le log contient soit « Rien de nouveau. », soit `To github.com:…` (push par SSH).
+5. Supprimer l'ancienne deploy key (**Settings → Deploy keys**), puis les deux fichiers locaux.
+6. Vérifier que la règle de `main` exempte toujours le type « Deploy key ».
 
 ## Modifier les données
 
@@ -78,6 +119,20 @@ Tout est dans `data/candidats.json` :
 ```
 
 `npm run check` vérifie la cohérence avant publication.
+
+### Changer une date du calendrier
+
+Les dates de l'élection ne sont écrites qu'à un endroit : `meta.election` dans `data/candidats.json`
+(les deux tours, la clôture des parrainages, la date limite du décret de convocation, et leurs sources).
+Modifier ce bloc, puis lancer :
+
+```bash
+node scripts/sync-parrainages.mjs     # recopie le calendrier dans data/parrainages.json
+node scripts/build-site.mjs           # régénère les pages
+node scripts/check-data.mjs           # refuse toute date qui diverge de meta.election
+```
+
+L'image de partage de l'accueil affiche aussi le 1er tour : la régénérer avec `npm run og`.
 
 ## Avertissement
 

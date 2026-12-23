@@ -2,9 +2,12 @@
   "meta": {
     "site": "https://lingelo.github.io/programmes-2027/",
     "election": {
-      "tour1": "2027-04-18",
-      "tour2": "2027-05-02",
-      "source": "https://www.service-public.gouv.fr/particuliers/actualites/A15053"
+      "tour1": "2027-04-11",
+      "tour2": "2027-04-25",
+      "source": "https://www.service-public.gouv.fr/particuliers/actualites/A15053",
+      "convocationAuPlusTard": "2027-01-31",
+      "clotureParrainages": "2027-03-05",
+      "sourceCloture": "https://ici.fr/infos/elections/presidentielle-2027-l-election-aura-finalement-lieu-les-dimanches-11-et-25-avril-3393255"
     },
     "contenuMisAJour": "2026-12-21",
     "avertissement": "Les programmes 2027 sont encore en construction : la plupart des candidats publient leurs propositions par étapes. Chaque mesure renvoie vers sa source. Signalez une erreur via le formulaire de la page Méthodo (rubrique « Signaler une erreur »).",
@@ -4292,7 +4295,6 @@
       "photoCredit": "https://commons.wikimedia.org/wiki/File:David_Lisnard_en_2026.jpg",
       "biographie": {
         "paragraphes": [
-          "Cette page est l’objet d’un important désaccord entre participants et ne peut temporairement pas être modifiée.",
           "Les contributeurs sont tenus de ne pas participer à une guerre d’édition sous peine de blocage.",
           "David Lisnard (/da.vid lis.naʁ/), né le 2 février 1969 à Limoges (Haute-Vienne), est un homme politique français.",
           "Successivement membre du Rassemblement pour la République, de l'Union pour un mouvement populaire (UMP) puis des Républicains (LR), il est président-fondateur du parti libéral-conservateur Nouvelle Énergie (NE).",
@@ -4338,7 +4340,7 @@
             "fin": null
           }
         ],
-        "majLe": "2026-12-14"
+        "majLe": "2026-12-21"
       }
     },
     {

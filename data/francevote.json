@@ -3,7 +3,7 @@
  "licence": "CC BY 4.0",
  "page": "https://www.france-vote.fr/donnees",
  "avertissement": "Lecture éditoriale et indicative des positions connues de chaque mouvement. Les candidatures et les programmes de 2027 ne sont pas arrêtés.",
- "recupereLe": "2026-12-19",
+ "recupereLe": "2026-12-23",
  "echelle": {
   "0": "Position nuancée, non tranchée ou absente",
   "1": "Plutôt favorable",
@@ -1598,7 +1598,12 @@
      "editeur": "Public Sénat",
      "date": "2025-11-18"
     },
-    "sec3": null,
+    "sec3": {
+     "url": "https://www.lecourrierdelatlas.com/cinq-choses-a-savoir-marine-tondelier/",
+     "titre": "Présidentielles 2027 : cinq choses à savoir sur Marine Tondelier",
+     "editeur": "Le Courrier de l’Atlas",
+     "date": "2026-10-19"
+    },
     "sec4": null,
     "env1": {
      "url": "https://www.lejdd.fr/politique/nucleaire-que-proposent-les-candidats-a-la-presidentielle-190899",
@@ -2659,7 +2664,7 @@
     "san1": 1,
     "san2": -1,
     "san3": 0,
-    "san4": -2,
+    "san4": 0,
     "edu1": 1,
     "edu2": 0,
     "edu3": -1,
@@ -2880,7 +2885,12 @@
      "date": "2024-02-16"
     },
     "san3": null,
-    "san4": null,
+    "san4": {
+     "url": "https://www.edouardphilippe.fr/questions-reponses/sante",
+     "titre": "Questions-réponses — Santé",
+     "editeur": "Édouard Philippe 2027 (site officiel de campagne, réponses à la première personne)",
+     "date": "2026-12-10"
+    },
     "edu1": {
      "url": "https://www.edouardphilippe.fr/programme/ecole",
      "titre": "Le programme — École",
@@ -2902,7 +2912,7 @@
     }
    },
    "boussole": {
-    "eco": 79,
+    "eco": 71,
     "soc": 2
    }
   },
@@ -3319,7 +3329,7 @@
     "eur3": -2,
     "eur4": 1,
     "int1": 1,
-    "int2": 0,
+    "int2": -2,
     "int3": 1,
     "int4": 2
    },
@@ -3439,7 +3449,12 @@
      "editeur": "Nouvelle Énergie (parti de David Lisnard)",
      "date": "2026-11-27"
     },
-    "int2": null,
+    "int2": {
+     "url": "https://www.unenouvelleenergie.fr/dans-lexpress-david-lisnard-devoile-sa-vision-de-la-politique-etrangere/",
+     "titre": "Dans L’Express, David Lisnard dévoile sa vision de la politique étrangère",
+     "editeur": "Nouvelle Énergie (parti de David Lisnard), entretien accordé à L’Express",
+     "date": "2026-12-18"
+    },
     "int3": {
      "url": "https://www.unenouvelleenergie.fr/questions/quel-candidat-veut-renforcer-l-armee/",
      "titre": "Quel candidat à la présidentielle 2027 veut renforcer l’armée ?",
@@ -3522,7 +3537,7 @@
    },
    "boussole": {
     "eco": 92,
-    "soc": 55
+    "soc": 50
    }
   },
   "retailleau": {
@@ -4484,10 +4499,10 @@
      "date": "2022-01-19"
     },
     "sec3": {
-     "url": "https://www.publicsenat.fr/actualites/politique/presidentielle-l-essentiel-du-programme-de-marine-le-pen-59168",
-     "titre": "Présidentielle : l’essentiel du programme de Marine Le Pen",
-     "editeur": "Public Sénat",
-     "date": "2017-04-23"
+     "url": "https://lcp.fr/actualites/presomption-de-legitime-defense-des-forces-de-l-ordre-retour-d-un-texte-sensible-a-l",
+     "titre": "Présomption de légitime défense des forces de l'ordre : retour d'un texte sensible à l'Assemblée",
+     "editeur": "LCP",
+     "date": "2026-07-03"
     },
     "sec4": {
      "url": "https://www.politis.fr/articles/2024/05/le-pen-en-revait-macron-la-fait/",

@@ -1,14 +1,14 @@
 {
   "statut": "pas-ouverte",
-  "verifieLe": "2026-12-20",
+  "verifieLe": "2026-12-23",
   "regles": {
     "seuil": 500,
     "minDepartements": 30,
     "maxParDepartement": 50
   },
   "calendrier": {
-    "ouverture": "à la publication du décret de convocation (au plus tard début février 2027)",
-    "cloture": "2027-03-12"
+    "convocationAuPlusTard": "2027-01-31",
+    "cloture": "2027-03-05"
   },
   "source": "https://www.conseil-constitutionnel.fr",
   "candidats": {}

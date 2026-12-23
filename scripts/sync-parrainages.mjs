@@ -7,6 +7,7 @@
 // Sans --url, on essaie les adresses officielles prévues pour 2027 puis data.gouv.fr.
 
 import { readFile, writeFile } from 'node:fs/promises';
+import { calendrierParrainages } from './lib-calendrier.mjs';
 
 const args = Object.fromEntries(process.argv.slice(2).reduce((acc, a, i, t) => (a.startsWith('--') ? [...acc, [a.slice(2), t[i + 1]]] : acc), []));
 const DATA = new URL('../data/candidats.json', import.meta.url);
@@ -88,20 +89,28 @@ const precedent = JSON.parse(await readFile(SORTIE, 'utf8').catch(() => 'null'))
 const data = JSON.parse(await readFile(DATA, 'utf8'));
 const aujourdhui = new Date().toISOString().slice(0, 10);
 
-if (!brut) {
-  // Collecte pas encore ouverte (ou site indisponible) : on conserve les derniers chiffres connus.
+// Recopié de meta.election à chaque écriture, en entier : une date du fichier précédent ne survit jamais.
+const calendrier = calendrierParrainages(data.meta.election);
+
+/** Aucune signature 2027 à lire : on conserve les derniers chiffres connus, avec le calendrier à jour. */
+async function conserver(message) {
   const sortie = precedent?.statut === 'en-cours' || precedent?.statut === 'cloture'
-    ? { ...precedent, verifieLe: aujourdhui, sourceIndisponible: true }
+    ? { ...precedent, verifieLe: aujourdhui, calendrier, sourceIndisponible: true }
     : {
         statut: 'pas-ouverte',
         verifieLe: aujourdhui,
         regles: { seuil: SEUIL, minDepartements: MIN_DEPARTEMENTS, maxParDepartement: MAX_PAR_DEPARTEMENT },
-        calendrier: { ouverture: 'à la publication du décret de convocation (au plus tard début février 2027)', cloture: '2027-03-12' },
+        calendrier,
         source: 'https://www.conseil-constitutionnel.fr',
         candidats: {},
       };
   await writeFile(SORTIE, JSON.stringify(sortie, null, 2) + '\n');
-  console.log(`Aucune publication officielle trouvée (statut : ${sortie.statut}).`);
+  console.log(`${message} (statut : ${sortie.statut}).`);
+}
+
+if (!brut) {
+  // Collecte pas encore ouverte, ou site indisponible
+  await conserver('Aucune publication officielle trouvée');
   process.exit(0);
 }
 
@@ -111,7 +120,7 @@ const tous = brut.txt.trim().startsWith('[') || brut.txt.trim().startsWith('{') 
 const DEBUT_2027 = args.depuis || '2026-12-01';
 const parrainages = tous.filter((p) => p.DatePublication && p.DatePublication >= DEBUT_2027);
 if (tous.length && !parrainages.length) {
-  console.log(`Fichier ignoré : ${tous.length} signatures, toutes antérieures au ${DEBUT_2027} (élection passée).`);
+  await conserver(`Fichier ignoré : ${tous.length} signatures, toutes antérieures au ${DEBUT_2027}, élection passée`);
   process.exit(0);
 }
 
@@ -158,14 +167,13 @@ for (const [nomCC, a] of parCand) {
 }
 
 const dates = parrainages.map((p) => p.DatePublication).filter(Boolean).sort();
-const cloture = '2027-03-12';
 const sortie = {
-  statut: aujourdhui > cloture ? 'cloture' : 'en-cours',
+  statut: aujourdhui > calendrier.cloture ? 'cloture' : 'en-cours',
   verifieLe: aujourdhui,
   dernierePublication: dates.at(-1) || null,
   total: parrainages.length,
   regles: { seuil: SEUIL, minDepartements: MIN_DEPARTEMENTS, maxParDepartement: MAX_PAR_DEPARTEMENT },
-  calendrier: { cloture },
+  calendrier,
   source: brut.url,
   candidats,
   nonRattaches,

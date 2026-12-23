@@ -11,6 +11,7 @@ import { readFile, writeFile, mkdir, access, rm } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { JSDOM, VirtualConsole } from 'jsdom';
 import { valeursCalculees } from './lib-calculs.mjs';
+import { dateFr } from './lib-calendrier.mjs';
 
 const RACINE = new URL('../', import.meta.url);
 const fichier = (p) => new URL(p, RACINE);
@@ -182,7 +183,7 @@ ajouter({
       '@type': 'FAQPage',
       mainEntity: [
         ['Combien de parrainages faut-il pour être candidat à la présidentielle 2027 ?', `Il faut au moins ${reglesP.seuil} parrainages d'élus (maires, parlementaires, conseillers départementaux et régionaux…), venant d'au moins ${reglesP.minDepartements} départements ou collectivités d'outre-mer, sans que plus d'un dixième (${reglesP.maxParDepartement}) ne provienne du même département.`],
-        ['Quand a lieu la collecte des parrainages pour 2027 ?', `La collecte s'ouvre à la publication du décret de convocation des électeurs (au plus tard début février 2027) et se termine au plus tard le 12 mars 2027.`],
+        ['Quand a lieu la collecte des parrainages pour 2027 ?', `La collecte s'ouvre le lendemain de la publication du décret de convocation des électeurs, qui doit paraître au plus tard le ${dateFr(data.meta.election.convocationAuPlusTard)}. Elle se termine au plus tard le ${dateFr(data.meta.election.clotureParrainages)}.`],
         ['Qui publie les parrainages ?', 'Le Conseil constitutionnel publie les parrainages validés au moins deux fois par semaine pendant la collecte.'],
       ].map(([q, r]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: r } })),
     },

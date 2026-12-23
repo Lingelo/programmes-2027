@@ -6,6 +6,7 @@
 
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { createRequire } from 'node:module';
+import { dateFr } from './lib-calendrier.mjs';
 
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
@@ -67,7 +68,7 @@ async function carteCandidat(c) {
 
 const carteAccueil = () => `<!doctype html><html><head><meta charset="utf-8">${STYLE}</head><body>
   <div class="carte">
-    <span class="pill">1er tour · 18 avril 2027</span>
+    <span class="pill">1er tour · ${dateFr(data.meta.election.tour1)}</span>
     <h1 style="font-size:78px;margin-top:26px;line-height:1.08">Présidentielle 2027&nbsp;: <span class="rose">qui propose quoi</span>&nbsp;? <span class="noir">Comparons.</span></h1>
     <p style="font-size:30px;margin-top:20px">Les programmes de ${data.candidats.length} candidats, thème par thème, avec les sources.</p>
     <div class="pied"><span>${esc(SITE)}</span><span>Retraites · SMIC · Europe…</span></div>

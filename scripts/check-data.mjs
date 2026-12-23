@@ -1,6 +1,11 @@
 #!/usr/bin/env node
 // Vérifie la cohérence de data/candidats.json (lancé en CI avant chaque déploiement).
-import { readFile } from 'node:fs/promises';
+import { readFile, readdir } from 'node:fs/promises';
+import { controlerCoherence, controlerCopies, controlerPages, controlerSources } from './lib-calendrier.mjs';
+
+/** Chemins (relatifs à la racine) des fichiers dont le nom correspond au motif, dans ces dossiers et leurs sous-dossiers. */
+const fichiersSous = async (dossiers, motif) => (await Promise.all(dossiers.map(async (dossier) =>
+  (await readdir(new URL(`../${dossier}/`, import.meta.url), { recursive: true })).filter((f) => motif.test(f)).map((f) => `${dossier}/${f}`)))).flat();
 
 const d = JSON.parse(await readFile(new URL('../data/candidats.json', import.meta.url), 'utf8'));
 const erreurs = [];
@@ -318,6 +323,27 @@ try {
     }
   }
 } catch (e) { if (e.code !== 'ENOENT') erreurs.push(`data/reference.json illisible : ${e.message}`); }
+
+// Calendrier de l'élection : meta.election est la seule source (scripts/lib-calendrier.mjs). Les copies des robots,
+// le code, la documentation et les pages générées ne doivent pas en diverger.
+try {
+  const lireJson = async (p) => JSON.parse(await readFile(new URL(`../${p}`, import.meta.url), 'utf8').catch(() => 'null'));
+  const election = d.meta?.election;
+  const noter = (r) => { erreurs.push(...r.erreurs); avertissements.push(...r.avertissements); };
+  const coherence = controlerCoherence(election);
+  noter(coherence);
+  // Source elle-même fausse : inutile de lui comparer le reste, les messages se noieraient.
+  if (!coherence.erreurs.length) {
+    noter(controlerCopies({ election, parrainages: await lireJson('data/parrainages.json'), listeOfficielle: await lireJson('data/liste-officielle.json') }));
+    const lire = (chemin) => readFile(new URL(`../${chemin}`, import.meta.url), 'utf8');
+    const textes = [...await fichiersSous(['js', 'scripts', 'templates', '.claude/skills', '.claude/agents'], /\.(js|mjs|html|md|json)$/), 'README.md', 'CLAUDE.md'];
+    noter(controlerSources({ election, fichiers: await Promise.all(textes.map(async (chemin) => ({ chemin, texte: await lire(chemin) }))) }));
+    // Pages présentes sur le disque, sans déduire leur liste des candidats : la CI et le robot lancent check-data
+    // avant build-site, quand un nouveau candidat n'a pas encore de page.
+    const pages = ['index.html', '404.html', ...await fichiersSous(['candidat', 'candidats', 'theme', 'themes', 'comparer', 'signatures', 'statistiques', 'methodo', 'mentions-legales'], /(^|[\\/])index\.html$/)];
+    noter(controlerPages({ election, pages: await Promise.all(pages.map(async (chemin) => ({ chemin, html: await lire(chemin) }))) }));
+  }
+} catch (e) { erreurs.push(`calendrier de l'élection impossible à contrôler : ${e.message}`); }
 
 if (avertissements.length) console.log(`Avertissements (non bloquants) :\n- ${avertissements.join('\n- ')}\n`);
 if (erreurs.length) { console.error(erreurs.join('\n')); process.exit(1); }
