@@ -10,7 +10,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { valeursCalculees } from '../scripts/lib-calculs.mjs';
-import { dateFr } from '../scripts/lib-calendrier.mjs';
+import { controlerCoherence, controlerCopies, controlerSources, dateFr } from '../scripts/lib-calendrier.mjs';
 
 const RACINE = fileURLToPath(new URL('../', import.meta.url));
 const lireJson = (p) => JSON.parse(readFileSync(RACINE + p, 'utf8'));
@@ -128,3 +128,86 @@ test('robot, fichier d’une élection passée sans fichier précédent : struct
   assert.equal(s.regles.seuil, 500);
   assert.deepEqual(s.calendrier, calendrierAttendu());
 });
+
+// ---------- Contrôles de check-data : données et sources ----------
+
+test('cohérence : le vrai calendrier et le calendrier fictif sont valides', () => {
+  assert.deepEqual(controlerCoherence(lireJson('data/candidats.json').meta.election).erreurs, []);
+  assert.deepEqual(controlerCoherence(LOINTAIN), { erreurs: [], avertissements: [] });
+});
+
+for (const [cas, changement, motif] of [
+  ['2nd tour à 15 jours', { tour2: '2042-04-28' }, /tour2.*14 jours/],
+  ['clôture après le 1er tour', { clotureParrainages: '2042-04-20' }, /ordre/],
+  ['décret après la clôture', { convocationAuPlusTard: '2042-03-08' }, /ordre/],
+  ['date absente', { clotureParrainages: undefined }, /clotureParrainages/],
+  ['date qui n’existe pas', { tour1: '2042-02-30' }, /tour1/],
+  ['source absente', { sourceCloture: undefined }, /sourceCloture/],
+  ['source réduite à une page d’accueil', { source: 'https://exemple.test/' }, /source/],
+]) {
+  test(`cohérence : ${cas} = erreur`, () => {
+    const { erreurs } = controlerCoherence({ ...LOINTAIN, ...changement });
+    assert.ok(erreurs.some((e) => motif.test(e) && e.includes('meta.election')), `erreur attendue ${motif}, reçu : ${erreurs.join(' | ')}`);
+  });
+}
+
+test('cohérence : bloc meta.election absent = erreur, pas de plantage', () => {
+  assert.ok(controlerCoherence(undefined).erreurs.length > 0);
+});
+
+test('cohérence : une clôture qui n’est pas le 6e vendredi avant le 1er tour = avertissement seulement', () => {
+  const r = controlerCoherence({ ...LOINTAIN, clotureParrainages: '2042-03-06' });
+  assert.deepEqual(r.erreurs, []);
+  assert.match(r.avertissements.join(), /6e vendredi/);
+});
+
+test('copies : data/parrainages.json doit reprendre exactement meta.election', () => {
+  const calendrier = { convocationAuPlusTard: LOINTAIN.convocationAuPlusTard, cloture: LOINTAIN.clotureParrainages };
+  const verifier = (c) => controlerCopies({ election: LOINTAIN, parrainages: { calendrier: c }, listeOfficielle: null }).erreurs;
+  assert.deepEqual(verifier(calendrier), []);
+  for (const faux of [undefined, { ...calendrier, cloture: '2042-03-14' }, { ...calendrier, ouverture: 'texte périmé' }]) {
+    assert.match(verifier(faux).join(), /data\/parrainages\.json.*sync-parrainages\.mjs/);
+  }
+});
+
+test('copies : la recherche de la liste officielle couvre de la clôture au 2nd tour', () => {
+  const verifier = (listeOfficielle) => controlerCopies({ election: LOINTAIN, parrainages: null, listeOfficielle }).erreurs;
+  assert.deepEqual(verifier({ periode: { debut: '2042-02-01', fin: '2042-05-31' } }), []);
+  assert.deepEqual(verifier({ statut: 'publiee' }), [], 'liste publiée : plus de période, pas d’erreur');
+  assert.match(verifier({ periode: { debut: '2042-03-10', fin: '2042-05-31' } }).join(), /data\/liste-officielle\.json/);
+  assert.match(verifier({ periode: { debut: '2042-02-01', fin: '2042-04-20' } }).join(), /data\/liste-officielle\.json/);
+});
+
+const sources = (texte, chemin = 'js/app.js') => controlerSources({ election: LOINTAIN, fichiers: [{ chemin, texte }] }).erreurs;
+
+for (const ligne of [
+  "const CLOTURE_PARRAINAGES = '2042-03-14';",
+  "const tour1 = '2042-04-20';",
+  "const dateTour = '2042-04-20';",
+  '(1er tour le 20 avril, 2nd tour le 27 avril 2042)',
+  'Le premier tour a lieu le 20/04/2042.',
+  'au 2nd tour, le 4 mai 2042',
+  'Clôture des parrainages : 1er avril',
+  '1<sup>er</sup> tour : 1<sup>er</sup>&nbsp;avril 2042',
+  'Tours les 20 et 27 avril 2042',
+  'Le décret paraît le 9 février',
+]) {
+  test(`sources : date divergente refusée, avec fichier et ligne — ${ligne}`, () => {
+    const erreurs = sources(`première ligne\n${ligne}`);
+    assert.equal(erreurs.length, 1, erreurs.join(' | '));
+    assert.match(erreurs[0], /^js\/app\.js:2 : .*meta\.election/);
+  });
+}
+
+for (const ligne of [
+  '1er tour le 13 avril 2042, 2nd tour le 27/04/2042', // dates de la source
+  '1er tour du 20 avril 2025', // autre année
+  'mesuré le 12/01/2042', // aucun mot du calendrier
+  "const MENTIONS_MAJ = '2042-02-10';",
+  "const PERIODE = { debut: '2042-02-01', fin: '2042-05-31' };",
+  'de retour le 12 mars, autour du 14 mars', // « tour » à l'intérieur d'un mot
+  'parrainages de 5 maires', // « mai » au début d'un mot
+  'collecte de février à mai 2042, liste en mars 2042', // mois sans jour
+]) {
+  test(`sources : pas de faux positif — ${ligne}`, () => assert.deepEqual(sources(ligne), []));
+}
