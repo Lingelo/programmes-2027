@@ -105,3 +105,78 @@ export function controlerSources({ election, fichiers }) {
   }
   return { erreurs, avertissements: [] };
 }
+
+/** Données structurées d'une page (liste vide si le bloc est absent ou illisible : la zone manquera, donc erreur). */
+function graphe(html) {
+  try { return JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'] || []; } catch { return []; }
+}
+const reponseFaq = (html, debutQuestion) => graphe(html).find((x) => x['@type'] === 'FAQPage')
+  ?.mainEntity?.find((q) => q.name?.startsWith(debutQuestion))?.acceptedAnswer?.text;
+
+/**
+ * Zones d'une page générée qui affichent le calendrier : [nom, texte lu, dates attendues].
+ * Un texte `undefined` = zone obligatoire introuvable. Les zones facultatives disparaissent avec le temps
+ * (jalon passé, collecte ouverte) : elles ne figurent dans la liste que si la page les contient.
+ */
+function zonesDe(chemin, html, e) {
+  const zones = [];
+  const facultative = (nom, motif, attendues) => { const m = html.match(motif); if (m) zones.push([nom, m[1], attendues]); };
+
+  const bandeau = html.match(/id="ticker"[^>]*>([^<]*)</)?.[1] ?? '';
+  for (const [libelle, date] of [['1er tour le', e.tour1], ['2nd tour le', e.tour2]]) {
+    const lus = [...bandeau.matchAll(new RegExp(`${libelle} ([^·]*)`, 'g'))].map((m) => m[1]);
+    for (const lu of lus.length ? lus : [undefined]) zones.push([`bandeau (${libelle}…)`, lu, [date]]);
+  }
+
+  if (chemin === 'index.html') {
+    zones.push(['startDate (données structurées)', graphe(html).find((x) => x['@type'] === 'Event')?.startDate, [e.tour1]]);
+    facultative('pastille', /<span>1er tour · ([^<]*)</, [e.tour1]);
+    const jalons = { 'Clôture des parrainages': e.clotureParrainages, '1er tour': e.tour1, '2nd tour': e.tour2 };
+    for (const [, libelle, iso, texte] of html.matchAll(/frise__libelle">([\s\S]*?)<\/b> <time datetime="([^"]*)">([^<]*)</g)) {
+      const date = jalons[libelle.replace(/<[^>]*>/g, '')];
+      if (date) zones.push([`frise (${libelle.replace(/<[^>]*>/g, '')})`, `${iso} ${texte}`, [date, date]]);
+    }
+    const cible = html.match(/data-defile="frise" data-cible="([^"]*)"/)?.[1];
+    if (cible !== undefined) {
+      const visee = cible === e.tour2 ? e.tour2 : e.tour1;
+      if (cible) facultative('frise (titre)', /id="titre-frise">([^<]*)</, [visee]);
+      if (cible) zones.push(['frise (compte à rebours)', cible, [visee]]);
+      facultative('frise (sous le compte à rebours)', /id="titre-frise">[\s\S]*?panneau__sous">(.*?)<\/div>/, cible ? [visee] : [e.tour1, e.tour2]);
+    }
+  }
+  if (chemin === 'candidats/index.html') {
+    zones.push(['FAQ (date de l\'élection)', reponseFaq(html, 'Quand a lieu l\'élection'), [e.tour1, e.tour2]]);
+    facultative('introduction', /pour l'élection des ([^,<]*)/, [e.tour1, e.tour2]);
+  }
+  if (chemin === 'signatures/index.html') {
+    zones.push(['FAQ (collecte des parrainages)', reponseFaq(html, 'Quand a lieu la collecte'), [e.convocationAuPlusTard, e.clotureParrainages]]);
+    facultative('Ouverture', /<span>Ouverture\s*:<\/span> <b>([^<]*)</, [e.convocationAuPlusTard]);
+    facultative('Clôture', /<span>Clôture\s*:<\/span> <b>([^<]*)</, [e.clotureParrainages]);
+  }
+  if (chemin.startsWith('candidat/')) facultative('encart Parrainages', /<b>PARRAINAGES<\/b>[^<]*\(ouverture ([^)<]*)\)/, [e.convocationAuPlusTard]);
+  return zones;
+}
+
+/**
+ * Pages générées : seules les zones du calendrier sont lues, jamais le reste (une mesure peut citer une autre date).
+ * Expressions régulières plutôt qu'un DOM : environ 400 pages à lire à chaque commit.
+ */
+export function controlerPages({ election, pages }) {
+  const annee = election.tour1.slice(0, 4);
+  const parConstat = new Map(); // constat → pages : une date périmée partout ne donne qu'une ligne
+  for (const { chemin, html } of pages) {
+    for (const [zone, texte, attendues] of zonesDe(chemin, html, election)) {
+      const lues = datesDans(texte ?? '', annee);
+      if (isDeepStrictEqual(lues.map((d) => d.iso), attendues)) continue;
+      const lu = texte === undefined ? 'zone introuvable' : lues.length ? lues.map((d) => `« ${d.texte} »`).join(', ') : 'aucune date lisible';
+      const constat = `${zone} : ${lu}, attendu ${[...new Set(attendues)].map(dateFr).join(' et ')}`;
+      if (!parConstat.has(constat)) parConstat.set(constat, new Set());
+      parConstat.get(constat).add(chemin);
+    }
+  }
+  const erreurs = [...parConstat].map(([constat, chemins]) => {
+    const autres = chemins.size - 1;
+    return `${[...chemins][0]}${autres ? ` (et ${autres} autre${autres > 1 ? 's' : ''} page${autres > 1 ? 's' : ''})` : ''} : ${constat} (relancer node scripts/build-site.mjs)`;
+  });
+  return { erreurs, avertissements: [] };
+}

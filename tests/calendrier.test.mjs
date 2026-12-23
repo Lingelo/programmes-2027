@@ -10,7 +10,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { valeursCalculees } from '../scripts/lib-calculs.mjs';
-import { controlerCoherence, controlerCopies, controlerSources, dateFr } from '../scripts/lib-calendrier.mjs';
+import { controlerCoherence, controlerCopies, controlerPages, controlerSources, dateFr } from '../scripts/lib-calendrier.mjs';
 
 const RACINE = fileURLToPath(new URL('../', import.meta.url));
 const lireJson = (p) => JSON.parse(readFileSync(RACINE + p, 'utf8'));
@@ -211,3 +211,83 @@ for (const ligne of [
 ]) {
   test(`sources : pas de faux positif — ${ligne}`, () => assert.deepEqual(sources(ligne), []));
 }
+
+// ---------- Contrôle de check-data : pages générées ----------
+
+const BANDEAU = (e) => `<div class="ticker__track" id="ticker">J-9 avant le 1er tour · 1er tour le ${dateFr(e.tour1)} · 2nd tour le ${dateFr(e.tour2)} · Mis à jour le 23 décembre 2041 · </div>`;
+const LD = (...graphe) => `<script type="application/ld+json">${JSON.stringify({ '@graph': graphe })}</script>`;
+const FAQ = (name, text) => LD({ '@type': 'FAQPage', mainEntity: [{ name, acceptedAnswer: { text } }] });
+const EVENEMENT = (e) => LD({ '@type': 'Event', startDate: e.tour1 });
+const jma = (iso) => iso.split('-').reverse().join('/');
+
+/** Rendu réel de js/app.js (bandeau compris) pour ce calendrier et ces parrainages. */
+async function rendu(election, vue, parrainages = PARRAINAGES_PERIMES) {
+  const candidats = lireJson('data/candidats.json');
+  candidats.meta.election = { ...LOINTAIN, ...election };
+  const [bandeau, corps] = await valeursCalculees({
+    donnees: { 'data/candidats.json': candidats, 'data/parrainages.json': parrainages },
+    extraction: `JSON.stringify([document.getElementById('ticker').textContent, (${vue}, app.innerHTML)])`,
+  });
+  return `<div id="ticker">${bandeau}</div>${corps}`;
+}
+const pagesErreurs = (election, ...pages) => controlerPages({ election, pages: pages.map(([chemin, html]) => ({ chemin, html })) }).erreurs;
+
+const COLLECTE_OUVERTE = { ...PARRAINAGES_PERIMES, statut: 'en-cours', dernierePublication: '2042-02-10', total: 0, source: 'https://exemple.test/p' };
+const dansNJours = (n) => new Date(Date.now() + n * 86400000).toISOString().slice(0, 10);
+
+for (const [etat, election, parrainages] of [
+  ['collecte pas ouverte', LOINTAIN, PARRAINAGES_PERIMES],
+  ['collecte ouverte', LOINTAIN, COLLECTE_OUVERTE],
+  ['clôture passée', { ...LOINTAIN, convocationAuPlusTard: dansNJours(-60), clotureParrainages: dansNJours(-30), tour1: dansNJours(7), tour2: dansNJours(21) }, { ...COLLECTE_OUVERTE, statut: 'cloture' }],
+  ['entre les deux tours', { ...LOINTAIN, convocationAuPlusTard: dansNJours(-77), clotureParrainages: dansNJours(-44), tour1: dansNJours(-7), tour2: dansNJours(7) }, { ...COLLECTE_OUVERTE, statut: 'cloture' }],
+  ['après l’élection', { ...LOINTAIN, convocationAuPlusTard: '2020-02-03', clotureParrainages: '2020-03-06', tour1: '2020-04-12', tour2: '2020-04-26' }, { ...COLLECTE_OUVERTE, statut: 'cloture' }],
+]) {
+  test(`pages, ${etat} : rendu réel accepté, puis refusé si le calendrier change`, async () => {
+    const accueil = ['index.html', await rendu(election, 'vueAccueil()', parrainages) + EVENEMENT(election)];
+    const candidatures = ['candidats/index.html', await rendu(election, 'vueCandidatures()', parrainages) + FAQ('Quand a lieu l\'élection présidentielle ?', `Le premier tour a lieu le ${jma(election.tour1)} et le second tour le ${jma(election.tour2)}.`)];
+    const signatures = ['signatures/index.html', await rendu(election, 'vueParrainages()', parrainages) + FAQ('Quand a lieu la collecte des parrainages ?', `au plus tard le ${dateFr(election.convocationAuPlusTard)}. Elle se termine le ${dateFr(election.clotureParrainages)}.`)];
+    const fiche = ['candidat/philippe/index.html', await rendu(election, "vueCandidat('philippe')", parrainages)];
+    assert.deepEqual(pagesErreurs(election, accueil, candidatures, signatures, fiche), []);
+    const change = { convocationAuPlusTard: '2043-02-02', clotureParrainages: '2043-03-06', tour1: '2043-04-12', tour2: '2043-04-26' };
+    for (const page of [accueil, candidatures, signatures, fiche]) {
+      assert.ok(pagesErreurs({ ...LOINTAIN, ...change }, page).length > 0, `${page[0]} périmée non détectée`);
+    }
+  });
+}
+
+// Une seule zone périmée à la fois : le message nomme la page, la zone et la commande à lancer.
+const PERIME = { ...LOINTAIN, convocationAuPlusTard: '2042-02-09', clotureParrainages: '2042-03-14', tour1: '2042-04-20', tour2: '2042-05-04' };
+const jalon = (libelle, iso, texte = dateFr(iso)) => `<b class="frise__libelle">${libelle}</b> <time datetime="${iso}">${texte}</time>`;
+for (const [zone, chemin, bon, perime] of [
+  ['bandeau', 'methodo/index.html', '', null],
+  ['startDate', 'index.html', EVENEMENT(LOINTAIN), EVENEMENT(PERIME)],
+  ['pastille', 'index.html', `${EVENEMENT(LOINTAIN)}<span>1er tour · 13 avril</span>`, `${EVENEMENT(LOINTAIN)}<span>1er tour · 20 avril</span>`],
+  ['frise', 'index.html', EVENEMENT(LOINTAIN) + jalon('Clôture des parrainages', LOINTAIN.clotureParrainages), EVENEMENT(LOINTAIN) + jalon('Clôture des parrainages', PERIME.clotureParrainages)],
+  ['frise', 'index.html', EVENEMENT(LOINTAIN) + jalon('1<sup>er</sup> tour', LOINTAIN.tour1), EVENEMENT(LOINTAIN) + jalon('1<sup>er</sup> tour', LOINTAIN.tour1, dateFr(PERIME.tour1))],
+  ['FAQ', 'candidats/index.html', FAQ('Quand a lieu l\'élection ?', '13/04/2042 et 27/04/2042'), FAQ('Quand a lieu l\'élection ?', '13/04/2042 et 04/05/2042')],
+  ['FAQ', 'signatures/index.html', FAQ('Quand a lieu la collecte ?', '2 février 2042, 7 mars 2042'), FAQ('Quand a lieu la collecte ?', '2 février 2042, 14 mars 2042')],
+]) {
+  test(`pages : ${zone} périmé dans ${chemin} = erreur (${perime === null ? 'bandeau' : perime.slice(-60)})`, () => {
+    assert.deepEqual(pagesErreurs(LOINTAIN, [chemin, BANDEAU(LOINTAIN) + bon]), []);
+    const erreurs = pagesErreurs(LOINTAIN, [chemin, perime === null ? BANDEAU(PERIME) : BANDEAU(LOINTAIN) + perime]);
+    assert.ok(erreurs.length > 0, 'aucune erreur');
+    for (const e of erreurs) assert.match(e, new RegExp(`^${chemin} : ${zone}.*build-site\\.mjs`));
+  });
+}
+
+test('pages : zone obligatoire introuvable = erreur, jamais un contrôle à vide', () => {
+  assert.match(pagesErreurs(LOINTAIN, ['methodo/index.html', '<p>vide</p>']).join(), /bandeau/);
+  assert.match(pagesErreurs(LOINTAIN, ['index.html', BANDEAU(LOINTAIN)]).join(), /startDate/);
+  assert.match(pagesErreurs(LOINTAIN, ['candidats/index.html', BANDEAU(LOINTAIN)]).join(), /FAQ/);
+  assert.match(pagesErreurs(LOINTAIN, ['signatures/index.html', `${BANDEAU(LOINTAIN)}<script type="application/ld+json">{illisible</script>`]).join(), /FAQ/);
+});
+
+test('pages : une même erreur sur plusieurs pages tient en une ligne', () => {
+  const erreurs = pagesErreurs(LOINTAIN, ...['a', 'b', 'c'].map((x) => [`theme/${x}/index.html`, BANDEAU({ ...LOINTAIN, tour2: '2042-05-04' })]));
+  assert.equal(erreurs.length, 1);
+  assert.match(erreurs[0], /^theme\/a\/index\.html \(et 2 autres pages\) : bandeau/);
+});
+
+test('pages : une date dans une mesure ou une source de candidat n’est pas contrôlée', () => {
+  assert.deepEqual(pagesErreurs(LOINTAIN, ['candidat/x/index.html', `${BANDEAU(LOINTAIN)}<p>Référendum le 20 avril 2042, jour du 1er tour. Source du 14 mars 2042.</p>`]), []);
+});
