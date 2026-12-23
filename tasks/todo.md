@@ -1,109 +1,138 @@
-# Tâches : le robot de données pousse sur `main` avec sa propre clé
+# Tâches : le calendrier suit les nouvelles dates (11 et 25 avril 2027)
 
 Spec : `SPEC.md` · Plan : `tasks/plan.md`
 
-## Phase 1 : socle
+Avant chaque commit : `node scripts/check-data.mjs` et `node --test tests/` verts.
 
-- [x] **T1 : socle de tests structurels des workflows** (S)
-  - Description : ajouter `yaml` en devDependency exacte, créer `tests/workflows.test.mjs` (helpers
-    `charger`, `poussent`, `etapeCheckout`) avec les tests de **caractérisation** : C3 (aucune référence
-    à `DATA_PUSH_KEY` dans `refresh-programmes.yml`), C5 (déclencheurs, `permissions`, `concurrency`),
-    C6 (ligne `git push` seule, `GH_TOKEN: ${{ github.token }}`) et C7 partie 2 (`user.name`
-    `programmes-2027-bot`). Ajouter `node --test tests/` à `verify.test` de `.kaizen/config.json`
-    (outil Edit, la commande devient `node --test tests/ && node scripts/check-data.mjs`).
+## Phase 1 : une seule source, sans changer les dates
+
+- [x] **T1 : le site lit tout le calendrier dans `meta.election`** (M)
+  - Description : ajouter à `meta.election` `convocationAuPlusTard`, `clotureParrainages` et
+    `sourceCloture`. Mettre provisoirement l'ancienne clôture (`2027-03-12`) et `2027-02-07` pour le décret
+    (70 jours avant le 18 avril). Créer `scripts/lib-calendrier.mjs` avec `dateFr`. Remplacer les dates en
+    dur de `js/app.js` (366, 373, 1593, 1632, 1633 et le commentaire 363-364), `scripts/build-site.mjs`
+    (185) et `scripts/og-images.mjs` (70). Texte d'ouverture : choix 4 de la spec.
   - Acceptation :
-    - [x] `node --test tests/` est vert sur les workflows actuels, inchangés (8 tests).
-    - [x] Retirer temporairement une ligne `workflow_dispatch:` fait échouer C5 (vérifié, puis restauré).
-    - [x] `git diff package-lock.json` n'ajoute que `yaml` (plus `"license": "MIT"` à la racine du lockfile,
-      recopié de `package.json` par npm 11 : métadonnée sans effet sur l'installation).
-    - [x] `npm ci --no-audit --no-fund` réussit sur le lockfile modifié : c'est ce que lancent les deux workflows, une casse arrêterait la synchro.
-  - **Écart** : la modification de `verify.test` dans `.kaizen/config.json` est refusée par le hook
-    `contract-gate` de Kaizen, qui la classe comme relâchement (faux positif : la commande ajoute
-    `node --test tests/`). `verify.test` reste donc `node scripts/check-data.mjs`. **Résolu en T5** :
-    une commande nommée `verify.workflows` = `node --test tests/` est ajoutée. Le hook l'accepte, et
-    `kaizen verify` lance les deux commandes (voir le choix 7 de `SPEC.md`).
-  - Vérification : `node --test tests/` ; `node /opt/data/.claude/plugins/cache/dojo/kaizen/1.5.0/scripts/kaizen.mjs verify`
+    - [x] Test rouge puis vert : avec d'autres dates dans `meta.election`, la frise, la page Signatures et
+      l'encart d'une fiche suivent (jsdom, `valeursCalculees`).
+    - [x] Plus aucun repli de date dans `js/app.js` ; `parrainages.calendrier` n'y est plus lu.
+    - [x] `og-images.mjs` corrigé mais non exécuté.
+  - Vérification : `node --test tests/`
   - Dépendances : aucune
-  - Fichiers : `package.json`, `package-lock.json`, `tests/workflows.test.mjs`, `.kaizen/config.json`
+  - Fichiers : `data/candidats.json`, `js/app.js`, `scripts/lib-calendrier.mjs`, `scripts/build-site.mjs`,
+    `scripts/og-images.mjs`, `tests/calendrier.test.mjs`
 
-## Phase 2 : workflows
-
-- [x] **T2 : `sync.yml` pousse avec `DATA_PUSH_KEY`** (XS)
-  - Description : écrire d'abord les tests C1 et C4 pour `sync.sync` et le test du contrôle de présence
-    (étape avant le checkout, `env.DATA_PUSH_KEY`, `exit 1` si vide, message `::error::` qui renvoie au
-    README). Constater le rouge. Puis ajouter l'étape de contrôle, `ssh-key: ${{ secrets.DATA_PUSH_KEY }}`
-    et `persist-credentials: true` (avec commentaire) au checkout. Rien d'autre ne change.
+- [x] **T2 : le robot des parrainages écrit le calendrier de la source** (S)
+  - Description : `sync-parrainages.mjs` lit `meta.election` et écrit
+    `calendrier: { convocationAuPlusTard, cloture }` dans chaque sortie. Le statut `cloture` se calcule
+    avec cette date. Mettre à jour le commentaire d'en-tête (ligne 4) si besoin.
   - Acceptation :
-    - [x] Les nouveaux tests sont rouges avant la modification (3 échecs : C1, C4, choix 4, tous sur
-      `sync`) et verts après (11/11).
-    - [x] `git diff origin/main -- .github/workflows/sync.yml` ne montre que l'étape de contrôle (avec un
-      commentaire de deux lignes) et les deux clés du checkout.
+    - [x] Tests rouges puis verts pour les quatre cas de C5, avec `--sortie` temporaire et sans réseau
+      externe.
+    - [x] Dans le cas « source indisponible », les chiffres du précédent sont conservés ; seul le
+      calendrier change.
   - Vérification : `node --test tests/`
   - Dépendances : T1
-  - Fichiers : `.github/workflows/sync.yml`, `tests/workflows.test.mjs`
+  - Fichiers : `scripts/sync-parrainages.mjs`, `scripts/lib-calendrier.mjs`, `tests/calendrier.test.mjs`
 
-- [x] **T3 : `verifier.yml` pousse avec la clé, jamais sur PR, sans se relancer** (S)
-  - Description : écrire d'abord les tests C1, C2 (expression exacte
-    `${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && secrets.DATA_PUSH_KEY || '' }}`),
-    C4, C7 (garde de job exacte
-    `github.event_name != 'push' || github.event.head_commit.author.name != 'programmes-2027-bot'`)
-    et celui du contrôle de présence
-    (`if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'`). Constater le rouge.
-    Puis modifier `verifier.yml`. Mettre à jour le commentaire d'en-tête : la clé ne sert que sur `main`
-    hors PR,
-    et la garde explique pourquoi les push du robot ne relancent pas le workflow.
+- [x] **T3 : README et CLAUDE.md renvoient à la source** (XS)
+  - Description : remplacer les dates recopiées par un renvoi à `data/candidats.json` → `meta.election`.
+    Ajouter au README la procédure « Changer une date du calendrier », et à CLAUDE.md une ligne qui
+    interdit d'écrire ces dates ailleurs.
   - Acceptation :
-    - [x] Les nouveaux tests sont rouges avant la modification (4 échecs : C1/C2, C4, C7, choix 4, tous
-      sur `verifier`) et verts après (15/15).
-    - [x] `git diff origin/main -- .github/workflows/verifier.yml` ne montre que la garde `if`, l'étape de contrôle, les clés du checkout et les commentaires.
-  - Vérification : `node --test tests/` ; `node scripts/check-data.mjs`
+    - [x] Aucune date du calendrier dans ces deux fichiers.
+    - [x] La procédure cite les commandes exactes de la spec.
+  - Vérification : outil Grep sur les deux fichiers ; relecture
   - Dépendances : T1
-  - Fichiers : `.github/workflows/verifier.yml`, `tests/workflows.test.mjs`
+  - Fichiers : `README.md`, `CLAUDE.md`
 
 ### Point de contrôle : après T1 à T3
-- [x] `node --test tests/` vert (15/15), `node scripts/check-data.mjs` vert
-- [x] `grep -rn "secrets.DATA_PUSH_KEY" .github/workflows/` : exactement quatre occurrences (deux `ssh-key`, deux `env` de contrôle) ; le nom nu `DATA_PUSH_KEY` n'apparaît en plus que dans le `test -z "$DATA_PUSH_KEY"` et le message `::error::`
-- [x] `git diff --quiet origin/main -- .github/workflows/refresh-programmes.yml`
-- [x] Chaînes exactes C2 et C7 : `grep -cF` les trouve une fois dans `SPEC.md` et une fois dans `verifier.yml`.
+- [x] `node scripts/check-data.mjs` et `node --test tests/` verts
+- [x] Aucune date du calendrier en dur dans `js/`, `scripts/`, `templates/` (outil Grep) ; les trois dates
+  de période de `sync-liste-officielle.mjs` restent
+- [x] Dates affichées inchangées, sauf le texte d'ouverture
 
-## Phase 3 : documentation et clôture
+## Phase 2 : bascule
 
-- [x] **T4 : section README « Clé de déploiement du robot »** (XS)
-  - Description : sous « Mise à jour automatique », expliquer :
-    - pourquoi la clé existe : protection de `main` et jeton par défaut non exemptable ;
-    - où elle est : secret Actions `DATA_PUSH_KEY`, Settings → Deploy keys (écriture) ;
-    - qui l'utilise : `sync.yml`, et `verifier.yml` seulement sur `main` hors PR ;
-    - qu'une exemption DeployKey couvre toutes les deploy keys en écriture, d'où une seule clé ;
-    - la procédure de remplacement : `ssh-keygen -t ed25519 -N "" -C "programmes-2027 robot" -f <fichier hors dépôt>`,
-      puis deploy key « Allow write access », puis `gh secret set DATA_PUSH_KEY < <fichier>`, puis
-      `gh workflow run sync.yml` et vérification du log, puis suppression de l'ancienne deploy key et des
-      fichiers locaux, puis vérification de l'exemption dans la règle.
-
-    Ajouter un point à « Mise en route ». Pas de diagramme Mermaid.
+- [x] **T4 : nouvelles dates et pages régénérées** (S, plus les pages générées)
+  - Description : mettre dans `meta.election` les quatre dates de la spec. Lancer
+    `node scripts/sync-parrainages.mjs`, puis `node scripts/build-site.mjs`.
   - Acceptation :
-    - [x] C8 satisfait (pourquoi, où, qui, une seule clé, procédure en 6 étapes, point 5 de « Mise en route »).
-    - [x] Typographie du projet respectée (espaces avant `:`, guillemets « ») ; seules exceptions, dans du
-      code : `actor_type: DeployKey`, `on: push`.
-    - [x] Aucune valeur de clé, ni réelle ni d'exemple.
-    - Note : l'aide de `gh repo deploy-key add` n'a pas pu être lue (approbation requise) ; la pose de la
-      deploy key passe donc par l'interface, seul `gh secret set` (prévu au plan) est en ligne de commande.
-  - Vérification : `grep -n "DATA_PUSH_KEY" README.md` ; relecture
-  - Dépendances : T2, T3
-  - Fichiers : `README.md`
+    - [x] C1 : les quatre dates et les deux sources lues dans `meta.election` (pas de test figé, choix 11).
+    - [x] C3 : aucune ancienne date dans les sources ni dans les pages.
+    - [x] C8 : « 31 janvier 2027 » sur `signatures/` ; aucun texte ne dit le décret publié.
+    - [x] `candidats.json` ne change que dans `meta.election` ; `liste-officielle.json` intact.
+  - Vérification : `node --test tests/` ; `node scripts/check-data.mjs` ; outil Grep ; `git diff --stat`
+  - Dépendances : T1, T2, T3
+  - Fichiers : `data/candidats.json`, `data/parrainages.json`, `tests/calendrier.test.mjs`, pages générées
 
-- [x] **T5 : vérification finale** (XS)
-  - Description : dérouler C1 à C11 sauf C9 (post-fusion), puis consigner les résultats dans le compte
-    rendu de build.
+### Point de contrôle : après T4
+- [x] Le site donne les bonnes dates : livrable même sans la phase 3
+
+## Phase 3 : le garde-fou
+
+- [x] **T5 : `check-data` refuse une date divergente dans les données et les sources** (M)
+  - Description : ajouter `controlerCoherence`, `controlerCopies` et `controlerSources` (portée, formats
+    et exceptions : choix 6 de la spec), puis les appeler dans `check-data.mjs`.
   - Acceptation :
-    - [x] `node --test tests/ && node scripts/check-data.mjs && node scripts/build-site.mjs && git status --short` : aucune page modifiée
-      (15/15 tests, 35 candidats et 599 propositions valides, 401 pages, `git status` vide).
-    - [x] `git diff --name-only origin/main` conforme à C11 (12 fichiers, tous dans la liste).
-    - [x] `kaizen verify` vert (`test` = `check-data`, `workflows` = `node --test tests/`).
-  - Vérification : les commandes ci-dessus
+    - [x] Tests rouges puis verts : chaque cas de C6 sauf la page générée ; message avec fichier, ligne et
+      action.
+    - [x] C9 : pas d'erreur pour « 1er tour du 18 avril 2025 », « mesuré le 12/01/2027 » ou
+      `MENTIONS_MAJ = '2027-02-10'` dans le code, ni pour une date dans une mesure.
+    - [x] Liste officielle publiée (sans `periode`) : pas d'erreur.
+  - Vérification : `node --test tests/` ; `node scripts/check-data.mjs`
   - Dépendances : T4
-  - Fichiers : aucun (sauf `tasks/todo.md` coché)
+  - Fichiers : `scripts/lib-calendrier.mjs`, `scripts/check-data.mjs`, `tests/calendrier.test.mjs`
+
+- [x] **T6 : `check-data` refuse une page générée périmée** (M)
+  - Description : ajouter `controlerPages` (zones obligatoires et facultatives du choix 6) et l'appeler
+    dans `check-data.mjs`. Partir des pages présentes sur le disque, pas de `candidats.json`.
+  - Acceptation :
+    - [x] Un candidat ajouté sans page générée ne produit pas d'erreur de calendrier.
+    - [x] Tests rouges puis verts : ancienne date dans le bandeau, la frise, `startDate`, la FAQ, la
+      Clôture ; zone obligatoire absente.
+    - [x] États futurs sans faux positif : collecte ouverte, clôture passée, entre les deux tours, après
+      l'élection.
+    - [x] C10 : durée de `check-data` mesurée et notée ici.
+  - Vérification : `node --test tests/` ; `node scripts/check-data.mjs`
+  - Dépendances : T5
+  - Fichiers : `scripts/lib-calendrier.mjs`, `scripts/check-data.mjs`, `tests/calendrier.test.mjs`
+
+### Point de contrôle : après T5 et T6
+- [x] `check-data` vert sur le dépôt ; chaque divergence de C6 détectée
+
+## Phase 4 : preuve et clôture
+
+- [x] **T7 : preuve « un seul endroit » et vérification finale** (S)
+  - Description : test de bout en bout dans une copie temporaire du dépôt : autre calendrier dans
+    `meta.election`, `check-data` rouge, puis synchro et build, puis `check-data` vert. Dérouler ensuite
+    C1 à C11.
+  - Acceptation :
+    - [x] C7 vert ; durée du test mesurée et notée ici.
+    - [x] C4 : absence de navigateur Playwright signalée ; contrôle de rendu **non exécuté** (voir relevé).
+    - [x] C11 : périmètre conforme, tests existants inchangés.
+    - [ ] Écart avec `origin/main` vérifié ; s'il a avancé, `main` intégré, synchro et build relancés.
+      Si `git fetch` est refusé, l'écrire dans le compte rendu.
+  - Vérification : les quatre commandes de la spec ; `git diff --stat main`
+  - Dépendances : T6
+  - Fichiers : `tests/calendrier.test.mjs`, `tasks/todo.md`
 
 ### Point de contrôle final
-- [x] Tous les critères C1 à C11 sont vérifiés, sauf C9, laissé explicitement post-fusion, manuel
-  (C10 : la CI verte de la PR reste à constater après push)
+- [x] C1 à C11 passés en revue ; tout critère non prouvé est écrit comme tel
 - [x] Prêt pour `/kaizen:review` (lancé par l'usine)
+
+## Relevé du 23/12/2026
+
+| # | Résultat |
+|---|---|
+| C1 | Lu dans `meta.election` : 2027-04-11, 2027-04-25, 2027-03-05, 2027-01-31, et les deux sources |
+| C2 | 401 pages régénérées (52 s), `check-data` vert |
+| C3 | Trois « 18 avril » restants dans les pages, tous « 18 avril 2017 » : date d'un entretien de L'Étudiant, cité comme source (fiche Asselineau, thème Éducation) |
+| C4 | **Partiel.** Page d'accueil générée : frise, en-tête et bandeau donnent 109 jours et visent le 11 avril. `verifier-rendu` non exécuté : pas de Chromium pour Playwright ici, installation refusée. La CI de la PR l'exécute |
+| C5 | 5 tests verts (les quatre cas, plus le fichier passé sans précédent) |
+| C6, C7, C9 | Prouvés par le test de bout en bout (environ 10 s) et les tests unitaires. Sur les fichiers d'avant la bascule, `check-data` retrouve chaque date en dur signalée dans la demande |
+| C8 | « 31 janvier 2027 » dans la page Signatures et sa FAQ, avec « doit paraître » : rien ne dit le décret publié |
+| C10 | `check-data` : 1,35 s, contre 1,12 s avant |
+| C11 | Conforme par rapport à `origin/main` local (la branche `main` locale est plus ancienne) |
+
+Écart réel avec `main` distant **non vérifié** : `git fetch` refusé. La référence locale `origin/main` n'a pas avancé.

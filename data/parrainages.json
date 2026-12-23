@@ -7,8 +7,8 @@
     "maxParDepartement": 50
   },
   "calendrier": {
-    "ouverture": "à la publication du décret de convocation (au plus tard début février 2027)",
-    "cloture": "2027-03-12"
+    "convocationAuPlusTard": "2027-01-31",
+    "cloture": "2027-03-05"
   },
   "source": "https://www.conseil-constitutionnel.fr",
   "candidats": {}

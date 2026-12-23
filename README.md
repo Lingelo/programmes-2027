@@ -3,7 +3,7 @@
 **Site : https://lingelo.github.io/programmes-2027/**
 
 Site non partisan pour comparer les programmes des candidats à l'élection présidentielle 2027
-(1er tour le 18 avril, 2nd tour le 2 mai 2027).
+(dates : `meta.election` dans `data/candidats.json`, voir « Changer une date du calendrier »).
 
 - **Mobile first**, thème jaune / noir inspiré de taxe-au-giga.fr
 - Fiches candidats : photo, **biographie** (naissance, formation, métiers, parcours, intro Wikipédia), parti et couleur, bord politique, slogan, mesures phares, **programme détaillé par thème** avec la source de chaque mesure
@@ -119,6 +119,20 @@ Tout est dans `data/candidats.json` :
 ```
 
 `npm run check` vérifie la cohérence avant publication.
+
+### Changer une date du calendrier
+
+Les dates de l'élection ne sont écrites qu'à un endroit : `meta.election` dans `data/candidats.json`
+(les deux tours, la clôture des parrainages, la date limite du décret de convocation, et leurs sources).
+Modifier ce bloc, puis lancer :
+
+```bash
+node scripts/sync-parrainages.mjs     # recopie le calendrier dans data/parrainages.json
+node scripts/build-site.mjs           # régénère les pages
+node scripts/check-data.mjs           # refuse toute date qui diverge de meta.election
+```
+
+L'image de partage de l'accueil affiche aussi le 1er tour : la régénérer avec `npm run og`.
 
 ## Avertissement
 

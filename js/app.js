@@ -360,17 +360,16 @@ function vueAccueil() {
 }
 
 // ---------- Accueil : la frise jusqu'au 1er tour ----------
-// Jalons : uniquement des dates officielles présentes dans les données (tours : data/candidats.json,
-// meta.election, source service-public.gouv.fr ; clôture des parrainages : data/parrainages.json).
+// Jalons : uniquement des dates officielles, toutes lues dans meta.election (data/candidats.json), seule source
+// du calendrier : n'écrire aucune de ces dates dans ce fichier (check-data le refuse).
 // Aucun événement de parti. Les jalons passés sortent de la frise, qui part toujours d'aujourd'hui.
-const CLOTURE_PARRAINAGES = '2027-03-12'; // repli si data/parrainages.json est absent (même valeur que scripts/sync-parrainages.mjs)
 const isoLocal = (dt = new Date()) => `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
 const joursEntre = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 86400000);
 
 function jalonsFrise(auj = isoLocal()) {
   const e = state.data.meta.election;
   const officiels = [
-    { id: 'cloture', date: P()?.calendrier?.cloture || CLOTURE_PARRAINAGES, libelle: 'Clôture des parrainages' },
+    { id: 'cloture', date: e.clotureParrainages, libelle: 'Clôture des parrainages' },
     { id: 'tour1', date: e.tour1, libelle: '1<sup>er</sup> tour' },
     { id: 'tour2', date: e.tour2, libelle: '2<sup>nd</sup> tour' },
   ].filter((j) => /^\d{4}-\d{2}-\d{2}$/.test(j.date || '')).sort((a, b) => a.date.localeCompare(b.date));
@@ -1556,6 +1555,9 @@ function blocListeOfficielle() {
 const P = () => state.parrainages;
 const collecteOuverte = () => ['en-cours', 'cloture'].includes(P()?.statut);
 const seuil = () => P()?.regles?.seuil || 500;
+// La date limite est celle du décret, pas de la collecte, qui ouvre le lendemain de sa publication.
+// (Même phrase dans la FAQ de la page Signatures, scripts/build-site.mjs.)
+const ouvertureCollecte = () => `le lendemain de la publication du décret de convocation des électeurs, qui doit paraître au plus tard le ${dateFr(state.data.meta.election.convocationAuPlusTard)}`;
 
 function texteParrainagesTicker() {
   if (!collecteOuverte()) return 'Parrainages : 500 signatures d\'élus nécessaires, collecte début 2027';
@@ -1590,7 +1592,7 @@ function blocParrainagesFiche(c) {
   const p = P();
   if (!p) return '';
   if (!collecteOuverte()) {
-    return `<section class="section alerte"><b>PARRAINAGES</b> — La collecte des 500 signatures d'élus n'a pas encore commencé (ouverture ${esc(p.calendrier?.ouverture || 'début 2027')}). Le compteur s'affichera ici automatiquement. <a href="${URLS.signatures()}">En savoir plus</a></section>`;
+    return `<section class="section alerte"><b>PARRAINAGES</b> — La collecte des 500 signatures d'élus n'a pas encore commencé (ouverture ${esc(ouvertureCollecte())}). Le compteur s'affichera ici automatiquement. <a href="${URLS.signatures()}">En savoir plus</a></section>`;
   }
   const f = p.candidats[c.id];
   return `
@@ -1629,8 +1631,8 @@ function vueParrainages() {
         <div class="panneau__titre"><span>CALENDRIER</span><span class="live">● EN ATTENTE</span></div>
         <hr>
         <div class="panneau__stats" style="grid-template-columns:1fr">
-          <div><span>Ouverture :</span> <b>${esc(p?.calendrier?.ouverture || 'début 2027')}</b></div>
-          <div><span>Clôture :</span> <b>${esc(dateFr(p?.calendrier?.cloture || '2027-03-12'))} au plus tard</b></div>
+          <div><span>Ouverture :</span> <b>${esc(ouvertureCollecte())}</b></div>
+          <div><span>Clôture :</span> <b>${esc(dateFr(d.meta.election.clotureParrainages))} au plus tard</b></div>
           <div><span>Dernière vérification :</span> <b>${esc(dateFr(p?.verifieLe))}</b></div>
         </div>
       </div>
