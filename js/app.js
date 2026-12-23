@@ -1252,7 +1252,7 @@ function blocBoussole(id, { focus = [], contexte = null, etiquettes = false, lis
     ${table ? `
     <details class="bq__table">
       <summary>Tableau des coordonnées</summary>
-      <div class="matrice-wrap"><table class="matrice">
+      <div class="matrice-wrap" tabindex="0" role="region" aria-label="Tableau des coordonnées, défilable"><table class="matrice">
         <caption class="vh">Coordonnées sur la boussole, de −100 à +100, et nombre de positions sourcées sur lesquelles elles sont calculées</caption>
         <thead><tr><th scope="col">Candidat</th><th scope="col">Économie</th><th scope="col">Société</th><th scope="col">Positions sourcées</th></tr></thead>
         <tbody>${places.map((c) => { const b = fvDe(c).boussole; return `<tr><th scope="row"><a href="${URLS.candidat(c.id)}">${esc(c.prenom)} ${esc(c.nom)}</a></th><td class="mono">${coord(b.eco)} <span class="small">${sens(b.eco, 'interventionniste', 'libérale', 'au centre')}</span></td><td class="mono">${coord(b.soc)} <span class="small">${sens(b.soc, 'progressiste', 'conservatrice', 'modérée')}</span></td><td class="mono">${nbSourceesDe(c)}<span class="small">/${nbPropsGrille()}</span></td></tr>`; }).join('')}</tbody>

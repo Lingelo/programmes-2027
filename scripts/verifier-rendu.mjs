@@ -5,7 +5,8 @@
 //  - les débordements horizontaux (page plus large que l'écran) ;
 //  - les chevauchements dans la boussole (nom sur un autre nom ou sur un point, nom coupé) ;
 //  - les éléments qui sortent de l'écran ou dont le texte est tronqué ;
-//  - les pastilles de position qui passent sur deux lignes.
+//  - les pastilles de position qui passent sur deux lignes ;
+//  - le tableau des coordonnées qui, une fois ouvert, élargit la page ou garde sa dernière colonne cachée.
 //
 // Usage :
 //   node scripts/verifier-rendu.mjs            (toutes les fiches, un duel sur six, pages principales, 4 largeurs)
@@ -384,6 +385,53 @@ for (const w of largeurs) {
   await page.close();
 }
 
+// Tableau des coordonnées ouvert : page Statistiques et deux fiches avec boussole, y compris en mode --rapide.
+// body masque les débordements : on mesure donc les bords des blocs, du cadre du tableau jusqu'à la page.
+const LARGEURS_TABLEAU = [320, 375, 768, 1280];
+function etatTableau() {
+  const out = [];
+  const details = document.querySelector('.bq__table');
+  const cadre = details?.querySelector('.matrice-wrap');
+  if (!cadre) return ['tableau des coordonnées introuvable'];
+  details.open = true;
+  const nom = (e) => (e.classList[0] ? `.${e.classList[0]}` : e.tagName.toLowerCase());
+  if (document.documentElement.scrollWidth > innerWidth + 1) out.push(`tableau ouvert : page plus large que l'écran (${document.documentElement.scrollWidth} px)`);
+  for (let e = cadre; e && e !== document.body; e = e.parentElement) {
+    const r = e.getBoundingClientRect();
+    if (r.right > innerWidth + 1 || r.left < -1) out.push(`tableau ouvert : ${nom(e)} dépasse l'écran (de ${Math.round(r.left)} à ${Math.round(r.right)} px)`);
+  }
+  // Fiche sur ordinateur : la boussole est dans une colonne, le tableau ne doit pas recouvrir la colonne voisine
+  const voisin = details.closest('.boussole-bloc')?.lastElementChild;
+  const rc = cadre.getBoundingClientRect(), rv = voisin?.getBoundingClientRect();
+  if (rv && !voisin.contains(cadre) && rc.right > rv.left + 1 && rc.left < rv.right - 1 && rc.bottom > rv.top + 1 && rc.top < rv.bottom - 1) out.push('tableau ouvert : recouvre la colonne voisine');
+  // Dernière colonne lisible une fois le cadre défilé, et hors de la colonne collante des noms
+  cadre.scrollLeft = cadre.scrollWidth;
+  for (const tr of cadre.querySelectorAll('thead tr, tbody tr:first-child')) {
+    const der = tr.lastElementChild.getBoundingClientRect(), noms = tr.firstElementChild.getBoundingClientRect();
+    if (der.right > Math.min(rc.right, innerWidth) + 1) out.push('tableau ouvert : dernière colonne inaccessible');
+    if (der.left < noms.right - 1) out.push('tableau ouvert : dernière colonne recouverte par la colonne des noms');
+  }
+  return out;
+}
+const fichesTableau = [];
+for (const c of data.candidats) {
+  if (fichesTableau.length === 2) break;
+  const html = await readFile(join(RACINE, `candidat/${c.id}/index.html`), 'utf8').catch(() => '');
+  if (html.includes('class="bq__table"')) fichesTableau.push(`candidat/${c.id}/`);
+}
+if (fichesTableau.length < 2) problemes.push('tableau des coordonnées : moins de deux fiches avec boussole, contrôle incomplet');
+for (const w of LARGEURS_TABLEAU) {
+  const page = await navigateur.newPage({ viewport: { width: w, height: 900 } });
+  for (const u of ['statistiques/', ...fichesTableau]) {
+    const etiquette = `${String(w).padEnd(5)} /${u} :`;
+    await page.goto(ORIGINE + u, { waitUntil: 'networkidle' });
+    await page.waitForFunction(() => document.documentElement.dataset.rendu, null, { timeout: 5000 }).catch(() => problemes.push(`${etiquette} rendu jamais terminé`));
+    await page.evaluate(() => document.fonts.ready);
+    for (const x of new Set(await page.evaluate(etatTableau))) problemes.push(`${etiquette} ${x}`);
+  }
+  await page.close();
+}
+
 // Accueil sans animation (prefers-reduced-motion) et sans JavaScript : la frise doit être entièrement dessinée
 // et les blocs en place dès l'arrivée, sans défiler. Sans WebGL (ou reduced-motion) : fond CSS statique, sans erreur.
 const sansWebgl = () => { const orig = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (t, ...r) { return /webgl/.test(t) ? null : orig.call(this, t, ...r); }; };
@@ -434,7 +482,7 @@ for (const w of [390, 1280]) {
 await navigateur.close();
 serveur.close();
 
-console.log(`${pages.length} pages × ${largeurs.length} largeurs (${largeurs.join(', ')} px) contrôlées.`);
+console.log(`${pages.length} pages × ${largeurs.length} largeurs (${largeurs.join(', ')} px) contrôlées ; tableau des coordonnées ouvert sur ${1 + fichesTableau.length} pages (${LARGEURS_TABLEAU.join(', ')} px).`);
 if (avertissements.length) {
   console.log(`${avertissements.length} avertissement(s), sans échec :\n${avertissements.join('\n')}`);
   // Annotation visible dans l'onglet du robot GitHub, sans le faire échouer
