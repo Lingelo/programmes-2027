@@ -115,3 +115,41 @@ export async function controler(adresses, { pause = 1000, delai = 15000, paralle
   return [...reponses.values()].map((r) => ({ url: r.url, c: classer(r) })).filter((x) => x.c)
     .map(({ url, c }) => ({ url, ...c })).sort((a, b) => (a.url < b.url ? -1 : 1));
 }
+
+// ---------- Fichier des constats (data/liens-controle.json) ----------
+const SANS_REPONSE_MAX = 1 / 4; // au-delà, c'est le réseau du robot qui est en cause, pas les sites
+export const reseauEnCause = (constats, total) => constats.filter((c) => c.constat === 'injoignable').length > total * SANS_REPONSE_MAX;
+
+const liste = (x) => (Array.isArray(x) ? x.filter((e) => e && typeof e.url === 'string') : []);
+
+/** Contenu du fichier. « depuis » suit le constat ; rend « precedent » tel quel si rien n'a changé (pas de commit pour rien). */
+export function construireControle({ constats, inventaire: inv, precedent, date }) {
+  const avant = new Map([...liste(precedent?.aVerifier), ...liste(precedent?.nonVerifiables)].map((e) => [e.url, e]));
+  const entree = (c, champs) => {
+    const a = avant.get(c.url);
+    const inchange = a?.depuis && Object.keys(champs).every((k) => a[k] === champs[k]);
+    return { url: c.url, ...champs, depuis: inchange ? a.depuis : date };
+  };
+  const aVerifier = constats.filter((c) => c.constat !== 'non-verifiable')
+    .map((c) => ({ ...entree(c, { constat: c.constat, code: c.code, vers: c.vers }), citePar: [...(inv.get(c.url) || [])].sort() }));
+  const nonVerifiables = constats.filter((c) => c.constat === 'non-verifiable').map((c) => entree(c, { code: c.code }));
+  const inchange = precedent && JSON.stringify([aVerifier, nonVerifiables]) === JSON.stringify([precedent.aVerifier, precedent.nonVerifiables]);
+  return inchange ? precedent : { modifieLe: date, aVerifier, nonVerifiables };
+}
+
+// ---------- Relecture humaine (data/liens-relus.json) ----------
+/** Adresses à vérifier qui attendent une décision humaine : [{ url, raison }]. */
+export function aRelire(controle, relus) {
+  const out = [];
+  for (const { url, constat, code, vers, depuis } of liste(controle?.aVerifier)) {
+    const d = relus?.adresses?.[url];
+    const quoi = `${constat}${code ? ` (${code})` : ''}${vers ? ` vers ${vers}` : ''}`;
+    if (!d) out.push({ url, raison: `${quoi}, sans décision` });
+    else if (d.decision !== 'verifiee') continue;
+    else if (vers && !d.vers) out.push({ url, raison: `${quoi}, alors que la décision « verifiee » n'a pas de « vers »` });
+    else if (vers && !memeDocument(vers, d.vers)) out.push({ url, raison: `${quoi} : la destination a changé depuis la relecture (${d.vers})` });
+    // Sans destination (404, panne, protection…) : un constat plus récent que la relecture n'a pas encore été vu
+    else if (!vers && depuis > d.reluLe) out.push({ url, raison: `${quoi}, constaté le ${depuis}, après la relecture du ${d.reluLe}` });
+  }
+  return out;
+}

@@ -1,0 +1,315 @@
+{
+  "modifieLe": "2026-12-23",
+  "aVerifier": [
+    {
+      "url": "https://fr.news.yahoo.com/sport/pr%C3%A9sidentielle-2027-quitte-course-marine-102114449.html",
+      "constat": "erreur",
+      "code": 404,
+      "vers": null,
+      "depuis": "2026-12-23",
+      "citePar": [
+        "melenchon/sources",
+        "tondelier/sources"
+      ]
+    },
+    {
+      "url": "https://lcp.fr/actualites/presidentielle-bernard-cazeneuve-officialise-son-soutien-a-la-candidature-de-raphael",
+      "constat": "autre-page",
+      "code": 200,
+      "vers": "https://lcp.fr/actualites/presidentielle-2027-bernard-cazeneuve-officialise-son-soutien-a-la-candidature-de",
+      "depuis": "2026-12-23",
+      "citePar": [
+        "cazeneuve/sources"
+      ]
+    },
+    {
+      "url": "https://marine-oceans.com/actualites/presidentielle-tondelier-presente-ses-mesures-pour-travailler-mieux/",
+      "constat": "autre-domaine",
+      "code": 200,
+      "vers": "https://wp.marine-oceans.com/actualites/presidentielle-tondelier-presente-ses-mesures-pour-travailler-mieux/",
+      "depuis": "2026-12-23",
+      "citePar": [
+        "tondelier/mesures/travail",
+        "tondelier/sources"
+      ]
+    },
+    {
+      "url": "https://natachapolony2027.fr/natacha-polony/ma-vision",
+      "constat": "autre-domaine",
+      "code": 200,
+      "vers": "https://www.npolony.fr/natacha-polony/ma-vision",
+      "depuis": "2026-12-23",
+      "citePar": [
+        "polony/mesures/economie",
+        "polony/mesures/institutions",
+        "polony/sources"
+      ]
+    },
+    {
+      "url": "https://nouspresident.fr/face-a-la-crise-du-logement-faire-sauter-le-verrou/",
+      "constat": "autre-page",
+      "code": 200,
+      "vers": "https://nouspresident.fr/face-a-la-crise-du-logement/",
+      "depuis": "2026-12-23",
+      "citePar": [
+        "ruffin/mesures/ecologie",
+        "ruffin/mesures/economie",
+        "ruffin/mesures/pouvoir-achat",
+        "ruffin/sources"
+      ]
+    },
+    {
+      "url": "https://rassemblementnational.fr/22-mesures",
+      "constat": "redirection-illisible",
+      "code": 307,
+      "vers": null,
+      "depuis": "2026-12-23",
+      "citePar": [
+        "le-pen/env2",
+        "le-pen/imm1",
+        "le-pen/imm4"
+      ]
+    },
+    {
+      "url": "https://speakoutsocialists.org/?p=31844",
+      "constat": "autre-page",
+      "code": 200,
+      "vers": "https://speakoutsocialists.org/france-2027-presidential-election-selma-labib-a-working-class-and-revolutionary-candidate-supported-by-gael-quirante/",
+      "depuis": "2026-12-23",
+      "citePar": [
+        "labib/sources"
+      ]
+    },
+    {
+      "url": "https://www.assemblee-nationale.fr/15/pdf/propositions/pion1558.pdf",
+      "constat": "autre-page",
+      "code": 200,
+      "vers": "https://www.assemblee-nationale.fr/dyn/15/textes/l15b1558_proposition-loi.pdf",
+      "depuis": "2026-12-23",
+      "citePar": [
+        "ruffin/ins1"
+      ]
+    },
+    {
+      "url": "https://www.banquedesterritoires.fr/alimentation-les-hauts-de-france-sajoutent-la-liste-des-collectivites-qui-entendent-boycotter-les",
+      "constat": "autre-domaine",
+      "code": 200,
+      "vers": "https://localtis.banquedesterritoires.fr/bibliotheque-des-actualites/alimentation-les-hauts-de-france-sajoutent-la-liste-des-collectivites-qui-entendent-boycotter-les",
+      "depuis": "2026-12-23",
+      "citePar": [
+        "bertrand/eur4"
+      ]
+    },
+    {
+      "url": "https://www.debout-la-france.fr/projet/immigration/",
+      "constat": "autre-page",
+      "code": 200,
+      "vers": "https://www.debout-la-france.fr/projet/immigration-et-assimilation/",
+      "depuis": "2026-12-23",
+      "citePar": [
+        "dupont-aignan/imm2"
+      ]
+    },
+    {
+      "url": "https://www.lemonde.fr/politique/live/2026/12/13/en-direct-presidentielle-2027-les-militants-des-ecologistes-choisissent-de-soutenir-jean-luc-melenchon-avec-67-des-voix_6821351_823448.html",
+      "constat": "autre-page",
+      "code": 200,
+      "vers": "https://www.lemonde.fr/politique/live/2026/12/17/en-direct-presidentielle-2027-le-point-sur-l-actualite-politique-en-fin-de-journee_6821351_823448.html",
+      "depuis": "2026-12-23",
+      "citePar": [
+        "tondelier/sources"
+      ]
+    },
+    {
+      "url": "https://www.moneyvox.fr/impot/actualites/110673/140-milliards-economies-ce-quil-faut-retenir-de-intervention-de-marine-le-pen",
+      "constat": "autre-page",
+      "code": 200,
+      "vers": "https://www.moneyvox.fr/impot/actualites/110673/140-milliards-economies-ce-quil-faut-retenir-de-intervention-de-marine-le-pen-a-assemblee-nationale",
+      "depuis": "2026-12-23",
+      "citePar": [
+        "le-pen/mesures/economie",
+        "le-pen/sources"
+      ]
+    },
+    {
+      "url": "https://www.pcf.fr/introduction_de_fabien_roussel_securite_sociale",
+      "constat": "autre-page",
+      "code": 200,
+      "vers": "https://www.pcf.fr/posts/2TNrbmx3qeU8AbhS2h2HpC/80-ans-de-la-securite-sociale-introduction-de-fabien-roussel",
+      "depuis": "2026-12-23",
+      "citePar": [
+        "roussel/eco2"
+      ]
+    },
+    {
+      "url": "https://www.pcf.fr/journee_industrie_fr",
+      "constat": "autre-page",
+      "code": 200,
+      "vers": "https://www.pcf.fr/posts/2pKh8HX7HHh3CGWqRo8W98/une-nouvelle-industrialisation-pour-la-france-discours-de-fabien-roussel",
+      "depuis": "2026-12-23",
+      "citePar": [
+        "roussel/eco4",
+        "roussel/env1"
+      ]
+    },
+    {
+      "url": "https://www.pcf.fr/l_otan_c_est_la_guerre_et_la_corruption",
+      "constat": "autre-page",
+      "code": 200,
+      "vers": "https://www.pcf.fr/posts/5mSML0yc0E8p4Y5t4Lf3hM/l-otan-c-est-la-guerre-et-la-corruption",
+      "depuis": "2026-12-23",
+      "citePar": [
+        "roussel/int2"
+      ]
+    },
+    {
+      "url": "https://www.publicsenat.fr/actualites/non-classe/cannabis-70-personnalites-appellent-a-legaliser-au-nom-du-pragmatisme-142235",
+      "constat": "autre-page",
+      "code": 200,
+      "vers": "https://www.publicsenat.fr/actualites/politique/cannabis-70-personnalites-appellent-a-legaliser-au-nom-du-pragmatisme-142235",
+      "depuis": "2026-12-23",
+      "citePar": [
+        "glucksmann/sec2"
+      ]
+    },
+    {
+      "url": "https://www.publicsenat.fr/actualites/non-classe/sur-l-europe-marine-le-pen-a-t-elle-vraiment-change-202482",
+      "constat": "autre-page",
+      "code": 200,
+      "vers": "https://www.publicsenat.fr/actualites/politique/sur-l-europe-marine-le-pen-a-t-elle-vraiment-change-202482",
+      "depuis": "2026-12-23",
+      "citePar": [
+        "le-pen/eur3"
+      ]
+    },
+    {
+      "url": "https://www.publicsenat.fr/actualites/politique/je-suis-pret-bruno-retailleau-se-declare-candidat-a-lelection-presidentielle-2027",
+      "constat": "autre-page",
+      "code": 200,
+      "vers": "https://www.publicsenat.fr/actualites/politique/https-www-publicsenat-fr-actualites-politique-je-serai-le-president-de-lordre-de-la-justice-et-de-la-fierte-francaise-bruno-retailleau-se-declare-candidat-a-la-presidentielle-de-2027",
+      "depuis": "2026-12-23",
+      "citePar": [
+        "retailleau/sources"
+      ]
+    },
+    {
+      "url": "https://www.unenouvelleenergie.fr/questions/quel-candidat-propose-le-cheque-education/",
+      "constat": "autre-page",
+      "code": 200,
+      "vers": "https://www.unenouvelleenergie.fr/questions/quel-candidat-propose-le-credit-scolarite/",
+      "depuis": "2026-12-23",
+      "citePar": [
+        "lisnard/edu3"
+      ]
+    },
+    {
+      "url": "https://xn--ambitionsant2022-mqb.fhf.fr/medias/ez-programme-2022-final6-compressed-623218e2a2ef4036050815.pdf",
+      "constat": "autre-domaine",
+      "code": 200,
+      "vers": "https://pourunerepubliquedelasante.fr/",
+      "depuis": "2026-12-23",
+      "citePar": [
+        "zemmour/env2",
+        "zemmour/eur2",
+        "zemmour/eur3",
+        "zemmour/imm4",
+        "zemmour/int2",
+        "zemmour/san1",
+        "zemmour/sec3",
+        "zemmour/sec4"
+      ]
+    }
+  ],
+  "nonVerifiables": [
+    {
+      "url": "https://archives.anticor.org/wp-content/uploads/2022/02/REPONSE-N-DUPONT-AIGNAN-ANTICOR.pdf",
+      "code": 401,
+      "depuis": "2026-12-23"
+    },
+    {
+      "url": "https://melenchon.fr/2023/08/29/abaya-la-prise-de-tete-de-trop/",
+      "code": 403,
+      "depuis": "2026-12-23"
+    },
+    {
+      "url": "https://melenchon.fr/2024/11/16/est-ce-que-ca-va-mieux-en-lexpliquant/",
+      "code": 403,
+      "depuis": "2026-12-23"
+    },
+    {
+      "url": "https://www.europe1.fr/politique/budget-2027-marine-le-pen-promet-140-milliards-deuros-nets-deconomies-dici-2032-pour-eviter-a-la-france-le-defaut-de-paiement-1126400",
+      "code": 403,
+      "depuis": "2026-12-23"
+    },
+    {
+      "url": "https://www.europe1.fr/politique/en-direct-immigration-pouvoir-dachat-narcotrafic-ce-quil-faut-retenir-de-linterview-deric-zemmour-dans-la-france-en-face-936419",
+      "code": 403,
+      "depuis": "2026-12-23"
+    },
+    {
+      "url": "https://www.europe1.fr/politique/je-trace-ma-route-candidat-a-la-presidentielle-2027-bruno-retailleau-devoile-les-grandes-lignes-de-son-programme-895492",
+      "code": 403,
+      "depuis": "2026-12-23"
+    },
+    {
+      "url": "https://www.europe1.fr/politique/le-projet-dune-generation-gabriel-attal-appelle-a-creer-les-etats-unis-deurope-1085021",
+      "code": 403,
+      "depuis": "2026-12-23"
+    },
+    {
+      "url": "https://www.europe1.fr/politique/peine-automatique-pour-les-agresseurs-de-policiers-critique-bertrand-persiste-et-signe-4039922",
+      "code": 403,
+      "depuis": "2026-12-23"
+    },
+    {
+      "url": "https://www.europe1.fr/politique/presidentielle-2022-xavier-bertrand-plaide-pour-une-societe-du-travail-4069450",
+      "code": 403,
+      "depuis": "2026-12-23"
+    },
+    {
+      "url": "https://www.europe1.fr/politique/xavier-bertrand-devoile-ses-propositions-pour-reprendre-le-controle-de-limmigration-4075260",
+      "code": 403,
+      "depuis": "2026-12-23"
+    },
+    {
+      "url": "https://www.europe1.fr/societe/aujourdhui-on-ne-choisit-pas-notre-immigration-estime-gabriel-attal-928691",
+      "code": 403,
+      "depuis": "2026-12-23"
+    },
+    {
+      "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000053280889",
+      "code": 403,
+      "depuis": "2026-12-23"
+    },
+    {
+      "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000053280903",
+      "code": 403,
+      "depuis": "2026-12-23"
+    },
+    {
+      "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055143987",
+      "code": 403,
+      "depuis": "2026-12-23"
+    },
+    {
+      "url": "https://www.lejdd.fr/International/le-directeur-de-focus-2030-laide-au-developpement-rassemble-tous-les-candidats-a-la-presidentielle-4096279",
+      "code": 403,
+      "depuis": "2026-12-23"
+    },
+    {
+      "url": "https://www.lejdd.fr/politique/nucleaire-que-proposent-les-candidats-a-la-presidentielle-190899",
+      "code": 403,
+      "depuis": "2026-12-23"
+    },
+    {
+      "url": "https://www.lejdd.fr/politique/presidentielle-le-programme-de-natacha-polony-entre-gaullisme-et-social-democratie-danoise-191043",
+      "code": 403,
+      "depuis": "2026-12-23"
+    },
+    {
+      "url": "https://www.liberation.fr/idees-et-debats/tribunes/union-europeenne-laccord-mercosur-doit-tomber-20241122_E5K32QJ5O5CXFBL7SMRL2PZ6GM/",
+      "code": 403,
+      "depuis": "2026-12-23"
+    }
+  ]
+}

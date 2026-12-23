@@ -4,7 +4,13 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { readFileSync } from 'node:fs';
-import { AGENT, classer, controler, inventaire, memeDocument } from '../scripts/lib-liens.mjs';
+import { mkdtemp, readFile, rm, stat, writeFile } from 'node:fs/promises';
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { AGENT, aRelire, classer, construireControle, controler, inventaire, memeDocument, reseauEnCause } from '../scripts/lib-liens.mjs';
 
 const lireJson = (p) => JSON.parse(readFileSync(new URL(`../${p}`, import.meta.url), 'utf8'));
 
@@ -182,4 +188,84 @@ test('C3 : seules les adresses http(s) sont demandées ; le corps n’est pas t�
     assert.equal(s.recues.length, 1);
     assert.ok(envoyes < 50e6, `${envoyes} octets envoyés`);
   } finally { await s.fermer(); }
+});
+
+// ── Fichier des constats et commande (C4) ─────────────────────────────────────────────────────
+
+const CONSTATS = [
+  { url: 'https://x.fr/a', constat: 'autre-page', code: 200, vers: 'https://x.fr/b' },
+  { url: 'https://x.fr/c', constat: 'non-verifiable', code: 403, vers: null },
+];
+const INV = new Map([['https://x.fr/a', ['z/imm1', 'a/imm1']], ['https://x.fr/c', ['a/imm2']]]);
+
+test('C4 : « depuis » suit le constat, et rien ne change si les constats sont les mêmes', () => {
+  const un = construireControle({ constats: CONSTATS, inventaire: INV, precedent: null, date: '2026-12-01' });
+  assert.deepEqual(un, {
+    modifieLe: '2026-12-01',
+    aVerifier: [{ url: 'https://x.fr/a', constat: 'autre-page', code: 200, vers: 'https://x.fr/b', depuis: '2026-12-01', citePar: ['a/imm1', 'z/imm1'] }],
+    nonVerifiables: [{ url: 'https://x.fr/c', code: 403, depuis: '2026-12-01' }],
+  });
+  assert.equal(construireControle({ constats: CONSTATS, inventaire: INV, precedent: un, date: '2026-12-08' }), un);
+  const trois = construireControle({ constats: [CONSTATS[0], { ...CONSTATS[1], code: 429 }], inventaire: INV, precedent: un, date: '2026-12-15' });
+  assert.equal(trois.modifieLe, '2026-12-15');
+  assert.equal(trois.aVerifier[0].depuis, '2026-12-01');
+  assert.equal(trois.nonVerifiables[0].depuis, '2026-12-15');
+});
+
+test('C4 : au-delà d’un quart d’adresses injoignables, le réseau du robot est en cause', () => {
+  const panne = (n) => Array.from({ length: n }, () => ({ constat: 'injoignable' }));
+  assert.equal(reseauEnCause(panne(25), 100), false);
+  assert.equal(reseauEnCause(panne(26), 100), true);
+  assert.equal(reseauEnCause([], 0), false);
+});
+
+test('aRelire : sans décision, destination changée ou absente, constat plus récent que la relecture', () => {
+  const controle = { aVerifier: [
+    { url: 'u:sans', constat: 'erreur', code: 404, vers: null, depuis: '2026-12-24' },
+    { url: 'u:perdue', constat: 'erreur', code: 404, vers: null, depuis: '2026-12-30' },
+    { url: 'u:ok', constat: 'autre-page', code: 200, vers: 'https://x.fr/b/', depuis: '2026-12-30' },
+    { url: 'u:change', constat: 'autre-page', code: 200, vers: 'https://x.fr/c', depuis: '2026-12-24' },
+    { url: 'u:sansvers', constat: 'accueil', code: 200, vers: 'https://x.fr/', depuis: '2026-12-24' },
+    { url: 'u:500vue', constat: 'erreur', code: 500, vers: null, depuis: '2026-12-24' },
+    { url: 'u:500neuve', constat: 'erreur', code: 500, vers: null, depuis: '2026-12-25' },
+  ] };
+  const v = (vers) => ({ decision: 'verifiee', reluLe: '2026-12-24', ...(vers ? { vers } : {}) });
+  const relus = { adresses: { 'u:perdue': { decision: 'perdue', reluLe: '2026-12-24' }, 'u:ok': v('https://x.fr/b'), 'u:change': v('https://x.fr/b'), 'u:sansvers': v(), 'u:500vue': v(), 'u:500neuve': v() } };
+  assert.deepEqual(aRelire(controle, relus).map((x) => x.url), ['u:sans', 'u:change', 'u:sansvers', 'u:500neuve']);
+  for (const casse of [null, {}, { aVerifier: 'x' }, { aVerifier: [null, 3, {}] }]) assert.deepEqual(aRelire(casse, null), []);
+});
+
+const executer = promisify(execFile);
+const RACINE = fileURLToPath(new URL('../', import.meta.url));
+const RELUS = join(RACINE, 'data/liens-relus.json');
+const commande = (dossier) => executer(process.execPath, ['scripts/controler-liens.mjs', '--sortie', join(dossier, 'controle.json'), '--adresses', join(dossier, 'adresses.json')], { cwd: RACINE });
+
+test('C4 : la commande écrit une fois, puis plus rien ; liens-relus.json n’est jamais modifié', async () => {
+  const dossier = await mkdtemp(join(tmpdir(), 'programmes-liens-'));
+  const s = await serveur((req, res) => (req.url === '/x' ? res.writeHead(404).end() : res.end('ok')));
+  const relusAvant = await readFile(RELUS, 'utf8').catch(() => null);
+  try {
+    await writeFile(join(dossier, 'adresses.json'), JSON.stringify([`${s.base}/x`, `${s.base}/y`]));
+    await commande(dossier);
+    const un = await readFile(join(dossier, 'controle.json'), 'utf8');
+    assert.equal(JSON.parse(un).aVerifier.length, 1);
+    const { mtimeMs } = await stat(join(dossier, 'controle.json'));
+    const { stdout } = await commande(dossier);
+    assert.match(stdout, /inchangé/);
+    assert.equal(await readFile(join(dossier, 'controle.json'), 'utf8'), un);
+    assert.equal((await stat(join(dossier, 'controle.json'))).mtimeMs, mtimeMs, 'fichier réécrit');
+    assert.equal(await readFile(RELUS, 'utf8').catch(() => null), relusAvant);
+  } finally { await s.fermer(); await rm(dossier, { recursive: true, force: true }); }
+});
+
+test('C4 : réseau coupé, rien n’est écrit et la commande se termine sans erreur', async () => {
+  const dossier = await mkdtemp(join(tmpdir(), 'programmes-liens-'));
+  const s = await serveur((q, r) => r.end());
+  await s.fermer(); // plus personne n'écoute sur ce port
+  try {
+    await writeFile(join(dossier, 'adresses.json'), JSON.stringify([`${s.base}/x`]));
+    const { stderr } = await commande(dossier);
+    assert.match(stderr, /rien n'est écrit/);
+    await assert.rejects(readFile(join(dossier, 'controle.json')), { code: 'ENOENT' });
+  } finally { await rm(dossier, { recursive: true, force: true }); }
 });
