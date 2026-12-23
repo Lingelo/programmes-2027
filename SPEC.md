@@ -119,6 +119,10 @@ Bloc visé dans `data/candidats.json` :
    (5 mars) et le 2nd tour (25 avril). « mars 2027 » pour la liste officielle et « début 2027 » pour la
    collecte restent cohérents : textes conservés.
 10. **`meta.contenuMisAJour` ne change pas** : le site l'affiche comme « Programmes vérifiés le ».
+11. **Aucune date réelle du calendrier figée dans `tests/` ni dans un exemple en commentaire** (ajouté
+    pendant la construction). Un test qui fige le 11 avril serait un deuxième endroit à modifier et rendrait
+    C7 faux. Les tests permanents contrôlent la cohérence des vraies données ; les valeurs de C1 et C8 sont
+    vérifiées une fois et notées dans `tasks/todo.md`.
 
 ## Commandes
 
@@ -172,19 +176,21 @@ const calendrier = { convocationAuPlusTard: election.convocationAuPlusTard, clot
 
 Aucun test ne fige « J-N » : la valeur dépend du jour. Les tests de rendu prennent un calendrier fictif
 lointain : avec les vraies dates, les jalons passés sortent de la frise et les tests casseraient au printemps.
+Le bout en bout prend un autre calendrier de 2027, compris dans la période de recherche de la liste officielle :
+hors de cette période, `check-data` le refuse, à raison.
 
 ## Critères de réussite
 
 | # | Critère | Vérification |
 |---|---|---|
-| C1 | `meta.election` contient les quatre dates du tableau « Date à publier » et les deux sources | `node --test tests/` |
+| C1 | `meta.election` contient les quatre dates du tableau « Date à publier » et les deux sources | lecture unique, notée dans `tasks/todo.md` (choix 11) |
 | C2 | Les pages générées affichent les nouvelles dates dans toutes les zones du choix 6 | `node scripts/build-site.mjs` puis `node scripts/check-data.mjs` |
 | C3 | Aucune ancienne date du calendrier dans les sources ni dans les pages (`18 avril`, `2 mai`, `12 mars`, formes ISO et `JJ/MM/AAAA`, « début février 2027 »). Exclus : `SPEC.md`, `tasks/`, `tests/`, `node_modules/` et les données de candidats | recherche avec l'outil Grep, chaque résultat restant justifié |
 | C4 | Compte à rebours : frise, bandeau et en-tête visent le 11 avril et donnent le même nombre de jours | `node scripts/verifier-rendu.mjs` |
 | C5 | `sync-parrainages` écrit le calendrier de `meta.election` dans ses quatre cas : pas de source ; précédent `en-cours` avec l'ancienne clôture ; parrainages reçus ; fichier d'une élection passée | `node --test tests/` |
 | C6 | `check-data` échoue, en nommant le fichier, si on introduit une date divergente dans : `js/app.js`, un script, `README.md`, `CLAUDE.md`, `parrainages.json`, une page générée, `meta.election` (tour2 ≠ tour1 + 14 jours) | `node --test tests/` |
 | C7 | Un seul endroit à modifier : avec d'autres dates dans `meta.election`, synchro et build suffisent à rendre `check-data` vert, sans toucher au code ni à la documentation | `node --test tests/` |
-| C8 | Aucun texte ne dit que le décret est publié ; « 31 janvier 2027 » apparaît sur `signatures/` et dans sa FAQ | `node --test tests/` et relecture |
+| C8 | Aucun texte ne dit que le décret est publié ; « 31 janvier 2027 » apparaît sur `signatures/` et dans sa FAQ | `check-data` (FAQ et page comparées à `meta.election`) et relecture |
 | C9 | Pas de faux positif : `check-data` reste vert avec « 18 avril 2027 » dans une mesure de candidat, « 1er tour du 18 avril 2025 » ou « mesuré le 12/01/2027 » dans un script, `MENTIONS_MAJ = '2027-02-10'` dans `js/app.js` | `node --test tests/` |
 | C10 | `check-data` reste sous 20 s (le hook d'édition coupe à 30 s) | durée mesurée et notée dans `tasks/todo.md` |
 | C11 | Périmètre : `candidats.json` ne change que dans `meta.election` ; `data/liste-officielle.json`, `img/`, `css/` et `.github/` intacts ; tests existants verts et inchangés | `git diff --stat main`, `node --test tests/` |

@@ -58,7 +58,7 @@ Avant chaque commit : `node scripts/check-data.mjs` et `node --test tests/` vert
   - Description : mettre dans `meta.election` les quatre dates de la spec. Lancer
     `node scripts/sync-parrainages.mjs`, puis `node scripts/build-site.mjs`.
   - Acceptation :
-    - [ ] Test C1 rouge puis vert.
+    - [ ] C1 : les quatre dates et les deux sources lues dans `meta.election` (pas de test figé, choix 11).
     - [ ] C3 : aucune ancienne date dans les sources ni dans les pages.
     - [ ] C8 : « 31 janvier 2027 » sur `signatures/` ; aucun texte ne dit le décret publié.
     - [ ] `candidats.json` ne change que dans `meta.election` ; `liste-officielle.json` intact.
