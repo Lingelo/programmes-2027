@@ -4,8 +4,8 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { execFileSync, spawnSync } from 'node:child_process';
+import { cpSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -275,6 +275,12 @@ for (const [zone, chemin, bon, perime] of [
   });
 }
 
+test('pages : une date sans année prend celle de la date attendue', () => {
+  const e = { ...LOINTAIN, tour1: '2041-12-22', tour2: '2042-01-05' };
+  const frise = '<div class="panneau frise" data-defile="frise" data-cible="2042-01-05"><h2 id="titre-frise">Calendrier jusqu\'au 5 janvier</h2>';
+  assert.deepEqual(pagesErreurs(e, ['index.html', BANDEAU(e) + EVENEMENT(e) + frise]), []);
+});
+
 test('pages : zone obligatoire introuvable = erreur, jamais un contrôle à vide', () => {
   assert.match(pagesErreurs(LOINTAIN, ['methodo/index.html', '<p>vide</p>']).join(), /bandeau/);
   assert.match(pagesErreurs(LOINTAIN, ['index.html', BANDEAU(LOINTAIN)]).join(), /startDate/);
@@ -286,6 +292,78 @@ test('pages : une même erreur sur plusieurs pages tient en une ligne', () => {
   const erreurs = pagesErreurs(LOINTAIN, ...['a', 'b', 'c'].map((x) => [`theme/${x}/index.html`, BANDEAU({ ...LOINTAIN, tour2: '2042-05-04' })]));
   assert.equal(erreurs.length, 1);
   assert.match(erreurs[0], /^theme\/a\/index\.html \(et 2 autres pages\) : bandeau/);
+});
+
+// ---------- Bout en bout : les vrais scripts, dans une copie temporaire du dépôt ----------
+
+test('un seul endroit à modifier : meta.election, puis synchro et build, et check-data refuse toute divergence', async (t) => {
+  const copie = mkdtempSync(join(tmpdir(), 'calendrier-'));
+  t.after(() => rmSync(copie, { recursive: true, force: true }));
+  const exclus = new Set(['.git', 'node_modules', 'img', 'tests'].map((x) => join(RACINE, x)));
+  cpSync(RACINE, copie, { recursive: true, filter: (source) => !exclus.has(source) });
+  symlinkSync(join(RACINE, 'node_modules'), join(copie, 'node_modules'));
+  const lire = (p) => readFileSync(join(copie, p), 'utf8');
+  const ecrire = (p, texte) => writeFileSync(join(copie, p), texte);
+  const lancer = (script, ...args) => {
+    const r = spawnSync(process.execPath, [`scripts/${script}`, ...args], { cwd: copie, encoding: 'utf8' });
+    return { ok: r.status === 0, sortie: r.stdout + r.stderr };
+  };
+  const refuse = (...motifs) => {
+    const r = lancer('check-data.mjs');
+    assert.equal(r.ok, false, 'check-data aurait dû échouer');
+    for (const m of motifs) assert.match(r.sortie, m);
+  };
+  const accepte = (quand) => { const r = lancer('check-data.mjs'); assert.ok(r.ok, `${quand} : ${r.sortie}`); };
+
+  // Tout le calendrier glisse d'une semaine. Seuls quelques candidats gardent une page (les autres sont
+  // « retirés ») : mêmes scripts, mais quelques secondes de génération au lieu d'une minute.
+  const donnees = JSON.parse(lire('data/candidats.json'));
+  const e = donnees.meta.election;
+  for (const k of ['convocationAuPlusTard', 'clotureParrainages', 'tour1', 'tour2']) {
+    e[k] = new Date(Date.parse(`${e[k]}T00:00:00Z`) + 7 * 86400000).toISOString().slice(0, 10);
+  }
+  donnees.candidats.filter((c) => c.statut !== 'retiré').slice(3).forEach((c) => { c.statut = 'retiré'; });
+  ecrire('data/candidats.json', JSON.stringify(donnees, null, 2));
+  // État de collecte fixé : le test ne doit pas dépendre de ce que le robot aura écrit au printemps.
+  ecrire('data/parrainages.json', JSON.stringify(PARRAINAGES_PERIMES));
+
+  refuse(/^data\/parrainages\.json : /m, /^index\.html .*bandeau/m, /^signatures\/index\.html : FAQ/m, /^candidats\/index\.html : FAQ/m);
+
+  const synchro = lancer('sync-parrainages.mjs', '--url', INJOIGNABLE);
+  assert.ok(synchro.ok, synchro.sortie);
+  const build = lancer('build-site.mjs');
+  assert.ok(build.ok, build.sortie);
+  accepte('après synchro et build');
+  for (const iso of [e.tour1, e.tour2]) assert.ok(lire('index.html').includes(dateFr(iso)), `${iso} absent de l'accueil`);
+  for (const iso of [e.convocationAuPlusTard, e.clotureParrainages]) assert.ok(lire('signatures/index.html').includes(dateFr(iso)), `${iso} absent de la page Signatures`);
+
+  // Une date légitime dans une mesure ou dans du code ne bloque rien.
+  const etrangere = new Date(Date.parse(`${e.clotureParrainages}T00:00:00Z`) + 86400000).toISOString().slice(0, 10); // lendemain de la clôture
+  const mesure = donnees.candidats.flatMap((c) => Object.values(c.propositions || {}).flat())[0];
+  mesure.detail += ` Référendum le ${dateFr(etrangere)}, avant le 1er tour.`;
+  ecrire('data/candidats.json', JSON.stringify(donnees, null, 2));
+  ecrire('scripts/exemple.mjs', "// 1er tour du 18 avril 2025\n// mesuré le 12/01/2027\nexport const MENTIONS_MAJ = '2027-02-10';\n");
+  // Un candidat sans page non plus : la CI et le robot lancent check-data avant build-site.
+  rmSync(join(copie, 'candidat', donnees.candidats.find((c) => c.statut !== 'retiré').id), { recursive: true });
+  accepte('dates légitimes hors calendrier, candidat sans page');
+
+  // Une divergence par fichier : chacune est nommée.
+  const originaux = {};
+  const modifier = (p, f) => { originaux[p] = lire(p); ecrire(p, f(originaux[p])); };
+  modifier('js/app.js', (s) => `${s}\n// 1er tour le ${dateFr(etrangere)}\n`);
+  modifier('scripts/og-images.mjs', (s) => `${s}\n// 1er tour · ${etrangere}\n`);
+  modifier('README.md', (s) => `${s}\n1er tour le ${dateFr(etrangere).replace(/ \d{4}$/, '')}.\n`);
+  modifier('CLAUDE.md', (s) => `${s}\nClôture : ${jma(etrangere)}\n`);
+  modifier('signatures/index.html', (s) => s.replaceAll(dateFr(e.clotureParrainages), dateFr(etrangere)));
+  modifier('data/parrainages.json', (s) => s.replace(e.clotureParrainages, etrangere));
+  refuse(/^js\/app\.js:\d+ : /m, /^scripts\/og-images\.mjs:\d+ : /m, /^README\.md:\d+ : /m, /^CLAUDE\.md:\d+ : /m,
+    /^signatures\/index\.html : FAQ/m, /^signatures\/index\.html : Clôture/m, /^data\/parrainages\.json : /m);
+  for (const [p, texte] of Object.entries(originaux)) ecrire(p, texte);
+  accepte('fichiers restaurés');
+
+  e.tour2 = e.tour1;
+  ecrire('data/candidats.json', JSON.stringify(donnees, null, 2));
+  refuse(/^meta\.election \(data\/candidats\.json\) : tour2/m);
 });
 
 test('pages : une date dans une mesure ou une source de candidat n’est pas contrôlée', () => {

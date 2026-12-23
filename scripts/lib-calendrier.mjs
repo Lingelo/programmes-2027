@@ -162,11 +162,10 @@ function zonesDe(chemin, html, e) {
  * Expressions régulières plutôt qu'un DOM : environ 400 pages à lire à chaque commit.
  */
 export function controlerPages({ election, pages }) {
-  const annee = election.tour1.slice(0, 4);
   const parConstat = new Map(); // constat → pages : une date périmée partout ne donne qu'une ligne
   for (const { chemin, html } of pages) {
     for (const [zone, texte, attendues] of zonesDe(chemin, html, election)) {
-      const lues = datesDans(texte ?? '', annee);
+      const lues = datesDans(texte ?? '', attendues[0].slice(0, 4)); // « 3 mai » sans année : celle de la date attendue
       if (isDeepStrictEqual(lues.map((d) => d.iso), attendues)) continue;
       const lu = texte === undefined ? 'zone introuvable' : lues.length ? lues.map((d) => `« ${d.texte} »`).join(', ') : 'aucune date lisible';
       const constat = `${zone} : ${lu}, attendu ${[...new Set(attendues)].map(dateFr).join(' et ')}`;

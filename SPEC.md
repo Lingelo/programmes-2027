@@ -104,7 +104,7 @@ Bloc visé dans `data/candidats.json` :
    `sync-liste-officielle.mjs` n'ont pas besoin d'exception.
 
    Zones des pages : bandeau (toutes les pages), pastille, frise et `startDate` (accueil), réponses de la
-   FAQ (`candidats/`, `signatures/`), Ouverture et Clôture (`signatures/`), encart Parrainages (fiches).
+   FAQ (`candidats/`, `signatures/`), introduction (`candidats/`), Ouverture et Clôture (`signatures/`), encart Parrainages (fiches).
    Le bandeau, `startDate` et la FAQ sont **obligatoires** : ne pas les trouver est une erreur. Les autres
    zones disparaissent normalement avec le temps (jalon passé, collecte ouverte) : on ne les compare que
    si elles sont présentes. On contrôle les pages présentes sur le disque, sans déduire leur liste de
