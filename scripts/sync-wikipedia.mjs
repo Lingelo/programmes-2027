@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Synchronisation quotidienne avec Wikipédia (aucune dépendance, Node 20+).
+// Synchronisation quotidienne avec Wikipédia (Node 20+ ; jsdom pour lire les articles).
 //  1. Télécharge la photo des candidats qui n'en ont pas encore (Wikimedia Commons) dans img/candidats/
 //  2. Met à jour les biographies (intro Wikipédia + faits Wikidata).
 //  3. Veille : lit la page Wikipédia « Candidatures à l'élection présidentielle française de 2027 »
@@ -8,7 +8,7 @@
 // Ce script ne modifie jamais les programmes : il ne fait que signaler.
 
 import { readFile, writeFile, access } from 'node:fs/promises';
-import { construireBio } from './lib-bio.mjs';
+import { construireBio, nettoyerBiographies } from './lib-bio.mjs';
 import { lireFranceVote, URL_FRANCE_VOTE } from './veille-francevote.mjs';
 
 const DATA = new URL('../data/candidats.json', import.meta.url);
@@ -110,6 +110,9 @@ for (const c of data.candidats) {
   }
   await pause(1000);
 }
+// Toutes les biographies enregistrées sont nettoyées, même si Wikipédia n'a pas répondu : check-data refuse une note
+// de Wikipédia avec le même filtre, le robot ne doit jamais se bloquer lui-même.
+biosChangees += nettoyerBiographies(data.candidats);
 
 // 3. Veille des candidatures
 const connus = data.candidats.map((c) => norm(`${c.prenom} ${c.nom}`));
