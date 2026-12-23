@@ -2645,7 +2645,7 @@ function vueMethodo() {
       <p>${esc(d.meta.regle || '')} La source doit attribuer explicitement la mesure au candidat, pour l'élection de 2027. Une position défendue en 2017 ou en 2022, ou dans le programme du Nouveau Front populaire de 2024, n'est reprise que si une source de la campagne 2027 la confirme.</p>
       <h3>Source sans date, ou document plus en ligne</h3>
       <p>Une source sans date n'est pas acceptée.</p>
-      <p>Chaque lundi, un robot demande toutes les adresses citées, celles de France-Vote comme celles du site. Il relève celles qui répondent par une erreur ou qui mènent à une autre page. Chaque cas est relu avant publication&nbsp;: le robot ne retire jamais un lien lui-même.</p>
+      <p>Chaque lundi, un robot demande toutes les adresses citées, celles de France-Vote comme celles du site. Il relève celles qui répondent par une erreur ou qui mènent à une autre page. Chaque cas est ensuite relu&nbsp;; en attendant, le lien reste. Le robot ne retire jamais un lien lui-même.</p>
       <p>Quand le document n'est plus à l'adresse citée, la source reste citée avec son titre, son éditeur et sa date s'ils sont connus. La mention ${g(MENTION_PERDUE)} remplace le lien, qui mènerait ailleurs. La position reste affichée et compte toujours dans les calculs. La règle est la même pour tous les candidats et ne dit rien des raisons de la disparition.</p>
       <p>Ce contrôle a des limites. Certains sites refusent les robots&nbsp;: leurs liens sont gardés, sans vérification automatique. Une page dont le contenu a été remplacé à la même adresse n'est pas repérée. Si un lien ne mène pas au bon document, <a href="#corrections">signalez-le</a>.</p>
       ${documentsPerdus()}

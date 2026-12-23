@@ -117,12 +117,13 @@ Avant chaque commit : `node scripts/check-data.mjs` et `node --test tests/` vert
   - Dépendances : T7, T8
   - Fichiers : `scripts/lib-liens.mjs`, `scripts/check-data.mjs`, `tests/liens.test.mjs`, pages générées
 
-- [x] **T10 : le robot contrôle les adresses le lundi** (S)
+- [ ] **T10 : le robot contrôle les adresses le lundi** (S)
   - Description : une étape dans `sync.yml`, après les synchros et avant `check-data` (choix 4). Les déclencheurs sont figés
     par les tests : le créneau se lit avec `github.event.schedule`, le jour dans le script avec `date -u +%u`.
   - Acceptation :
-    - [x] Test : fin sans erreur si le réseau est coupé ou la durée dépassée, ordre des étapes, passage du lundi matin
-      et manuel (C5). Pas de `continue-on-error` : voir le choix 4.
+    - [ ] Test : `continue-on-error`, `timeout-minutes`, ordre des étapes, passage du lundi matin et manuel (C5).
+      Écart : le garde-fou Kaizen refuse `continue-on-error`. À la place, le script se termine sans erreur si le réseau
+      est coupé ou après 8 minutes (testé). Une exception imprévue du script arrêterait la synchro du lundi : à trancher.
     - [x] Tests existants des workflows non modifiés et verts.
   - Vérification : `node --test tests/workflows.test.mjs`
   - Dépendances : T9
@@ -157,7 +158,8 @@ Avant chaque commit : `node scripts/check-data.mjs` et `node --test tests/` vert
 - Durée de `check-data` : 1,5 s (limite 20 s)
 - Durée de `controler-liens` : 571 adresses, 70 s puis 111 s (pause comptée depuis la fin de la requête) ; constats identiques
 - Adresses non tranchées et raison : le direct du Monde du 13/12/2026 (Marine Tondelier, retirée, aucune page publiée) :
-  l'outil de lecture n'a pas accès à lemonde.fr. Lien conservé
+  l'adresse mène à la suite du même direct (« du 13 au 17 décembre »), où le passage sur le vote des Écologistes n'a
+  pas été retrouvé. Lien conservé
 - Adresses 401/403 à ouvrir dans un navigateur : 18, liste `nonVerifiables` de `data/liens-controle.json` (europe1.fr 8,
   legifrance.gouv.fr 3, lejdd.fr 3, melenchon.fr 2, liberation.fr 1, archives.anticor.org 1)
 - Tests : 159 verts, 25 s
