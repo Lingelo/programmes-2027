@@ -120,6 +120,17 @@ async function copie(modifier) {
 }
 const SALE = '« Machin » redirige ici. Pour les autres significations, voir Machin (homonymie).';
 
+test('C12 : check-data échoue sur un bandeau enregistré, en nommant le candidat', async () => {
+  const { dossier } = await copie((d) => { d.candidats.find((c) => c.id === 'polony').biographie.paragraphes.unshift(SALE); });
+  try {
+    await assert.rejects(executer(process.execPath, ['scripts/check-data.mjs'], { cwd: dossier }), (e) => {
+      assert.match(e.stderr, /polony.*biographie.*Wikipédia/i);
+      assert.doesNotMatch(e.stderr, /lisnard|bertrand/);
+      return true;
+    });
+  } finally { await rm(dossier, { recursive: true, force: true }); }
+});
+
 test('C12 : sans réseau, la synchro nettoie et enregistre la biographie déjà salie', async () => {
   const { dossier, lire } = await copie((d) => {
     d.candidats = d.candidats.filter((c) => ['polony', 'cazeneuve'].includes(c.id));

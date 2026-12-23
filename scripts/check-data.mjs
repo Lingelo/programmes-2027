@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Vérifie la cohérence de data/candidats.json (lancé en CI avant chaque déploiement).
 import { readFile, readdir } from 'node:fs/promises';
-import { controlerCoherence, controlerCopies, controlerPages, controlerSources } from './lib-calendrier.mjs';
+import { estNoteWikipedia } from './lib-bio.mjs';
+import { controlerCoherence,controlerCopies, controlerPages, controlerSources } from './lib-calendrier.mjs';
 
 /** Chemins (relatifs à la racine) des fichiers dont le nom correspond au motif, dans ces dossiers et leurs sous-dossiers. */
 const fichiersSous = async (dossiers, motif) => (await Promise.all(dossiers.map(async (dossier) =>
@@ -63,6 +64,10 @@ for (const c of d.candidats) {
   }
   if (c.programme && !STATUTS_PROGRAMME.includes(c.programme)) erreurs.push(`${qui} : statut de programme inconnu « ${c.programme} » (attendu : ${STATUTS_PROGRAMME.join(' / ')})`);
   if (c.phares !== undefined && !Array.isArray(c.phares)) erreurs.push(`${qui} : « phares » doit être une liste`);
+  // Même filtre que la synchro (scripts/lib-bio.mjs), qui l'applique avant ce contrôle : le robot ne peut pas se bloquer.
+  for (const p of c.biographie?.paragraphes || []) {
+    if (estNoteWikipedia(p)) erreurs.push(`${qui} : la biographie contient une note interne de Wikipédia : « ${p.slice(0, 80)}… » (retirer ce paragraphe de « biographie.paragraphes »)`);
+  }
 
   // Règles d'harmonisation des fiches (candidats actifs seulement ; un candidat retiré garde son historique)
   if (c.statut === 'retiré') continue;
