@@ -30,8 +30,8 @@ Langue : tout (code, commentaires, commits, PR, textes du site) est en **frança
    (`js/app.js`, seule valeur) ; les autres sont listées sous l'axe. Contrôles de design = avertissements, jamais bloquants.
 9. Typographie : élision (« d'Édouard Philippe »), espaces avant `:` `?` `!`, guillemets « ».
 10. **Calendrier de l'élection : une seule source**, `meta.election` dans `data/candidats.json` (tours, clôture des
-    parrainages, date limite du décret). Ne jamais écrire ces dates ailleurs, même en commentaire : `check-data` le
-    refuse. Pour les changer : README, « Changer une date du calendrier ».
+    parrainages, date limite du décret). Ne jamais écrire ces dates ailleurs, même en commentaire : `check-data`
+    refuse toute date qui en diverge. Une date recopiée juste passe, mais bloquera au prochain changement. Pour les changer : README, « Changer une date du calendrier ».
 
 ## Fichiers
 
