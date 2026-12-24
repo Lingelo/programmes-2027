@@ -599,14 +599,31 @@ body:has(> .tray:not([hidden])) .footer { padding-bottom: 110px; }
 .boussole { width: 100%; max-width: 460px; height: auto; display: block; }
 .boussole__fond { fill: var(--creme); stroke: var(--encre); stroke-width: 3; rx: 14; }
 .boussole__axe { stroke: var(--encre); stroke-width: 1.5; stroke-dasharray: 5 5; opacity: .5; }
-.boussole__lib { font-family: var(--mono); font-size: 10px; font-weight: 700; fill: var(--encre); }
+/* Tailles en unités du dessin (300 de large) : 13,6 fait 11 px sur le plus petit dessin (246 px, téléphone de 320 px). */
+.boussole__lib { font-family: var(--mono); font-size: 13.6px; font-weight: 700; fill: var(--encre); }
 .bp__cible { fill: transparent; }
 .bp__point { stroke: #fff; stroke-width: 2; }
 .bp--focus .bp__point { stroke: var(--encre); stroke-width: 3; }
 .bp:hover .bp__point, .bp:focus .bp__point { stroke: var(--encre); stroke-width: 3; }
-.bp__nom { font-family: var(--sans); font-size: 10.5px; font-weight: 700; fill: var(--encre); paint-order: stroke; stroke: var(--creme); stroke-width: 3px; }
-.bp__nom--focus { font-size: 13px; }
+.bp__nom { font-family: var(--sans); font-size: 14.6px; font-weight: 700; fill: var(--encre); paint-order: stroke; stroke: var(--creme); stroke-width: 3px; }
 .bp__noms { pointer-events: none; }
+/* Noms : tous les candidats, ou aucun, selon la largeur RÉELLE du dessin (js/app.js, placerNoms). Sous 430 px, ils ne tiennent
+   pas à une taille lisible : seuls sont écrits les candidats de la page et celui que le lecteur a choisi. À partir de 430 px,
+   8,4 unités font 12 px. Un navigateur sans @container garde les noms masqués pour tous, jamais une partie. */
+.bq__dessin { container-type: inline-size; }
+.bp__noms--tous { display: none; }
+.bp__noms--tous .bp__nom { font-size: 8.4px; stroke-width: 2px; }
+.bp__noms--tous .bp__nom--choisi { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 1.5px; }
+.bq__sans-noms { margin: 8px 0 0; }
+.bq__legende { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: .88rem; font-weight: 700; }
+.bq__legende li { display: flex; align-items: center; gap: 6px; }
+@container (min-width: 300px) { .bp__noms--avant .bp__nom { font-size: 13px; } .boussole__lib { font-size: 11.4px; } }
+@container (min-width: 360px) { .bp__noms--avant .bp__nom { font-size: 11px; } .boussole__lib { font-size: 10px; } }
+@container (min-width: 430px) {
+  .bp__noms--avant .bp__nom { font-size: 10px; }
+  .bq__cadre--noms .bp__noms--tous { display: inline; }
+  .bq__cadre--noms .bp__noms--avant, .bq__cadre--noms .bq__sans-noms { display: none; } /* déjà nommés parmi tous */
+}
 .proches { display: grid; gap: 8px; }
 .proche { display: flex; align-items: center; gap: 10px; text-decoration: none; background: var(--blanc); border: 2.5px solid var(--encre); border-radius: var(--radius-sm); padding: 6px 10px; }
 .proche b { margin-left: auto; font-family: var(--mono); }
@@ -885,7 +902,6 @@ body:has(> .tray:not([hidden])) .footer { padding-bottom: 110px; }
 .bq__zone:hover { background: var(--creme); }
 .bq__retour { min-height: 40px; padding: 6px 14px; border: 2.5px solid var(--encre); border-radius: 12px; background: var(--encre); color: var(--jaune); font-weight: 700; box-shadow: var(--ombre-sm); }
 .boussole--loupe .boussole__fond { fill: var(--blanc); stroke-width: 4; }
-.boussole__loupe { font-family: var(--mono); font-size: 10px; font-weight: 700; fill: var(--gris); }
 @media (min-width: 720px) {
   .bq--large { grid-template-columns: minmax(280px, 460px) minmax(0, 1fr); align-items: start; gap: 18px; }
   .bq--large .bq__table { grid-column: 1 / -1; }
@@ -914,7 +930,7 @@ body:has(> .tray:not([hidden])) .footer { padding-bottom: 110px; }
 .bq__table th, .bq__table td { min-width: 0; }
 .bq__table tbody th { text-transform: none; font-family: var(--sans); font-size: .88rem; letter-spacing: 0; max-width: none; }
 .bp { cursor: pointer; }
-.bp--estompe, .bp__nom--estompe { opacity: .32; }
+.bp--estompe { opacity: .32; }
 .bp__rappel line { stroke: var(--encre); stroke-width: 1; opacity: .75; }
 .bp__rappel circle { fill: var(--encre); }
 .bp__rappel.bp--estompe { opacity: .25; }
@@ -923,7 +939,8 @@ body:has(> .tray:not([hidden])) .footer { padding-bottom: 110px; }
 .bp__rappel.bp--survol line { stroke-width: 2; opacity: 1; }
 .bp__bulle { pointer-events: none; }
 .bp__bulle-fond { fill: var(--encre); }
-.bp__bulle-texte { fill: var(--jaune); font-family: var(--mono); font-size: 10px; font-weight: 700; }
+.bp__bulle-texte { fill: var(--jaune); font-family: var(--mono); font-size: 12px; font-weight: 700; }
+@container (min-width: 430px) { .bp__bulle-texte { font-size: 9px; } }
 .coords { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .coords > div { display: flex; flex-direction: column; background: var(--creme); border: 2.5px solid var(--encre); border-radius: var(--radius-sm); padding: 8px 12px; }
 .coords span { font-family: var(--mono); font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }

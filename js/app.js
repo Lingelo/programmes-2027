@@ -1196,10 +1196,10 @@ const lesPlusRassembleuses = (rep, n = 5) => [...rep].sort((a, b) => b.memeSens 
 const lesPlusDivisees = (rep, n = 5) => [...rep].sort((a, b) => b.partage - a.partage || Math.abs(a.pour - a.contre) - Math.abs(b.pour - b.contre)).slice(0, n);
 
 // ---------- Boussole (composant partagé : accueil, fiche, comparateur, candidatures, statistiques) ----------
-// Géométrie en unités du viewBox (300 × 336). Quand des points se chevauchent, leur DESSIN est
+// Géométrie en unités du viewBox (300 × 342). Quand des points se chevauchent, leur DESSIN est
 // légèrement écarté (calcul déterministe, identique à la génération et dans le navigateur), avec un
 // trait vers la vraie position. Tout ce qui se lit (infobulle, panneau, liste, tableau) donne la vraie coordonnée.
-const BQ = { W: 300, H: 336, M: 26, HAUT: 30, P: 13 };
+const BQ = { W: 300, H: 342, M: 26, HAUT: 30, P: 13 };
 BQ.L = BQ.W - 2 * BQ.M;
 const avecBoussole = () => candidatsTries().filter((c) => fvDe(c)?.boussole?.eco != null);
 const sansBoussole = () => candidatsTries().filter((c) => fvDe(c)?.boussole?.eco == null);
@@ -1238,65 +1238,115 @@ function etalerPoints(pts) {
   return p;
 }
 
+// ---------- Noms sur la boussole : tous, ou aucun ----------
+// Afficher une partie des noms favoriserait ceux qui restent. Le calcul rend donc un emplacement pour CHAQUE candidat
+// demandé, ou une liste vide. Il est limité par un nombre d'essais, pas par une durée : la page générée et le navigateur
+// donnent le même dessin.
+// Tailles en unités du viewBox (300 de large) : « tous » fait 12 px sur un dessin de 430 px, « avant » 12 px sur 246 px
+// (téléphone de 320 px). Mêmes valeurs dans style.css.
+const TAILLE_NOM = { tous: 8.4, avant: 14.6 };
+const DISTANCES_NOM = [0, 6, 12, 20, 32, 46, 64, 86]; // du bord du point au nom ; au-delà de 0, un trait les relie
+const ESSAIS_NOMS = 3000;
+function placerNoms(points, { nommes, taille, essaisMax = ESSAIS_NOMS }) {
+  const ids = new Set(nommes);
+  const cadre = { l: BQ.M + 2, r: BQ.W - BQ.M - 2, t: BQ.HAUT + 2, b: BQ.HAUT + BQ.L - 2 };
+  const autour = (x, y, m) => ({ l: x - m, r: x + m, t: y - m, b: y + m });
+  const touche = (a, b, m = 0) => a.l < b.r + m && b.l < a.r + m && a.t < b.b + m && b.t < a.b + m;
+  // Segments : se croisent, traversent un rectangle, passent près d'un point
+  const cote = (s, x, y) => (s.x2 - s.x1) * (y - s.y1) - (s.y2 - s.y1) * (x - s.x1);
+  const croise = (a, b) => cote(a, b.x1, b.y1) * cote(a, b.x2, b.y2) <= 0 && cote(b, a.x1, a.y1) * cote(b, a.x2, a.y2) <= 0;
+  const traverse = (s, z) => touche({ l: Math.min(s.x1, s.x2), r: Math.max(s.x1, s.x2), t: Math.min(s.y1, s.y2), b: Math.max(s.y1, s.y2) }, z)
+    && (croise(s, { x1: z.l, y1: z.t, x2: z.r, y2: z.b }) || croise(s, { x1: z.l, y1: z.b, x2: z.r, y2: z.t }) || (s.x1 > z.l && s.x1 < z.r && s.y1 > z.t && s.y1 < z.b));
+  const distance = (s, x, y) => {
+    const dx = s.x2 - s.x1, dy = s.y2 - s.y1, k = Math.max(0, Math.min(1, ((x - s.x1) * dx + (y - s.y1) * dy) / (dx * dx + dy * dy || 1)));
+    return Math.hypot(s.x1 + k * dx - x, s.y1 + k * dy - y);
+  };
+  const r1 = (n) => Math.round(n * 10) / 10;
+  // Traits des points écartés vers leur vraie position : aucun nom dessus
+  const rappels = points.filter((o) => Math.hypot(o.x - o.tx, o.y - o.ty) > 1.5).map((o) => ({ x1: o.x, y1: o.y, x2: o.tx, y2: o.ty }));
+
+  function emplacements(o) {
+    const larg = o.nom.length * taille * 0.68, haut = taille * 1.3; // largeur prudente : le texte réel est plus court
+    const out = [];
+    for (const d of DISTANCES_NOM) for (let k = 0; k < 16; k++) {
+      const cos = Math.cos((k * Math.PI) / 8), sin = Math.sin((k * Math.PI) / 8), e = o.r + 4 + d;
+      const ancre = cos > 0.3 ? 'start' : cos < -0.3 ? 'end' : 'middle';
+      const x = o.x + cos * e, l = ancre === 'start' ? x : ancre === 'end' ? x - larg : x - larg / 2;
+      const t = o.y + sin * e - haut / 2 + (sin * haut) / 2;
+      const z = { l, r: l + larg, t, b: t + haut };
+      if (z.l < cadre.l || z.r > cadre.r || z.t < cadre.t || z.b > cadre.b) continue;
+      // Hors de tout point. Plus près d'un autre point que du sien, un nom sans trait serait trompeur : marge de 5
+      if (points.some((p) => touche(z, autour(p.x, p.y, p.r + (p === o ? 1.5 : d ? 2.5 : 5))))) continue;
+      if (rappels.some((s) => traverse(s, z) || touche(z, autour(s.x2, s.y2, 2.5)))) continue;
+      let trait = null;
+      if (d) {
+        const cx = Math.max(z.l, Math.min(o.x, z.r)), cy = Math.max(z.t, Math.min(o.y, z.b)), h = Math.hypot(cx - o.x, cy - o.y);
+        trait = { x1: r1(o.x + ((cx - o.x) / h) * o.r), y1: r1(o.y + ((cy - o.y) / h) * o.r), x2: r1(cx), y2: r1(cy) };
+        if (points.some((p) => p !== o && distance(trait, p.x, p.y) < p.r + 2)) continue;
+      }
+      out.push({ id: o.id, x: r1(x), y: r1(t + taille * 1.0), ancre, trait, z });
+    }
+    return out; // du plus proche au plus éloigné
+  }
+  const incompatibles = (a, b) => touche(a.z, b.z, 1.5) || (a.trait && traverse(a.trait, b.z)) || (b.trait && traverse(b.trait, a.z)) || (a.trait && b.trait && croise(a.trait, b.trait));
+
+  const listes = points.filter((o) => ids.has(o.id)).map(emplacements).sort((a, b) => a.length - b.length);
+  if (!listes.length || !listes[0].length) return [];
+  // Le candidat qui a le moins d'emplacements d'abord ; impasse : retour au précédent
+  const choix = [];
+  let essais = 0;
+  const chercher = (i) => {
+    if (i === listes.length) return true;
+    for (const e of listes[i]) {
+      if (choix.some((c) => incompatibles(c, e))) continue;
+      if (++essais > essaisMax) return false;
+      choix.push(e);
+      if (chercher(i + 1)) return true;
+      choix.pop();
+      if (essais > essaisMax) return false;
+    }
+    return false;
+  };
+  if (!chercher(0)) return [];
+  // Une place s'est peut-être libérée plus près : deux passes suffisent
+  for (let passe = 0; passe < 2; passe++) listes.forEach((l, i) => { choix[i] = l.find((e) => e === choix[i] || !choix.some((c, j) => j !== i && incompatibles(c, e))); });
+  return choix.map(({ z, ...nom }) => nom);
+}
+
 // Loupe : une fenêtre carrée de la boussole { e0, s0, cote } (en unités −100…+100) agrandie à la taille du cadre.
 const VUE_ENTIERE = { e0: -100, s0: -100, cote: 200 };
-function svgBoussole({ focus = [], etiquettes = false, fenetre = null, estomper = focus.length > 0 && !fenetre } = {}, sortie = {}) {
+// focus : candidats dont parle la page (points plus grands) ; choisi : celui que le lecteur a touché. Le choisir ne change
+// qu'un contour : aucun point ni aucun nom ne se déplace.
+function svgBoussole({ focus = [], choisi = null, etiquettes = false, fenetre = null } = {}, sortie = {}) {
   const { W, H, M, HAUT, L, P } = BQ;
   const f0 = fenetre || VUE_ENTIERE;
   const X = (v) => M + P + ((v - f0.e0) / f0.cote) * (L - 2 * P);
   const Y = (v) => HAUT + P + ((f0.s0 + f0.cote - v) / f0.cote) * (L - 2 * P);
   const visible = (b) => b.eco >= f0.e0 - 1 && b.eco <= f0.e0 + f0.cote + 1 && b.soc >= f0.s0 - 1 && b.soc <= f0.s0 + f0.cote + 1;
-  const enAvant = new Set(focus.filter((id) => fvDe(parId(id) || {})?.boussole?.eco != null));
+  const enAvant = new Set([...focus, choisi].filter((id) => fvDe(parId(id) || {})?.boussole?.eco != null));
   const estFocus = (c) => enAvant.has(c.id);
-  const rayon = (c) => (estFocus(c) ? (enAvant.size === 1 ? 10 : 8) : 6);
+  const estomper = enAvant.size > 0 && !fenetre;
+  const rayon = (c) => (focus.includes(c.id) ? (focus.length === 1 ? 10 : 8) : 6);
   const pts = etalerPoints(avecBoussole().filter((c) => visible(fvDe(c).boussole)).map((c) => {
     const b = fvDe(c).boussole;
-    return { c, tx: X(b.eco), ty: Y(b.soc), r: rayon(c) };
+    return { c, id: c.id, nom: c.nom, tx: X(b.eco), ty: Y(b.soc), r: rayon(c) };
   }));
   sortie.pts = pts;
   const ou = new Map(pts.map((o) => [o.c.id, o]));
 
-  // Placement des noms sans chevauchement : 8 positions candidates autour de chaque point (dessiné) ;
-  // un nom n'est retenu que s'il ne touche aucun point, aucun autre nom, et reste dans le cadre.
-  // (Largeur estimée d'après la police ; marge de sécurité incluse.)
-  const obstacles = pts.map((o) => { const r = o.r + 2.5; return { l: o.x - r, r: o.x + r, t: o.y - r, b: o.y + r }; });
-  const places = [];
-  const touche = (a, b) => a.l < b.r && b.l < a.r && a.t < b.b && b.t < a.b;
-  const dansCadre = (z) => z.l >= M + 2 && z.r <= W - M - 2 && z.t >= HAUT + 2 && z.b <= HAUT + L - 2;
-  function placer(c) {
-    const f = estFocus(c), o = ou.get(c.id), px = o.x, py = o.y;
-    const larg = c.nom.length * (f ? 8.2 : 6.6) + 4, haut = f ? 16 : 12;
-    // Anneaux de positions : au contact du point, puis plus loin (avec trait de rappel) pour le candidat mis en avant
-    const large = f || !!fenetre;
-    const anneaux = large ? [0, 16, 32, 52, 76] : [0];
-    const essais = [];
-    for (const d of anneaux) {
-      const e = rayon(c) + 4 + d;
-      essais.push(
-        [px + e, py - haut / 2], [px - e - larg, py - haut / 2],
-        [px + e - 2, py - e - haut], [px + e - 2, py + e],
-        [px - e - larg + 2, py - e - haut], [px - e - larg + 2, py + e],
-        [px - larg / 2, py - e - haut - 2], [px - larg / 2, py + e + 2],
-      );
-    }
-    // Noms secondaires : uniquement juste à droite ou à gauche du point (jamais en diagonale, pour éviter toute ambiguïté)
-    const zones = (large ? essais : essais.slice(0, 2)).map(([l, t]) => ({ l, t, r: l + larg, b: t + haut }));
-    // Entre deux noms, marge supplémentaire : la largeur réelle du texte dépasse parfois l'estimation
-    const eloigne = (p) => ({ l: p.l - 4, r: p.r + 4, t: p.t - 2, b: p.b + 2 });
-    const libres = zones.filter((z) => dansCadre(z) && !places.some((p) => touche(z, eloigne(p))) && !obstacles.some((o) => touche(z, o)));
-    let z = libres[0];
-    if (!z && large) z = zones.filter(dansCadre).sort((a, b2) => obstacles.filter((o) => touche(a, o)).length - obstacles.filter((o) => touche(b2, o)).length)[0];
-    if (!z) return '';
-    places.push(z);
-    // Trait de rappel si le nom est éloigné de son point
-    const cx = Math.max(z.l, Math.min(px, z.r)), cy = Math.max(z.t, Math.min(py, z.b));
-    const loin = Math.hypot(cx - px, cy - py) > rayon(c) + 8;
-    const trait = loin ? `<line x1="${px}" y1="${py}" x2="${cx}" y2="${cy}" class="bp__trait"/>` : '';
-    return `${trait}<text x="${z.l + 2}" y="${z.b - (f ? 3 : 2.5)}" class="bp__nom${f ? ' bp__nom--focus' : ''}${estomper && !f ? ' bp__nom--estompe' : ''}">${esc(c.nom)}</text>`;
-  }
+  // Noms : deux dessins possibles, le CSS choisit selon la largeur réelle (style.css, .bp__noms)
+  //  - « tous » : chaque candidat, à une taille lisible sur un grand dessin seulement ;
+  //  - « avant » : les candidats de la page et celui que le lecteur a choisi, ou toute la fenêtre de la loupe, à une taille
+  //    lisible dès 320 px.
+  const nommer = (ids, taille) => placerNoms(pts, { nommes: ids, taille });
+  const tous = etiquettes && !fenetre ? nommer(pts.map((o) => o.id), TAILLE_NOM.tous) : [];
+  const voulus = fenetre ? pts.map((o) => o.id) : [...enAvant];
+  let avant = nommer(voulus, TAILLE_NOM.avant);
+  // Pas la place pour tous : au moins le candidat de la fiche, ou celui que le lecteur vient de choisir
+  if (!avant.length) avant = nommer(focus.length === 1 ? focus : [choisi].filter((id) => ou.has(id)), TAILLE_NOM.avant);
+  Object.assign(sortie, { tous: tous.length > 0, manquants: voulus.length - avant.length, nommes: avant.length });
+  const groupe = (nom, places) => (places.length ? `<g class="bp__noms bp__noms--${nom}" aria-hidden="true">${places.map((n) => `<g data-bp-nom="${n.id}">${n.trait ? `<line x1="${n.trait.x1}" y1="${n.trait.y1}" x2="${n.trait.x2}" y2="${n.trait.y2}" class="bp__trait"/>` : ''}<text x="${n.x}" y="${n.y}" text-anchor="${n.ancre}" class="bp__nom${n.id === choisi ? ' bp__nom--choisi' : ''}">${esc(ou.get(n.id).c.nom)}</text></g>`).join('')}</g>` : '');
   const lesFocus = pts.filter((o) => estFocus(o.c)).map((o) => o.c);
-  const aEtiqueter = [...lesFocus, ...(etiquettes || fenetre ? pts.filter((o) => !estFocus(o.c)).map((o) => o.c) : [])];
-  const textes = aEtiqueter.map(placer).join('');
 
   const r2 = (n) => Math.round(n * 10) / 10;
   const classe = (c) => `${estFocus(c) ? ' bp--focus' : ''}${estomper && !estFocus(c) ? ' bp--estompe' : ''}`;
@@ -1322,13 +1372,12 @@ function svgBoussole({ focus = [], etiquettes = false, fenetre = null, estomper 
     <rect x="${M}" y="${HAUT}" width="${L}" height="${L}" class="boussole__fond"/>
     ${axes}
     <text x="${W / 2}" y="${HAUT - 10}" text-anchor="middle" class="boussole__lib">↑ Société conservatrice</text>
-    <text x="${M}" y="${bas + 18}" class="boussole__lib">← Interventionniste</text>
-    <text x="${W - M}" y="${bas + 18}" text-anchor="end" class="boussole__lib">Libérale →</text>
-    <text x="${W / 2}" y="${bas + 36}" text-anchor="middle" class="boussole__lib">↓ Société progressiste</text>
-    ${fenetre ? `<text x="${M + 8}" y="${HAUT + 14}" class="boussole__loupe">Loupe ×${Math.round((200 / f0.cote) * 10) / 10}</text>` : ''}
+    <text x="6" y="${bas + 18}" class="boussole__lib">← Interventionniste</text>
+    <text x="${W - 6}" y="${bas + 18}" text-anchor="end" class="boussole__lib">Libérale →</text>
+    <text x="${W / 2}" y="${bas + 41}" text-anchor="middle" class="boussole__lib">↓ Société progressiste</text>
     <g class="bp__rappels" aria-hidden="true">${liens}</g>
     ${ordre.map(point).join('')}
-    <g class="bp__noms" aria-hidden="true">${textes}</g>
+    ${groupe('tous', tous)}${groupe('avant', avant)}
     <g class="bp__bulle" aria-hidden="true"></g>
   </svg>`;
 }
@@ -1396,11 +1445,16 @@ function blocBoussole(id, { focus = [], contexte = null, etiquettes = false, lis
 }
 
 function dessinBoussole(cfg) {
-  const focus = [...new Set([...cfg.focus, ...(cfg.sel ? [cfg.sel] : [])])];
   const sortie = {};
-  const html = svgBoussole({ focus, etiquettes: cfg.etiquettes, fenetre: cfg.loupe?.fenetre || null }, sortie);
+  const svg = svgBoussole({ focus: cfg.focus, choisi: cfg.sel, etiquettes: cfg.etiquettes, fenetre: cfg.loupe?.fenetre || null }, sortie);
   cfg.pts = sortie.pts;
-  return html;
+  // Des noms manquent : le dire. Avec « tous », la phrase n'apparaît que sur un petit dessin (style.css)
+  const masques = cfg.loupe ? sortie.manquants > 0 : cfg.etiquettes;
+  const suite = cfg.loupe || cfg.liste === 'aucune' ? 'Touchez un point.' : `Touchez un point, ou ouvrez la liste des ${avecBoussole().length} candidats placés.`;
+  const phrase = masques ? `<p class="small bq__sans-noms">${sortie.nommes ? 'Autres noms masqués' : 'Noms masqués pour tous'}, faute de place. ${suite}</p>` : '';
+  // Comparateur : les noms, avec la couleur du point, même quand le dessin n'a pas la place de les écrire
+  const compares = cfg.focus.length > 1 ? `<ul class="bq__legende">${cfg.focus.map(parId).map((c) => `<li><span class="pastille" style="background:${c.couleur}"></span>${esc(c.nom)}</li>`).join('')}</ul>` : '';
+  return `<div class="bq__cadre${sortie.tous ? ' bq__cadre--noms' : ''}">${svg}${phrase}${compares}</div>`;
 }
 
 // Barre de la loupe : boutons des zones serrées (accès clavier), ou retour à la vue entière
@@ -1408,7 +1462,7 @@ function outilsBoussole(cfg) {
   if (cfg.loupe) {
     const f = cfg.loupe.fenetre;
     return `<button type="button" class="bq__retour" data-bq-loupe="sortir">← Revenir à la boussole entière</button>
-      <span class="mono small">Économie ${coord(Math.round(f.e0))} à ${coord(Math.round(f.e0 + f.cote))} · société ${coord(Math.round(f.s0))} à ${coord(Math.round(f.s0 + f.cote))}</span>`;
+      <span class="mono small">Loupe ×${String(Math.round((200 / f.cote) * 10) / 10).replace('.', ',')} · économie ${coord(Math.round(f.e0))} à ${coord(Math.round(f.e0 + f.cote))} · société ${coord(Math.round(f.s0))} à ${coord(Math.round(f.s0 + f.cote))}</span>`;
   }
   return '';
 }
@@ -1533,8 +1587,11 @@ function activerBoussoles(root = app) {
       bulle.innerHTML = `<rect class="bp__bulle-fond" rx="5" height="18"/><text class="bp__bulle-texte">${esc(o.c.nom)} ${coord(b.eco)} · ${coord(b.soc)} · ${nbSourceesDe(o.c)}/${nbPropsGrille()}</text>`;
       const t = bulle.querySelector('text'), rect = bulle.querySelector('rect');
       const larg = (typeof t.getComputedTextLength === 'function' ? t.getComputedTextLength() : 80) + 10;
-      const gauche = o.x + o.r + 6 + larg > BQ.W - 2 ? o.x - o.r - 6 - larg : o.x + o.r + 6;
-      const haut = Math.max(2, o.y - 9);
+      // À droite du point, sinon à gauche, sinon au-dessus ou en dessous : jamais coupée ni sur le point
+      const droite = o.x + o.r + 6, aGauche = droite - 2 * o.r - 12 - larg;
+      const aCote = droite + larg <= BQ.W - 2 ? droite : aGauche >= 2 ? aGauche : null;
+      const gauche = aCote ?? Math.max(2, Math.min(BQ.W - 2 - larg, o.x - larg / 2));
+      const haut = aCote != null ? Math.max(2, o.y - 9) : o.y - o.r - 24 > 2 ? o.y - o.r - 24 : o.y + o.r + 6;
       rect.setAttribute('x', gauche); rect.setAttribute('y', haut); rect.setAttribute('width', larg);
       t.setAttribute('x', gauche + 5); t.setAttribute('y', haut + 13);
     };

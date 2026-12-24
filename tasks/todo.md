@@ -76,13 +76,13 @@ Avant chaque commit : `node scripts/check-data.mjs` et `node --test tests/` vert
   - Dépendances : T2, T4
   - Fichiers : `js/app.js`, `css/style.css`, `scripts/verifier-rendu.mjs`, `tests/comparateur.test.mjs`
 
-- [ ] **T6 : placer tous les noms, ou aucun** (M)
+- [x] **T6 : placer tous les noms, ou aucun** (M)
   - Description : `placerNoms`, fonction pure, à la place du placement partiel pour la vue entière et la loupe (choix 2 et 4).
   - Acceptation :
-    - [ ] De 1 à 31 candidats, dont des dessins trop denses : tous ou aucun, sans chevauchement, résultat reproductible (C2).
-    - [ ] Données actuelles : tous placés à 8,4 unités (C3), zones de loupe à 14,6. Choisir un candidat ne déplace ni les
+    - [x] De 1 à 31 candidats, dont des dessins trop denses : tous ou aucun, sans chevauchement, résultat reproductible (C2).
+    - [x] Données actuelles : tous placés à 8,4 unités (C3), zones de loupe à 14,6. Choisir un candidat ne déplace ni les
       points ni les autres noms, et son contour ne touche aucun nom.
-    - [ ] Fiche : le candidat est nommé, pour chacun. Comparateur : tous ou aucun dans le dessin, et toujours la liste des noms
+    - [x] Fiche : le candidat est nommé, pour chacun. Comparateur : tous ou aucun dans le dessin, et toujours la liste des noms
       avec leur couleur dessous.
   - Vérification : `node --test tests/boussole.test.mjs`
   - Dépendances : T1
@@ -123,3 +123,4 @@ Avant chaque commit : `node scripts/check-data.mjs` et `node --test tests/` vert
 - T3 : Contrôle du texte (scripts/lib-periodes.mjs) : 14 tests, dont un de bout en bout sur le vrai check-data. Suite complète : 300 réussis, 0 échec. « Chaque source est ouverte et lue » précisé : celles choisies par le site.
 - T4 : Playwright et Chromium installés sur ce poste (--no-save, package.json inchangé) : les contrôles navigateur tournent aussi ici. verifier-rendu --rapide vert sur une copie générée ; scène animée regardée à 375 px. La ligne de la scène nomme aussi les sources sans date. Suite complète : 306 réussis, 0 échec.
 - T5 : Largeurs mesurées dans Chromium (écart de 0 px) : 146 px de libellés et 206 px au moins par candidat dès 720 px ; 122 et 160 px sur téléphone, pour qu'une colonne entière tienne à côté des libellés dès 320 px. Conséquence : sur téléphone, l'année passe sous « Opposition nette ». Ajouts : invitation à faire glisser au-dessus des tableaux sur téléphone, et mots des libellés jamais coupés. Le contrôle navigateur a d'abord trouvé un vrai défaut : « Service-public ↗ » sortait de sa case. Suite complète : 311 réussis, 0 échec.
+- T6 : Les 14 noms tiennent à 8,4 unités, reliés par un trait quand ils sont éloignés. Le libellé « Loupe ×N » sort du dessin et passe dans la barre au-dessus : un obstacle de moins. Une page fiche nomme toujours son candidat ; si le nom choisi en plus ne tient pas, le panneau le donne. L'infobulle de survol ne peut plus être coupée au bord.

@@ -38,3 +38,54 @@ export function mesurerColonnes(n) {
   if (cartes.length) comparer('cartes « Thème par thème »', cartes);
   return out;
 }
+
+/**
+ * Boussole : noms visibles, tailles à l'écran, chevauchements. Seuls les textes rendus comptent : un nom masqué par le CSS
+ * n'a pas de taille. Rend { visibles, places, problemes }.
+ *   attendu : 'tous-ou-aucun' (accueil, candidats, statistiques, sans action du lecteur ; aussi la loupe) ;
+ *             'choisi' (le candidat choisi par le lecteur est nommé, les autres tous ou aucun ; id : le candidat) ;
+ *             'page' (fiche, comparateur : les candidats mis en avant, tous ou aucun, et listés dessous s'ils sont plusieurs).
+ */
+export function mesurerNoms({ attendu, id = null, nomMin = 12, axeMin = 11 }) {
+  const problemes = [];
+  const svg = document.querySelector('.bq__dessin svg.boussole');
+  if (!svg) return { visibles: 0, places: 0, problemes: ['boussole absente'] };
+  const rect = (e) => e.getBoundingClientRect();
+  const rendu = (e) => { const r = rect(e); return r.width > 0 && r.height > 0; };
+  const cadre = rect(svg), echelle = cadre.width / svg.viewBox.baseVal.width;
+  const noms = [...svg.querySelectorAll('.bp__nom')].filter(rendu).map((e) => ({ e, t: e.textContent, id: e.closest('[data-bp-nom]').dataset.bpNom, r: rect(e) }));
+  const axes = [...svg.querySelectorAll('.boussole__lib')].filter(rendu).map((e) => ({ e, t: e.textContent, r: rect(e) }));
+  const points = [...svg.querySelectorAll('[data-bp]')].map((a) => ({ id: a.dataset.bp, avant: a.classList.contains('bp--focus'), r: rect(a.querySelector('.bp__point')) }));
+
+  // 1. Qui est nommé
+  const nommes = new Set(noms.map((n) => n.id)), manquants = points.filter((p) => !nommes.has(p.id)).map((p) => p.id);
+  if (nommes.size !== noms.length) problemes.push('un candidat est nommé deux fois');
+  const phrase = document.querySelector('.bq__sans-noms'), phraseVisible = !!phrase && rendu(phrase);
+  if (attendu === 'page') {
+    const absents = points.filter((p) => p.avant && !nommes.has(p.id)), avant = points.filter((p) => p.avant);
+    if (absents.length && absents.length < avant.length) problemes.push(`une partie seulement des candidats comparés est nommée (sans nom : ${absents.map((p) => p.id).join(', ')})`);
+    if (avant.length === 1 && absents.length) problemes.push('le candidat de la fiche n\'est pas nommé');
+    if (avant.length > 1 && [...document.querySelectorAll('.bq__legende li')].filter(rendu).length !== avant.length) problemes.push('liste des candidats comparés absente ou incomplète sous le dessin');
+  } else {
+    if (attendu === 'choisi' && !nommes.has(id)) problemes.push(`« ${id} » choisi mais pas nommé dans le dessin`);
+    const seul = attendu === 'choisi' && nommes.size === 1;
+    if (nommes.size && manquants.length && !seul) problemes.push(`une partie seulement des noms est visible (${nommes.size} sur ${points.length} ; sans nom : ${manquants.join(', ')})`);
+    if (manquants.length && !phraseVisible) problemes.push('des noms sont masqués et rien ne le dit');
+    if (!manquants.length && phraseVisible) problemes.push('« Noms masqués » affiché alors que tous les noms sont visibles');
+  }
+
+  // 2. Lisibles : taille réelle à l'écran
+  const taille = (x) => parseFloat(getComputedStyle(x.e).fontSize) * echelle;
+  for (const [liste, min] of [[noms, nomMin], [axes, axeMin]]) for (const x of liste) if (taille(x) < min - 0.05) problemes.push(`« ${x.t} » en ${taille(x).toFixed(1)} px (${min} px au moins)`);
+  if (axes.length !== 4) problemes.push(`${axes.length} libellés d'axe visibles au lieu de 4`);
+
+  // 3. Ni superposés, ni coupés
+  const inter = (a, b, m) => a.left < b.right - m && b.left < a.right - m && a.top < b.bottom - m && b.top < a.bottom - m;
+  const textes = [...noms, ...axes];
+  textes.forEach((a, i) => {
+    textes.slice(i + 1).forEach((b) => { if (inter(a.r, b.r, 0.5)) problemes.push(`« ${a.t} » chevauche « ${b.t} »`); });
+    points.forEach((p) => { if (inter(a.r, p.r, 1)) problemes.push(`« ${a.t} » sur le point « ${p.id} »`); });
+    if (a.r.left < cadre.left - 1 || a.r.right > cadre.right + 1 || a.r.top < cadre.top - 1 || a.r.bottom > cadre.bottom + 1) problemes.push(`« ${a.t} » coupé au bord`);
+  });
+  return { visibles: noms.length, places: points.length, problemes };
+}
