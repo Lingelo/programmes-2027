@@ -331,7 +331,9 @@ const ANCRES_METHODO = ['inclusion', 'sources', 'campagne-2027', 'fiche', 'grill
   // Ajoutée avec la date de chaque programme (ligne sous le titre du programme, sur les fiches) :
   'date-programme',
   // Ajoutée avec les duels du jour de l'accueil (lien « Comment ça marche ? ») :
-  'duels'];
+  'duels',
+  // Ajoutée avec les retraits sourcés (lien sous « Ils ne sont plus en lice ») :
+  'retraits'];
 
 for (const p of pages) {
   const html = await rendre(p);

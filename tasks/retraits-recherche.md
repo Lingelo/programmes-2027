@@ -8,7 +8,24 @@ Matière pour T4. Trois relectures indépendantes, en lecture seule. **Rien n'es
 - Aucune source n'écrit « 1er tour ». Les soutiens retenus visent une candidature en cours, sans se limiter au second
   tour (définition : spec, choix 11).
 
-## Ce qui sera écrit, sauf démenti à la relecture
+## Corrections de la relecture (T4, 24/12/2026)
+
+Deux relectures par l'agent `verificateur-sources`. Ce qui suit l'emporte sur le reste du fichier ; les données font foi.
+
+- **Primaire du 11/10** : source remplacée par LCP, « Primaire socialiste: vainqueur dès le 1er tour… », qui écrit le jour
+  (« proclamés, ce dimanche 11 octobre ») et nomme les quatre battus. Public Sénat disait seulement « ce dimanche soir ».
+- **Maurel** : source du soutien remplacée par LCP, 05/11 (porte-parole de la campagne). Sa phrase du 11/10 qualifiait la
+  candidature : la retenir pour lui et pas celle de Royal, le même soir, aurait été inéquitable.
+- **Autain** : source remplacée par le HuffPost via Yahoo, 17/12 (« ma position pour la présidentielle est de soutenir
+  Jean-Luc Mélenchon »). Le 19/11, elle laissait son parti trancher.
+- **Lucas-Lundy** : l'article sur Génération.s lui attribue personnellement un vote annoncé pour Jean-Luc Mélenchon.
+- **Massard** : jour établi par une source ouverte, secondaire : Toute l'Europe, mise à jour du 18/12.
+- **Royal** : sa phrase du 11/10 n'était pas conditionnelle (la condition date du 12/10), mais LCP la présente comme
+  l'application de la charte signée avant la primaire, donc d'un engagement antérieur, que la règle exclut.
+- **Ruffin** : a annoncé consulter ses soutiens avant Noël ; aucun résultat trouvé au 24/12. À revérifier avant la fusion.
+- **Cazeneuve** : source de sa situation remplacée par Destimed, 23/12.
+
+## Ce qui était prévu avant la relecture
 
 | Personne | Motif | Jour | Soutien annoncé |
 |---|---|---|---|

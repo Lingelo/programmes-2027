@@ -103,6 +103,7 @@ premier écran, et chaque ancien prétendant a droit au même traitement, sourc�
     Ne comptent pas : le vote de son parti, un engagement pris avant une primaire, un « rapprochement » prêté par la
     presse, ni **un simple souhait de victoire**. Olivier Faure et François Ruffin en ont tous deux exprimé un : il ne
     peut pas compter pour l'un et pas pour l'autre. Pour Olivier Faure, c'est sa place au comité politique qui compte.
+    Pour le motif `sans-annonce`, il n'y a pas de jour de retrait : la règle s'applique sans borne de date.
 
 12. **Affichage, même gabarit pour les douze** ; chaque source est un lien nommé par son éditeur et sa date :
 
@@ -119,13 +120,14 @@ premier écran, et chaque ancien prétendant a droit au même traitement, sourc�
     Le titre devient **« Ils ne sont plus en lice »** : « Ils se sont retirés » serait faux pour les quatre battus à une
     primaire.
 
-13. **Trois jours restent absents**, comme le veut la demande pour une date incertaine :
+13. **Deux jours restent absents**, comme le veut la demande pour une date incertaine :
     - Bernard Cazeneuve, `sans-annonce` : le 18 décembre, publié aujourd'hui, est le jour de son soutien ;
     - Yaël Braun-Pivet, `sans-annonce` : aucune candidature déclarée trouvée, et « a renoncé en mai 2026 » est contredit
       par ses propos de décembre. Ses sources sont citées ;
-    - Lydie Massard, `retrait` : le retrait est confirmé par un extrait de presse, pas son jour (9 septembre probable).
-      Les deux articles refusent l'accès automatique. T4 cherche une autre source ouvrable ; à défaut, le site cite
-      Le Télégramme sans jour : **seule exception** à la règle « source ouverte », signalée à Angelo, à lire par un humain.
+    Mise à jour en construction (T4) : pour Lydie Massard, une source ouvrable a été trouvée. Toute l'Europe (18 décembre
+    2026) écrit qu'elle « s'est finalement retirée de la course le 9 septembre 2026 ». Le jour est donc affiché avec cette
+    source, et l'exception prévue à la règle « source ouverte » n'a plus lieu d'être. Réserve : source secondaire ; les deux
+    articles de presse régionale du même jour refusent l'accès automatique et n'ont pas été lus.
 
 14. **`check-data`** :
 
@@ -195,7 +197,7 @@ node scripts/verifier-rendu.mjs --rapide        # rendu (Playwright : absent ici
 | C9 | À 375 × 667 px, animations désactivées : nombre visible en entier sans défiler | `node scripts/verifier-rendu.mjs`, en CI |
 | C10 | Les douze ont le même gabarit et au moins une source en lien, sur l'accueil et sur `candidats/` ; sans ralliement, la formule exacte du choix 12 | `node --test tests/retraits.test.mjs` |
 | C11 | `check-data` refuse un ralliement sans source, et chaque autre erreur du choix 14 | idem, dont de bout en bout |
-| C12 | Chaque source des retraits a été rouverte et dit ce que le site lui fait dire (exception possible : Lydie Massard, choix 13) | relecture par l'agent `verificateur-sources` ; résultat noté dans `tasks/todo.md` |
+| C12 | Chaque source des retraits a été rouverte et dit ce que le site lui fait dire | relecture par l'agent `verificateur-sources` ; résultat noté dans `tasks/todo.md` |
 | C13 | Les sources des retraits sont dans l'inventaire des adresses | `node --test tests/liens.test.mjs` |
 | C14 | Mesures, positions, statuts et ordre des cartes inchangés ; aucune date de programme à refaire | `git diff origin/main -- data/` ne touche que `retires` ; `node scripts/dater-programmes.mjs` n'écrit rien |
 | C15 | Tout est vert, pages régénérées | `node scripts/check-data.mjs` ; `node --test tests/` ; second `build-site` le même jour sans différence |
@@ -203,19 +205,20 @@ node scripts/verifier-rendu.mjs --rapide        # rendu (Playwright : absent ici
 ## Limites d'action
 
 - **Toujours** : branche dédiée, `check-data` et tests verts avant chaque commit, français avec accents, source ouverte
-  avant d'écrire une donnée (exception : choix 13).
+  avant d'écrire une donnée.
 - **À demander** : nouvelle dépendance, changement d'un workflow, suppression d'une personne de la liste.
 - **Jamais** : modifier une mesure, une position, un statut ou l'ordre des cartes ; déduire un ralliement ; écrire une date
   supposée ; éditer une page générée à la main ; affaiblir un contrôle existant.
 
 ## Risques
 
-1. **Les positions bougent.** Ségolène Royal pourrait annoncer un soutien d'un jour à l'autre. La recherche est à refaire
+1. **Les positions bougent.** Ségolène Royal pourrait annoncer un soutien d'un jour à l'autre ; François Ruffin a annoncé
+   consulter ses soutiens avant Noël, sans résultat trouvé au 24 décembre 2026. La recherche est à refaire
    juste avant d'écrire les données ; la date de recherche est affichée et un rappel arrive après 30 jours.
 2. **L'accueil s'allonge** d'environ 380 px sur mobile, loin sous la liste des candidats. Assumé (choix 1).
 3. **375 px non mesurable ici.** D'après le CSS, l'introduction commence vers 350 px de haut, dans un écran de 667. À
    confirmer par la CI ; un échec y bloque la PR.
-4. **Presse qui refuse les robots** : la source de Lydie Massard risque de rester « non vérifiable » au contrôle du lundi.
+4. **Presse qui refuse les robots** : certaines sources peuvent rester « non vérifiables » au contrôle du lundi.
 5. **`.claude/skills/maj-programme`** décrit l'ancien ajout dans `retires`, et l'écriture y était refusée à la livraison
    précédente. Le message de `check-data` donne le format ; le texte exact ira dans le compte rendu si le refus se répète.
 6. **`origin/main` n'a pas été actualisé** pendant la conception (accès réseau de git non autorisé). À vérifier avant la PR.

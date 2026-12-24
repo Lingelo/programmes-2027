@@ -2,7 +2,19 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
+import { cp, mkdtemp, readdir, rm, symlink, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { JSDOM } from 'jsdom';
+import { valeursCalculees } from '../scripts/lib-calculs.mjs';
 import { controlerRetraits } from '../scripts/lib-retraits.mjs';
+
+const RACINE = fileURLToPath(new URL('../', import.meta.url));
+const lireJson = (p) => JSON.parse(readFileSync(join(RACINE, p), 'utf8'));
+const compact = (s) => s.replace(/\s+/g, ' ').trim();
 
 // ---------- La règle (choix 14) ----------
 
@@ -87,4 +99,109 @@ test('données mal formées : une erreur, jamais un plantage', () => {
     assert.ok(erreurs.length >= 1, JSON.stringify(retires));
     assert.ok(erreurs.every((x) => !/undefined|\[object/.test(x)), JSON.stringify(erreurs));
   }
+});
+
+// ---------- L'affichage (choix 12) ----------
+
+const FICTIFS = [
+  entree(),
+  entree({ nom: 'Dominique Durand', motif: 'primaire', retrait: '2026-11-01', ralliement: null, verifieLe: '2026-12-20' }),
+  entree({ nom: 'Claude Petit', retrait: null, ralliement: null }),
+  entree({ nom: 'Sacha Moreau', motif: 'primaire', retrait: null, ralliement: null }),
+  entree({ nom: 'Charlie Roux', motif: 'sans-annonce', retrait: null, ralliement: null, sources: [source(), source({ url: 'https://exemple.fr/politique/article-2', editeur: 'La Gazette', date: '2026-12-01' })] }),
+];
+const AUCUN = 'aucun ralliement annoncé à notre connaissance';
+
+async function rendre(vues, { retires, relus = null } = {}) {
+  const donnees = { 'data/liens-relus.json': relus };
+  if (retires) donnees['data/candidats.json'] = { ...lireJson('data/candidats.json'), retires };
+  const corps = Object.entries(vues).map(([nom, vue]) => `pages[${JSON.stringify(nom)}] = ${vue};`).join('\n');
+  const pages = await valeursCalculees({ donnees, extraction: `(() => { const pages = {}; ${corps} return JSON.stringify(pages); })()` });
+  return Object.fromEntries(Object.entries(pages).map(([nom, html]) => [nom, new JSDOM(html).window.document]));
+}
+const lignes = (doc) => [...doc.querySelectorAll('.retires > li')];
+
+test('C10 : même gabarit pour tous, avec les textes exacts de chaque cas', async () => {
+  const { bloc } = await rendre({ bloc: 'blocRetires()' }, { retires: FICTIFS });
+  assert.equal(compact(bloc.querySelector('h2').textContent), 'Ils ne sont plus en lice');
+  const S = '(Le Quotidien, 3 décembre 2026 ↗)';
+  assert.deepEqual(lignes(bloc).map((li) => compact(li.textContent)), [
+    `Camille Dupont (Un parti) retrait le 3 décembre 2026 ${S} soutient Alix Martin ${S}`,
+    `Dominique Durand (Un parti) fin de candidature le 1er novembre 2026, à l'issue d'une primaire ${S} ${AUCUN}`,
+    `Claude Petit (Un parti) jour du retrait non établi ${S} ${AUCUN}`,
+    `Sacha Moreau (Un parti) jour du retrait non établi ${S} ${AUCUN}`,
+    `Charlie Roux (Un parti) aucune annonce de retrait trouvée (Le Quotidien, 3 décembre 2026 ↗ ; La Gazette, 1er décembre 2026 ↗) ${AUCUN}`,
+  ]);
+  // La plus ancienne des recherches : la seule date vraie pour toute la liste
+  assert.match(compact(bloc.body.textContent), /Dernière recherche : 20 décembre 2026/);
+  assert.match(bloc.querySelector('.retires__recherche a').getAttribute('href'), /methodo\/#retraits$/);
+});
+
+test('C10 : données réelles : une source en lien par personne et un soutien ou la formule, sur l’accueil et sur candidats/', async () => {
+  const { retires } = lireJson('data/candidats.json');
+  const pages = await rendre({ accueil: '(vueAccueil(), app.innerHTML)', candidats: '(vueCandidatures(), app.innerHTML)' });
+  for (const [page, doc] of Object.entries(pages)) {
+    const rendues = lignes(doc);
+    assert.equal(rendues.length, retires.length, page);
+    rendues.forEach((li, i) => {
+      const r = retires[i], texte = compact(li.textContent);
+      assert.ok(texte.startsWith(r.nom), texte);
+      const attendues = [...r.sources, ...(r.ralliement ? [r.ralliement.source] : [])].map((s) => s.url);
+      assert.deepEqual([...li.querySelectorAll('a')].map((a) => a.getAttribute('href')), attendues, r.nom);
+      assert.ok(attendues.length >= 1);
+      assert.ok(texte.includes(r.ralliement ? `soutient ${r.ralliement.a}` : AUCUN), texte);
+      assert.doesNotMatch(texte, /undefined|null/);
+    });
+  }
+  assert.deepEqual(lignes(pages.accueil).map((x) => x.innerHTML), lignes(pages.candidats).map((x) => x.innerHTML));
+});
+
+test('C10 : une source perdue est citée sans lien, et listée dans la Méthodo avec son titre', async () => {
+  const relus = { adresses: { [source().url]: { decision: 'perdue', reluLe: JOUR, constat: 'Test.', citation: { editeur: 'Autre', titre: null, date: null } } } };
+  const { bloc, methodo } = await rendre({ bloc: 'blocRetires()', methodo: '(vueMethodo(), app.innerHTML)' }, { retires: FICTIFS.slice(0, 1), relus });
+  assert.equal(lignes(bloc)[0].querySelector('a'), null);
+  assert.match(compact(lignes(bloc)[0].textContent), /« Un titre », Le Quotidien, 3 décembre 2026 — document plus en ligne à cette adresse/);
+  const perdus = [...methodo.querySelectorAll('.documents-perdus > li')].map((li) => compact(li.textContent));
+  assert.equal(perdus.length, 1);
+  assert.match(perdus[0], /« Un titre », Le Quotidien, 3 décembre 2026.*Camille Dupont/);
+});
+
+test('sans ancien prétendant : pas de titre vide', async () => {
+  const { bloc } = await rendre({ bloc: 'blocRetires()' }, { retires: [] });
+  assert.doesNotMatch(bloc.body.textContent, /plus en lice|Dernière recherche/);
+});
+
+test('la Méthodo définit le ralliement et dit ce qui n’est pas affiché', async () => {
+  const { methodo } = await rendre({ methodo: '(vueMethodo(), app.innerHTML)' });
+  let texte = '';
+  for (let e = methodo.getElementById('retraits').nextElementSibling; e && e.tagName !== 'H3'; e = e.nextElementSibling) texte += ` ${compact(e.textContent)}`;
+  for (const attendu of [/Ils ne sont plus en lice/, /à notre connaissance/, /souhait/, /vote de son parti/, /avant une primaire/, /jour.*n'est pas affiché/]) assert.match(texte, attendu);
+  assert.doesNotMatch(compact(methodo.body.textContent), /Ils se sont retirés/);
+});
+
+// ---------- De bout en bout : le vrai check-data, dans une copie temporaire du projet ----------
+
+test('C11 : check-data refuse un ralliement sans source, puis une note libre, en nommant la personne', async (t) => {
+  const dossier = await mkdtemp(join(tmpdir(), 'retraits-'));
+  t.after(() => rm(dossier, { recursive: true, force: true }));
+  for (const nom of await readdir(RACINE)) {
+    if (nom === '.git') continue;
+    if (['scripts', 'data'].includes(nom)) await cp(join(RACINE, nom), join(dossier, nom), { recursive: true });
+    else await symlink(join(RACINE, nom), join(dossier, nom));
+  }
+  const verifier = async (modifier) => {
+    const d = lireJson('data/candidats.json');
+    modifier(d.retires);
+    await writeFile(join(dossier, 'data/candidats.json'), JSON.stringify(d, null, 2));
+    return spawnSync(process.execPath, ['scripts/check-data.mjs'], { cwd: dossier, encoding: 'utf8' });
+  };
+  const temoin = await verifier(() => {});
+  assert.equal(temoin.status, 0, temoin.stderr);
+  const { nom } = lireJson('data/candidats.json').retires[0];
+  const sansSource = await verifier((l) => { l[0].ralliement = { a: 'Alix Martin' }; });
+  assert.equal(sansSource.status, 1);
+  assert.match(sansSource.stderr, new RegExp(`${nom} : ralliement sans source précise et datée`));
+  const note = await verifier((l) => { l[0].note = 'soutient Alix Martin'; });
+  assert.equal(note.status, 1);
+  assert.match(note.stderr, new RegExp(`${nom} : champ inconnu « note »`));
 });

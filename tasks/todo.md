@@ -46,17 +46,17 @@ Avant chaque commit : `node scripts/check-data.mjs` et `node --test tests/` vert
   - Dépendances : aucune
   - Fichiers : `scripts/lib-retraits.mjs`, `scripts/lib-liens.mjs`, `tests/retraits.test.mjs`, `tests/liens.test.mjs`
 
-- [ ] **T4 : les douze retraits sourcés, contrôlés et affichés** (M, un seul commit)
+- [x] **T4 : les douze retraits sourcés, contrôlés et affichés** (M, un seul commit)
   - Description : rouvrir chaque source, refaire la recherche de ralliement pour les quatre personnes sans soutien
     (Ruffin, Massard, Royal, Braun-Pivet), écrire les données, brancher `check-data`, réécrire `blocRetires` et la
     rubrique de la Méthodo, qui cite aussi l'ancien titre « Ils se sont retirés » (choix 10 à 16). Pour Lydie Massard,
     chercher d'abord une source ouvrable ; à défaut, l'exception du choix 13.
   - Acceptation :
-    - [ ] Relecture par l'agent `verificateur-sources` : chaque source dit ce que le site lui fait dire ; résultat noté
+    - [x] Relecture par l'agent `verificateur-sources` : chaque source dit ce que le site lui fait dire ; résultat noté
       ci-dessous. Une source qui ne le dit pas : fait retiré (`null`), pas reformulé (C12).
-    - [ ] Accueil et `candidats/` : même gabarit pour tous, au moins un lien par personne, formule exacte sans ralliement ;
+    - [x] Accueil et `candidats/` : même gabarit pour tous, au moins un lien par personne, formule exacte sans ralliement ;
       source perdue citée sans lien (C10).
-    - [ ] Copie temporaire du projet : ralliement sans source, puis `note` libre : `check-data` échoue en nommant la
+    - [x] Copie temporaire du projet : ralliement sans source, puis `note` libre : `check-data` échoue en nommant la
       personne (C11). `git diff` de `data/` limité à `retires` (C14).
   - Vérification : `node --test tests/retraits.test.mjs` ; `node scripts/check-data.mjs` ; `git diff --stat -- data/`
   - Dépendances : T3
@@ -94,4 +94,9 @@ Avant chaque commit : `node scripts/check-data.mjs` et `node --test tests/` vert
 
 ## Relevés de construction
 
-À remplir : résultat de la relecture des sources (T4), mesures, critères non vérifiés en local.
+**Relecture des sources (T4, C12)** : deux relectures par l'agent `verificateur-sources`, le 24/12/2026. Les dix-sept pages
+citées ont été ouvertes et disent ce que le site leur fait dire ; cinq sources changées à cette occasion (détail :
+`tasks/retraits-recherche.md`, « Corrections de la relecture »). Limite : pages lues par un outil qui en rend des extraits.
+
+**Test instable corrigé** : `tests/dates.test.mjs` échouait au hasard (`write EPIPE`, 24 fois sur 60 sous charge), défaut
+antérieur à ce lot. 60 passages sur 60 après correction.

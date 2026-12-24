@@ -290,11 +290,16 @@ function documentsPerdus() {
       src ||= publiees[0];
       return publiees.length || [...(c.sources || []), ...Object.values(c.positions || {}).map((p) => p?.source), ...Object.values(c.propositions || {}).flat().map((p) => p.source)].includes(url);
     });
-    return { url, texte: citation(url, src), cites };
+    const anciens = (state.data.retires || []).filter((r) => {
+      const s = [...r.sources, r.ralliement?.source].find((x) => x?.url === url);
+      src ||= s;
+      return s;
+    }).map((r) => r.nom);
+    return { url, texte: citation(url, src), cites, anciens };
   }).sort((a, b) => a.texte.localeCompare(b.texte, 'fr'));
   if (!docs.length) return '<p>Aucun document perdu à ce jour.</p>';
   return `<p>${docs.length > 1 ? `Les ${docs.length} documents concernés` : 'Le document concerné'} à ce jour&nbsp;:</p>
-      <ul class="documents-perdus">${docs.map((x) => `<li>${esc(x.texte)}${x.cites.length ? ` (fiche${x.cites.length > 1 ? 's' : ''} ${x.cites.map((c) => esc(de(`${c.prenom} ${c.nom}`))).join(', ')})` : ''}<br><code>${esc(x.url)}</code></li>`).join('')}</ul>`;
+      <ul class="documents-perdus">${docs.map((x) => `<li>${esc(x.texte)}${x.cites.length ? ` (fiche${x.cites.length > 1 ? 's' : ''} ${x.cites.map((c) => esc(de(`${c.prenom} ${c.nom}`))).join(', ')})` : ''}${x.anciens.length ? ` (rubrique « Ils ne sont plus en lice » : ${x.anciens.map(esc).join(', ')})` : ''}<br><code>${esc(x.url)}</code></li>`).join('')}</ul>`;
 }
 
 // ---------- Chiffres de référence (data/reference.json) ----------
@@ -1817,14 +1822,27 @@ function blocDuelsDuJour(jour = jourParis()) {
     </section>`;
 }
 
+// Anciens prétendants : le même gabarit pour tous. Un fait s'affiche avec sa source ; un jour ou un soutien non établi
+// (null dans data/candidats.json, contrôlé par scripts/lib-retraits.mjs) est dit tel quel, sans rien supposer.
+function finDeCandidature(r) {
+  if (r.motif === 'sans-annonce') return 'aucune annonce de retrait trouvée';
+  const jour = esc(jourFr(r.retrait));
+  if (!jour) return 'jour du retrait non établi';
+  return r.motif === 'primaire' ? `fin de candidature le ${jour}, à l'issue d'une primaire` : `retrait le ${jour}`;
+}
+const sourcesRetrait = (sources) => `(${sources.map((s) => sourceHtml(s.url, `${esc(s.editeur)}, ${esc(jourFr(s.date))}&nbsp;↗`, { src: s, attrs: ` title="${esc(s.titre)}"` })).join('&nbsp;; ')})`;
+
 function blocRetires() {
   const d = state.data;
   if (!d.retires?.length && !d.pressentis?.length) return '';
   return `
     <section class="section carte carte--creme">
       ${d.retires?.length ? `
-      <h2 class="section-titre">Ils se sont retirés</h2>
-      <ul class="liste-simple">${d.retires.map((r) => `<li><strong>${esc(r.nom)}</strong> <span class="small">(${esc(r.parti)})</span> — <span class="small">${[r.retrait ? `retrait le ${esc(dateFr(r.retrait))}` : '', esc(r.note || '')].filter(Boolean).join(', ')}</span></li>`).join('')}</ul>` : ''}
+      <h2 class="section-titre">Ils ne sont plus en lice</h2>
+      <ul class="liste-simple retires">${d.retires.map((r) => `<li><strong>${esc(r.nom)}</strong> <span class="small">(${esc(r.parti)})</span>
+        <span class="retires__fait">${finDeCandidature(r)} ${sourcesRetrait(r.sources)}</span>
+        <span class="retires__fait">${r.ralliement ? `soutient ${esc(r.ralliement.a)} ${sourcesRetrait([r.ralliement.source])}` : 'aucun ralliement annoncé à notre connaissance'}</span></li>`).join('')}</ul>
+      <p class="small retires__recherche">Dernière recherche&nbsp;: ${esc(jourFr(d.retires.map((r) => r.verifieLe).sort()[0]))}. ${aideTexte('retraits', 'Ce qui compte comme un ralliement')}</p>` : ''}
       ${d.pressentis?.length ? `
       <h2 class="section-titre" style="margin-top:18px">Pourraient se déclarer</h2>
       <p class="small" style="margin:0">${d.pressentis.map(esc).join(' · ')}</p>` : ''}
@@ -2610,7 +2628,7 @@ function renderTableauStats() {
 // ⚠ ANCRES STABLES — les id des sections (inclusion, sources, campagne-2027, fiche, grille,
 // mise-a-jour, corrections, neutralite, avertissement, statistiques) et des sous-parties citées par les
 // liens « ? » du site (phares, coup-d-oeil, statut-programme, echelle, boussole, proximite, stat-mesures,
-// stat-grille, stat-desaccords, stat-consensus, stat-limites, chiffres-reference, lectures-indicatives, date-programme, duels) ne doivent JAMAIS changer ni disparaître :
+// stat-grille, stat-desaccords, stat-consensus, stat-limites, chiffres-reference, lectures-indicatives, date-programme, duels, retraits) ne doivent JAMAIS changer ni disparaître :
 // des liens envoyés aux campagnes et les liens contextuels du site en dépendent. On peut en ajouter, pas en renommer.
 // scripts/build-site.mjs échoue si l'une d'elles manque dans la page générée.
 // Chaque affirmation de cette page décrit le fonctionnement réel du code (scripts/, .github/workflows/) :
@@ -2678,8 +2696,11 @@ function vueMethodo() {
         <li>La fiche est ensuite créée lors d'une mise à jour relue par un humain, après lecture d'une source datée qui annonce la candidature pour 2027 (presse ou site de campagne). Cette étape n'a pas de délai garanti.</li>
         <li>La photo et la biographie s'ajoutent ensuite automatiquement (voir <a href="#fiche">Comment lire une fiche</a>).</li>
       </ul>
-      <h3>Un candidat se retire</h3>
-      <p>Le robot quotidien ne détecte pas les retraits. Un retrait est enregistré lors de la mise à jour hebdomadaire ou d'une correction, toujours relue par un humain. La fiche et les comparaisons du candidat ne sont alors plus publiées (son ancienne adresse affiche ${g('page introuvable')}). Son nom figure dans la rubrique ${g('Ils se sont retirés')}, avec la date du retrait quand elle est connue. Ses données restent dans l'historique public du site.</p>`)}
+      <h3 id="retraits">Un candidat se retire</h3>
+      <p>Le robot quotidien ne détecte pas les retraits. Un retrait est enregistré lors de la mise à jour hebdomadaire ou d'une correction, toujours relue par un humain. La fiche et les comparaisons du candidat ne sont alors plus publiées (son ancienne adresse affiche ${g('page introuvable')}). Ses données restent dans l'historique public du site.</p>
+      <p>Son nom figure dans la rubrique ${g('Ils ne sont plus en lice')}, avec la source du retrait. Elle réunit ceux qui ont annoncé leur retrait, ceux dont une primaire a arrêté la candidature, et ceux qui ont été cités comme candidats sans que nous ayons trouvé d'annonce de retrait. Un jour incertain n'est pas affiché.</p>
+      <p>La même règle décide pour tous de ce qui est un ralliement. À partir de son retrait, la personne annonce elle-même qu'elle soutient une candidature, ou votera pour elle, sans condition et sans se limiter au second tour&nbsp;; ou elle exerce une fonction nommée dans cette campagne (porte-parole, comité politique…). Ne comptent pas&nbsp;: le vote de son parti, un engagement pris avant une primaire, un rapprochement prêté par la presse, un simple souhait de victoire.</p>
+      <p>${g('Aucun ralliement annoncé à notre connaissance')} veut dire que nous avons cherché, à la date indiquée sous la liste, sans trouver de source publique. Cela ne dit rien des intentions de la personne, et nous n'en déduisons rien. Si une annonce nous a échappé, <a href="#corrections">signalez-la</a>.</p>`)}
 
     ${section('sources', `
       ${titre('sources', 'D\'où viennent les mesures&nbsp;?')}
@@ -3097,7 +3118,7 @@ async function init() {
     state.reference = Array.isArray(reference?.indicateurs) ? reference : null;
     state.complements = complements;
     state.listeOfficielle = listeOfficielle?.statut === 'publiee' ? listeOfficielle : null;
-    // Un candidat « retiré » reste dans les données (historique) mais n'apparaît plus que dans « Ils se sont retirés ».
+    // Un candidat « retiré » reste dans les données (historique) mais n'apparaît plus que dans « Ils ne sont plus en lice ».
     state.data = { ...data, candidats: data.candidats.filter((c) => c.statut !== 'retiré') };
     state.veille = veille;
     state.parrainages = parrainages;
