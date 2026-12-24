@@ -125,13 +125,26 @@ const ordreBord = (c) => state.data.bords.findIndex((b) => b.id === c.bord);
 // Candidats « principaux » : ceux qui ont au moins 3 mesures sourcées (pages duel générées pour eux)
 const estPrincipal = (c) => nbProps(c) >= 3;
 const principaux = () => candidatsTries().filter(estPrincipal);
-// Ordre canonique d'un duel : de la gauche vers la droite (puis ordre du fichier)
-function duelIds(a, b) {
-  const rang = (c) => ordreBord(c) * 1000 + state.data.candidats.indexOf(c);
-  return rang(a) <= rang(b) ? [a.id, b.id] : [b.id, a.id];
+// Ordre du site : une seule règle, pour tous et partout. L'ordre du fichier de données n'intervient jamais, égalités
+// comprises. scripts/build-site.mjs lit cet ordre ici (scripts/lib-calculs.mjs), il n'en garde pas de copie.
+const REGLE_ORDRE = 'De la gauche vers la droite\u00a0; dans un même bord, par ordre alphabétique du nom.';
+// Le nom tel qu'il s'affiche, particule comprise (« de … » est à D, « Le … » à L), sans accents ni majuscules ; trait
+// d'union et apostrophe valent une espace. Comparaison par unités de code : le résultat ne dépend pas du navigateur.
+const cleNom = (s) => norm(s).replace(/[-'’\s]+/g, ' ');
+const comparerTextes = (a, b) => { const [x, y] = [cleNom(a), cleNom(b)]; return x < y ? -1 : x > y ? 1 : 0; };
+const comparerCandidats = (a, b) => ordreBord(a) - ordreBord(b) || comparerTextes(a.nom, b.nom) || comparerTextes(a.prenom, b.prenom) || (a.id < b.id ? -1 : 1);
+// Trié une fois par chargement (presque toutes les vues et tous les calculs partent d'ici) ; chacun reçoit sa copie.
+let tri = { source: null, liste: [] };
+function candidatsTries() {
+  const source = state.data.candidats;
+  if (tri.source !== source) tri = { source, liste: [...source].sort(comparerCandidats) };
+  return [...tri.liste];
 }
+// Personnes sans fiche (anciens prétendants, pressentis) : un seul champ « Prénom Nom », même ordre alphabétique du nom
+const comparerNomsComplets = (a, b) => { const nom = (s) => s.slice(s.indexOf(' ') + 1); return comparerTextes(nom(a), nom(b)) || comparerTextes(a, b); };
+// Ordre canonique d'un duel : l'ordre du site
+const duelIds = (a, b) => [a, b].sort(comparerCandidats).map((c) => c.id);
 const lienDuel = (a, b) => URLS.duel(...duelIds(a, b));
-const candidatsTries = () => [...state.data.candidats].sort((a, b) => ordreBord(a) - ordreBord(b));
 
 // ---------- Photos (Wikipédia / Wikimedia Commons) ----------
 const PHOTO_TTL = 7 * 86400000;
@@ -387,6 +400,7 @@ function vueAccueil() {
         <div class="spectre__barre"></div>
         <div class="spectre__labels"><span>Gauche</span><span>Centre</span><span>Droite</span></div>
       </div>
+      <p class="small regle-ordre">${LO() ? 'Les candidats de la liste officielle d\'abord. ' : ''}${REGLE_ORDRE}</p>
       <div class="filtres" role="group" aria-label="Filtrer par bord politique" id="filtres"></div>
       <div class="recherche">
         <input type="search" id="q" placeholder="Nom, parti…" aria-label="Rechercher un candidat" value="${esc(state.recherche)}">
@@ -534,7 +548,7 @@ function blocBlocs() {
       <p class="blocs__sens mono" aria-hidden="true"><span>← Gauche</span><span>Droite →</span></p>
       <ol class="blocs__axe" style="--nb:${axe.length}">${axe.map((g) => bloc(g)).join('')}</ol>
       ${hors.length ? `<ul class="blocs__hors">${hors.map((g) => bloc(g, ' bloc--hors')).join('')}</ul>` : ''}
-      <p class="mono small credit">Bords de la gauche vers la droite. Ni sondage ni classement&nbsp;: un candidat, une pastille. ${aideTexte('neutralite', 'Pourquoi cet ordre ?')}</p>
+      <p class="mono small credit">${REGLE_ORDRE} Ni sondage ni classement&nbsp;: un candidat, une pastille. ${aideTexte('neutralite', 'Pourquoi cet ordre ?')}</p>
     </section>`;
 }
 
@@ -1327,7 +1341,8 @@ function blocBoussole(id, { focus = [], contexte = null, etiquettes = false, lis
       <div class="bq__info" aria-live="polite">${infoBoussole(cfg)}</div>
       ${liste !== 'aucune' ? `
       <details class="bq__liste"${liste === 'ouverte' ? ' open' : ''}>
-        <summary>Les ${places.length} candidats placés, de la gauche à la droite <span class="small">(économie · société · positions sourcées)</span></summary>
+        <summary>Les ${places.length} candidats placés <span class="small">(économie · société · positions sourcées)</span></summary>
+        <p class="small regle-ordre">${REGLE_ORDRE}</p>
         <ul>${places.map((c) => { const b = fvDe(c).boussole; return `<li><button type="button" data-bq-sel="${c.id}" aria-pressed="false"><span class="pastille" style="background:${c.couleur}"></span><span class="bq__nom">${esc(c.prenom)} ${esc(c.nom)}</span><span class="mono small" title="${esc(texteSourcees(nbSourceesDe(c)))}">${coord(b.eco)} · ${coord(b.soc)} <span class="bq__nb">${nbSourceesDe(c)}/${nbPropsGrille()}</span></span></button></li>`; }).join('')}</ul>
       </details>` : ''}
     </div>
@@ -1730,12 +1745,12 @@ function vueParrainages() {
 
   const lignes = Object.entries(p.candidats).map(([id, f]) => ({ c: parId(id), f }))
     .concat(Object.entries(p.nonRattaches || {}).map(([nom, f]) => ({ c: null, nom, f })))
-    .sort((a, b) => b.f.total - a.f.total);
+    .sort((a, b) => b.f.total - a.f.total || (a.c && b.c ? comparerCandidats(a.c, b.c) : (a.c ? 0 : 1) - (b.c ? 0 : 1) || comparerTextes(a.nom, b.nom)));
   const qualifies = lignes.filter((l) => l.f.seuilAtteint).length;
   // Les candidats suivis par le site restent toujours dans la liste principale
   const principales = lignes.filter((l) => l.c || l.f.total >= 50);
   const petites = lignes.filter((l) => !l.c && l.f.total < 50);
-  const sansParrain = d.candidats.filter((c) => !p.candidats[c.id]);
+  const sansParrain = candidatsTries().filter((c) => !p.candidats[c.id]);
 
   app.innerHTML = intro + `
     <section class="section">
@@ -1839,13 +1854,13 @@ function blocRetires() {
     <section class="section carte carte--creme">
       ${d.retires?.length ? `
       <h2 class="section-titre">Ils ne sont plus en lice</h2>
-      <ul class="liste-simple retires">${d.retires.map((r) => `<li><strong>${esc(r.nom)}</strong> <span class="small">(${esc(r.parti)})</span>
+      <ul class="liste-simple retires">${[...d.retires].sort((a, b) => comparerNomsComplets(a.nom, b.nom)).map((r) => `<li><strong>${esc(r.nom)}</strong> <span class="small">(${esc(r.parti)})</span>
         <span class="retires__fait">${finDeCandidature(r)} ${sourcesRetrait(r.sources)}</span>
         <span class="retires__fait">${r.ralliement ? `soutient ${esc(r.ralliement.a)} ${sourcesRetrait([r.ralliement.source])}` : 'aucun ralliement annoncé à notre connaissance'}</span></li>`).join('')}</ul>
-      <p class="small retires__recherche">Dernière recherche&nbsp;: ${esc(jourFr(d.retires.map((r) => r.verifieLe).sort()[0]))}. ${aideTexte('retraits', 'Ce qui compte comme un ralliement')}</p>` : ''}
+      <p class="small retires__recherche">Par ordre alphabétique du nom. Dernière recherche&nbsp;: ${esc(jourFr(d.retires.map((r) => r.verifieLe).sort()[0]))}. ${aideTexte('retraits', 'Ce qui compte comme un ralliement')}</p>` : ''}
       ${d.pressentis?.length ? `
       <h2 class="section-titre" style="margin-top:18px">Pourraient se déclarer</h2>
-      <p class="small" style="margin:0">${d.pressentis.map(esc).join(' · ')}</p>` : ''}
+      <p class="small" style="margin:0">${[...d.pressentis].sort(comparerNomsComplets).map(esc).join(' · ')}</p>` : ''}
     </section>`;
 }
 
@@ -1881,7 +1896,8 @@ function vueComparer(param) {
       <p class="chapo">Touchez les visages pour ajouter ou retirer des candidats (4 maximum).</p>
     </section>
 
-    <section class="section">
+    <section class="section" id="choix-candidats">
+      <p class="small regle-ordre">${REGLE_ORDRE}</p>
       <div class="selecteur" role="group" aria-label="Choisir les candidats">
         ${candidatsTries().map((c) => `
           <button type="button" class="sel" data-sel="${c.id}" aria-pressed="${state.compare.includes(c.id)}">
@@ -2027,7 +2043,7 @@ function vueTheme(id) {
       <span class="theme-entete__picto">${picto(t)}</span>
       <span class="pill">Thème</span>
       <h1>${esc(t.label)}</h1>
-      <p class="chapo">Que proposent les candidats à la présidentielle 2027 sur ce sujet&nbsp;? Classés de la gauche vers la droite, chaque mesure avec sa source.</p>
+      <p class="chapo">Que proposent les candidats à la présidentielle 2027 sur ce sujet&nbsp;? Chaque mesure avec sa source. ${REGLE_ORDRE}</p>
       <p class="theme-entete__raccourcis">${qpq ? '<a href="#qui-pense-quoi">Qui pense quoi ↓</a> ' : ''}<a href="#mesures">Les mesures ↓</a></p>
     </section>
 
@@ -2417,7 +2433,7 @@ function activerQuiPenseQuoi() {
 
 function vueCandidatures() {
   const d = state.data;
-  const parDate = [...d.candidats].sort((a, b) => (b.declaration || '0').localeCompare(a.declaration || '0'));
+  const parDate = candidatsTries().sort((a, b) => (b.declaration || '0').localeCompare(a.declaration || '0'));
   const lo = LO();
   app.innerHTML = `
     <section class="hero">
@@ -2513,7 +2529,7 @@ function vueStatistiques() {
 
     <section class="section" id="tableau">
       <h2 class="section-titre">Candidat par candidat ${aide('statistiques', 'Comment sont calculées ces statistiques ?')}</h2>
-      <p class="small" style="margin:0 0 10px">Classés de la gauche vers la droite, comme partout sur le site. Grille, boussole, proximités et désaccords&nbsp;: positions sourcées uniquement. Touchez un titre de colonne pour trier vous-même. <button type="button" class="lien-bouton" id="tri-reset"${triStats.col ? '' : ' hidden'}>Revenir à l'ordre du site</button></p>
+      <p class="small" style="margin:0 0 10px">${REGLE_ORDRE} C'est l'ordre de tout le site. Grille, boussole, proximités et désaccords&nbsp;: positions sourcées uniquement. Touchez un titre de colonne pour trier vous-même. <button type="button" class="lien-bouton" id="tri-reset"${triStats.col ? '' : ' hidden'}>Revenir à l'ordre du site</button></p>
       <div class="matrice-wrap">
         <table class="matrice matrice--stats">
           <caption class="vh">Statistiques descriptives par candidat</caption>
@@ -2805,7 +2821,7 @@ function vueMethodo() {
         <li>Positions ${g('relevées')} par le site&nbsp;: une position n'est notée qu'avec sa source. Elles sont donc toutes sourcées.</li>
       </ul>
       <h3 id="stat-proche">Le plus proche</h3>
-      <p>Le candidat avec la plus forte <a href="#proximite">proximité</a>, la première de la liste de la fiche. À égalité, l'ordre du site départage. Comme pour la proximité, seules les positions sourcées comptent, et les propositions où les deux candidats sont au niveau 0 ne sont pas comparées.</p>
+      <p>Le candidat avec la plus forte <a href="#proximite">proximité</a>, la première de la liste de la fiche. À égalité, l'<a href="#neutralite">ordre du site</a> départage. Comme pour la proximité, seules les positions sourcées comptent, et les propositions où les deux candidats sont au niveau 0 ne sont pas comparées.</p>
       <h3 id="stat-desaccords">Désaccords avec ses plus proches</h3>
       <p>Les propositions où le candidat est pour (ou contre), alors qu'au moins 3 de ses 4 candidats les plus proches sont dans le sens inverse.</p>
       <p class="formule">pour = soutien net ou plutôt favorable&nbsp;; contre = opposition nette ou plutôt opposé<br>désaccord = le candidat est pour (ou contre) et au moins 3 de ses 4 plus proches sont contre (ou pour)</p>
@@ -2896,8 +2912,9 @@ function vueMethodo() {
     ${section('neutralite', `
       ${titre('neutralite', 'Neutralité')}
       <h3>L'ordre d'affichage</h3>
-      <p>Les candidats sont classés de la gauche vers la droite, par bord politique, dans cet ordre&nbsp;: ${d.bords.map((b) => esc(b.label)).join(', ')}. Dans un même bord, l'ordre est celui du fichier de données. Le site n'utilise aucun sondage.</p>
-      <p>Autres classements, tous automatiques&nbsp;:</p>
+      <p>${REGLE_ORDRE} Les bords se suivent ainsi&nbsp;: ${d.bords.map((b) => esc(b.label)).join(', ')}. Le site n'utilise aucun sondage.</p>
+      <p>Le nom est pris tel qu'il s'affiche, sans tenir compte des accents ni des majuscules. La particule compte&nbsp;: un nom qui commence par ${g('de')} est à la lettre D, un nom qui commence par ${g('Le')} à la lettre L. À nom égal, le prénom départage. La règle est la même pour tous et partout&nbsp;: listes, tableaux, comparateur, pages de duel.</p>
+      <p>Autres classements, tous automatiques. À égalité, l'ordre ci-dessus départage&nbsp;:</p>
       <ul>
         <li>la <a href="${URLS.candidats()}">liste complète des candidatures</a> est classée par date d'annonce, de la plus récente à la plus ancienne&nbsp;;</li>
         <li>le <a href="${URLS.signatures()}">compteur des parrainages</a> est classé par nombre de signatures&nbsp;;</li>

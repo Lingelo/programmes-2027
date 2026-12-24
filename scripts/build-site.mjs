@@ -38,8 +38,9 @@ const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<
 const couper = (s, n) => (s.length <= n ? s : s.slice(0, s.lastIndexOf(' ', n - 1)).replace(/[,;:.\s]+$/, '') + '…');
 const nbProps = (c) => Object.values(c.propositions || {}).reduce((n, l) => n + l.length, 0);
 const bordDe = (c) => data.bords.find((b) => b.id === c.bord);
-const ordre = (c) => data.bords.findIndex((b) => b.id === c.bord) * 1000 + data.candidats.indexOf(c);
-const tries = [...data.candidats].sort((a, b) => ordre(a) - ordre(b));
+// Ordre du site : celui de js/app.js (candidatsTries), lu dans ses calculs. Aucune copie de la règle ici.
+const parId = new Map(data.candidats.map((c) => [c.id, c]));
+const tries = Object.keys(calculs.candidats).map((id) => parId.get(id));
 const principaux = tries.filter((c) => nbProps(c) >= 3);
 const nomComplet = (c) => `${c.prenom} ${c.nom}`;
 // Élision : « d'Édouard Philippe », « de Marine Le Pen »
@@ -76,7 +77,7 @@ ajouter({
   }],
 });
 
-for (const c of data.candidats) {
+for (const c of tries) {
   const b = c.biographie || {};
   const phares = (c.phares || []).join(' ; ');
   const n = nbProps(c);
@@ -117,7 +118,7 @@ ajouter({
   jsonld: [
     {
       '@type': 'ItemList', name: 'Candidatures à l\'élection présidentielle 2027', numberOfItems: data.candidats.length,
-      itemListElement: [...data.candidats].sort((a, b) => (b.declaration || '0').localeCompare(a.declaration || '0'))
+      itemListElement: [...tries].sort((a, b) => (b.declaration || '0').localeCompare(a.declaration || '0'))
         .map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: nomComplet(c), url: absolu(`candidat/${c.id}/`) })),
     },
     {

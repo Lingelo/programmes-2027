@@ -449,6 +449,7 @@ a.theme-pastille:hover { box-shadow: var(--ombre-sm); transform: translate(-1px,
 .bio-texte p { margin: 0 0 10px; }
 .suite summary { cursor: pointer; font-weight: 700; text-decoration: underline; margin-bottom: 10px; }
 .credit { color: var(--gris); margin: 14px 0 0; }
+.regle-ordre { margin: 0 0 12px; }
 .programme-date { margin: 0 0 14px; }
 .liste-simple { margin: 0; padding-left: 18px; }
 .liste-simple li { margin: 4px 0; }

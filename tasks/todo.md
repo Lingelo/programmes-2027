@@ -6,14 +6,14 @@ Avant chaque commit : `node scripts/check-data.mjs` et `node --test tests/` vert
 
 ## Phase 1 : l'ordre
 
-- [ ] **T1 : une seule règle d'ordre, écrite là où elle se voit** (M)
+- [x] **T1 : une seule règle d'ordre, écrite là où elle se voit** (M)
   - Description : `comparerCandidats`, `candidatsTries`, `REGLE_ORDRE` ; égalités (date d'annonce, parrainages, proximité) et
     « Aucun parrainage publié » ; copie de l'ordre retirée de `build-site.mjs` ; rubrique « L'ordre d'affichage » de la
     Méthodo (choix 10 à 12 et 15).
   - Acceptation :
-    - [ ] Fichier de données mélangé : même ordre sur chaque type de page, données structurées et pied de page compris (C7).
-    - [ ] Accents, majuscules, trait d'union, particule et homonymes : un cas de test chacun.
-    - [ ] La phrase est à chaque endroit du choix 15 ; plus aucune mention de « l'ordre du fichier » dans les pages (C8).
+    - [x] Fichier de données mélangé : même ordre sur chaque type de page, données structurées et pied de page compris (C7).
+    - [x] Accents, majuscules, trait d'union, particule et homonymes : un cas de test chacun.
+    - [x] La phrase est à chaque endroit du choix 15 ; plus aucune mention de « l'ordre du fichier » dans les pages (C8).
   - Vérification : `node --test tests/ordre.test.mjs`
   - Dépendances : aucune
   - Fichiers : `js/app.js`, `scripts/build-site.mjs`, `tests/ordre.test.mjs`
@@ -118,5 +118,4 @@ Avant chaque commit : `node scripts/check-data.mjs` et `node --test tests/` vert
   - Fichiers : `README.md`, `CLAUDE.md`, pages générées, `tasks/todo.md`
 
 ## Relevés de construction
-
-À compléter pendant la construction.
+- T1 : la règle vaut aussi pour les anciens prétendants et les pressentis (listes sans bord : ordre alphabétique du nom). Deux tests de `retraits.test.mjs` attendaient l'ordre du fichier : seul l'ordre attendu change.

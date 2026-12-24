@@ -153,8 +153,8 @@ test('C10 : même gabarit pour tous, avec les textes exacts de chaque cas', asyn
   assert.deepEqual(lignes(bloc).map((li) => compact(li.textContent)), [
     `Camille Dupont (Un parti) retrait le 3 décembre 2026 ${S} soutient Alix Martin ${S}`,
     `Dominique Durand (Un parti) fin de candidature le 1er novembre 2026, à l'issue d'une primaire ${S} ${AUCUN}`,
-    `Claude Petit (Un parti) jour du retrait non établi ${S} ${AUCUN}`,
     `Sacha Moreau (Un parti) jour du retrait non établi ${S} ${AUCUN}`,
+    `Claude Petit (Un parti) jour du retrait non établi ${S} ${AUCUN}`,
     `Charlie Roux (Un parti) aucune annonce de retrait trouvée (Le Quotidien, 3 décembre 2026 ↗ ; La Gazette, 1er décembre 2026 ↗) ${AUCUN}`,
   ]);
   // La plus ancienne des recherches : la seule date vraie pour toute la liste
@@ -168,8 +168,10 @@ test('C10 : données réelles : une source en lien par personne et un soutien ou
   for (const [page, doc] of Object.entries(pages)) {
     const rendues = lignes(doc);
     assert.equal(rendues.length, retires.length, page);
-    rendues.forEach((li, i) => {
-      const r = retires[i], texte = compact(li.textContent);
+    // Chacun une fois ; l'ordre est contrôlé par tests/ordre.test.mjs
+    assert.deepEqual(rendues.map((li) => li.querySelector('strong').textContent).sort(), retires.map((r) => r.nom).sort(), page);
+    rendues.forEach((li) => {
+      const r = retires.find((x) => x.nom === li.querySelector('strong').textContent), texte = compact(li.textContent);
       assert.ok(texte.startsWith(r.nom), texte);
       const attendues = [...r.sources, ...(r.ralliement ? [r.ralliement.source] : [])].map((s) => s.url);
       assert.deepEqual([...li.querySelectorAll('a')].map((a) => a.getAttribute('href')), attendues, r.nom);
