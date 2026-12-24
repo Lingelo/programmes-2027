@@ -23,6 +23,8 @@ Deux relectures par l'agent `verificateur-sources`. Ce qui suit l'emporte sur le
 - **Royal** : sa phrase du 11/10 n'était pas conditionnelle (la condition date du 12/10), mais LCP la présente comme
   l'application de la charte signée avant la primaire, donc d'un engagement antérieur, que la règle exclut.
 - **Ruffin** : a annoncé consulter ses soutiens avant Noël ; aucun résultat trouvé au 24/12. À revérifier avant la fusion.
+- **Faure** : LCP (05/11, cité pour Maurel et Guedj) écrit qu'il « ne figure pas dans cet organigramme ». Public Sénat, le
+  lendemain, publie l'organigramme complet et le nomme membre du comité politique : c'est cette source qui est retenue.
 - **Cazeneuve** : source de sa situation remplacée par Destimed, 23/12.
 
 ## Ce qui était prévu avant la relecture

@@ -103,7 +103,9 @@ citées ont été ouvertes et disent ce que le site leur fait dire ; cinq source
 **Non vérifiés ici** : C5 et C9 dans un vrai navigateur, ainsi que la hauteur et le contraste réels. Playwright est absent et
 son installation n'est pas autorisée. Le contrôle est écrit et bloquant dans `verifier-rendu.mjs` : la CI de la PR tranche.
 
-**Skill `maj-programme`** : écriture non autorisée. Remplacer la phrase « Candidat retiré : … ajout dans `retires`. » par :
+**Skill `maj-programme`** : l'écriture y est soumise à autorisation. Un script l'a modifié par erreur ; le retour en arrière
+par git a été refusé. Le fichier reste donc modifié dans le worktree, hors de tout commit. Au choix d'Angelo :
+`git restore .claude/skills/maj-programme/SKILL.md`, ou garder ce texte et le commiter. Il remplace la phrase « Candidat retiré : … ajout dans `retires`. » par :
 
 > Candidat retiré : `statut: "retiré"` et ajout dans `retires`, avec ses sources et son ralliement éventuel (README,
 > « Documenter un retrait »). Refaire aussi la recherche des « aucun ralliement » que `check-data` signale.

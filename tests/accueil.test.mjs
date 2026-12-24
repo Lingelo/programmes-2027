@@ -176,7 +176,7 @@ test('C7 : la Méthodo donne la même règle, à l’ancre « duels »', async (
   assert.equal(compact(titre.textContent), 'Les pages de duel');
   let texte = '';
   for (let e = titre.nextElementSibling; e && e.tagName !== 'H3'; e = e.nextElementSibling) texte += ` ${compact(e.textContent)}`;
-  for (const attendu of [/au moins trois mesures sourcées/, /selon la date seule/, /minuit, heure de Paris/, /se repose/, /comparateur/]) assert.match(texte, attendu);
+  for (const attendu of [/au moins trois mesures sourcées/, /selon la date seule/, /minuit, heure de Paris/, /se repose/, /comparateur/, /Dans une carte, les deux noms suivent l'ordre du site, de la gauche vers la droite/]) assert.match(texte, attendu);
   assert.doesNotMatch(compact(methodo.body.textContent), /huit paires|réunissent le plus de mesures/);
 });
 
