@@ -20,11 +20,11 @@ Avant chaque commit : `node scripts/check-data.mjs` et `node --test tests/` vert
   - Dépendances : aucune
   - Fichiers : `js/app.js`, `scripts/build-site.mjs` (ancre), `tests/accueil.test.mjs`, `css/style.css` si nécessaire
 
-- [ ] **T2 : le nombre en lice dans l'introduction** (S)
+- [x] **T2 : le nombre en lice dans l'introduction** (S)
   - Description : `nbEnLice()`, partagé par l'introduction et l'en-tête (choix 8 et 9). Le bandeau ne change pas.
   - Acceptation :
-    - [ ] Le nombre est dans l'introduction, hors de tout `aria-hidden`, et suit les données : un retrait le fait baisser.
-    - [ ] Liste officielle publiée : son effectif dans l'introduction et l'en-tête, y compris si un officiel n'a pas de fiche ;
+    - [x] Le nombre est dans l'introduction, hors de tout `aria-hidden`, et suit les données : un retrait le fait baisser.
+    - [x] Liste officielle publiée : son effectif dans l'introduction et l'en-tête, y compris si un officiel n'a pas de fiche ;
       « N candidats déclarés » du bandeau inchangé (C8).
   - Vérification : `node --test tests/accueil.test.mjs`
   - Dépendances : aucune (après T1, même fichier)

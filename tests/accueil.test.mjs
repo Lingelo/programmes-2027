@@ -179,3 +179,43 @@ test('C7 : la Méthodo donne la même règle, à l’ancre « duels »', async (
   for (const attendu of [/au moins trois mesures sourcées/, /selon la date seule/, /minuit, heure de Paris/, /se repose/, /comparateur/]) assert.match(texte, attendu);
   assert.doesNotMatch(compact(methodo.body.textContent), /huit paires|réunissent le plus de mesures/);
 });
+
+// ---------- Le nombre en lice ----------
+
+const LISTE = 'data/liste-officielle.json';
+/** Liste officielle fictive : les n premiers candidats, plus un nom sans fiche. */
+const listePubliee = (n) => ({
+  statut: 'publiee', date: '2027-03-12', decision: 'Décision fictive', url: 'https://exemple.test/decision',
+  candidats: [...enLice(donneesReelles).slice(0, n).map((c, i) => ({ id: c.id, ordre: i + 1, prenom: c.prenom, nom: c.nom })), { id: null, ordre: n + 1, prenom: 'Sans', nom: 'FICHE' }],
+});
+/** Accueil complet, avec l'en-tête et le bandeau (écrits par enTete). */
+async function lireAccueil(fichiers) {
+  const { page } = await rendre({ page: '(vueAccueil(), document.body.innerHTML)' }, { fichiers });
+  const intro = page.querySelector('.hero .chapo');
+  return { intro, nombre: intro.querySelector('[data-en-lice]'), entete: compact(page.getElementById('countdown').textContent), bandeau: compact(page.getElementById('ticker').textContent) };
+}
+
+test('C8 : le nombre en lice est du texte fixe dans l’introduction, lu par tous', async () => {
+  const { intro, nombre } = await lireAccueil({});
+  const n = enLice(donneesReelles).length;
+  assert.equal(compact(nombre.textContent), `${n} candidats en lice`);
+  const debut = `Les programmes des ${n} candidats en lice pour l'élection présidentielle 2027, mesure par mesure, avec les sources.`;
+  assert.ok(compact(intro.textContent).startsWith(debut), compact(intro.textContent));
+  assert.equal(nombre.closest('[aria-hidden], [hidden], #ticker'), null);
+  assert.match(nombre.textContent, /^\d+\u00a0candidats/, 'le nombre ne se sépare pas de son mot en fin de ligne');
+});
+
+test('C8 : le nombre suit les données : un retrait le fait baisser, dans l’introduction et l’en-tête', async () => {
+  const { nombre, entete } = await lireAccueil({ [CANDIDATS]: donnees((d) => { enLice(d)[0].statut = 'retiré'; }) });
+  const n = enLice(donneesReelles).length - 1;
+  assert.equal(compact(nombre.textContent), `${n} candidats en lice`);
+  assert.ok(entete.startsWith(`${n} candidats en lice`), entete);
+});
+
+test('C8 : liste officielle publiée : son effectif fait foi, même avec un officiel sans fiche ; le bandeau garde les déclarés', async () => {
+  const { nombre, entete, bandeau } = await lireAccueil({ [LISTE]: listePubliee(10) });
+  assert.equal(compact(nombre.textContent), '11 candidats en lice');
+  assert.ok(entete.startsWith('11 candidats en lice'), entete);
+  assert.ok(bandeau.includes(`${enLice(donneesReelles).length} candidats déclarés`), bandeau);
+  assert.ok(bandeau.includes('Liste officielle : 11 candidats'), bandeau);
+});

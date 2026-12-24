@@ -362,7 +362,7 @@ function vueAccueil() {
     <section class="hero">
       <span class="pill"><span class="dot-live"></span><span>1er tour · ${esc(dateFr(d.meta.election.tour1, { day: 'numeric', month: 'long' }))}</span></span>
       <h1>Alors comme ça, vous savez <span class="surligne-rose">pour qui voter</span>&nbsp;? <span class="surligne-noir">Comparons.</span></h1>
-      <p class="chapo">Les programmes des candidats à l'élection présidentielle 2027, mesure par mesure, <strong>avec les sources</strong>. Choisissez <span class="chip-inline">2 à 4 candidats</span> et mettez-les face à face.</p>
+      <p class="chapo">Les programmes des <strong data-en-lice>${plur(nbEnLice(), 'candidat').replace(' ', '&nbsp;')} en lice</strong> pour l'élection présidentielle 2027, mesure par mesure, <strong>avec les sources</strong>. Choisissez <span class="chip-inline">2 à 4 candidats</span> et mettez-les face à face.</p>
       <p class="hero__raccourcis"><a class="hero__aller" href="#candidats">Aller aux candidats ↓</a>${bq ? ' <a href="#boussole-accueil">La boussole ↓</a>' : ''}</p>
     </section>
 
@@ -1607,6 +1607,9 @@ function blocPositionsComparees(choisis) {
 
 // ---------- Liste officielle (Conseil constitutionnel, mars 2027) ----------
 const LO = () => state.listeOfficielle;
+// Nombre affiché avec « en lice » (introduction de l'accueil et en-tête) : une fois publiée, la liste officielle fait
+// foi, y compris pour un candidat qui n'a pas encore de fiche ici. « Candidats déclarés » (bandeau) est un autre nombre.
+const nbEnLice = () => (LO() ? LO().candidats : state.data.candidats).length;
 // « LE PEN » -> « Le Pen », « DUPONT-AIGNAN » -> « Dupont-Aignan »
 const casseNom = (s) => String(s).toLocaleLowerCase('fr').replace(/(^|[\s'’-])(\p{L})/gu, (m, sep, l) => sep + l.toLocaleUpperCase('fr'));
 const officiel = (c) => LO()?.candidats.find((x) => x.id === c.id) || null;
@@ -3051,7 +3054,7 @@ function enTete() {
     `Mis à jour le ${dateFr(maj)}`,
   ];
   document.getElementById('ticker').textContent = (morceaux.join(' · ') + ' · ').repeat(2);
-  document.getElementById('countdown').innerHTML = `<span class="dot-live"></span>${n} candidats en lice<br>1<sup>er</sup> tour dans <b>${j} jours</b>`;
+  document.getElementById('countdown').innerHTML = `<span class="dot-live"></span>${plur(nbEnLice(), 'candidat')} en lice<br>1<sup>er</sup> tour dans <b>${j} jours</b>`;
   document.getElementById('footer-update').textContent = `Dernière mise à jour : ${dateFr(maj)}`;
   // Pied de page : la liste des candidats est repliée dans le HTML (téléphone) ; sur ordinateur, la place ne manque pas.
   // (DOM simulé de la génération : pas de matchMedia, le HTML généré reste replié.)
