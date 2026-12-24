@@ -21,8 +21,9 @@ Le succès : aucune différence de présentation entre candidats sans règle éc
 | 14 candidats placés sur la boussole ; un nom sans place est abandonné sans rien dire (`placer`, dans `svgBoussole`) | **Lu** (`js/app.js`) |
 | Le dessin mesure environ 246 px de large à 320 px, 301 à 375, 460 au plus | **Calculé** d'après le CSS, pas mesuré dans un navigateur |
 | À une taille lisible (12 px), les 14 noms ne tiennent pas à 320 px, ni en unités équivalentes à 375 px | **Prototype** du 24/12/2026 : recherche épuisée sans solution, sur les emplacements essayés |
-| À partir d'environ 344 px de dessin, les 14 noms tiennent | **Prototype** : solution en 14 essais, largeur de texte estimée |
-| Avec 16 candidats placés, tous les noms tiennent 13 fois sur 20 ; avec 18, 2 fois sur 20 | **Prototype**, positions fictives |
+| Sur un dessin de 460 px, les 14 noms tiennent, avec des noms de 12,9 px | **Prototype**, largeur de texte estimée avec prudence |
+| À cette taille, tous les noms tiennent encore 19 fois sur 20 avec 16 candidats placés, 12 fois avec 18, 5 fois avec 24. Avec des noms de 16 px : 9, 4 et 0 fois | **Prototype**, positions fictives |
+| Candidats mis en avant, à 12 px sur un dessin de 246 px : un seul tient toujours (14 sur 14) ; deux, 87 paires sur 91 ; quatre, 271 groupes sur 334 testés. Les trois zones de loupe tiennent | **Prototype** |
 | Les libellés d'axes font environ 8 px à 320 px | **Calculé** |
 | Les trois tableaux du comparateur laissent le navigateur choisir les largeurs | **Lu** (`css/style.css`, `.matrice`) |
 | L'ordre du fichier sert aussi à l'adresse des duels, aux égalités (date d'annonce, parrainages, proximité), à « Aucun parrainage publié » et, recopié, à `build-site.mjs` | **Lu** |
@@ -30,7 +31,8 @@ Le succès : aucune différence de présentation entre candidats sans règle éc
 | Candidats en lice : 421 positions France-Vote sourcées, dont 134 d'avant 2025 (la plus ancienne : 1998), aucune sans date | **Calculé** sur `data/francevote.json` du 23/12/2026 |
 | En comptant les candidats retirés : 472 positions, dont 143 d'avant 2025 (la demande disait « au moins 141 ») | **Calculé** |
 | 18 positions relevées par le site : 15 de 2026, 3 sans date (site de campagne de Francis Lalanne). La Méthodo dit pourtant « Une source sans date n'est pas acceptée » | **Calculé** |
-| Les mesures n'ont pas de date de source dans les données, seulement une adresse | **Lu** |
+| Les mesures et les résumés « en un coup d'œil » n'ont pas de date de source dans les données, seulement une adresse. Les 10 mesures de Francis Lalanne viennent de la même page sans date que ses positions | **Lu** |
+| Quand un résumé manque, le comparateur affiche la position de France-Vote : 6 cases reposent sur une source d'avant 2025 | **Calculé** |
 | Le robot lance `check-data` avant `build-site`, et la CI ne lance pas `node --test` | **Lu** (`.github/workflows/`) |
 | Avant ce lot : 272 tests verts ; `check-data` vert, avec 4 avertissements | **Mesuré** |
 | Playwright n'est pas une dépendance du projet : la CI l'installe | **Lu** |
@@ -43,15 +45,16 @@ Le succès : aucune différence de présentation entre candidats sans règle éc
 
    | Largeur du dessin | Sans action du lecteur | Exemples d'écran |
    |---|---|---|
-   | moins de 344 px | aucun nom | 320, 375, 390 px |
-   | 344 px ou plus | tous les noms, reliés à leur point par un trait s'ils en sont éloignés | 768, 1280 px |
+   | moins de 430 px | aucun nom | 320, 375, 390 px |
+   | 430 px ou plus | tous les noms, reliés à leur point par un trait s'ils en sont éloignés | 768, 1280 px |
 
    | Option écartée | Pourquoi |
    |---|---|
    | Tous les noms sur téléphone | ils ne tiennent pas à une taille lisible (prototype) |
    | Initiales dans des points agrandis, avec légende | ce ne sont pas des noms, et des points deux fois plus grands s'écartent davantage de leur vraie position |
 
-   Conséquence assumée : sur téléphone, il faut toucher un point ou ouvrir la liste pour lire un nom.
+   Conséquence assumée : sur téléphone, il faut toucher un point ou ouvrir la liste pour lire un nom. Le seuil de 430 px
+   garde des noms de 12 px au moins, assez petits pour laisser de la place à d'autres candidats.
 
 2. **L'invariant est dans le calcul.** Le placement rend tous les noms ou une liste vide, jamais une partie. Si de nouveaux
    candidats rendent le dessin trop dense, plus aucun nom n'est affiché, à aucune largeur. La recherche est bornée par un
@@ -62,12 +65,15 @@ Le succès : aucune différence de présentation entre candidats sans règle éc
 
    Le seuil est une règle CSS sur la largeur du dessin (*container query*) : il marche sans JavaScript. Un navigateur qui
    ne la connaît pas n'affiche aucun nom, jamais une partie.
-4. **Après une action** : le candidat choisi est nommé dans le dessin et dans le panneau. Sur grand écran, les autres noms ne
-   bougent pas. La loupe, ouverte par le lecteur, nomme les candidats de la zone à toutes les largeurs : tous, ou aucun
-   s'ils ne tiennent pas (le panneau les liste déjà).
+4. **Après une action** : le candidat choisi est nommé dans le dessin et dans le panneau. Son point est marqué par un
+   contour, sans grossir : les autres points et les autres noms ne bougent pas. Les points s'estompent, pas les
+   noms. La loupe, ouverte par le lecteur, nomme les candidats de la zone à toutes les largeurs : tous, ou aucun s'ils ne
+   tiennent pas (le panneau les liste déjà).
 5. **Lisibilité** : noms de 12 px au moins et libellés d'axes de 11 px au moins, à l'écran, dès 320 px.
 6. **Même composant, même règle** sur `candidats/` et `statistiques/`. Sur une fiche et dans le comparateur, seuls les
-   candidats de la page sont nommés : c'est leur sujet. Leurs noms suivent la même taille minimale.
+   candidats de la page sont mis en avant : c'est leur sujet. Une fiche nomme toujours le sien. Dans le comparateur, les
+   deux à quatre noms sont tous dans le dessin, ou aucun ; dans tous les cas, ils sont listés juste dessous avec la couleur
+   de leur point.
 
 ### Le comparateur
 
@@ -102,8 +108,10 @@ Le succès : aucune différence de présentation entre candidats sans règle éc
 16. **Trois provenances, trois phrases**, dans une rubrique « De quand datent les sources » (nouvelle ancre stable
     `dates-sources`). Les nombres sont calculés au rendu, jamais écrits :
 
-    > - **Mesures et résumés « en un coup d'œil »** : relevés par le site, d'après une source publiée depuis 2025 qui les
-    >   attribue au candidat pour 2027. Cette date est vérifiée à la lecture ; le site n'enregistre que l'adresse.
+    > - **Mesures et résumés « en un coup d'œil »** : relevés par le site, d'après une source qui les attribue au candidat
+    >   pour 2027 : publiée depuis 2025, ou page de son programme 2027 sans date de publication. Ce point est vérifié à la
+    >   lecture ; le site n'enregistre que l'adresse. Dans le comparateur, un résumé manquant est remplacé par la position
+    >   de France-Vote, dont la source peut être plus ancienne.
     > - **Positions reprises de France-Vote** : France-Vote choisit ses sources, et certaines sont plus anciennes. Sur
     >   421 positions sourcées, 287 ont une source datée de 2025 ou après, 134 une source antérieure, la plus ancienne de
     >   1998. Le site les reprend telles quelles, et elles comptent dans les calculs. Une source ancienne montre ce qui
@@ -117,7 +125,8 @@ Le succès : aucune différence de présentation entre candidats sans règle éc
     ce que montrent les données.
 18. **« Depuis 2025 » plutôt que « 2025 ou 2026 »** : la seconde formule deviendrait fausse dès le 1er janvier 2027.
 19. **L'année est visible à côté de chaque position datée**, pour tous et quel que soit son âge : aucune alerte ni couleur, ce
-    serait un jugement. Position sans date : « sans date ».
+    serait un jugement. « Sans date » s'affiche pour une position de France-Vote ou relevée dont la source n'en a pas. Un
+    résumé du site n'affiche rien : c'est le site qui n'a pas enregistré la date, la source en a peut-être une.
 
     | Endroit | Aujourd'hui | Après |
     |---|---|---|
@@ -135,7 +144,8 @@ Le succès : aucune différence de présentation entre candidats sans règle éc
     | Cas | Résultat |
     |---|---|
     | Un nombre ou une année de la rubrique diffère du recomptage | erreur |
-    | Phrase de la Méthodo qui donne une période de sources sans dire de quelle provenance elle parle (l'ancienne `meta.regle`, par exemple) | erreur, avec la phrase |
+    | Période de sources (« sources datées de 2025-2026 », « 2025 ou 2026 », « depuis 2025 »…) écrite hors d'un passage rattaché à une provenance, comme dans l'ancienne `meta.regle` | erreur, avec la phrase |
+    | La même formule dans un texte que le site recopie (avertissement de France-Vote, titres des documents perdus) | aucune erreur : ce n'est pas notre texte |
     | Position relevée par le site avec une source d'avant 2025 | erreur, avec le candidat et la proposition |
     | France-Vote : plus de source ancienne, nouvelle source ancienne, source sans date | le texte s'adapte, aucune erreur |
     | France-Vote : date illisible | comptée comme « sans date », avertissement |
@@ -180,7 +190,7 @@ node scripts/verifier-rendu.mjs --rapide        # rendu réel (Playwright : inst
 |---|---|---|
 | C1 | À 320, 375 et 1280 px, noms visibles sans action : tous ou aucun, sur l'accueil, `candidats/` et `statistiques/`, avec et sans JavaScript | `node scripts/verifier-rendu.mjs --rapide`, en CI |
 | C2 | Le placement rend tous les noms ou aucun, sans chevauchement (nom, point, trait), de 1 à 31 candidats ; deux exécutions identiques | `node --test tests/boussole.test.mjs` |
-| C3 | Données actuelles : les noms sont tous affichés à 1280 px ; quand ils sont masqués, la phrase du choix 3 est visible | idem pour le calcul ; `verifier-rendu` en CI |
+| C3 | Données actuelles : les noms sont tous affichés à 768 et 1280 px ; quand ils sont masqués, la phrase du choix 3 est visible | idem pour le calcul ; `verifier-rendu` en CI |
 | C4 | Noms ≥ 12 px et axes ≥ 11 px à l'écran, à 320, 375 et 1280 px ; rien de coupé ni superposé, loupe et candidat choisi compris | `node scripts/verifier-rendu.mjs --rapide`, en CI |
 | C5 | 2, 3 et 4 candidats, à 320, 375, 768 et 1280 px : largeurs de colonne égales à 1 px près dans chaque tableau et dans les cartes, aucun contenu hors de sa case | idem |
 | C6 | Les tableaux du comparateur ont une disposition fixe et des colonnes de candidats sans largeur propre | `node --test tests/comparateur.test.mjs` |
@@ -189,7 +199,7 @@ node scripts/verifier-rendu.mjs --rapide        # rendu réel (Playwright : inst
 | C9 | Chaque adresse de duel d'avant ce lot existe encore, avec le contenu et le `canonical` de la nouvelle ; plan du site sans doublon | idem, après `node scripts/build-site.mjs` |
 | C10 | Les nombres de la Méthodo sont ceux des données, retirés exclus | `node --test tests/dates-sources.test.mjs` |
 | C11 | `check-data` échoue si le texte et les données se contredisent, et passe dans chaque cas France-Vote du choix 20 | idem, dont de bout en bout |
-| C12 | L'année est lisible, sans survol ni action, près de chaque position d'avant 2025, sur la fiche, le comparateur et les pages thème | idem ; scène animée : `verifier-rendu` en CI |
+| C12 | L'année est un texte visible, jamais un simple survol, près de chaque position d'avant 2025, sur la fiche, le comparateur et les pages thème (dans un bloc replié : dès qu'il est ouvert) | idem ; scène animée : `verifier-rendu` en CI |
 | C13 | Mesures, positions, sources, biographies et `data/francevote.json` inchangés ; `.claude/` aussi | `git diff origin/main -- data/ .claude/` ne montre que `meta.regle` ; `node scripts/dater-programmes.mjs` n'écrit rien |
 | C14 | Tout est vert, pages régénérées | `node scripts/check-data.mjs` ; `node --test tests/` ; second `build-site` le même jour sans différence |
 
@@ -204,8 +214,8 @@ node scripts/verifier-rendu.mjs --rapide        # rendu réel (Playwright : inst
 
 1. **Rien n'est mesuré dans un vrai navigateur avant la CI.** Les largeurs du dessin et des textes sont estimées. C1, C4 et
    C5 ne seront prouvés que par la CI de la pull request, et un échec la bloque.
-2. **Les noms peuvent disparaître du grand écran** quand d'autres candidats atteindront 15 positions sourcées (voir les
-   faits). C'est la règle « tous ou aucun » qui s'applique ; `verifier-rendu` le signale par un avertissement.
+2. **Les noms peuvent disparaître du grand écran** quand d'autres candidats atteindront 15 positions sourcées : le risque
+   devient réel vers 18 candidats placés (voir les faits). C'est la règle « tous ou aucun » qui s'applique ; `verifier-rendu` le signale par un avertissement.
 3. **À égalité de proximité, l'ordre affiché change** : aujourd'hui, seule la fiche de Gabriel Attal est touchée parmi les
    quatre plus proches (Bertrand passe devant Lisnard, tous deux à 81 %). Aucun pourcentage ne change.
 4. **La ligne ajoutée à la scène animée** prend de la hauteur, jusqu'à sept noms pour une question. Sur un petit téléphone,

@@ -39,7 +39,7 @@ Avant chaque commit : `node scripts/check-data.mjs` et `node --test tests/` vert
     `scripts/lib-periodes.mjs` branché dans `check-data` (choix 16 à 18 et 20).
   - Acceptation :
     - [ ] Nombres de la page égaux au recomptage, retirés exclus ; texte juste avec zéro source ancienne et avec une seule (C10).
-    - [ ] Un test par ligne du choix 20. De bout en bout : ancienne `meta.regle` remise, puis nombre faussé : échec qui cite la
+    - [ ] Un test par ligne du choix 20, dont un avertissement de France-Vote qui cite 2025 : aucune erreur. De bout en bout : ancienne `meta.regle` remise, puis nombre faussé : échec qui cite la
       phrase ; données France-Vote modifiées sans régénérer les pages : aucun échec (C11).
     - [ ] Ancre `dates-sources` dans `ANCRES_METHODO` et dans le commentaire des ancres.
   - Vérification : `node --test tests/dates-sources.test.mjs` ; `node scripts/check-data.mjs`
@@ -52,7 +52,8 @@ Avant chaque commit : `node scripts/check-data.mjs` et `node --test tests/` vert
     autres questions, ligne de la scène animée) (choix 19).
   - Acceptation :
     - [ ] Chaque position d'avant 2025 des données a son année en texte visible, pas seulement dans un `title` (C12).
-    - [ ] Source perdue : année gardée ; source sans date : « sans date » ; même présentation quel que soit l'âge dans les tableaux.
+    - [ ] Source perdue : année gardée ; France-Vote ou relevé sans date : « sans date » ; résumé du site : rien d'ajouté ; même
+      présentation quel que soit l'âge dans les tableaux.
     - [ ] Scène animée : hauteur réservée pour la question la plus chargée, la scène ne saute pas d'une question à l'autre.
   - Vérification : `node --test tests/dates-sources.test.mjs tests/affichage-sources.test.mjs`
   - Dépendances : T3
@@ -79,17 +80,19 @@ Avant chaque commit : `node scripts/check-data.mjs` et `node --test tests/` vert
   - Description : `placerNoms`, fonction pure, à la place du placement partiel pour la vue entière et la loupe (choix 2 et 4).
   - Acceptation :
     - [ ] De 1 à 31 candidats, dont des dessins trop denses : tous ou aucun, sans chevauchement, résultat reproductible (C2).
-    - [ ] Données actuelles : tous placés (C3). Choisir un candidat ne déplace pas les autres noms.
-    - [ ] Fiche et comparateur : les candidats de la page restent tous nommés.
+    - [ ] Données actuelles : tous placés à 8,4 unités (C3), zones de loupe à 14,6. Choisir un candidat ne déplace ni les
+      points ni les autres noms, et son contour ne touche aucun nom.
+    - [ ] Fiche : le candidat est nommé, pour chacun. Comparateur : tous ou aucun dans le dessin, et toujours la liste des noms
+      avec leur couleur dessous.
   - Vérification : `node --test tests/boussole.test.mjs`
   - Dépendances : T1
   - Fichiers : `js/app.js`, `tests/boussole.test.mjs`
 
 - [ ] **T7 : les noms à l'écran, selon la largeur du dessin** (M)
-  - Description : seuil de 344 px, phrase du choix 3, tailles minimales des noms et des axes, contrôle dans le navigateur
+  - Description : seuil de 430 px, phrase du choix 3, tailles minimales des noms et des axes, contrôle dans le navigateur
     (choix 1, 3, 5 et 6).
   - Acceptation :
-    - [ ] `verifier-rendu`, aussi en `--rapide` : 320, 375 et 1280 px, trois pages, avec et sans JavaScript : noms visibles = 0
+    - [ ] `verifier-rendu`, aussi en `--rapide` : 320, 375, 768 et 1280 px, trois pages, avec et sans JavaScript : noms visibles = 0
       ou tous, tailles réelles, rien de coupé ni superposé (C1, C4). Loupe ouverte et candidat choisi à 320 et 1280 px.
     - [ ] Phrase visible si et seulement si les noms sont masqués ; aucun nom sur grand écran : avertissement (C3).
     - [ ] Un test montre que cette mesure détecte un nom manquant ; aucun seuil existant modifié.

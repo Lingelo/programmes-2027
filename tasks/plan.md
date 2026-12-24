@@ -32,10 +32,16 @@ T3 Méthodo et contrôle ──► T4 années visibles ────────�
 - **Pages aux anciennes adresses** : une page complète, rendue par la même fonction, avec un `canonical` différent. Comme
   `vueComparer` trie les candidats choisis, le contenu est identique sans code particulier.
 - **Placement des noms : fonction pure**, séparée de `svgBoussole`, pour la tester sans DOM.
-- **Deux groupes de noms dans le SVG**, « tous » et « choisi ». Le CSS montre l'un ou l'autre selon la largeur de
-  `.bq__dessin` (`container-type: inline-size`). Sans prise en charge : le groupe « tous » reste masqué.
-- **Le contrôle du texte lit des repères**, pas des phrases devinées : chaque provenance de la Méthodo porte
-  `data-periode="mesures|francevote|relevees|demande"`, chaque nombre `data-fait="…"`.
+- **Deux groupes de noms dans le SVG**, calculés tous les deux : « tous » (8,4 unités, pour un dessin de 430 px ou plus) et
+  « mis en avant » (14,6 unités : 12 px sur un dessin de 246 px). Le CSS choisit selon la largeur de `.bq__dessin`
+  (`container-type: inline-size`). Sans prise en charge : le groupe « tous » reste masqué. Sur un grand dessin, un nom mis
+  en avant peut rétrécir en CSS : ancré du côté de son point, il reste dans la place calculée.
+- **Choisir un candidat ne change pas les rayons** : aujourd'hui, le sien passe de 6 à 10 et `etalerPoints` déplace ses
+  voisins. Seul le contour change, et sa largeur est comptée dans les obstacles dès le départ.
+- **Le contrôle du texte lit des repères** : chaque provenance de la Méthodo porte
+  `data-periode="mesures|francevote|relevees|demande"`, chaque nombre `data-fait="…"`. Hors de ces repères, il cherche les
+  formules de période, sinon l'ancienne `meta.regle` passerait. Les textes recopiés (`fv.avertissement`,
+  `documentsPerdus()`) portent `data-externe` et sont ignorés : le robot écrit le premier.
 
 ## Interfaces
 
@@ -47,10 +53,10 @@ candidatsTries()                  // inchangé à l'appel ; ne dépend plus de l
 choisisTries()                    // candidats du comparateur, dans l'ordre du site
 
 ANNEE_CAMPAGNE = 2025             // seule valeur ; un test la compare à PREMIER_JOUR de scripts/lib-retraits.mjs
-anneeSource(src)                  // « 2022 », ou « sans date » si la date manque ou est illisible
+anneeSource(src)                  // « 2022 » ou « sans date » ; jamais appelée pour un résumé du site (adresse seule)
 periodesSources()                 // { francevote: { total, recentes, anciennes, sansDate, plusAncienne }, relevees: {…} }
 
-placerNoms(points, { taille, essaisMax })   // [{ id, x, y, ancre, trait }] pour TOUS les points, ou []
+placerNoms(points, { nommes, taille, essaisMax })   // [{ id, x, y, ancre, trait }] pour TOUS les « nommes », ou []
 
 // scripts/lib-periodes.mjs — n'importe rien de js/app.js : c'est le recomptage indépendant
 compterPeriodes({ candidats, francevote, complements })
@@ -61,14 +67,15 @@ controlerPeriodes({ html, candidats, francevote, complements })   // { erreurs, 
 
 ```
 emplacements d'un nom : 16 directions × 8 distances (0 à 86 unités), dans le cadre, hors de tout point
+                        et de tout trait de rappel vers une vraie position
 incompatibles         : deux noms qui se touchent, un trait qui traverse un nom ou un autre trait
 recherche             : le candidat qui a le moins d'emplacements d'abord, retour arrière, 3 000 essais au plus
 échec                 : liste vide
 ```
 
-Mesuré : 14 essais et quelques millisecondes sur les vraies données (police de 10,5 unités, largeur estimée à 0,62 fois la
-taille par caractère), au plus 85 ms sur les cas fictifs. Seuil : 12 px ÷ 10,5 unités × 300 unités = 343 px, arrondi à 344.
-Le prototype ne tenait pas compte des traits de rappel vers la vraie position : à ajouter aux obstacles.
+Largeur d'un caractère estimée à 0,68 fois la taille, par prudence : un texte réel peut dépasser une estimation plus courte.
+Seuil : 12 px ÷ 8,4 unités × 300 unités = 429 px, arrondi à 430. Une taille de 10,5 unités (seuil de 343 px) a été écartée :
+elle garderait les noms sur les écrans de 418 à 503 px, mais ne tient que 4 fois sur 20 avec 18 candidats, au lieu de 12.
 
 ### Largeurs du comparateur
 
@@ -89,6 +96,7 @@ par candidat, à ajuster d'après « Opposition nette ↗ 2022 » et « avatar +
 | Un texte SVG masqué a un rectangle vide, que `verifier-rendu` croirait « coupé au bord » | Moyen | ignorer les textes non rendus, et vérifier à part leur nombre (0 ou tous) : le contrôle reste aussi strict |
 | Des tests existants attendent l'ancien ordre ou l'ordre des clics | Faible | les corriger seulement si la spec change la règle, en le notant dans `tasks/todo.md` |
 | Libellés d'axes agrandis qui se touchent à 320 px | Faible | passer sur deux lignes ; contrôlé par C4 |
+| Dessin de moins de 430 px à 768 ou 1280 px, contrairement au calcul : plus aucun nom | Moyen | C3 le vérifie en CI ; élargir la colonne du dessin, sans réduire la taille minimale |
 | 36 pages de plus : génération et `check-data` plus longs | Faible | mesurer avant et après en T2 |
 
 ## Questions ouvertes
