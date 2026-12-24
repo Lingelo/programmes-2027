@@ -10,7 +10,8 @@
 //  - à 375 px, le nombre de candidats en lice hors du premier écran de l'accueil ;
 //  - des duels du jour différents entre la page générée et le navigateur ;
 //  - « Qui pense quoi » : une source ancienne que la scène animée ne nomme pas, ou une scène qui saute d'une question à l'autre ;
-//  - comparateur : des colonnes de candidats de largeurs différentes, ou un contenu hors de sa case.
+//  - comparateur : des colonnes de candidats de largeurs différentes, ou un contenu hors de sa case ;
+//  - boussole : une partie seulement des noms visible, un nom de moins de 12 px, un libellé d'axe de moins de 11 px.
 //
 // Usage :
 //   node scripts/verifier-rendu.mjs            (toutes les fiches, un duel sur six, pages principales, 4 largeurs)
@@ -22,7 +23,7 @@ import { readFile, readdir } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { mesurerColonnes } from './lib-rendu.mjs';
+import { mesurerColonnes, mesurerNoms } from './lib-rendu.mjs';
 import { PREMIER_JOUR } from './lib-retraits.mjs';
 
 const RACINE = fileURLToPath(new URL('../', import.meta.url));
@@ -364,7 +365,8 @@ for (const w of largeurs) {
         if (nav.scrollWidth > nav.clientWidth + 1 || cachees.length) out.push(`menu : rubrique(s) cachée(s) : ${cachees.join(', ') || '(défilement)'}`);
       }
       document.querySelectorAll('svg.boussole').forEach((svg, k) => {
-        const textes = [...svg.querySelectorAll('text')].map((t) => ({ t: t.textContent, r: t.getBoundingClientRect() }));
+        const textes = [...svg.querySelectorAll('text')].map((t) => ({ t: t.textContent, r: t.getBoundingClientRect() }))
+          .filter(({ r }) => r.width); // noms masqués par le CSS : comptés à part (mesurerNoms)
         const points = [...svg.querySelectorAll('.bp__point')].map((c) => c.getBoundingClientRect());
         for (let i = 0; i < textes.length; i++) for (let j = i + 1; j < textes.length; j++)
           if (inter(textes[i].r, textes[j].r)) out.push(`boussole ${k} : « ${textes[i].t} » chevauche « ${textes[j].t} »`);
@@ -447,6 +449,45 @@ for (const w of LARGEURS_TABLEAU) {
     for (const x of new Set(await page.evaluate(etatTableau))) problemes.push(`${etiquette} ${x}`);
   }
   await page.close();
+}
+
+// Boussole : tous les noms ou aucun, aussi en mode --rapide. Sans action du lecteur, avec et sans JavaScript ; puis chaque
+// candidat choisi et chaque loupe ouverte, au plus petit et au plus grand écran ; enfin deux fiches et un comparateur.
+const LARGEURS_NOMS = [320, 375, 768, 1280];
+for (const w of LARGEURS_NOMS) {
+  for (const js of [true, false]) {
+    const ctx = await navigateur.newContext({ viewport: { width: w, height: 900 }, javaScriptEnabled: js });
+    const page = await ctx.newPage();
+    const ouvrir = async (u) => {
+      await page.goto(ORIGINE + u, { waitUntil: js ? 'networkidle' : 'load' });
+      if (js) await page.waitForFunction(() => document.documentElement.dataset.rendu, null, { timeout: 5000 }).catch(() => problemes.push(`${w} /${u} rendu jamais terminé`));
+      await page.evaluate(() => document.fonts.ready);
+    };
+    const noter = (u, quoi, r) => { for (const x of new Set(r.problemes)) problemes.push(`${String(w).padEnd(5)} /${u} boussole${js ? '' : ' sans JavaScript'}${quoi} : ${x}`); };
+    for (const u of ['', 'candidats/', 'statistiques/']) {
+      await ouvrir(u);
+      const r = await page.evaluate(mesurerNoms, { attendu: 'tous-ou-aucun' });
+      noter(u, '', r);
+      if (w >= 768 && !r.visibles) avertissements.push(`${String(w).padEnd(5)} /${u} boussole : plus aucun nom sur grand écran (${r.places} candidats placés, dessin trop dense ?)`);
+      if (u || !js || ![320, 1280].includes(w)) continue;
+      const cliquer = (selecteur) => page.evaluate((s) => document.querySelector(s).click(), selecteur);
+      for (const id of await page.evaluate(() => [...document.querySelectorAll('.bq__liste [data-bq-sel]')].map((b) => b.dataset.bqSel))) {
+        await cliquer(`.bq__liste [data-bq-sel="${id}"]`);
+        noter(u, `, « ${id} » choisi`, await page.evaluate(mesurerNoms, { attendu: 'choisi', id }));
+        await cliquer(`.bq__liste [data-bq-sel="${id}"]`); // second clic : désélection
+      }
+      for (const z of await page.evaluate(() => [...document.querySelectorAll('.bq__zones [data-bq-loupe]')].map((b) => b.dataset.bqLoupe))) {
+        await cliquer(`[data-bq-loupe="${z}"]`);
+        noter(u, `, loupe ${z}`, await page.evaluate(mesurerNoms, { attendu: 'tous-ou-aucun' }));
+        await cliquer('[data-bq-loupe="sortir"]');
+      }
+    }
+    if (js) for (const u of [...fichesTableau, `comparer/?c=${fichesTableau.map((f) => f.split('/')[1]).join(',')}`]) {
+      await ouvrir(u);
+      noter(u, '', await page.evaluate(mesurerNoms, { attendu: 'page' }));
+    }
+    await ctx.close();
+  }
 }
 
 // Comparateur : colonnes égales à 2, 3 et 4 candidats, aussi en mode --rapide. Contenus inégaux exprès : les noms les plus

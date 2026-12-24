@@ -613,7 +613,7 @@ body:has(> .tray:not([hidden])) .footer { padding-bottom: 110px; }
 .bq__dessin { container-type: inline-size; }
 .bp__noms--tous { display: none; }
 .bp__noms--tous .bp__nom { font-size: 8.4px; stroke-width: 2px; }
-.bp__noms--tous .bp__nom--choisi { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 1.5px; }
+.bp__noms--tous .bp__nom--choisi { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 1.5px; text-decoration-skip-ink: none; }
 .bq__sans-noms { margin: 8px 0 0; }
 .bq__legende { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: .88rem; font-weight: 700; }
 .bq__legende li { display: flex; align-items: center; gap: 6px; }

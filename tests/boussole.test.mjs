@@ -233,3 +233,9 @@ test('C1, C4 : la mesure du navigateur détecte un nom manquant, une phrase abse
   assert.match(mesurer({ deplacer: (e, noms) => (e === noms[1] ? noms[0].getBoundingClientRect() : null) }).problemes.join(), /chevauche/);
   assert.match(mesurer({ visibles: () => false, phrase: true, options: { attendu: 'choisi', id: placesActuels[0].id } }).problemes.join(), /choisi mais pas nommé/);
 });
+
+test('la Méthodo dit la règle des noms : pour tous, ou pour aucun', async () => {
+  const texte = (await calculer("(vueMethodo(), app.querySelector('#grille').textContent)")).replace(/\s+/g, ' ');
+  assert.match(texte, /pour tous les candidats placés, ou pour aucun/);
+  assert.match(texte, /masqués pour tous, la page le dit/);
+});

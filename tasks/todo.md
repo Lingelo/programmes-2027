@@ -88,14 +88,14 @@ Avant chaque commit : `node scripts/check-data.mjs` et `node --test tests/` vert
   - Dépendances : T1
   - Fichiers : `js/app.js`, `tests/boussole.test.mjs`
 
-- [ ] **T7 : les noms à l'écran, selon la largeur du dessin** (M)
+- [x] **T7 : les noms à l'écran, selon la largeur du dessin** (M)
   - Description : seuil de 430 px, phrase du choix 3, tailles minimales des noms et des axes, contrôle dans le navigateur
     (choix 1, 3, 5 et 6).
   - Acceptation :
-    - [ ] `verifier-rendu`, aussi en `--rapide` : 320, 375, 768 et 1280 px, trois pages, avec et sans JavaScript : noms visibles = 0
+    - [x] `verifier-rendu`, aussi en `--rapide` : 320, 375, 768 et 1280 px, trois pages, avec et sans JavaScript : noms visibles = 0
       ou tous, tailles réelles, rien de coupé ni superposé (C1, C4). Loupe ouverte et candidat choisi à 320 et 1280 px.
-    - [ ] Phrase visible si et seulement si les noms sont masqués ; aucun nom sur grand écran : avertissement (C3).
-    - [ ] Un test montre que cette mesure détecte un nom manquant ; aucun seuil existant modifié.
+    - [x] Phrase visible si et seulement si les noms sont masqués ; aucun nom sur grand écran : avertissement (C3).
+    - [x] Un test montre que cette mesure détecte un nom manquant ; aucun seuil existant modifié.
   - Vérification : `node --test tests/boussole.test.mjs` ; exécution réelle par la CI
   - Dépendances : T6
   - Fichiers : `js/app.js`, `css/style.css`, `scripts/verifier-rendu.mjs`, `tests/boussole.test.mjs`
@@ -124,3 +124,4 @@ Avant chaque commit : `node scripts/check-data.mjs` et `node --test tests/` vert
 - T4 : Playwright et Chromium installés sur ce poste (--no-save, package.json inchangé) : les contrôles navigateur tournent aussi ici. verifier-rendu --rapide vert sur une copie générée ; scène animée regardée à 375 px. La ligne de la scène nomme aussi les sources sans date. Suite complète : 306 réussis, 0 échec.
 - T5 : Largeurs mesurées dans Chromium (écart de 0 px) : 146 px de libellés et 206 px au moins par candidat dès 720 px ; 122 et 160 px sur téléphone, pour qu'une colonne entière tienne à côté des libellés dès 320 px. Conséquence : sur téléphone, l'année passe sous « Opposition nette ». Ajouts : invitation à faire glisser au-dessus des tableaux sur téléphone, et mots des libellés jamais coupés. Le contrôle navigateur a d'abord trouvé un vrai défaut : « Service-public ↗ » sortait de sa case. Suite complète : 311 réussis, 0 échec.
 - T6 : Les 14 noms tiennent à 8,4 unités, reliés par un trait quand ils sont éloignés. Le libellé « Loupe ×N » sort du dessin et passe dans la barre au-dessus : un obstacle de moins. Une page fiche nomme toujours son candidat ; si le nom choisi en plus ne tient pas, le panneau le donne. L'infobulle de survol ne peut plus être coupée au bord.
+- T7 : Mesuré dans Chromium à 320, 375, 768 et 1280 px, avec et sans JavaScript, 14 candidats choisis un par un et 3 loupes : aucun défaut. Contre-épreuve sur une copie : un nom masqué, des colonnes automatiques et la ligne des sources retirée sont bien refusés. Le contrôle a d'abord trouvé deux défauts réels : libellés d'axe trop serrés à 320 px (interligne augmenté, dessin de 336 à 342 unités de haut).
