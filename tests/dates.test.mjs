@@ -354,6 +354,58 @@ describe('de bout en bout', { concurrency: 4 }, () => {
     assert.doesNotMatch(reason, /sans nouvelle date/);
   });
 
+  test('refresh-programmes : seul le candidat dont le contenu a changé est daté', async (t) => {
+    const dossier = await copieProjet(t);
+    // Faux SDK, sans réseau : rend la réponse prévue pour le candidat nommé dans la consigne, sinon échoue.
+    // node_modules et @anthropic-ai deviennent de vrais dossiers : le vrai SDK n'est pas touché.
+    const modules = join(dossier, 'node_modules');
+    const sdk = join(modules, '@anthropic-ai/sdk');
+    await rm(modules);
+    await mkdir(sdk, { recursive: true });
+    for (const nom of await readdir(join(RACINE, 'node_modules'))) if (nom !== '@anthropic-ai') await symlink(join(RACINE, 'node_modules', nom), join(modules, nom));
+    await writeFile(join(sdk, 'package.json'), '{"name":"@anthropic-ai/sdk","type":"module","exports":"./index.js"}');
+    await writeFile(join(sdk, 'index.js'), `
+      import { readFileSync } from 'node:fs';
+      const reponses = JSON.parse(readFileSync(new URL('./reponses.json', import.meta.url), 'utf8'));
+      const finalMessage = async (consigne) => {
+        const nom = Object.keys(reponses).find((n) => consigne.includes('Candidat : ' + n + ' ('));
+        if (!nom) throw new Error('panne simulée');
+        return { stop_reason: 'end_turn', content: [{ type: 'text', text: '\`\`\`json\\n' + JSON.stringify(reponses[nom]) + '\\n\`\`\`' }] };
+      };
+      export default class { beta = { messages: { stream: ({ messages }) => ({ finalMessage: () => finalMessage(messages[0].content) }) } }; }`);
+
+    const donnees = await lireDonnees(dossier);
+    // Le schéma de réponse accepte 8 mesures par thème au plus
+    const [modifie_, identique, remisEnForme, enPanne] = avecMesures(donnees).filter((c) => Object.values(c.propositions).every((l) => l.length <= 8));
+    const reponse = (c) => structuredClone({ changements: 'aucun', slogan: c.slogan, statut: c.statut, programme: c.programme, phares: c.phares, positions: c.positions, propositions: c.propositions, sources: c.sources.slice(0, 10) });
+    const [r1, r2, r3] = [modifie_, identique, remisEnForme].map(reponse);
+    premiere(r1).pop();
+    r2.slogan = 'Un autre slogan';
+    premiere(r3).reverse();
+    for (const m of premiere(r3)) m.detail = m.detail.replaceAll(' ', '\u00a0').replaceAll('\'', '’');
+    const nom = (c) => `${c.prenom} ${c.nom}`;
+    await writeFile(join(sdk, 'reponses.json'), JSON.stringify({ [nom(modifie_)]: r1, [nom(identique)]: r2, [nom(remisEnForme)]: r3 }));
+
+    const jour = jourParis();
+    const r = await node(dossier, 'refresh-programmes.mjs', [[modifie_, identique, remisEnForme, enPanne].map((c) => c.id).join(',')]);
+    assert.equal(r.code, 0, r.stderr);
+    assert.equal(r.stdout.match(/ok$/gm)?.length, 3, r.stdout);
+    assert.match(r.stdout, /panne simulée/);
+
+    const apres = await lireDonnees(dossier);
+    const lu = (c) => apres.candidats.find((x) => x.id === c.id);
+    assert.equal(lu(modifie_).programmeModifieLe, jour);
+    assert.equal(lu(modifie_).programmeEmpreinte, empreinte(lu(modifie_)));
+    assert.equal(lu(identique).slogan, 'Un autre slogan', 'la réponse a bien été appliquée');
+    assert.equal(lu(identique).programmeModifieLe, identique.programmeModifieLe);
+    assert.equal(lu(remisEnForme).programmeModifieLe, remisEnForme.programmeModifieLe);
+    assert.deepEqual(lu(enPanne), enPanne);
+    assert.equal(apres.meta.contenuMisAJour, jour);
+
+    const controleDonnees = await node(dossier, 'check-data.mjs');
+    assert.equal(controleDonnees.code, 0, controleDonnees.stderr);
+  });
+
   test('une option inconnue est refusée, sans écriture', async (t) => {
     const dossier = await copieProjet(t);
     const donnees = await lireDonnees(dossier);

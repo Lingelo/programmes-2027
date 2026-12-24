@@ -8,6 +8,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import Anthropic from '@anthropic-ai/sdk';
 import { z } from 'zod';
+import { dater, jourParis } from './lib-dates.mjs';
 
 const DATA = new URL('../data/candidats.json', import.meta.url);
 const data = JSON.parse(await readFile(DATA, 'utf8'));
@@ -33,7 +34,7 @@ const Reponse = z.object({
 const client = new Anthropic();
 const filtre = process.argv[2]?.split(',');
 const cibles = data.candidats.filter((c) => !filtre || filtre.includes(c.id));
-const aujourdhui = new Date().toISOString().slice(0, 10);
+const aujourdhui = jourParis();
 
 const SYSTEM = `Tu tiens à jour un comparateur non partisan des programmes de l'élection présidentielle française de 2027.
 Règles :
@@ -99,6 +100,7 @@ for (const c of cibles) {
       slogan: r.slogan, statut: r.statut, programme: r.programme, phares: r.phares,
       positions: r.positions, propositions: r.propositions, sources: r.sources,
     });
+    dater([c], aujourdhui); // seulement si les mesures ou les positions ont changé
     resume.push(`- **${c.prenom} ${c.nom}** : ${r.changements}`);
     console.log('ok');
   } catch (e) {
