@@ -47,14 +47,14 @@ Avant chaque commit : `node scripts/check-data.mjs` et `node --test tests/` vert
   - Fichiers : `js/app.js`, `data/candidats.json` (`meta.regle` seulement), `scripts/lib-periodes.mjs`,
     `scripts/check-data.mjs`, `tests/dates-sources.test.mjs` ; une ligne dans `scripts/build-site.mjs` (ancre)
 
-- [ ] **T4 : l'année à côté de chaque position** (M)
+- [x] **T4 : l'année à côté de chaque position** (M)
   - Description : `anneeSource` dans le comparateur (40 propositions, « En un coup d'œil ») et « Qui pense quoi » (axe fixe,
     autres questions, ligne de la scène animée) (choix 19).
   - Acceptation :
-    - [ ] Chaque position d'avant 2025 des données a son année en texte visible, pas seulement dans un `title` (C12).
-    - [ ] Source perdue : année gardée ; France-Vote ou relevé sans date : « sans date » ; résumé du site : rien d'ajouté ; même
+    - [x] Chaque position d'avant 2025 des données a son année en texte visible, pas seulement dans un `title` (C12).
+    - [x] Source perdue : année gardée ; France-Vote ou relevé sans date : « sans date » ; résumé du site : rien d'ajouté ; même
       présentation quel que soit l'âge dans les tableaux.
-    - [ ] Scène animée : hauteur réservée pour la question la plus chargée, la scène ne saute pas d'une question à l'autre.
+    - [x] Scène animée : hauteur réservée pour la question la plus chargée, la scène ne saute pas d'une question à l'autre.
   - Vérification : `node --test tests/dates-sources.test.mjs tests/affichage-sources.test.mjs`
   - Dépendances : T3
   - Fichiers : `js/app.js`, `css/style.css`, `tests/dates-sources.test.mjs`, `scripts/verifier-rendu.mjs`
@@ -121,3 +121,4 @@ Avant chaque commit : `node scripts/check-data.mjs` et `node --test tests/` vert
 - T1 : la règle vaut aussi pour les anciens prétendants et les pressentis (listes sans bord : ordre alphabétique du nom). Deux tests de `retraits.test.mjs` attendaient l'ordre du fichier : seul l'ordre attendu change.
 - T2 : 325 adresses de duel d'avant ce lot, 0 absente ; 19 ont une nouvelle adresse canonique, avec le même contenu. Génération complète : 48,6 s pour 374 pages et 36 aux anciennes adresses ; `check-data` : 1,4 s (copie temporaire, 24/12/2026). Les pages du dépôt sont régénérées en T8.
 - T3 : Contrôle du texte (scripts/lib-periodes.mjs) : 14 tests, dont un de bout en bout sur le vrai check-data. Suite complète : 300 réussis, 0 échec. « Chaque source est ouverte et lue » précisé : celles choisies par le site.
+- T4 : Playwright et Chromium installés sur ce poste (--no-save, package.json inchangé) : les contrôles navigateur tournent aussi ici. verifier-rendu --rapide vert sur une copie générée ; scène animée regardée à 375 px. La ligne de la scène nomme aussi les sources sans date. Suite complète : 306 réussis, 0 échec.

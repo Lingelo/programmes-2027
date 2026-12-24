@@ -999,7 +999,7 @@ function celluleEnjeu(c, e, notes) {
   const src = f.sources?.[pid];
   // Lecture indicative de France-Vote (sans source publiée) : affichée telle quelle, mais grisée et nommée comme telle
   if (!estSourcee(f, pid)) return `<span class="indicatif">${chip(v)}<br><span class="small" title="${esc(prop.texte)}">${esc(prop.court)}</span> <span class="mono small">(France-Vote, lecture indicative sans source)</span></span>`;
-  return `${chip(v)}<br><span class="small" title="${esc(prop.texte)}">${esc(prop.court)}</span> <span class="mono small">(${f.origine === 'francevote' ? 'France-Vote' : 'relevé'}, ${sourceHtml(src.url, 'source', { src, notes })})</span>`;
+  return `${chip(v)}<br><span class="small" title="${esc(prop.texte)}">${esc(prop.court)}</span> <span class="mono small">(${f.origine === 'francevote' ? 'France-Vote' : 'relevé'}, ${sourceEtAnnee(src, 'source', { notes })})</span>`;
 }
 
 // ---------- Positions sourcées : la seule base des calculs ----------
@@ -1073,6 +1073,14 @@ const ANNEE_CAMPAGNE = 2025;
 const SANS_DATE = 'sans date';
 const anneeSource = (src) => /^((?:19|20)\d{2})(-(0[1-9]|1[0-2])(-(0[1-9]|[12]\d|3[01]))?)?$/.exec(String(src?.date ?? ''))?.[1] ?? SANS_DATE;
 const estAncienne = (src) => Number(anneeSource(src)) < ANNEE_CAMPAGNE; // « sans date » : faux
+// Date complète, ou « sans date » : une date illisible n'est pas recopiée
+const dateSource = (src) => (anneeSource(src) === SANS_DATE ? SANS_DATE : dateFr(String(src.date)));
+// Case d'un tableau : le lien et l'année de la source, avec la même présentation quel que soit son âge. L'année est hors
+// du lien : elle reste quand le document est perdu, avant la mention, qui se termine par le numéro de la note.
+function sourceEtAnnee(src, contenu, options) {
+  const annee = `<span class="annee">${anneeSource(src)}</span>`, source = sourceHtml(src.url, contenu, { ...options, src });
+  return estPerdue(src.url) ? `${annee} ${source}` : `${source}&nbsp;${annee}`;
+}
 // Positions sourcées des candidats en lice, par provenance et par âge de source. Affichées dans la Méthodo, et recomptées
 // à part par scripts/lib-periodes.mjs (check-data).
 function periodesSources() {
@@ -1549,7 +1557,7 @@ function lignePosition(p, f) {
   const sourcee = estSourcee(f, p.id);
   return `<div class="pos${sourcee ? '' : ' pos--indicatif'}" data-pos="${p.id}"${sourcee ? '' : ' data-indicatif=""'}>
     <div class="pos__texte"><strong>${esc(p.court)}</strong><span>${esc(p.texte)}</span>
-      ${sourcee ? sourceHtml(src.url, `source : ${esc(src.editeur || new URL(src.url).hostname)}${src.date ? `, ${esc(dateFr(src.date))}` : ''} ↗`, { src }) : '<span class="pos__indicatif">lecture indicative, sans source publiée</span>'}</div>
+      ${sourcee ? sourceHtml(src.url, `source : ${esc(src.editeur || new URL(src.url).hostname)}, ${esc(dateSource(src))} ↗`, { src }) + (estPerdue(src.url) && dateSource(src) === SANS_DATE ? ` <span class="annee">(${SANS_DATE})</span>` : '') : '<span class="pos__indicatif">lecture indicative, sans source publiée</span>'}</div>
     ${chip(v)}
   </div>`;
 }
@@ -1608,7 +1616,7 @@ function blocPositionsComparees(choisis) {
     const f = fvDe(c), v = f?.brutes?.[p.id];
     if (typeof v !== 'number') return `<td>${chip(undefined)}</td>`;
     if (!estSourcee(f, p.id)) return `<td class="case-indicative" data-indicatif=""><span class="indicatif" title="Lecture indicative de France-Vote, sans source publiée : hors calculs">${chip(v)}</span><span class="vh"> (lecture indicative, sans source)</span></td>`;
-    return `<td>${chip(v)} ${sourceHtml(f.sources[p.id].url, '↗', { src: f.sources[p.id], attrs: ' aria-label="source"', notes })}</td>`;
+    return `<td>${chip(v)} ${sourceEtAnnee(f.sources[p.id], '↗', { attrs: ' aria-label="source"', notes })}</td>`;
   };
   // Les propositions où au moins un des candidats choisis a une position sourcée d'abord ;
   // celles où aucun n'en a sont regroupées dans un bloc replié (lectures indicatives seulement, ou rien).
@@ -1629,7 +1637,7 @@ function blocPositionsComparees(choisis) {
     <section class="section">
       <h2 class="section-titre">Les ${nb} propositions face à face ${aide('grille', 'D\'où viennent ces positions ?')}${proxi?.p != null ? ` · proximité ${proxi.p}&nbsp;% ${aide('proximite', 'Comment est calculée la proximité ?')}` : ''}</h2>
       ${legendeNiveaux()}
-      <p class="small" style="margin:0 0 10px">Positions sourcées en clair, avec leur source (↗). <span class="indicatif-cle">Grisé, en pointillés</span>&nbsp;: lecture indicative de France-Vote, sans source publiée, qui n'entre dans aucun calcul. ${choisis.length === 2 ? (proxi.p != null ? `Proximité calculée sur ${plur(proxi.n, 'proposition')} où les deux ont une position sourcée.` : `Proximité non calculée&nbsp;: ${plur(proxi.n, 'proposition')} avec une position sourcée des deux côtés (il en faut ${MIN_COMMUNES}).`) : ''}</p>
+      <p class="small" style="margin:0 0 10px">Positions sourcées en clair, avec leur source (↗) et l'année de cette source. <span class="indicatif-cle">Grisé, en pointillés</span>&nbsp;: lecture indicative de France-Vote, sans source publiée, qui n'entre dans aucun calcul. ${choisis.length === 2 ? (proxi.p != null ? `Proximité calculée sur ${plur(proxi.n, 'proposition')} où les deux ont une position sourcée.` : `Proximité non calculée&nbsp;: ${plur(proxi.n, 'proposition')} avec une position sourcée des deux côtés (il en faut ${MIN_COMMUNES}).`) : ''}</p>
       ${nbPrincipal ? `
       <div class="matrice-wrap">
         <table class="matrice matrice--pos">
@@ -2170,7 +2178,7 @@ const sourcePosition = (c, pid) => { const f = fvDe(c); return estSourcee(f, pid
 function libelleSource(s) {
   let hote = '';
   try { hote = new URL(s.url).hostname.replace(/^www\./, ''); } catch { /* adresse invalide : rien */ }
-  return `${s.editeur || hote}${s.date ? `, ${dateFr(s.date)}` : ''}`;
+  return `${s.editeur || hote}, ${dateSource(s)}`;
 }
 function repartitionQuestion(p, cands) {
   const v = (c) => fvDe(c)?.positions?.[p.id];
@@ -2211,7 +2219,7 @@ function blocQuiPenseQuoi(t) {
     if (estPerdue(s.url)) return `<span class="qpq__item" title="${esc(`${c.prenom} ${c.nom} : ${NIVEAUX[v]}. Source : ${citation(s.url, s)} — ${MENTION_PERDUE}`)}">${contenu}${notes.appel(s.url, s)}</span>`;
     return `<a class="qpq__item" href="${esc(s.url)}" target="_blank" rel="noopener" title="${esc(`${c.prenom} ${c.nom} : ${NIVEAUX[v]}. Source : ${libelleSource(s)}`)}">${contenu}<span class="vh"> (source : ${esc(libelleSource(s))})</span></a>`;
   };
-  const place = (c, p, v, notes) => `<li>${lienSource(c, p, v, `${visage(c)}<span class="qpq__nom">${esc(c.nom)}</span>`, notes)}</li>`;
+  const place = (c, p, v, notes) => `<li>${lienSource(c, p, v, `${visage(c)}<span class="qpq__nom">${esc(c.nom)}</span> <span class="annee">${anneeSource(sourcePosition(c, p.id))}</span> `, notes)}</li>`;
   const etape = (r, i, _, notes = notesPerdues()) => `
         <li class="qpq__etape" data-prop="${r.p.id}">
           <p class="qpq__num">${n > 1 ? `Question ${i + 1} sur ${n} · ` : ''}${esc(r.p.court)} · ${texteNbSourcees(r.nb)}</p>
@@ -2226,7 +2234,7 @@ function blocQuiPenseQuoi(t) {
   const autre = (r, i, _, notes = notesPerdues()) => `
           <li class="qpq__autre" data-prop="${r.p.id}">
             <p class="qpq__autre-q"><strong>${esc(r.p.court)}</strong> · ${esc(r.p.texte)} <span class="qpq__autre-nb">(${texteNbSourcees(r.nb)})</span></p>
-            ${r.nb ? `<ul class="qpq__autre-pos">${r.groupes.filter((g) => g.cs.length).map((g) => `<li>${chip(g.v)} ${g.cs.map((c) => lienSource(c, r.p, g.v, esc(`${c.prenom} ${c.nom}`), notes)).join(', ')}</li>`).join('')}</ul>${notes.bloc()}` : ''}
+            ${r.nb ? `<ul class="qpq__autre-pos">${r.groupes.filter((g) => g.cs.length).map((g) => `<li>${chip(g.v)} ${g.cs.map((c) => lienSource(c, r.p, g.v, `${esc(`${c.prenom} ${c.nom}`)} <span class="annee">(${anneeSource(sourcePosition(c, r.p.id))})</span>`, notes)).join(', ')}</li>`).join('')}</ul>${notes.bloc()}` : ''}
           </li>`;
   const intro = repli
     ? `<strong>Peu de positions sourcées sur ce thème</strong>&nbsp;: aucune question n'en réunit ${SEUIL_QPQ}. ${n > 1 ? `Voici les ${n} questions les plus renseignées` : 'Voici la question la plus renseignée'} de la grille des ${nbPropsGrille()} propositions&nbsp;: une lecture très partielle (nombre de positions sourcées indiqué pour chaque question).`
@@ -2235,6 +2243,7 @@ function blocQuiPenseQuoi(t) {
     <section class="section carte qpq" id="qui-pense-quoi" style="${styleTheme(t)}" data-theme="${t.id}" data-repli="${repli}" aria-labelledby="titre-qpq">
       <h2 class="section-titre" id="titre-qpq">${picto(t)}Qui pense quoi ${aide('grille', 'D\'où viennent ces positions ?')}</h2>
       <p class="qpq__intro">${intro} Chaque visage suit la position <strong>sourcée</strong> du candidat. Un visage par candidat, même taille pour tous, sans classement. ${aideTexte('qui-pense-quoi', 'Pourquoi ces questions ?')}</p>
+      <p class="small qpq__cle-annee">Sous chaque nom&nbsp;: l'année de la source.</p>
       <ol class="qpq__etapes">${axe.map(etape).join('')}</ol>
       ${ecartees.length ? `
       <details class="qpq__autres">
@@ -2283,6 +2292,7 @@ function activerQuiPenseQuoi() {
           <div class="qpq__colonnes" aria-hidden="true">${AXE_NIVEAUX.map((v) => `<div class="qpq__colonne qpq__colonne--${classeNiveau(v)}"><span class="qpq__entete" title="${NIVEAUX[v]}"><span class="qpq__entete-long">${NIVEAUX[v]}</span><span class="qpq__entete-court">${NIVEAUX_COURTS[v]}</span></span></div>`).join('')}</div>
           ${cands.map((c) => `<button type="button" class="qpq__v" data-id="${c.id}">${visage(c)}</button>`).join('')}
         </div>
+        <p class="qpq__anciennes"></p>
         <details class="qpq__sans"><summary></summary><ul class="qpq__visages qpq__visages--gris"></ul></details>
         <div class="qpq__info" aria-live="polite"></div>
       </div>`;
@@ -2291,11 +2301,27 @@ function activerQuiPenseQuoi() {
   sec.classList.add('qpq--anime');
   const el = (s) => piste.querySelector(s);
   const sceneEl = el('.qpq__scene'), plateau = el('.qpq__plateau'), question = el('.qpq__question'), info = el('.qpq__info');
-  const sansEl = el('.qpq__sans');
+  const sansEl = el('.qpq__sans'), anciennes = el('.qpq__anciennes');
   const faces = new Map([...piste.querySelectorAll('.qpq__v')].map((b) => [b.dataset.id, b]));
   const etat = { i: -1, sel: null, pas: 300, pos: [], taille: '' };
   const aideInfo = '<p class="qpq__aide">Touchez ou survolez un visage&nbsp;: nom, position et source.</p>';
   info.innerHTML = aideInfo;
+
+  // Pas de place pour une année sous chaque visage : une ligne nomme les sources anciennes, même règle pour tous
+  function texteAnciennes(r) {
+    const cs = r.groupes.flatMap((g) => g.cs).map((c) => ({ nom: c.nom, src: sourcePosition(c, r.p.id) }));
+    const vieilles = cs.filter((x) => estAncienne(x.src)), sansDate = cs.filter((x) => anneeSource(x.src) === SANS_DATE);
+    return `${vieilles.length ? `Sources d'avant ${ANNEE_CAMPAGNE}\u00a0: ${vieilles.map((x) => `${x.nom}\u00a0${anneeSource(x.src)}`).join(', ')}.` : `Aucune source datée d'avant ${ANNEE_CAMPAGNE}.`}${sansDate.length ? ` Sans date\u00a0: ${sansDate.map((x) => x.nom).join(', ')}.` : ''}`;
+  }
+  // Hauteur d'un texte réservée pour la plus longue des questions : la scène ne saute pas de l'une à l'autre
+  function reserver(e, texteDe) {
+    e.style.minHeight = '';
+    const avant = e.textContent;
+    let h = 0;
+    for (const r of reps) { e.textContent = texteDe(r); h = Math.max(h, e.offsetHeight); }
+    e.textContent = avant;
+    e.style.minHeight = `${h}px`;
+  }
 
   // Mise en page : taille des visages (une seule pour tout le thème, d'après le groupe le plus chargé de toutes ses
   // questions), places de chaque visage pour chaque question, hauteur de la piste. Lectures d'abord, écritures ensuite.
@@ -2305,13 +2331,9 @@ function activerQuiPenseQuoi() {
     const tray = document.getElementById('tray');
     const bas = tray && !tray.hidden ? tray.offsetHeight + 16 : 0;
     const haut = parseFloat(getComputedStyle(sceneEl).top) || 0;
-    // Libellé de la question : hauteur réservée = la plus longue des questions (la scène ne saute pas)
-    question.style.minHeight = '';
-    const avant = question.textContent;
-    let hq = 0;
-    for (const r of reps) { question.textContent = r.p.texte; hq = Math.max(hq, question.offsetHeight); }
-    question.textContent = avant;
-    question.style.minHeight = `${hq}px`;
+    // Avant de mesurer la place prise hors du plateau (horsPlateau)
+    reserver(question, (r) => r.p.texte);
+    reserver(anciennes, texteAnciennes);
     const entete = Math.max(...[...piste.querySelectorAll('.qpq__entete')].map((e) => e.offsetHeight)) + 8;
     // Hors plateau : tout le reste de la scène, compteur des candidats sans position compté fermé (l'ouvrir ne doit
     // pas rapetisser les visages)
@@ -2409,6 +2431,7 @@ function activerQuiPenseQuoi() {
     sansEl.querySelector('ul').innerHTML = r.sans.map((c) => `<li><span class="qpq__item">${visage(c)}<span class="qpq__nom">${esc(c.nom)}</span></span></li>`).join('');
     if (sansEl.open) ajusterPiste();
     question.textContent = r.p.texte;
+    anciennes.textContent = texteAnciennes(r);
     if (change && !immediat) { question.classList.remove('qpq__question--entre'); void question.offsetWidth; question.classList.add('qpq__question--entre'); }
     piste.querySelectorAll('.qpq__point').forEach((b, k) => b.setAttribute('aria-current', k === i ? 'step' : 'false'));
     piste.querySelector('[data-pas="-1"]').disabled = i === 0;
@@ -2785,6 +2808,7 @@ function vueMethodo() {
         <li data-periode="francevote"><strong>Positions reprises de France-Vote</strong>&nbsp;: ${agesFV}</li>
         <li data-periode="relevees"><strong>Positions relevées par le site</strong>&nbsp;: ${agesReleves}</li>
       </ul>
+      <p>L'année de la source est écrite à côté de chaque position reprise de France-Vote ou relevée par le site. ${g('Sans date')} veut dire que la source n'en donne pas. Un résumé du site n'a pas d'année, puisque sa date n'est pas enregistrée.</p>
       <h3>Source sans date, ou document plus en ligne</h3>
       <p>Pour ce que relève le site, une page sans date n'est acceptée que si elle présente le programme 2027 du candidat.</p>
       <p>Chaque lundi, un robot demande toutes les adresses citées, celles de France-Vote comme celles du site. Il relève celles qui répondent par une erreur ou qui mènent à une autre page. Chaque cas est ensuite relu&nbsp;; en attendant, le lien reste. Le robot ne retire jamais un lien lui-même.</p>

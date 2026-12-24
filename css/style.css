@@ -294,6 +294,8 @@ main { display: block; max-width: 1100px; margin: 0 auto; padding: 22px 16px 120
 .source-perdue, .pos__texte .source-perdue { font-family: var(--mono); font-size: .75rem; font-weight: 400; line-height: 1.4; color: var(--gris); text-transform: none; letter-spacing: 0; overflow-wrap: anywhere; }
 .panneau .source-perdue { color: #c9b77a; }
 .prop > .source-perdue { display: block; margin-top: 4px; }
+/* Année de la source d'une position : une seule présentation, quel que soit son âge (une couleur serait un jugement) */
+.annee { font-family: var(--mono); font-size: .75rem; font-weight: 400; white-space: nowrap; }
 .appel-note { position: relative; font-family: var(--mono); font-size: .7rem; font-weight: 700; line-height: 1; margin-left: 2px; }
 .notes-perdues { margin: 10px 0 0; padding-left: 1.7em; font-family: var(--mono); font-size: .75rem; color: var(--gris); }
 .notes-perdues li + li { margin-top: 4px; }
@@ -1010,6 +1012,9 @@ th[aria-sort] .tri { text-decoration: underline; }
 .qpq__item .visage { --f: 32px; }
 a.qpq__item:hover .visage { box-shadow: 0 0 0 3px var(--encre); }
 .qpq__nom { white-space: nowrap; }
+.qpq__cle-annee { margin: 0 0 14px; }
+.qpq--anime .qpq__cle-annee { display: none; } /* la scène animée a sa propre ligne : .qpq__anciennes */
+.qpq__anciennes { margin: 6px 0 0; font-family: var(--mono); font-size: .75rem; line-height: 1.3; }
 .qpq__vide { align-self: center; font-family: var(--mono); font-size: .74rem; color: #4a4a4a; }
 /* Candidats sans position sourcée : un compteur repliable (fermé : une ligne), visages gris dedans */
 .qpq__sans { margin-top: 8px; }

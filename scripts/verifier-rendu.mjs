@@ -8,7 +8,8 @@
 //  - les pastilles de position qui passent sur deux lignes ;
 //  - le tableau des coordonnées qui, une fois ouvert, élargit la page ou garde sa dernière colonne cachée ;
 //  - à 375 px, le nombre de candidats en lice hors du premier écran de l'accueil ;
-//  - des duels du jour différents entre la page générée et le navigateur.
+//  - des duels du jour différents entre la page générée et le navigateur ;
+//  - « Qui pense quoi » : une source ancienne que la scène animée ne nomme pas, ou une scène qui saute d'une question à l'autre.
 //
 // Usage :
 //   node scripts/verifier-rendu.mjs            (toutes les fiches, un duel sur six, pages principales, 4 largeurs)
@@ -20,6 +21,7 @@ import { readFile, readdir } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { PREMIER_JOUR } from './lib-retraits.mjs';
 
 const RACINE = fileURLToPath(new URL('../', import.meta.url));
 const rapide = process.argv.includes('--rapide');
@@ -245,7 +247,7 @@ async function controlerAccueil(page, w) {
 // sort du plateau, chaque groupe est dans sa colonne. Axe statique (sans animation, sans JavaScript) : aucun visage
 // sur un autre. Longueurs (scène plus haute que l'écran, page très longue) : avertissements seulement.
 const MAX_ECRANS_THEME = 9; // hauteur de page, en écrans, au-delà de laquelle on avertit (mesuré : 7,4 au plus, déc. 2026)
-function etatQpq() {
+function etatQpq(annee) {
   const out = [];
   const inter = (a, b) => a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1;
   const piste = document.querySelector('.qpq__piste');
@@ -279,6 +281,14 @@ function etatQpq() {
     const cx = (f.r.left + f.r.right) / 2;
     if (!col || cx < col.left || cx > col.right) out.push(`visage « ${f.id} » (${lib}) hors de sa colonne`);
   });
+  // Sources anciennes : la ligne sous les visages nomme les mêmes que l'axe statique (masqué, mais présent dans la page)
+  const ligne = piste.querySelector('.qpq__anciennes');
+  const lue = ligne?.textContent.replace(/\s+/g, ' ') || '';
+  if (!ligne?.getBoundingClientRect().height || !lue) out.push('ligne des sources anciennes absente ou invisible');
+  else for (const x of document.querySelectorAll('.qpq__etapes > .qpq__etape')[+piste.dataset.etape].querySelectorAll('.qpq__niveaux .qpq__item')) {
+    const nom = x.querySelector('.qpq__nom').textContent, a = x.querySelector('.annee').textContent;
+    if (Number(a) < annee && !lue.includes(`${nom} ${a}`)) out.push(`source ancienne non nommée : « ${nom} ${a} »`);
+  }
   const scene = piste.querySelector('.qpq__scene').getBoundingClientRect();
   if (scene.height > innerHeight + 1) out.push(`ALERTE : scène plus haute que l'écran (${Math.round(scene.height)} px)`);
   return out;
@@ -304,6 +314,7 @@ async function controlerTheme(page) {
   if (ecrans > MAX_ECRANS_THEME) out.push(`${ALERTE}page thème longue de ${ecrans.toFixed(1)} écrans (au-delà de ${MAX_ECRANS_THEME})`);
   const n = await page.evaluate(() => +(document.querySelector('.qpq__piste')?.dataset.n || 0));
   if (!n) return out;
+  const hauteurs = new Set(); // de la ligne des sources anciennes : réservée, donc la même à chaque question
   for (let i = 0; i < n; i++) {
     // Défilement jusqu'au milieu de l'étape i, puis attente de la fin du glissement
     await page.evaluate((k) => {
@@ -316,8 +327,10 @@ async function controlerTheme(page) {
     await attendreAnimations(page);
     const etape = await page.evaluate(() => +document.querySelector('.qpq__piste').dataset.etape);
     if (etape !== i) out.push(`qui pense quoi : étape ${etape + 1} affichée au lieu de ${i + 1}`);
-    out.push(...(await page.evaluate(etatQpq)).map((x) => (x.startsWith(ALERTE) ? x.replace(ALERTE, `${ALERTE}qui pense quoi, question ${i + 1} : `) : `qui pense quoi, question ${i + 1} : ${x}`)));
+    out.push(...(await page.evaluate(etatQpq, +PREMIER_JOUR.slice(0, 4))).map((x) => (x.startsWith(ALERTE) ? x.replace(ALERTE, `${ALERTE}qui pense quoi, question ${i + 1} : `) : `qui pense quoi, question ${i + 1} : ${x}`)));
+    hauteurs.add(await page.evaluate(() => document.querySelector('.qpq__anciennes')?.offsetHeight));
   }
+  if (hauteurs.size > 1) out.push(`qui pense quoi : la ligne des sources anciennes change de hauteur (${[...hauteurs].join(', ')} px)`);
   await page.evaluate(() => scrollTo(0, 0));
   return out;
 }

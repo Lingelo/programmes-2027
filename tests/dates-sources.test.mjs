@@ -193,3 +193,143 @@ test('C11 : check-data refuse l’ancienne règle et un nombre faussé ; il acce
   const robot = essayer(FV, (s) => { const d = JSON.parse(s); dater(d, (i, date) => (i % 3 ? date : i % 2 ? '1975' : null)); return JSON.stringify(d); });
   assert.equal(robot.ok, true, robot.sortie);
 });
+
+// ---------- L'année près de chaque position (choix 19) ----------
+
+const RELUS = 'data/liens-relus.json';
+/** Texte lisible sans survol : ni attribut title, ni texte réservé aux lecteurs d'écran. */
+const visible = (el) => { const x = el.cloneNode(true); x.querySelectorAll('.vh').forEach((e) => e.remove()); return compact(x.textContent); };
+async function pages(d, vues) {
+  const corps = Object.entries(vues).map(([nom, vue]) => `r[${JSON.stringify(nom)}] = (${vue}, app.innerHTML);`).join(' ');
+  const r = await valeursCalculees({ donnees: d, extraction: `(() => { const r = {}; ${corps} return JSON.stringify(r); })()` });
+  return Object.fromEntries(Object.entries(r).map(([nom, h]) => [nom, new JSDOM(h).window.document]));
+}
+/** Toutes les positions sourcées : [id, proposition, source], France-Vote et relevées. */
+const toutes = (d) => actifs.flatMap(({ id }) => {
+  const f = d[FV].candidats[id] || d[COMP].candidats[id];
+  return Object.entries(f?.positions || {}).filter(([p, v]) => typeof v === 'number' && f.sources?.[p]).map(([p]) => [id, p, f.sources[p]]);
+});
+const anneeAttendue = (s) => s.date?.slice(0, 4) || 'sans date';
+const themes = reelles[CANDIDATS].themes;
+const ids = actifs.map((c) => c.id);
+const groupes = Array.from({ length: Math.ceil(ids.length / 4) }, (_, i) => ids.slice(i * 4, i * 4 + 4));
+const VUES = {
+  ...Object.fromEntries(ids.map((id) => [id, `vueCandidat(${JSON.stringify(id)})`])),
+  ...Object.fromEntries(groupes.map((g, i) => [`duel${i}`, `vueComparer(${JSON.stringify(g.join(','))})`])),
+  ...Object.fromEntries(themes.map((t) => [`theme/${t.id}`, `vueTheme(${JSON.stringify(t.id)})`])),
+};
+const nomDe = (id) => actifs.find((c) => c.id === id);
+/** Premier élément pour chaque valeur d'un attribut : une seule recherche par page (elles sont grandes). */
+const index = new Map();
+function parAttribut(doc, selecteur, attribut) {
+  const cle = index.get(doc) || index.set(doc, {}).get(doc);
+  return cle[selecteur] ||= new Map([...doc.querySelectorAll(selecteur)].map((e) => [e.getAttribute(attribut), e]));
+}
+/** Texte de chaque endroit où cette position est écrite : fiche, comparateur, page thème (si une page cite la question). */
+function endroits(rendu, id, pid) {
+  const out = { fiche: visible(parAttribut(rendu[id], '[data-pos]', 'data-pos').get(pid)) };
+  const i = groupes.findIndex((g) => g.includes(id));
+  const ligne = parAttribut(rendu[`duel${i}`], '.matrice--pos tr[data-prop]', 'data-prop').get(pid), table = ligne.closest('table');
+  const colonne = [...table.querySelectorAll('thead th')].findIndex((th) => th.querySelector('.th-cand')?.textContent.trim().endsWith(nomDe(id).nom));
+  out.comparateur = visible(ligne.children[colonne]);
+  for (const t of themes) {
+    const question = parAttribut(rendu[`theme/${t.id}`], '.qpq [data-prop]', 'data-prop').get(pid);
+    const item = question && [...question.querySelectorAll('.qpq__item')].filter((x) => !x.closest('.qpq__sans')).find((x) => visible(x).includes(nomDe(id).nom));
+    if (item) out[t.id] = visible(item);
+  }
+  return out;
+}
+
+test('C12 : l’année de la source est écrite près de chaque position, sur la fiche, le comparateur et les pages thème', async () => {
+  const rendu = await pages({}, VUES);
+  let enTheme = 0;
+  for (const [id, pid, s] of toutes(reelles)) {
+    const e = endroits(rendu, id, pid);
+    for (const [lieu, t] of Object.entries(e)) assert.ok(t.includes(anneeAttendue(s)), `${id}/${pid}, ${lieu} : « ${anneeAttendue(s)} » absent de « ${t} »`);
+    if (Object.keys(e).length > 2) enTheme++;
+  }
+  assert.ok(enTheme > 50, `${enTheme} positions trouvées sur une page thème`);
+});
+
+test('C12 : source perdue : l’année reste ; sans date : « sans date » partout', async () => {
+  const s = sourceesFV(reelles[FV]).find(([id, p]) => themes.some((t) => t.grille?.includes(p)) && ids.includes(id));
+  const [id, pid] = s;
+  const relus = { adresses: { [s[2].url]: { decision: 'perdue', reluLe: '2026-12-24', constat: 'Test.', citation: { titre: null, editeur: 'X', date: null } } } };
+  // Seulement les pages de ce candidat et de cette question
+  const vues = Object.fromEntries(Object.entries(VUES).filter(([n]) => n === id || n === `duel${groupes.findIndex((g) => g.includes(id))}` || n.startsWith('theme/')));
+  for (const date of ['2019-03-02', null, 'printemps 2026']) for (const perdue of [true, false]) {
+    const d = donnees(({ fv }) => { fv.candidats[id].sources[pid] = { ...s[2], date }; });
+    if (perdue) d[RELUS] = relus;
+    const attendu = date === '2019-03-02' ? '2019' : 'sans date';
+    for (const [lieu, t] of Object.entries(endroits(await pages(d, vues), id, pid))) assert.ok(t.includes(attendu), `${date}, perdue : ${perdue}, ${lieu} : « ${t} »`);
+  }
+});
+
+test('C12 : « En un coup d’œil » : année pour une position de France-Vote, rien d’ajouté pour un résumé du site', async () => {
+  const rendu = await pages({}, Object.fromEntries(Object.entries(VUES).filter(([n]) => n.startsWith('duel'))));
+  let resumes = 0, reprises = 0;
+  Object.values(rendu).forEach((doc, i) => {
+    const lignes = [...doc.querySelector('table.matrice').querySelectorAll('tbody tr')];
+    reelles[CANDIDATS].enjeux.forEach((e, j) => groupes[i].forEach((id) => {
+      const noms = [...doc.querySelectorAll('table.matrice thead')][0].querySelectorAll('.th-cand');
+      const k = [...noms].findIndex((x) => x.textContent.trim().endsWith(nomDe(id).nom));
+      const td = lignes[j].querySelectorAll('td')[k], resume = nomDe(id).positions?.[e.id];
+      if (resume) { resumes++; assert.equal(visible(td), compact(`${resume.valeur} ↗`)); }
+      else if (td.querySelector('a')) { reprises++; assert.match(visible(td), /source ((19|20)\d\d|sans date)\)$/); }
+    }));
+  });
+  assert.ok(resumes > 10 && reprises > 5, `${resumes} résumés, ${reprises} positions reprises`);
+});
+
+test('C12 : même présentation quel que soit l’âge de la source', async () => {
+  const sansAnnee = async (date) => (await valeursCalculees({
+    donnees: donnees(({ fv }) => dater(fv, () => date)), extraction: `JSON.stringify(${JSON.stringify(Object.values(VUES).filter((v) => /vueComparer|vueTheme/.test(v)))}.map((v) => (eval(v), app.innerHTML)))`,
+  })).map((h) => h.replace(/\d{4}/g, 'AAAA'));
+  assert.deepEqual(await sansAnnee('2001'), await sansAnnee('2026'));
+});
+
+// Scène animée : le DOM simulé n'a ni mise en page ni défilement. La position de la piste et la hauteur d'un texte
+// (ici : son nombre de caractères) sont donc simulées.
+const BOUCHONS = `globalThis.matchMedia = (q) => ({ matches: /no-preference/.test(q) });
+  globalThis.ResizeObserver = class { observe() {} disconnect() {} };
+  globalThis.requestAnimationFrame = (f) => { f(); return 0; };
+  globalThis.__y = 0;
+  Element.prototype.getBoundingClientRect = () => ({ top: -globalThis.__y });
+  Object.defineProperty(HTMLElement.prototype, 'offsetHeight', { get() { return this.textContent.trim().length; } });\n`;
+const scenes = (d) => valeursCalculees({ donnees: d, code: BOUCHONS + lire('js/app.js'), extraction: `JSON.stringify(state.data.themes.map((t) => {
+  globalThis.__y = 0; vueTheme(t.id);
+  const piste = app.querySelector('.qpq__piste'), vus = {};
+  for (; piste && __y < 6000; __y += 50) {
+    dispatchEvent(new Event('scroll'));
+    const l = piste.querySelector('.qpq__anciennes');
+    vus[questionsQpq(t).axe[piste.dataset.etape].p.id] = { texte: l?.textContent, min: l?.style.minHeight };
+  }
+  return vus; }))` });
+
+test('C12 : scène animée : la ligne sous les visages nomme chaque source d’avant 2025 de la question, et seulement elles', async () => {
+  const d = donnees(({ fv }) => { fv.candidats[sourceesFV(fv)[0][0]].sources[sourceesFV(fv)[0][1]].date = null; });
+  const parQuestion = Object.assign({}, ...await scenes(d));
+  assert.ok(Object.keys(parQuestion).length > 10, 'la scène n’est pas rendue');
+  let citees = 0;
+  for (const [pid, { texte: t }] of Object.entries(parQuestion)) {
+    const [avant, sansDate = ''] = compact(t).split('Sans date : ');
+    const positions = toutes(d).filter(([, p]) => p === pid);
+    const vieilles = positions.filter(([, , s]) => ancienne(s));
+    for (const [id, , s] of positions) {
+      const attendu = `${nomDe(id).nom} ${anneeAttendue(s)}`;
+      assert.equal(avant.includes(attendu), ancienne(s), `${pid} : « ${attendu} » dans « ${t} »`);
+      assert.equal(sansDate.includes(nomDe(id).nom), !s.date, `${pid} : ${id}, « ${t} »`);
+    }
+    if (vieilles.length) assert.match(avant, /^Sources d'avant 2025 : /); else assert.match(avant, /^Aucune source datée d'avant 2025\./);
+    citees += vieilles.length;
+  }
+  assert.ok(citees > 20, `${citees} sources anciennes citées`);
+});
+
+test('scène animée : la hauteur de cette ligne est réservée pour la question la plus chargée', async () => {
+  for (const vus of await scenes({})) {
+    const lignes = Object.values(vus);
+    const plusHaute = Math.max(...lignes.map((l) => l.texte.trim().length));
+    for (const l of lignes) assert.equal(l.min, `${plusHaute}px`);
+  }
+});
