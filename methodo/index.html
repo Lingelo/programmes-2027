@@ -32,7 +32,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/programmes-2027/css/style.css?v=d716070f">
+  <link rel="stylesheet" href="/programmes-2027/css/style.css?v=ebe34e47">
 <style id="couleurs-themes">:root{--t-economie:#4FD3EE;--t-travail:#F49852;--t-pouvoir-achat:#F18474;--t-ecologie:#66DA62;--t-immigration:#B07EF1;--t-securite:#6AA9F0;--t-sante:#6CE5B8;--t-education:#D8ED6E;--t-europe:#888FF2;--t-institutions:#E277EE}</style></head>
 <body>
   <a class="skip" href="#app">Aller au contenu</a>
@@ -85,8 +85,11 @@
         <li>La fiche est ensuite créée lors d'une mise à jour relue par un humain, après lecture d'une source datée qui annonce la candidature pour 2027 (presse ou site de campagne). Cette étape n'a pas de délai garanti.</li>
         <li>La photo et la biographie s'ajoutent ensuite automatiquement (voir <a href="#fiche">Comment lire une fiche</a>).</li>
       </ul>
-      <h3>Un candidat se retire</h3>
-      <p>Le robot quotidien ne détecte pas les retraits. Un retrait est enregistré lors de la mise à jour hebdomadaire ou d'une correction, toujours relue par un humain. La fiche et les comparaisons du candidat ne sont alors plus publiées (son ancienne adresse affiche «&nbsp;page introuvable&nbsp;»). Son nom figure dans la rubrique «&nbsp;Ils se sont retirés&nbsp;», avec la date du retrait quand elle est connue. Ses données restent dans l'historique public du site.</p></section>
+      <h3 id="retraits">Un candidat se retire</h3>
+      <p>Le robot quotidien ne détecte pas les retraits. Un retrait est enregistré lors de la mise à jour hebdomadaire ou d'une correction, toujours relue par un humain. La fiche et les comparaisons du candidat ne sont alors plus publiées (son ancienne adresse affiche «&nbsp;page introuvable&nbsp;»). Ses données restent dans l'historique public du site.</p>
+      <p>Son nom figure dans la rubrique «&nbsp;Ils ne sont plus en lice&nbsp;», avec la source du retrait. Elle réunit ceux qui ont annoncé leur retrait, ceux dont une primaire a arrêté la candidature, et ceux qui ont été cités comme candidats sans que nous ayons trouvé d'annonce de retrait. Un jour incertain n'est pas affiché.</p>
+      <p>La même règle décide pour tous de ce qui est un ralliement. À partir de son retrait, la personne annonce elle-même qu'elle soutient une candidature, ou votera pour elle, sans condition et sans se limiter au second tour&nbsp;; ou elle exerce une fonction nommée dans cette campagne (porte-parole, comité politique…). Ne comptent pas&nbsp;: le vote de son parti, un engagement pris avant une primaire, un rapprochement prêté par la presse, un simple souhait de victoire.</p>
+      <p>«&nbsp;Aucun ralliement annoncé à notre connaissance&nbsp;» veut dire que nous avons cherché, à la date indiquée sous la liste, sans trouver de source publique. Cela ne dit rien des intentions de la personne, et nous n'en déduisons rien. Si une annonce nous a échappé, <a href="#corrections">signalez-la</a>.</p></section>
 
     <section class="section carte prose methodo-bloc" id="sources" aria-labelledby="titre-sources">
       <h2 id="titre-sources">D'où viennent les mesures&nbsp;?</h2>
@@ -292,8 +295,9 @@
         <li>sur la page <a href="/programmes-2027/statistiques/">Statistiques</a>, le tableau suit l'ordre du site, sauf si vous triez une colonne&nbsp;; les listes «&nbsp;ce qui rassemble, ce qui divise&nbsp;» sont classées par nombre de candidats (voir <a href="#stat-consensus">leur définition</a>)&nbsp;;</li>
         <li>sur une fiche, «&nbsp;les plus proches&nbsp;» et «&nbsp;les plus éloignés&nbsp;» sont classés par <a href="#proximite">proximité</a>.</li>
       </ul>
-      <h3>Les pages de duel</h3>
-      <p>Une page de duel («&nbsp;X ou Y&nbsp;») existe pour chaque paire de candidats ayant au moins trois mesures sourcées chacun. La rubrique «&nbsp;Les duels&nbsp;» de la page d'accueil montre les huit paires qui réunissent le plus de mesures. Tous les candidats restent comparables entre eux dans le <a href="/programmes-2027/comparer/">comparateur</a>.</p>
+      <h3 id="duels">Les pages de duel</h3>
+      <p>Une page de duel («&nbsp;X ou Y&nbsp;») existe pour chaque paire de candidats ayant au moins trois mesures sourcées chacun. Tous les candidats, y compris ceux qui n'ont pas de page de duel, restent comparables entre eux dans le <a href="/programmes-2027/comparer/">comparateur</a>.</p>
+      <p>La rubrique «&nbsp;Les duels&nbsp;» de la page d'accueil donne la même place à chaque personne qui a une page de duel&nbsp;: elle y figure une fois par jour, une seule. Si leur nombre est impair, une personne se repose, à tour de rôle. Les paires et leur ordre changent chaque jour à minuit, heure de Paris, selon la date seule&nbsp;: ni le bord politique, ni la notoriété, ni le nombre de mesures n'interviennent. Tous les duels passent avant que l'un d'eux ne revienne, et chacun ouvre la liste à son tour. Le résultat est le même pour tous les visiteurs. Quand une personne arrive ou se retire, la rotation reprend avec la nouvelle liste.</p>
       <h3>Bords politiques et couleurs</h3>
       <p>Le bord politique suit le classement d'une source&nbsp;: la «&nbsp;famille&nbsp;» indiquée par France-Vote, ou l'usage de la presse et de Wikipédia. À défaut, le candidat est classé «&nbsp;Hors clivage / divers&nbsp;». C'est une simplification&nbsp;: un candidat peut être plus à gauche sur un sujet et plus à droite sur un autre. La couleur est celle du parti du candidat. Elle sert à le repérer, pas à le juger.</p>
       <h3>Les mots du candidat</h3>
@@ -321,7 +325,7 @@
     <p class="mono small" id="footer-update">Dernière mise à jour : 23 décembre 2026</p>
   </footer>
 
-  <script type="module" src="/programmes-2027/js/app.js?v=d716070f"></script>
+  <script type="module" src="/programmes-2027/js/app.js?v=ebe34e47"></script>
 
 
 </body></html>
