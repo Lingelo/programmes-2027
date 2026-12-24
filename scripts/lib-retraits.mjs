@@ -9,7 +9,7 @@ const AIDE = '(voir README, « Documenter un retrait »)';
 // retrait : annoncé ; primaire : candidature arrêtée par le résultat ; sans-annonce : aucune annonce de retrait trouvée
 const MOTIFS = ['retrait', 'primaire', 'sans-annonce'];
 const CHAMPS = ['nom', 'parti', 'motif', 'retrait', 'sources', 'ralliement', 'verifieLe'];
-const PREMIER_JOUR = '2025-01-01'; // campagne 2027 : sources de 2025 au plus tôt (CLAUDE.md, règle 1)
+export const PREMIER_JOUR = '2025-01-01'; // campagne 2027 : sources de 2025 au plus tôt (CLAUDE.md, règle 1)
 const RAPPEL = 30; // jours au-delà desquels « aucun ralliement » est à revérifier
 
 const objet = (x) => (x && typeof x === 'object' && !Array.isArray(x) ? x : null);

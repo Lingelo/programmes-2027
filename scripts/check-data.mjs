@@ -5,6 +5,7 @@ import { estNoteWikipedia } from './lib-bio.mjs';
 import { controlerCoherence,controlerCopies, controlerPages, controlerSources } from './lib-calendrier.mjs';
 import { controlerDates, jourParis } from './lib-dates.mjs';
 import { controlerRelus, inventaire } from './lib-liens.mjs';
+import { controlerPeriodes } from './lib-periodes.mjs';
 import { controlerRetraits } from './lib-retraits.mjs';
 
 /** Chemins (relatifs à la racine) des fichiers dont le nom correspond au motif, dans ces dossiers et leurs sous-dossiers. */
@@ -266,6 +267,18 @@ try {
     }
   }
 } catch (e) { erreurs.push(`calculs du site (js/app.js) impossibles à contrôler : ${e.message}`); }
+
+// De quand datent les sources : la Méthodo, rendue avec les données du moment, comparée à un recomptage indépendant
+// (scripts/lib-periodes.mjs). Une mise à jour de France-Vote change le texte, jamais le résultat de ce contrôle.
+try {
+  const lireJson = async (p) => JSON.parse(await readFile(new URL(`../${p}`, import.meta.url), 'utf8').catch(() => 'null'));
+  const { valeursCalculees } = await import('./lib-calculs.mjs');
+  const r = controlerPeriodes({
+    html: await valeursCalculees({ extraction: 'JSON.stringify((vueMethodo(), app.innerHTML))' }),
+    candidats: d, francevote: await lireJson('data/francevote.json'), complements: await lireJson('data/positions-complementaires.json'),
+  });
+  erreurs.push(...r.erreurs); avertissements.push(...r.avertissements);
+} catch (e) { erreurs.push(`dates des sources (Méthodo) impossibles à contrôler : ${e.message}`); }
 
 // Chiffres de référence (data/reference.json) : schéma, sources, rattachements, fraîcheur.
 // Les URL officielles contiennent parfois « 2012 », « 2017 » ou « 2022 » (identifiants de séries, de textes) :

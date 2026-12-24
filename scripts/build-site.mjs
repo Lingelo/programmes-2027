@@ -337,7 +337,9 @@ const ANCRES_METHODO = ['inclusion', 'sources', 'campagne-2027', 'fiche', 'grill
   // Ajoutée avec les duels du jour de l'accueil (lien « Comment ça marche ? ») :
   'duels',
   // Ajoutée avec les retraits sourcés (lien sous « Ils ne sont plus en lice ») :
-  'retraits'];
+  'retraits',
+  // Ajoutée avec l'âge des sources (règle vérifiée par scripts/lib-periodes.mjs) :
+  'dates-sources'];
 
 for (const p of pages) {
   const html = await rendre(p);

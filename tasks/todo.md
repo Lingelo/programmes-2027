@@ -34,14 +34,14 @@ Avant chaque commit : `node scripts/check-data.mjs` et `node --test tests/` vert
 
 ## Phase 2 : l'âge des sources
 
-- [ ] **T3 : la Méthodo dit d'où viennent les positions, et `check-data` le vérifie** (M)
+- [x] **T3 : la Méthodo dit d'où viennent les positions, et `check-data` le vérifie** (M)
   - Description : `periodesSources`, rubrique `dates-sources`, phrases fausses corrigées dont `meta.regle` ;
     `scripts/lib-periodes.mjs` branché dans `check-data` (choix 16 à 18 et 20).
   - Acceptation :
-    - [ ] Nombres de la page égaux au recomptage, retirés exclus ; texte juste avec zéro source ancienne et avec une seule (C10).
-    - [ ] Un test par ligne du choix 20, dont un avertissement de France-Vote qui cite 2025 : aucune erreur. De bout en bout : ancienne `meta.regle` remise, puis nombre faussé : échec qui cite la
+    - [x] Nombres de la page égaux au recomptage, retirés exclus ; texte juste avec zéro source ancienne et avec une seule (C10).
+    - [x] Un test par ligne du choix 20, dont un avertissement de France-Vote qui cite 2025 : aucune erreur. De bout en bout : ancienne `meta.regle` remise, puis nombre faussé : échec qui cite la
       phrase ; données France-Vote modifiées sans régénérer les pages : aucun échec (C11).
-    - [ ] Ancre `dates-sources` dans `ANCRES_METHODO` et dans le commentaire des ancres.
+    - [x] Ancre `dates-sources` dans `ANCRES_METHODO` et dans le commentaire des ancres.
   - Vérification : `node --test tests/dates-sources.test.mjs` ; `node scripts/check-data.mjs`
   - Dépendances : aucune (après T2, même fichier)
   - Fichiers : `js/app.js`, `data/candidats.json` (`meta.regle` seulement), `scripts/lib-periodes.mjs`,
@@ -120,3 +120,4 @@ Avant chaque commit : `node scripts/check-data.mjs` et `node --test tests/` vert
 ## Relevés de construction
 - T1 : la règle vaut aussi pour les anciens prétendants et les pressentis (listes sans bord : ordre alphabétique du nom). Deux tests de `retraits.test.mjs` attendaient l'ordre du fichier : seul l'ordre attendu change.
 - T2 : 325 adresses de duel d'avant ce lot, 0 absente ; 19 ont une nouvelle adresse canonique, avec le même contenu. Génération complète : 48,6 s pour 374 pages et 36 aux anciennes adresses ; `check-data` : 1,4 s (copie temporaire, 24/12/2026). Les pages du dépôt sont régénérées en T8.
+- T3 : Contrôle du texte (scripts/lib-periodes.mjs) : 14 tests, dont un de bout en bout sur le vrai check-data. Suite complète : 300 réussis, 0 échec. « Chaque source est ouverte et lue » précisé : celles choisies par le site.

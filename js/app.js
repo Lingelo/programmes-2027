@@ -1065,6 +1065,31 @@ function positionsDe(c) {
   const boussole = nbSourcees >= SEUIL_BOUSSOLE && axes.eco != null && axes.soc != null ? { eco: axes.eco, soc: axes.soc } : null;
   return { ...base, positions, nbSourcees, axes, boussole };
 }
+// Âge des sources. ANNEE_CAMPAGNE : première année des sources de la campagne 2027 (même année que PREMIER_JOUR dans
+// scripts/lib-retraits.mjs : un test les compare). France-Vote choisit ses sources, dont certaines sont plus anciennes.
+const ANNEE_CAMPAGNE = 2025;
+// Année de la source d'une position : « 2022 », ou « sans date » si elle manque ou ne se lit pas. À ne pas appeler pour un
+// résumé ou une mesure du site : seule l'adresse y est enregistrée, la source a peut-être une date.
+const SANS_DATE = 'sans date';
+const anneeSource = (src) => /^((?:19|20)\d{2})(-(0[1-9]|1[0-2])(-(0[1-9]|[12]\d|3[01]))?)?$/.exec(String(src?.date ?? ''))?.[1] ?? SANS_DATE;
+const estAncienne = (src) => Number(anneeSource(src)) < ANNEE_CAMPAGNE; // « sans date » : faux
+// Positions sourcées des candidats en lice, par provenance et par âge de source. Affichées dans la Méthodo, et recomptées
+// à part par scripts/lib-periodes.mjs (check-data).
+function periodesSources() {
+  const vide = () => ({ total: 0, recentes: 0, anciennes: 0, sansDate: 0, plusAncienne: null });
+  const r = { francevote: vide(), relevees: vide() };
+  for (const c of state.data.candidats) {
+    const f = fvDe(c);
+    for (const pid of Object.keys(f?.positions || {})) {
+      const k = f.origine === 'francevote' ? r.francevote : r.relevees, a = anneeSource(f.sources[pid]);
+      k.total++;
+      if (a === SANS_DATE) k.sansDate++;
+      else if (estAncienne(f.sources[pid])) { k.anciennes++; if (!k.plusAncienne || a < k.plusAncienne) k.plusAncienne = a; }
+      else k.recentes++;
+    }
+  }
+  return r;
+}
 const nbPropsGrille = () => FV()?.propositions?.length || 40;
 // « 14 positions sourcées sur 40 », « 1 position sourcée sur 40 »
 const texteSourcees = (n) => `${n} position${n > 1 ? 's' : ''} sourcée${n > 1 ? 's' : ''} sur ${nbPropsGrille()}`;
@@ -2648,9 +2673,11 @@ function renderTableauStats() {
 // ⚠ ANCRES STABLES — les id des sections (inclusion, sources, campagne-2027, fiche, grille,
 // mise-a-jour, corrections, neutralite, avertissement, statistiques) et des sous-parties citées par les
 // liens « ? » du site (phares, coup-d-oeil, statut-programme, echelle, boussole, proximite, stat-mesures,
-// stat-grille, stat-desaccords, stat-consensus, stat-limites, chiffres-reference, lectures-indicatives, date-programme, duels, retraits) ne doivent JAMAIS changer ni disparaître :
+// stat-grille, stat-desaccords, stat-consensus, stat-limites, chiffres-reference, lectures-indicatives, date-programme, duels, retraits, dates-sources) ne doivent JAMAIS changer ni disparaître :
 // des liens envoyés aux campagnes et les liens contextuels du site en dépendent. On peut en ajouter, pas en renommer.
 // scripts/build-site.mjs échoue si l'une d'elles manque dans la page générée.
+// Date des sources : elle dépend de la provenance. Toute phrase qui en parle porte data-periode, chaque nombre data-fait,
+// et tout texte recopié (France-Vote, titres de documents) data-externe : scripts/lib-periodes.mjs les vérifie.
 // Chaque affirmation de cette page décrit le fonctionnement réel du code (scripts/, .github/workflows/) :
 // si ce fonctionnement change, mettre la page à jour dans la même pull request.
 const DEPOT = 'https://github.com/Lingelo/programmes-2027';
@@ -2682,6 +2709,23 @@ function vueMethodo() {
   const g = (s) => `«&nbsp;${s}&nbsp;»`;
   const titre = (id, texte) => `<h2 id="titre-${id}">${texte}</h2>`;
   const section = (id, contenu) => `<section class="section carte prose methodo-bloc" id="${id}" aria-labelledby="titre-${id}">${contenu}</section>`;
+  // Texte recopié de France-Vote : le robot peut le changer, le contrôle du texte de la page l'ignore
+  const externe = (s) => `<span data-externe>${esc(s)}</span>`;
+  const ages = periodesSources();
+  const fait = (nom) => { const [origine, cle] = nom.split('.'); return `<span data-fait="${nom}">${ages[origine][cle]}</span>`; };
+  const { francevote: af, relevees: ar } = ages;
+  const agesFV = !af.total ? `${fait('francevote.total')} position sourcée aujourd'hui.`
+    : `${af.anciennes ? 'France-Vote choisit ses sources, et certaines sont plus anciennes.' : 'France-Vote choisit ses sources.'} Sur ${fait('francevote.total')} position${af.total > 1 ? 's' : ''} sourcée${af.total > 1 ? 's' : ''}, ${[
+      `${fait('francevote.recentes')} ${af.recentes > 1 ? 'ont' : 'a'} une source datée de ${ANNEE_CAMPAGNE} ou après`,
+      af.anciennes ? `${fait('francevote.anciennes')} une source antérieure, ${af.anciennes > 1 ? 'la plus ancienne ' : ''}de ${fait('francevote.plusAncienne')}` : '',
+      af.sansDate ? `${fait('francevote.sansDate')} une source sans date` : '',
+    ].filter(Boolean).join(', ')}. Le site les reprend telles quelles, et elles comptent dans les calculs.${af.anciennes ? ' Une source ancienne montre ce qui était défendu à sa date\u00a0; elle ne prouve pas que le candidat le propose pour 2027.' : ''}`;
+  const agesReleves = !ar.total ? `${fait('relevees.total')} aujourd'hui.`
+    : `${fait('relevees.total')}, dont ${[
+      `${fait('relevees.recentes')} avec une source datée de ${ANNEE_CAMPAGNE} ou après`,
+      ar.anciennes ? `${fait('relevees.anciennes')} avec une source antérieure (de ${fait('relevees.plusAncienne')} au plus tôt)` : '',
+      ar.sansDate ? `${fait('relevees.sansDate')} tirée${ar.sansDate > 1 ? 's' : ''} d'une page de programme sans date de publication` : '',
+    ].filter(Boolean).join(' et ')}.`;
 
   app.innerHTML = `
     <section class="hero">
@@ -2731,15 +2775,22 @@ function vueMethodo() {
         <li>en dernier recours, des sites de synthèse.</li>
       </ol>
       <h3>Une mesure, une source</h3>
-      <p>Chaque mesure porte un lien ${g('source')} vers la page précise qui l'annonce&nbsp;: un article, une fiche, une page du programme. Jamais la page d'accueil d'un site. Un contrôle automatique refuse les pages d'accueil et les adresses liées à une élection passée (2012, 2017, 2022). Avant publication, chaque source est ouverte et lue, pas seulement résumée par un moteur de recherche.</p>
+      <p>Chaque mesure porte un lien ${g('source')} vers la page précise qui l'annonce&nbsp;: un article, une fiche, une page du programme. Jamais la page d'accueil d'un site. Pour les mesures, les résumés et les positions relevées par le site, un contrôle automatique refuse les pages d'accueil et les adresses liées à une élection passée (2012, 2017, 2022). Il ne porte pas sur les sources choisies par France-Vote. Avant publication, chaque source choisie par le site est ouverte et lue, pas seulement résumée par un moteur de recherche.</p>
       <h3 id="campagne-2027">Uniquement la campagne 2027</h3>
-      <p>${esc(d.meta.regle || '')} La source doit attribuer explicitement la mesure au candidat, pour l'élection de 2027. Une position défendue en 2017 ou en 2022, ou dans le programme du Nouveau Front populaire de 2024, n'est reprise que si une source de la campagne 2027 la confirme.</p>
+      <p>${esc(d.meta.regle || '')} Une mesure défendue en 2017 ou en 2022, ou dans le programme du Nouveau Front populaire de 2024, n'est reprise que si une source de la campagne 2027 la confirme. Les positions reprises de France-Vote ne suivent pas cette règle&nbsp;: voir ci-dessous.</p>
+      <h3 id="dates-sources">De quand datent les sources</h3>
+      <p>Cela dépend de qui les a choisies&nbsp;:</p>
+      <ul>
+        <li data-periode="mesures"><strong>Mesures et résumés ${g('en un coup d\'œil')}</strong>&nbsp;: relevés par le site, d'après une source qui les attribue au candidat pour 2027&nbsp;: publiée depuis ${ANNEE_CAMPAGNE}, ou page de son programme 2027 sans date de publication. Ce point est vérifié à la lecture&nbsp;; le site n'enregistre que l'adresse. Dans le comparateur, un résumé manquant est remplacé par la position de France-Vote, dont la source peut être plus ancienne.</li>
+        <li data-periode="francevote"><strong>Positions reprises de France-Vote</strong>&nbsp;: ${agesFV}</li>
+        <li data-periode="relevees"><strong>Positions relevées par le site</strong>&nbsp;: ${agesReleves}</li>
+      </ul>
       <h3>Source sans date, ou document plus en ligne</h3>
-      <p>Une source sans date n'est pas acceptée.</p>
+      <p>Pour ce que relève le site, une page sans date n'est acceptée que si elle présente le programme 2027 du candidat.</p>
       <p>Chaque lundi, un robot demande toutes les adresses citées, celles de France-Vote comme celles du site. Il relève celles qui répondent par une erreur ou qui mènent à une autre page. Chaque cas est ensuite relu&nbsp;; en attendant, le lien reste. Le robot ne retire jamais un lien lui-même.</p>
       <p>Quand le document n'est plus à l'adresse citée, la source reste citée avec son titre, son éditeur et sa date s'ils sont connus. La mention ${g(MENTION_PERDUE)} remplace le lien, qui mènerait ailleurs. La position reste affichée et compte toujours dans les calculs. La règle est la même pour tous les candidats et ne dit rien des raisons de la disparition.</p>
       <p>Ce contrôle a des limites. Certains sites refusent les robots&nbsp;: leurs liens sont gardés, sans vérification automatique. Une page dont le contenu a été remplacé à la même adresse n'est pas repérée. Si un lien ne mène pas au bon document, <a href="#corrections">signalez-le</a>.</p>
-      ${documentsPerdus()}
+      <div data-externe>${documentsPerdus()}</div>
       <h3>${g('Non précisé')} et ${g('non évalué')}</h3>
       <p>${g('Non précisé')} signifie qu'aucune source 2027 n'a encore été trouvée sur ce sujet. Cela ne veut pas dire que le candidat n'a pas d'avis. ${g('Non évalué')} a le même sens dans la grille des ${nbProp} propositions. Le site ne déduit jamais une position de l'histoire d'un parti.</p>`)}
 
@@ -2777,7 +2828,7 @@ function vueMethodo() {
     ${section('grille', `
       ${titre('grille', `Les ${nbProp} propositions et la boussole`)}
       <h3>D'où viennent les positions</h3>
-      <p>Pour les candidats qu'il couvre, le site reprend les ${ext('https://www.france-vote.fr/donnees', 'données ouvertes de France-Vote')}, publiées sous licence ${esc(fv?.licence || 'CC BY 4.0')}. Elles sont <strong>copiées sans modification</strong>&nbsp;: le site ne change aucune position.${fv?.avertissement ? ` France-Vote précise&nbsp;: ${g(esc(fv.avertissement))}` : ''} Quand France-Vote ne publie pas de source pour une position, le site l'indique&nbsp;: ${g('lecture indicative, sans source publiée')}.</p>
+      <p>Pour les candidats qu'il couvre, le site reprend les ${ext('https://www.france-vote.fr/donnees', 'données ouvertes de France-Vote')}, publiées sous licence ${externe(fv?.licence || 'CC BY 4.0')}. Elles sont <strong>copiées sans modification</strong>&nbsp;: le site ne change aucune position.${fv?.avertissement ? ` France-Vote précise&nbsp;: ${g(externe(fv.avertissement))}` : ''} Leurs sources n'ont pas toutes le même âge&nbsp;: voir <a href="#dates-sources">de quand elles datent</a>. Quand France-Vote ne publie pas de source pour une position, le site l'indique&nbsp;: ${g('lecture indicative, sans source publiée')}.</p>
       <h3 id="lectures-indicatives">Seules les positions sourcées comptent</h3>
       <p>La boussole, les proximités et toutes les statistiques sont calculées sur les seules <strong>positions sourcées</strong>&nbsp;:</p>
       <ul>
@@ -2788,11 +2839,11 @@ function vueMethodo() {
       <p>Pourquoi&nbsp;? Les règles du site sont ${g('une mesure, une source')} et ${g('jamais déduit de la ligne du parti')}. Une lecture sans source peut refléter l'histoire d'un mouvement plutôt qu'une prise de position pour 2027&nbsp;: la faire entrer dans un calcul reviendrait à placer un candidat sur ce que le site ne peut pas vérifier. Un contrôle automatique vérifie, avant chaque publication, que modifier toutes les lectures indicatives ne change aucun calcul.</p>
       <h3 id="echelle">L'échelle</h3>
       <ul class="echelle">
-        ${[-2, -1, 0, 1, 2].map((v) => `<li>${chip(v)}${v === 0 ? `<span class="small">${esc(fv?.echelle?.['0'] || 'Position nuancée, non tranchée ou absente')} (définition de France-Vote)</span>` : ''}</li>`).join('')}
+        ${[-2, -1, 0, 1, 2].map((v) => `<li>${chip(v)}${v === 0 ? `<span class="small">${externe(fv?.echelle?.['0'] || 'Position nuancée, non tranchée ou absente')} (définition de France-Vote)</span>` : ''}</li>`).join('')}
         <li>${chip(undefined)}<span class="small">aucune position connue</span></li>
       </ul>
       <h3>Candidats que France-Vote ne couvre pas</h3>
-      <p>Pour eux${nbComplements ? ` (${plur(nbComplements, 'candidat')} aujourd'hui)` : ''}, le site relève lui-même des positions sur les mêmes propositions, lors des mises à jour des programmes. Une position n'est notée que si le candidat a pris publiquement position pour 2027, avec une source datée qui correspond clairement au texte de la proposition. Les autres propositions restent ${g('non évaluées')}. Ces positions portent la mention ${g('relevé')} et chacune a sa source. Elles suivent les mêmes règles de calcul que les positions sourcées de France-Vote&nbsp;: boussole à partir de ${SEUIL_BOUSSOLE} positions, proximités, statistiques. Dès que France-Vote couvre un candidat, ses données remplacent celles du site.</p>
+      <p>Pour eux${nbComplements ? ` (${plur(nbComplements, 'candidat')} aujourd'hui)` : ''}, le site relève lui-même des positions sur les mêmes propositions, lors des mises à jour des programmes. Une position n'est notée que si le candidat a pris publiquement position pour 2027, dans une source qui correspond clairement au texte de la proposition&nbsp;: un document daté, ou la page de son programme 2027. Les autres propositions restent ${g('non évaluées')}. Ces positions portent la mention ${g('relevé')} et chacune a sa source. Elles suivent les mêmes règles de calcul que les positions sourcées de France-Vote&nbsp;: boussole à partir de ${SEUIL_BOUSSOLE} positions, proximités, statistiques. Dès que France-Vote couvre un candidat, ses données remplacent celles du site.</p>
       <h3 id="boussole">La boussole</h3>
       <p>Deux axes, de −100 à +100&nbsp;: l'économie (de interventionniste à libérale) et la société (de progressiste à conservatrice). Pour chaque proposition, France-Vote indique combien elle compte sur chaque axe et dans quel sens&nbsp;: c'est son ${g('poids')}. Le site calcule la position de chaque candidat avec la méthode de France-Vote, sur ses seules positions sourcées&nbsp;:</p>
       <p class="formule">score d'un axe = 100 × somme(position × poids) ÷ somme(2 × poids sans signe), sur les positions sourcées</p>
@@ -2909,7 +2960,7 @@ function vueMethodo() {
       <ul>
         <li>le nom du candidat et l'élément concerné (l'adresse de la page du site)&nbsp;;</li>
         <li>ce qui est faux ou manquant&nbsp;;</li>
-        <li><strong>un lien vers une source publique et datée</strong> (2025 ou 2026) qui attribue la mesure ou la position au candidat pour 2027. Pour une nouvelle candidature ou un retrait, la source qui l'annonce.</li>
+        <li data-periode="demande"><strong>un lien vers une source publique</strong> qui attribue la mesure ou la position au candidat pour 2027&nbsp;: publiée depuis ${ANNEE_CAMPAGNE}, ou page de son programme 2027 si elle n'a pas de date. Pour une nouvelle candidature ou un retrait, la source qui l'annonce.</li>
       </ul>
       <p>Une demande sans source publique ne peut pas être prise en compte. Les mêmes règles s'appliquent à toutes les campagnes.</p>`)}
 
