@@ -247,6 +247,17 @@ la PR ; le propriétaire du site relit avant la fusion.
 3. `node scripts/build-site.mjs`, puis `node scripts/check-data.mjs` (il refuse une page qui garde un lien vers un
    document perdu).
 
+Une adresse `verifiee` revient « à relire » dans deux cas :
+
+- elle redirige vers une autre adresse que `vers`, ou `vers` manque ;
+- **après** `reluLe`, le robot constate une erreur, une adresse injoignable, une redirection illisible ou un PDF remplacé
+  par une page, avec ou sans redirection. Une page relue qui répond normalement n'est pas signalée. Un constat daté du
+  jour de `reluLe` est considéré comme vu.
+
+Pour lever le signalement, rouvrir l'adresse dans un navigateur. Le document s'ouvre : mettre à jour `reluLe`, `constat`
+et `vers`. Il n'est plus là : écrire `perdue`. Ne jamais avancer `reluLe` pour une page encore en panne : l'alerte se
+tairait tant que le constat reste le même, et le lien mort resterait en place.
+
 - Une erreur 404 ou 5xx peut être passagère : la revoir à un autre moment avant d'écrire `perdue`.
 - Au moindre doute, ne rien écrire : le lien reste et l'adresse reste « à relire ».
 - Une réponse 401, 402, 403 ou 429 (`nonVerifiables`) veut dire que le site refuse les robots, pas que le document est

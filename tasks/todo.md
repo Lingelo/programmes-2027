@@ -58,19 +58,19 @@ Avant chaque commit : `node scripts/check-data.mjs` et `node --test tests/` vert
   - Dépendances : aucune
   - Fichiers : `tests/bio.test.mjs`
 
-- [ ] **T5 : documenter et vérifier l'ensemble** (XS)
+- [x] **T5 : documenter et vérifier l'ensemble** (XS)
   - Description : README, « Relire les adresses de sources » : quand une adresse `verifiee` est signalée de nouveau, et
     comment lever le signalement (choix 7). Puis passer C1 à C10 en revue.
   - Acceptation :
-    - [ ] README à jour, accepté par `check-data` (C8).
-    - [ ] Seuls les fichiers prévus sont modifiés ; aucun test existant retiré ni assoupli (C9, C10).
-    - [ ] Résultat de chaque critère noté ci-dessous.
+    - [x] README à jour, accepté par `check-data` (C8).
+    - [x] Seuls les fichiers prévus sont modifiés ; aucun test existant retiré ni assoupli (C9, C10).
+    - [x] Résultat de chaque critère noté ci-dessous.
   - Vérification : `node scripts/check-data.mjs` ; `node --test tests/` ; `git diff --stat origin/main...HEAD` (après commit)
   - Dépendances : T1 à T4
   - Fichiers : `README.md`, `tasks/todo.md`
 
 ### Point de contrôle : fin
-- [ ] C1 à C10 vérifiés ; prêt pour la revue lancée par l'usine
+- [x] C1 à C10 vérifiés ; prêt pour la revue lancée par l'usine
 
 ## Relevés de construction
 
@@ -84,3 +84,12 @@ Avant chaque commit : `node scripts/check-data.mjs` et `node --test tests/` vert
 - **T4** : 4 tests verts d'emblée. Filtre retiré : les 2 cas de note échouent. Résumé rendu prioritaire : le cas avec
   introduction échoue. Code remis, `lib-bio.mjs` sans différence. `fetch` simulé par `t.mock.method`, que `node:test`
   restaure seul en fin de test, même en échec (plus simple que le `finally` du plan). Après : 290 verts.
+
+| Critère | Résultat |
+|---|---|
+| C1 à C5 | verts dans `tests/liens.test.mjs`, 9 tests vus rouges avant les correctifs |
+| C6 | vert ; un test vu rouge avant le correctif, l'autre par mutation |
+| C7 | vert dans `tests/bio.test.mjs` ; échecs constatés par mutation |
+| C8 | README complété : cas de signalement, façon de le lever ; `check-data` OK |
+| C9 | seuls les sept fichiers prévus diffèrent de `origin/main` |
+| C10 | 290 tests verts (272 au départ, 18 ajoutés) ; seule ligne de test remplacée : un `import` complété ; mêmes quatre avertissements |
