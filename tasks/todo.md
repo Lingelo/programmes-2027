@@ -6,16 +6,16 @@ Avant chaque commit : `node scripts/check-data.mjs` et `node --test tests/` vert
 
 ## Phase 1 : le signalement
 
-- [ ] **T1 : signaler selon le constat, avec ou sans redirection** (S)
+- [x] **T1 : signaler selon le constat, avec ou sans redirection** (S)
   - Description : dans `aRelire`, remplacer la condition « sans destination » par « constat autre qu'une redirection qui
     répond » (choix 1, 2 et 4).
   - Acceptation :
-    - [ ] Même destination, constat postérieur : 404, 500, boucle, redirection illisible, autre format signalés, ainsi
+    - [x] Même destination, constat postérieur : 404, 500, boucle, redirection illisible, autre format signalés, ainsi
       qu'`injoignable` ; le message donne le constat et les deux dates (C1). Réponse normale récente, erreur du jour de la
       relecture ou d'avant : rien (C2).
-    - [ ] Serveur local, deux passages : 200 puis 404 après la même redirection, signalé ; plus rien une fois `reluLe` à
+    - [x] Serveur local, deux passages : 200 puis 404 après la même redirection, signalé ; plus rien une fois `reluLe` à
       jour (C3).
-    - [ ] Toutes les décisions `verifiee` réelles : 404, 500 et 307 signalées ; réponse normale, aucune (C4).
+    - [x] Toutes les décisions `verifiee` réelles : 404, 500 et 307 signalées ; réponse normale, aucune (C4).
   - Vérification : `node --test tests/liens.test.mjs`
   - Dépendances : aucune
   - Fichiers : `scripts/lib-liens.mjs`, `tests/liens.test.mjs`
@@ -74,4 +74,5 @@ Avant chaque commit : `node scripts/check-data.mjs` et `node --test tests/` vert
 
 ## Relevés de construction
 
-À remplir pendant la construction.
+- **T1** : 7 tests vus rouges avant le correctif (404, 500, boucle, 307, autre format ou inconnu, chaîne complète, données
+  réelles). `injoignable`, 404 sans redirection et retour à la normale passaient déjà : tests de garde. Après : 282 verts.

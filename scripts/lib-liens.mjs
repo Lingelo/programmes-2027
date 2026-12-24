@@ -145,6 +145,9 @@ export function construireControle({ constats, inventaire: inv, precedent, date 
 }
 
 // ---------- Relecture humaine (data/liens-relus.json) ----------
+// Constats où la redirection aboutit à une page qui répond. Tout autre constat, même ajouté plus tard, est à signaler.
+const PAGE_ATTEINTE = new Set(['accueil', 'autre-page', 'autre-domaine']);
+
 /** Adresses à vérifier qui attendent une décision humaine : [{ url, raison }]. */
 export function aRelire(controle, relus) {
   const out = [];
@@ -155,8 +158,8 @@ export function aRelire(controle, relus) {
     else if (d.decision !== 'verifiee') continue;
     else if (vers && !d.vers) out.push({ url, raison: `${quoi}, alors que la décision « verifiee » n'a pas de « vers »` });
     else if (vers && !memeDocument(vers, d.vers)) out.push({ url, raison: `${quoi} : la destination a changé depuis la relecture (${d.vers})` });
-    // Sans destination (404, panne, protection…) : un constat plus récent que la relecture n'a pas encore été vu
-    else if (!vers && depuis > d.reluLe) out.push({ url, raison: `${quoi}, constaté le ${depuis}, après la relecture du ${d.reluLe}` });
+    // La destination relue peut mourir sans changer d'adresse : un constat plus récent que la relecture n'a pas été vu
+    else if (!PAGE_ATTEINTE.has(constat) && depuis > d.reluLe)out.push({ url, raison: `${quoi}, constaté le ${depuis}, après la relecture du ${d.reluLe}` });
   }
   return out;
 }
