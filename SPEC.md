@@ -13,7 +13,7 @@ Un électeur ouvre une fiche et veut savoir si ce qu'il lit est récent. Aujourd
 du site, renouvelée chaque jour par le robot : il peut croire qu'un programme vient d'être revu alors qu'il n'a pas
 bougé depuis des semaines.
 
-Le succès : chaque fiche dit quand **nous** avons modifié ses mesures ou ses résumés pour la dernière fois, sans
+Le succès : chaque fiche dit quand **nous** avons modifié son programme pour la dernière fois, sans
 laisser croire que c'est la date d'une annonce du candidat ; et cette date ne peut plus être oubliée.
 
 ## Faits
@@ -60,7 +60,8 @@ laisser croire que c'est la date d'une annonce du candidat ; et cette date ne pe
    le contenu a changé, et eux seuls ; elle affiche lesquels. Relancée, elle n'écrit rien. Un candidat nouveau est
    daté du jour s'il a au moins une mesure ou une position, sinon `null`.
 
-5. **Initialisation : `--depuis-git`**, dans la même commande. Elle ne remplit que les candidats sans ces champs.
+5. **Initialisation : `--depuis-git`**, dans la même commande. Elle recalcule et affiche la date et le
+   commit de tous les candidats, mais n'écrit que les champs absents : relancée, elle sert de vérification.
    Versions de `candidats.json` sur la branche principale (`--first-parent`), de la plus ancienne à la plus récente ;
    date = jour, à Paris, du commit où l'empreinte a changé pour la dernière fois. `null` dans deux cas :
    - contenu présent dès la première version du fichier et jamais modifié depuis (il peut être plus ancien) ;
@@ -85,13 +86,13 @@ laisser croire que c'est la date d'une annonce du candidat ; et cette date ne pe
 
 7. **Affichage**, sous le titre « Le programme 2027 de … », même phrase pour tous :
 
-   > Notre dernière modification de ces mesures ou du résumé « En un coup d'œil » : 23 décembre 2026. Ce n'est pas la
-   > date des annonces de campagne. *Que veut dire cette date ?*
+   > Dernière modification de ce programme sur notre site : 23 décembre 2026. Ce n'est pas la date des annonces de
+   > campagne. *Que veut dire cette date ?*
 
-   - « Notre » et la deuxième phrase évitent de lire une date d'annonce ou une vérification. Pas de « à jour », pas
-     de « vérifié », pas de couleur ni d'alerte d'ancienneté : ce serait un jugement.
-   - « Résumé « En un coup d'œil » » et non « positions » : la fiche affiche aussi les positions de la grille des 40,
-     que cette date ne couvre pas.
+   - « Sur notre site » et la deuxième phrase évitent de lire une date d'annonce ou une vérification. Pas de « à
+     jour », pas de « vérifié », pas de couleur ni d'alerte d'ancienneté : ce serait un jugement.
+   - La phrase ne détaille pas ce que la date couvre : six fiches datées n'ont pas de bloc « En un coup d'œil », le
+     citer serait faux pour elles. Le périmètre exact est dans la Méthodo.
    - `<time datetime>`, « 1er » pour le premier du mois, lien vers une nouvelle ancre de la Méthodo.
    - `null`, champ absent ou date illisible : la ligne n'existe pas. Aucun texte de remplacement.
 
@@ -118,29 +119,27 @@ laisser croire que c'est la date d'une annonce du candidat ; et cette date ne pe
 11. **`refresh-programmes.mjs`** date un candidat seulement si la réponse a changé son contenu : ni un échec, ni une
     réponse identique ou seulement remise en forme. `meta.contenuMisAJour` garde son sens (dernier passage).
 
-12. **Moteurs de recherche** : `dateModified` de la fiche et `lastmod` de son adresse dans le sitemap prennent la date
-    du candidat, et disparaissent si elle est `null`. Sans cela, le site continuerait d'annoncer la date commune à
-    Google pendant que la fiche dit autre chose. Les autres pages ne changent pas.
-
-13. **Méthodo** :
+12. **Méthodo** :
     - nouvelle rubrique « La date du programme » (ancre stable `date-programme`) dans « Comment lire une fiche » : ce
-      que la date couvre, ce qu'elle ne couvre pas, pourquoi elle manque parfois, et les trois dates du site :
+      que la date couvre (mesures, « En un coup d'œil »), ce qu'elle ne couvre pas (grille des 40), pourquoi elle manque parfois, et les trois dates du site :
 
       | Date | Ce qu'elle dit |
       |---|---|
       | Sur une fiche | nous avons modifié les mesures ou le résumé de ce candidat |
-      | « Programmes », dans « Les mises à jour » | dernier passage de la mise à jour des programmes, tous candidats confondus |
+      | « Dernière recherche de nouvelles annonces », dans « Les mises à jour » | dernier passage de la mise à jour hebdomadaire |
       | En haut et en bas de chaque page | veille quotidienne du robot : liste des candidats, pas les programmes |
 
     - une date ancienne veut dire que nous n'avons rien modifié depuis, pas que le candidat n'a rien annoncé ;
-    - « Programmes vérifiés le … » devient « Dernière mise à jour des programmes, tous candidats confondus : … » ;
+    - une fiche peut porter une date plus récente que la dernière recherche : la relecture et la mise en ligne prennent
+      parfois quelques jours. Sans cette phrase, « 21 décembre » et dix fiches au « 23 » sembleraient se contredire ;
+    - « Programmes vérifiés le … » devient « Dernière recherche de nouvelles annonces : … » ;
     - « Le site n'enregistre pas la date de chaque mesure. Il ne mesure donc pas la fraîcheur d'un programme. » reste
       vrai pour les mesures ; la phrase renvoie à la nouvelle date.
 
-14. **Écart assumé entre les dates initiales et les suivantes.** Les premières sont celles de la mise en ligne
+13. **Écart assumé entre les dates initiales et les suivantes.** Les premières sont celles de la mise en ligne
     (fusion) ; les suivantes, celles du jour où la modification est écrite, quelques jours avant si la relecture dure.
-    La date n'annonce donc jamais plus récent que la réalité. C'est aussi pourquoi des fiches diront « 23 décembre »
-    quand le dernier passage est daté du 21.
+    La date n'annonce donc jamais plus récent que la réalité. La dernière recherche reste datée du 21 décembre :
+    `contenuMisAJour` n'est pas modifié pour masquer l'écart.
 
 ## Commandes
 
@@ -175,7 +174,7 @@ node scripts/verifier-rendu.mjs --rapide        # rendu (Playwright : absent en 
 
 | # | Critère | Vérification |
 |---|---|---|
-| C1 | Les 35 candidats portent les deux champs ; les dates sont celles du choix 6 | `node scripts/dater-programmes.mjs --depuis-git` (affiche date et commit, n'écrit rien) ; comparaison avec le tableau |
+| C1 | Les 35 candidats portent les deux champs ; les dates sont celles du choix 6 | `node scripts/dater-programmes.mjs --depuis-git` (affiche date et commit) ; comparaison avec le tableau |
 | C2 | Historique : dernier changement retenu ; mise en forme et biographie ignorées ; cas indécidables à `null` ; clone superficiel refusé | `node --test tests/dates.test.mjs` |
 | C3 | Modifier, ajouter, retirer une mesure, ou changer une position ou une source sans dater : `check-data` échoue, nomme le candidat et donne la commande. Après la commande, il passe | idem, de bout en bout |
 | C4 | Date de demain à Paris refusée, date du jour acceptée, y compris entre 0 h et 2 h à Paris | idem |
@@ -183,13 +182,12 @@ node scripts/verifier-rendu.mjs --rapide        # rendu (Playwright : absent en 
 | C6 | La commande ne date que les candidats modifiés ; un second passage n'écrit rien | idem |
 | C7 | `refresh-programmes.mjs` : candidat modifié daté du jour ; réponse identique et échec non datés ; `check-data` passe ensuite sur ces dates | idem, faux SDK |
 | C8 | Toute fiche publiée datée affiche la phrase du choix 7 sous le titre du programme, identique à la date près ; sans date, rien | idem, rendu de toutes les fiches |
-| C9 | La Méthodo distingue les trois dates ; l'ancre `date-programme` existe et le lien de la fiche y mène | idem ; `node scripts/build-site.mjs` |
-| C10 | `dateModified` et `lastmod` d'une fiche = date du candidat, absents si `null` | `node --test tests/dates.test.mjs`, sur les pages générées |
-| C11 | Le hook d'édition ne bloque pas pour une date en attente ; le hook de commit bloque | idem |
-| C12 | README et CLAUDE.md disent quand et comment dater | relecture |
-| C13 | Mesures, positions et grille inchangées : `data/candidats.json` ne gagne que les deux champs | `git diff main -- data/` : lignes ajoutées seulement, deux par candidat |
-| C14 | Tout est vert, pages régénérées | `node scripts/check-data.mjs` ; `node --test tests/` ; un second `build-site` ne change rien |
-| C15 | La phrase tient sur un écran de 320 px sans déborder | `node scripts/verifier-rendu.mjs`, en CI sur la PR ; en local seulement si Playwright est présent |
+| C9 | La Méthodo distingue les trois dates et explique qu'une fiche puisse être plus récente que la dernière recherche ; l'ancre `date-programme` existe et le lien de la fiche y mène | idem ; `node scripts/build-site.mjs` |
+| C10 | Le hook d'édition ne bloque pas pour une date en attente ; le hook de commit bloque | idem |
+| C11 | README et CLAUDE.md disent quand et comment dater | relecture |
+| C12 | Mesures, positions et grille inchangées : `data/candidats.json` ne gagne que les deux champs | `git diff main -- data/` : lignes ajoutées seulement, deux par candidat |
+| C13 | Tout est vert, pages régénérées | `node scripts/check-data.mjs` ; `node --test tests/` ; un second `build-site` ne change rien |
+| C14 | La phrase tient sur un écran de 320 px sans déborder | `node scripts/verifier-rendu.mjs`, en CI sur la PR ; en local seulement si Playwright est présent |
 
 ## Limites d'action
 
@@ -200,14 +198,17 @@ node scripts/verifier-rendu.mjs --rapide        # rendu (Playwright : absent en 
 
 ## Risques
 
-1. **PR de programmes ouverte avant cette livraison** : elle échouera au contrôle après mise à jour de sa branche. Le
-   message donne la commande.
+1. **PR de programmes ouverte avant cette livraison.** Fusionnée sur un contrôle déjà vert, sans mise à jour de sa
+   branche, elle ferait échouer `check-data` sur `main` et bloquerait le robot quotidien, parrainages compris.
+   **Avant de fusionner cette livraison** : vérifier les PR de programmes ouvertes. Si le cas arrive, la commande répare.
 2. **Deux PR qui modifient le même candidat** : conflit git sur l'empreinte. Résoudre les mesures, garder l'une des
    deux empreintes, puis lancer la commande.
-3. **`.claude/skills/` est refusé en écriture en mode headless** (constaté à la livraison précédente). La procédure vit
+3. **Modification datée puis annulée en relecture** : le contenu est revenu à celui de `main`, mais la commande
+   laisserait la date du jour. Reprendre la date et l'empreinte de `main` pour ce candidat ; le README le dit.
+4. **`.claude/skills/` est refusé en écriture en mode headless** (constaté à la livraison précédente). La procédure vit
    donc dans README et CLAUDE.md ; le texte pour `maj-programme` et `ajouter-candidat` ira dans le compte rendu si le
    refus se répète. En attendant, le hook de commit rattrape l'oubli.
-4. **Playwright absent en local** : C15 dépendra de la CI.
+5. **Playwright absent en local** : C14 dépendra de la CI.
 
 ## Hors périmètre
 
@@ -215,9 +216,11 @@ node scripts/verifier-rendu.mjs --rapide        # rendu (Playwright : absent en 
 - Date sur les cartes, le comparateur, les pages thème et les statistiques : à voir après retour des lecteurs.
 - Libellé du bandeau et du pied de page (« Mis à jour le … ») : la Méthodo l'explique. Le renommer, par exemple en
   « Veille du … », serait plus clair, mais touche toutes les pages.
+- `dateModified` des fiches et `lastmod` du sitemap, qui gardent la date commune. Ils décrivent la page entière
+  (biographie, grille et parrainages compris) : la date du programme y serait fausse aussi. À traiter à part.
 - Date de la grille relevée par le site (`positions-complementaires.json`).
 - Lancer `node --test tests/` en CI : dette réelle, changement de workflow à décider par Angelo.
 
 ## Questions ouvertes
 
-Aucune ne bloque. À confirmer à la relecture : le libellé (choix 7) et les moteurs de recherche (choix 12).
+Aucune ne bloque. À confirmer à la relecture : le libellé (choix 7).

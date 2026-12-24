@@ -17,8 +17,7 @@ T1 lib-dates : empreinte, datation, contrôle
       ├─► T3 hook d'édition
       ├─► T4 refresh-programmes
       └─► T5 fiche + Méthodo
-           └─► T6 moteurs de recherche
-                └─► T7 documentation, pages, vérification finale ◄── T3, T4
+           └─► T6 documentation, pages, vérification finale ◄── T3, T4
 ```
 
 ## Décisions d'architecture
@@ -70,7 +69,7 @@ copier aussi les pages.
 
 | Risque | Impact | Parade |
 |---|---|---|
-| La réécriture de `candidats.json` change la mise en forme du fichier | Moyen | même `JSON.stringify(data, null, 2) + '\n'` que les robots ; C13 vérifié avant commit |
+| La réécriture de `candidats.json` change la mise en forme du fichier | Moyen | même `JSON.stringify(data, null, 2) + '\n'` que les robots ; C12 vérifié avant commit |
 | Les dates de la commande diffèrent du tableau de la spec | Élevé | s'arrêter et comprendre l'écart ; ne pas recopier le tableau |
 | Le test de la CI entre 0 h et 2 h à Paris | Moyen | `jourParis` testé avec des instants fixes, été et hiver |
 | Écriture refusée dans `.claude/skills/` | Faible | README et CLAUDE.md d'abord ; texte dans le compte rendu |
