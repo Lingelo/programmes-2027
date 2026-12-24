@@ -487,6 +487,9 @@ a.theme-pastille:hover { box-shadow: var(--ombre-sm); transform: translate(-1px,
 .avatar--sm .avatar__init--petit { display: none; }
 
 /* ---------- Duels ---------- */
+.duels__regle { margin: 0 0 12px; max-width: 70ch; }
+.duels__choisir { margin: 0 0 16px; }
+.duels__choisir .btn { display: inline-flex; }
 .duels { display: grid; grid-template-columns: 1fr; gap: 10px; }
 @media (min-width: 560px) { .duels { grid-template-columns: 1fr 1fr; } }
 @media (min-width: 900px) { .duels { grid-template-columns: 1fr 1fr 1fr; } }

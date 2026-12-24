@@ -6,15 +6,15 @@ Avant chaque commit : `node scripts/check-data.mjs` et `node --test tests/` vert
 
 ## Phase 1 : l'accueil
 
-- [ ] **T1 : les duels du jour, une place égale pour chacun** (M)
+- [x] **T1 : les duels du jour, une place égale pour chacun** (M)
   - Description : `jourParis`, `duelsDuJour` et `blocDuelsDuJour` dans `js/app.js`, à la place de `blocDuelsPopulaires` ;
     phrase de règle, bouton vers le comparateur, rubrique de la Méthodo et ancre `duels` (choix 1 à 7).
   - Acceptation :
-    - [ ] Cycle complet, 2 à 31 personnes : passages, places et duels répartis également, aucun doublon un même jour ; 0 ou 1
+    - [x] Cycle complet, 2 à 31 personnes : passages, places et duels répartis également, aucun doublon un même jour ; 0 ou 1
       personne : pas de liste, pas d'erreur (C1, C2).
-    - [ ] Résultat identique avec données mélangées, bords et mesures changés, et sous trois fuseaux ; bascule à minuit à
+    - [x] Résultat identique avec données mélangées, bords et mesures changés, et sous trois fuseaux ; bascule à minuit à
       Paris ; `jourParis` donne la même chose que `scripts/lib-dates.mjs` (C3, C4).
-    - [ ] Phrase exacte pour un nombre pair et impair, date affichée et lisible par un test (`data-jour`), bouton vers
+    - [x] Phrase exacte pour un nombre pair et impair, date affichée et lisible par un test (`data-jour`), bouton vers
       `comparer/`, Méthodo cohérente (C6, C7).
   - Vérification : `node --test tests/accueil.test.mjs`
   - Dépendances : aucune

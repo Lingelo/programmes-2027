@@ -67,6 +67,13 @@ function jourFr(iso) {
   if (isNaN(d) || d.toISOString().slice(0, 10) !== iso) return ''; // 30 février
   return dateFr(iso).replace(/^1 /, '1er ');
 }
+// Jour à Paris, AAAA-MM-JJ, quel que soit le fuseau du visiteur (ou du robot, en UTC). Même résultat que jourParis de
+// scripts/lib-dates.mjs, que ce fichier, chargé seul par le navigateur, ne peut pas importer : un test les compare.
+function jourParis(instant = new Date()) {
+  const parties = new Intl.DateTimeFormat('fr-FR', { timeZone: 'Europe/Paris', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(instant);
+  const lire = (type) => parties.find((p) => p.type === type).value;
+  return `${lire('year')}-${lire('month')}-${lire('day')}`;
+}
 function age(iso) {
   if (!iso || iso.length < 10) return null;
   const n = new Date(iso + 'T12:00:00'), a = new Date();
@@ -395,7 +402,7 @@ function vueAccueil() {
       ${bq}
       <p class="mono small credit">Positions sourcées uniquement. ${nonPlaces.length ? `${plur(nonPlaces.length, 'candidat')} sans boussole, faute de ${SEUIL_BOUSSOLE} positions sourcées sur ${nbPropsGrille()}. ` : ''}<a href="${URLS.statistiques()}">Coordonnées et statistiques →</a> · ${aideTexte('grille')}</p>
     </section>` : ''}
-    ${blocDuelsPopulaires()}
+    ${blocDuelsDuJour()}
 
     <section class="section carte">
       <h2 class="section-titre">En trois lignes</h2>
@@ -1769,17 +1776,41 @@ function blocDuels(c) {
       </section>`;
 }
 
-function blocDuelsPopulaires() {
-  const p = principaux();
-  const paires = [];
-  // Duels gauche/droite les plus parlants : extrêmes du spectre puis voisins
-  for (let i = 0; i < p.length; i++) for (let j = p.length - 1; j > i; j--) paires.push([p[i], p[j]]);
-  const choix = paires.sort((x, y) => (nbProps(y[0]) + nbProps(y[1])) - (nbProps(x[0]) + nbProps(x[1]))).slice(0, 8);
-  if (!choix.length) return '';
+// Duels de l'accueil : une rotation selon la date, pour que personne n'ait plus de place qu'un autre.
+// Aucun critère politique, de popularité ou de volume. Une seule implémentation : la génération des pages et le
+// navigateur exécutent cette fonction, avec le jour de Paris (jourParis).
+//
+// Tournoi toutes rondes, méthode du cercle : chacun une fois par jour, et tous les duels avant une répétition.
+//   ids  : tous ceux qui ont une page de duel. Leur ordre est sans effet : ils sont triés par identifiant.
+//   jour : AAAA-MM-JJ. Le même jour donne toujours la même liste [[idA, idB], …].
+// « 2 × jour » et non « jour » : sinon la personne qui ouvre la liste aurait toujours la même adversaire.
+function duelsDuJour(ids, jour) {
+  if (ids.length < 2) return [];
+  const l = [...ids].sort(); // unités de code : ne dépend pas de la langue du navigateur
+  if (l.length % 2) l.push(null); // nombre impair : qui tombe sur null se repose ce jour-là
+  const n = l.length;
+  const j = Date.parse(`${jour}T00:00:00Z`) / 86400000;
+  const r = (2 * j) % (n - 1);
+  const paires = [[l[r], l[n - 1]]];
+  for (let i = 1; i < n / 2; i++) paires.push([l[(r + i) % (n - 1)], l[(r - i + n - 1) % (n - 1)]]);
+  // Chacun ouvre la liste à son tour
+  const premier = paires.findIndex((p) => p.includes(l[j % n]));
+  return [...paires.slice(premier), ...paires.slice(0, premier)].filter((p) => !p.includes(null));
+}
+
+function blocDuelsDuJour(jour = jourParis()) {
+  const ids = principaux().map((c) => c.id);
+  const duels = duelsDuJour(ids, jour).map(([a, b]) => duelIds(parId(a), parId(b)).map(parId));
+  const n = ids.length;
+  const presence = n % 2
+    ? `Sur les ${n} personnes qui ont au moins trois mesures sourcées, ${n - 1} y figurent une fois et une se repose, à tour de rôle`
+    : `Chacune des ${n} personnes qui ont au moins trois mesures sourcées y figure une fois`;
   return `
-    <section class="section">
-      <h2 class="section-titre">Les duels</h2>
-      <div class="duels">${choix.map(([a, b]) => `<a class="duel" href="${lienDuel(a, b)}"><span class="duel__avatars">${avatar(a, 'sm')}${avatar(b, 'sm')}</span><span>${esc(a.nom)} <b>ou</b> ${esc(b.nom)}</span></a>`).join('')}</div>
+    <section class="section" id="duels-du-jour" data-jour="${esc(jour)}" aria-labelledby="titre-duels">
+      <h2 class="section-titre" id="titre-duels">Les duels</h2>
+      ${duels.length ? `<p class="duels__regle">Duels du ${esc(jourFr(jour))}. ${presence}&nbsp;; les paires et leur ordre changent chaque jour, selon la date seule. ${aideTexte('duels', 'Comment ça marche ?')}</p>` : ''}
+      <p class="duels__choisir"><a class="btn btn--noir" href="${URLS.comparer()}">Choisir moi-même deux noms</a></p>
+      ${duels.length ? `<div class="duels">${duels.map(([a, b]) => `<a class="duel" href="${lienDuel(a, b)}"><span class="duel__avatars">${avatar(a, 'sm')}${avatar(b, 'sm')}</span><span>${esc(a.nom)} <b>ou</b> ${esc(b.nom)}</span></a>`).join('')}</div>` : ''}
     </section>`;
 }
 
@@ -2576,7 +2607,7 @@ function renderTableauStats() {
 // ⚠ ANCRES STABLES — les id des sections (inclusion, sources, campagne-2027, fiche, grille,
 // mise-a-jour, corrections, neutralite, avertissement, statistiques) et des sous-parties citées par les
 // liens « ? » du site (phares, coup-d-oeil, statut-programme, echelle, boussole, proximite, stat-mesures,
-// stat-grille, stat-desaccords, stat-consensus, stat-limites, chiffres-reference, lectures-indicatives, date-programme) ne doivent JAMAIS changer ni disparaître :
+// stat-grille, stat-desaccords, stat-consensus, stat-limites, chiffres-reference, lectures-indicatives, date-programme, duels) ne doivent JAMAIS changer ni disparaître :
 // des liens envoyés aux campagnes et les liens contextuels du site en dépendent. On peut en ajouter, pas en renommer.
 // scripts/build-site.mjs échoue si l'une d'elles manque dans la page générée.
 // Chaque affirmation de cette page décrit le fonctionnement réel du code (scripts/, .github/workflows/) :
@@ -2850,8 +2881,9 @@ function vueMethodo() {
         <li>sur la page <a href="${URLS.statistiques()}">Statistiques</a>, le tableau suit l'ordre du site, sauf si vous triez une colonne&nbsp;; les listes ${g('ce qui rassemble, ce qui divise')} sont classées par nombre de candidats (voir <a href="#stat-consensus">leur définition</a>)&nbsp;;</li>
         <li>sur une fiche, ${g('les plus proches')} et ${g('les plus éloignés')} sont classés par <a href="#proximite">proximité</a>.</li>
       </ul>
-      <h3>Les pages de duel</h3>
-      <p>Une page de duel (${g('X ou Y')}) existe pour chaque paire de candidats ayant au moins trois mesures sourcées chacun. La rubrique ${g('Les duels')} de la page d'accueil montre les huit paires qui réunissent le plus de mesures. Tous les candidats restent comparables entre eux dans le <a href="${URLS.comparer()}">comparateur</a>.</p>
+      <h3 id="duels">Les pages de duel</h3>
+      <p>Une page de duel (${g('X ou Y')}) existe pour chaque paire de candidats ayant au moins trois mesures sourcées chacun. Tous les candidats, y compris ceux qui n'ont pas de page de duel, restent comparables entre eux dans le <a href="${URLS.comparer()}">comparateur</a>.</p>
+      <p>La rubrique ${g('Les duels')} de la page d'accueil donne la même place à chaque personne qui a une page de duel&nbsp;: elle y figure une fois par jour, une seule. Si leur nombre est impair, une personne se repose, à tour de rôle. Les paires et leur ordre changent chaque jour à minuit, heure de Paris, selon la date seule&nbsp;: ni le bord politique, ni la notoriété, ni le nombre de mesures n'interviennent. Tous les duels passent avant que l'un d'eux ne revienne, et chacun ouvre la liste à son tour. Le résultat est le même pour tous les visiteurs. Quand une personne arrive ou se retire, la rotation reprend avec la nouvelle liste.</p>
       <h3>Bords politiques et couleurs</h3>
       <p>Le bord politique suit le classement d'une source&nbsp;: la ${g('famille')} indiquée par France-Vote, ou l'usage de la presse et de Wikipédia. À défaut, le candidat est classé ${g(esc(d.bords.find((b) => b.id === 'autre')?.label || 'Hors clivage / divers'))}. C'est une simplification&nbsp;: un candidat peut être plus à gauche sur un sujet et plus à droite sur un autre. La couleur est celle du parti du candidat. Elle sert à le repérer, pas à le juger.</p>
       <h3>Les mots du candidat</h3>
