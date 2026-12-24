@@ -35,13 +35,13 @@ Avant chaque commit : `node scripts/check-data.mjs` et `node --test tests/` vert
 
 ## Phase 2 : les retraits
 
-- [ ] **T3 : la règle des retraits et l'inventaire des sources** (S)
+- [x] **T3 : la règle des retraits et l'inventaire des sources** (S)
   - Description : `controlerRetraits` dans `scripts/lib-retraits.mjs`, pas encore branché ; `retires` dans `inventaire()`
     (choix 14 et 15).
   - Acceptation :
-    - [ ] Un test par ligne du tableau du choix 14 ; chaque message nomme la personne (C11, partie pure).
-    - [ ] Données mal formées (liste absente, entrée vide, source `null`) : une erreur, jamais un plantage.
-    - [ ] L'inventaire contient les sources de retrait et de ralliement (C13).
+    - [x] Un test par ligne du tableau du choix 14 ; chaque message nomme la personne (C11, partie pure).
+    - [x] Données mal formées (liste absente, entrée vide, source `null`) : une erreur, jamais un plantage.
+    - [x] L'inventaire contient les sources de retrait et de ralliement (C13).
   - Vérification : `node --test tests/retraits.test.mjs tests/liens.test.mjs`
   - Dépendances : aucune
   - Fichiers : `scripts/lib-retraits.mjs`, `scripts/lib-liens.mjs`, `tests/retraits.test.mjs`, `tests/liens.test.mjs`
