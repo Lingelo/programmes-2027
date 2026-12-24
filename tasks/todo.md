@@ -65,7 +65,7 @@ Avant chaque commit : `node scripts/check-data.mjs` et `node --test tests/` vert
     - [ ] README à jour, accepté par `check-data` (C8).
     - [ ] Seuls les fichiers prévus sont modifiés ; aucun test existant retiré ni assoupli (C9, C10).
     - [ ] Résultat de chaque critère noté ci-dessous.
-  - Vérification : `node scripts/check-data.mjs` ; `node --test tests/` ; `git diff --stat origin/main`
+  - Vérification : `node scripts/check-data.mjs` ; `node --test tests/` ; `git diff --stat origin/main...HEAD` (après commit)
   - Dépendances : T1 à T4
   - Fichiers : `README.md`, `tasks/todo.md`
 

@@ -126,8 +126,8 @@ if ([401, 402, 403, 429].includes(code)) return rendre('non-verifiable');
 | C6 | `perdue` non citée : un seul avertissement, « plus citée ». `perdue` citée en 403 : aucun. `perdue` citée sans constat : « répond à nouveau », comme avant | idem ; échec constaté en retirant la prise en compte de `nonVerifiables` |
 | C7 | Résumé de secours : une note de Wikipédia n'est pas gardée, un vrai résumé l'est, et il ne sert que si l'introduction manque | `node --test tests/bio.test.mjs` ; échec constaté en retirant le filtre |
 | C8 | README : quand une adresse relue est signalée de nouveau, et comment lever le signalement | relecture ; `node scripts/check-data.mjs` |
-| C9 | Aucune donnée, page générée ni fichier de `.claude/` modifié | `git diff --stat origin/main` ne liste que `scripts/lib-liens.mjs`, `tests/liens.test.mjs`, `tests/bio.test.mjs`, `README.md`, `SPEC.md`, `tasks/plan.md` et `tasks/todo.md` |
-| C10 | Tout est vert, aucun test existant retiré ni assoupli ; mêmes avertissements de `check-data` qu'au départ | `node --test tests/` ; `node scripts/check-data.mjs` ; `git diff origin/main -- tests/` relu |
+| C9 | Aucune donnée, page générée ni fichier de `.claude/` modifié | après commit, `git diff --stat origin/main...HEAD` ne liste que `scripts/lib-liens.mjs`, `tests/liens.test.mjs`, `tests/bio.test.mjs`, `README.md`, `SPEC.md`, `tasks/plan.md` et `tasks/todo.md` |
+| C10 | Tout est vert, aucun test existant retiré ni assoupli ; mêmes avertissements de `check-data` qu'au départ | `node --test tests/` ; `node scripts/check-data.mjs` ; `git diff origin/main...HEAD -- tests/` relu |
 
 ## Limites d'action
 
