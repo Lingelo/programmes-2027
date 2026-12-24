@@ -115,8 +115,9 @@ premier écran, et chaque ancien prétendant a droit au même traitement, sourc�
       décembre dit que « l'aide proposée n'aura d'utilité que si elle rencontre l'aspiration du candidat […] à s'inscrire sur
       un chemin de réalisme et de crédibilité » : lu comme une attente sur l'utilité de cette aide, pas comme un soutien
       suspendu. Soutien gardé par décision d'Angelo, 24/12/2026 ;
-    - Ségolène Royal (« Si ça dérive vers le macronisme […], ce sera sans moi », rapporté le 13 octobre) : une condition,
-      donc `null`.
+    - Ségolène Royal : sa phrase du 11 octobre applique la charte signée avant la primaire, donc un engagement antérieur,
+      exclu ; la suite (« Si ça dérive vers le macronisme […], ce sera sans moi », rapporté le 13 octobre) est une condition.
+      Donc `null`.
 
 12. **Affichage, même gabarit pour les onze** ; chaque source est un lien nommé par son éditeur et sa date :
 
