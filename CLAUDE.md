@@ -32,12 +32,17 @@ Langue : tout (code, commentaires, commits, PR, textes du site) est en **frança
 10. **Calendrier de l'élection : une seule source**, `meta.election` dans `data/candidats.json` (tours, clôture des
     parrainages, date limite du décret). Ne jamais écrire ces dates ailleurs, même en commentaire : `check-data`
     refuse toute date qui en diverge. Une date recopiée juste passe, mais bloquera au prochain changement. Pour les changer : README, « Changer une date du calendrier ».
+11. **Date de chaque programme** : après toute modification de mesures ou de positions, en dernier, lancer
+    `node scripts/dater-programmes.mjs`, et de nouveau après une retouche demandée en relecture. `check-data` échoue sinon.
+    Ne jamais écrire `programmeModifieLe` ni `programmeEmpreinte` à la main, ni une date supposée (`null` = on ne sait pas).
+    Lancer la commande **avant** `git commit`, dans un appel séparé : le hook de commit contrôle les données avant d'exécuter
+    la ligne entière. Conflits et modification annulée : README, « Dater un programme ».
 
 ## Fichiers
 
 | Fichier | Rôle | Qui le modifie |
 |---|---|---|
-| `data/candidats.json` | candidats, programmes, positions « en un coup d'œil », bios | humain / tâche du lundi ; bios et photos par la synchro |
+| `data/candidats.json` | candidats, programmes, positions « en un coup d'œil », bios | humain / tâche du lundi ; bios et photos par la synchro ; `programmeModifieLe` et `programmeEmpreinte` par `dater-programmes.mjs` |
 | `data/positions-complementaires.json` | positions sur les 40 propositions pour les candidats absents de France-Vote | humain / tâche du lundi |
 | `data/reference.json` | chiffres de référence (« Aujourd'hui : … ») et leurs rattachements aux mesures | `sync-reference.mjs` pour les indicateurs `auto` ; valeurs légales, statistiques manuelles et rattachements : humain / tâche du lundi |
 | `data/liens-relus.json` | décision sur chaque adresse de source signalée (`perdue` : citée sans lien ; `verifiee` : lien gardé). Seul fichier qui change l'affichage des sources | humain / tâche du lundi (README, « Relire les adresses de sources ») |
@@ -52,6 +57,7 @@ Langue : tout (code, commentaires, commits, PR, textes du site) est en **frança
 ```bash
 npm install                          # une fois (jsdom pour la génération)
 node scripts/check-data.mjs          # valide les données — obligatoire avant tout commit (un hook le fait)
+node scripts/dater-programmes.mjs    # date les programmes modifiés — après toute modification de mesures ou de positions
 node scripts/build-site.mjs          # régénère toutes les pages statiques (401 au 16/12/2026)
 node scripts/verifier-rendu.mjs      # contrôle de rendu (chevauchements, débordements, erreurs JS) ; --rapide
 node scripts/controler-liens.mjs     # adresses des sources : écrit data/liens-controle.json (1 à 2 min, réseau)
@@ -79,3 +85,4 @@ Les PR de la tâche hebdomadaire (programmes) attendent la relecture du proprié
 - Skills (`.claude/skills/`) : `ajouter-candidat`, `maj-programme`, `verifier-rendu`.
 - Sous-agent (`.claude/agents/`) : `verificateur-sources` (lecture seule) — à utiliser pour relire une PR de données.
 - Hooks (`.claude/settings.json`) : `check-data` après chaque modification de `data/*.json`, et avant tout `git commit` (bloquant).
+  Après une modification, une date de programme en attente n'est pas signalée ; au commit, elle bloque.
