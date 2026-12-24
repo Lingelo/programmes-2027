@@ -185,7 +185,7 @@ node scripts/verifier-rendu.mjs --rapide        # rendu (Playwright : absent en 
 | C9 | La Méthodo distingue les trois dates et explique qu'une fiche puisse être plus récente que la dernière recherche ; l'ancre `date-programme` existe et le lien de la fiche y mène | idem ; `node scripts/build-site.mjs` |
 | C10 | Le hook d'édition ne bloque pas pour une date en attente ; le hook de commit bloque | idem |
 | C11 | README et CLAUDE.md disent quand et comment dater | relecture |
-| C12 | Mesures, positions et grille inchangées : `data/candidats.json` ne gagne que les deux champs | `git diff main -- data/` : lignes ajoutées seulement, deux par candidat |
+| C12 | Mesures, positions et grille inchangées : `data/candidats.json` ne gagne que les deux champs | `git diff origin/main -- data/` : lignes ajoutées seulement, deux par candidat (la branche locale `main` est en retard, ne pas s'en servir) |
 | C13 | Tout est vert, pages régénérées | `node scripts/check-data.mjs` ; `node --test tests/` ; un second `build-site` ne change rien |
 | C14 | La phrase tient sur un écran de 320 px sans déborder | `node scripts/verifier-rendu.mjs`, en CI sur la PR ; en local seulement si Playwright est présent |
 

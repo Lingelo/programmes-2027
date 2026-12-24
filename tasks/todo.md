@@ -27,7 +27,7 @@ Avant chaque commit : `node scripts/check-data.mjs` et `node --test tests/` vert
       second passage sans écriture (C3, C6).
     - [ ] Clone superficiel, ou mesures différentes du dernier commit : `--depuis-git` refuse et n'écrit rien.
   - Vérification : `node --test tests/dates.test.mjs` ; `node scripts/dater-programmes.mjs --depuis-git` ;
-    `git diff --stat main -- data/`
+    `git diff --stat origin/main -- data/`
   - Dépendances : T1
   - Fichiers : `scripts/dater-programmes.mjs`, `scripts/check-data.mjs`, `data/candidats.json`, `tests/dates.test.mjs`
 
@@ -76,8 +76,7 @@ Avant chaque commit : `node scripts/check-data.mjs` et `node --test tests/` vert
 
 - [ ] **T6 : documenter et vérifier** (M, plus les pages générées)
   - Description : README (exemple de candidat, section « Dater un programme », conflit entre deux PR, modification annulée en
-    relecture), CLAUDE.md (règle,
-    commande, table des fichiers), étape dans les skills `maj-programme` et `ajouter-candidat` si l'écriture est permise.
+    relecture), CLAUDE.md (règle, commande, table des fichiers), étape dans les skills `maj-programme` et `ajouter-candidat` si l'écriture est permise.
     Régénérer, puis passer C1 à C14 en revue.
   - Acceptation :
     - [ ] README et CLAUDE.md disent quand lancer la commande : en dernier, avant le commit, et de nouveau après une
@@ -86,7 +85,7 @@ Avant chaque commit : `node scripts/check-data.mjs` et `node --test tests/` vert
     - [ ] Compte rendu : rappeler de vérifier les PR de programmes ouvertes avant la fusion (risque 1).
     - [ ] Second `build-site` sans différence ; chaque critère vérifié ou noté ici comme non vérifiable (C13, C14).
   - Vérification : `node scripts/check-data.mjs` ; `node --test tests/` ; `node scripts/build-site.mjs` ;
-    `git diff --stat main`
+    `git diff --stat origin/main`
   - Dépendances : T3, T4, T5
   - Fichiers : `README.md`, `CLAUDE.md`, `.claude/skills/*/SKILL.md`, pages générées, `tasks/todo.md`
 
