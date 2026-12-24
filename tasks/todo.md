@@ -48,12 +48,12 @@ Avant chaque commit : `node scripts/check-data.mjs` et `node --test tests/` vert
 
 ## Phase 2 : biographies et documentation
 
-- [ ] **T4 : tester le filtre du résumé de secours** (XS)
+- [x] **T4 : tester le filtre du résumé de secours** (XS)
   - Description : appeler `construireBio` avec un `fetch` simulé. Le code de `lib-bio.mjs` ne change pas.
   - Acceptation :
-    - [ ] Introduction absente : un résumé qui est une note de Wikipédia donne `paragraphes: []`, un vrai résumé est
+    - [x] Introduction absente : un résumé qui est une note de Wikipédia donne `paragraphes: []`, un vrai résumé est
       gardé. Introduction présente : le résumé n'est pas utilisé (C7).
-    - [ ] Échec constaté en retirant le filtre, puis code remis ; `fetch` restauré même si le test échoue.
+    - [x] Échec constaté en retirant le filtre, puis code remis ; `fetch` restauré même si le test échoue.
   - Vérification : `node --test tests/bio.test.mjs`
   - Dépendances : aucune
   - Fichiers : `tests/bio.test.mjs`
@@ -81,3 +81,6 @@ Avant chaque commit : `node scripts/check-data.mjs` et `node --test tests/` vert
 - **T3** : `perdue` non citée vue rouge avant le correctif (deux avertissements). `perdue` en 403 verte d'emblée ; elle
   échoue quand on retire `nonVerifiables` de l'ensemble des constats (code remis). Après : 286 verts.
 - **Point de contrôle** : `check-data` donne les quatre avertissements du départ, aucun autre.
+- **T4** : 4 tests verts d'emblée. Filtre retiré : les 2 cas de note échouent. Résumé rendu prioritaire : le cas avec
+  introduction échoue. Code remis, `lib-bio.mjs` sans différence. `fetch` simulé par `t.mock.method`, que `node:test`
+  restaure seul en fin de test, même en échec (plus simple que le `finally` du plan). Après : 290 verts.
