@@ -6,7 +6,9 @@
 //  - les chevauchements dans la boussole (nom sur un autre nom ou sur un point, nom coupé) ;
 //  - les éléments qui sortent de l'écran ou dont le texte est tronqué ;
 //  - les pastilles de position qui passent sur deux lignes ;
-//  - le tableau des coordonnées qui, une fois ouvert, élargit la page ou garde sa dernière colonne cachée.
+//  - le tableau des coordonnées qui, une fois ouvert, élargit la page ou garde sa dernière colonne cachée ;
+//  - à 375 px, le nombre de candidats en lice hors du premier écran de l'accueil ;
+//  - des duels du jour différents entre la page générée et le navigateur.
 //
 // Usage :
 //   node scripts/verifier-rendu.mjs            (toutes les fiches, un duel sur six, pages principales, 4 largeurs)
@@ -459,6 +461,47 @@ for (const w of [390, 1280]) {
     for (const e of erreurs) problemes.push(`${etiquette} erreur JS : ${e}`);
     await ctx.close();
   }
+}
+// Accueil sur un petit téléphone, animations désactivées : le nombre de candidats en lice se lit en entier sans défiler.
+// Et la page générée montre les mêmes duels que le navigateur. Les duels changent chaque jour à minuit, à Paris : une page
+// générée la veille est normale, on ne compare donc que deux listes du même jour (data-jour).
+const PETIT_TELEPHONE = { width: 375, height: 667 };
+function etatPremierEcran() {
+  const lire = (selecteur) => {
+    const el = document.querySelector(selecteur);
+    if (!el) return 'absent';
+    const r = el.getBoundingClientRect();
+    if (!r.width || !r.height || getComputedStyle(el).visibility !== 'visible') return 'invisible';
+    if (r.top < 0 || r.left < 0 || r.right > innerWidth || r.bottom > innerHeight) return `hors du premier écran (de ${Math.round(r.top)} à ${Math.round(r.bottom)} px sur ${innerHeight})`;
+    // Rien par-dessus, sur aucune de ses lignes
+    for (const l of el.getClientRects()) if (!el.contains(document.elementFromPoint((l.left + l.right) / 2, (l.top + l.bottom) / 2))) return 'recouvert';
+    return null;
+  };
+  const rubrique = document.querySelector('#duels-du-jour');
+  return {
+    nombre: lire('.hero [data-en-lice]'), aller: lire('.hero__aller'),
+    jour: rubrique?.dataset.jour, duels: [...rubrique?.querySelectorAll('.duel') || []].map((a) => a.getAttribute('href')),
+  };
+}
+{
+  const etats = {};
+  for (const [mode, opts] of [['sans animation', { reducedMotion: 'reduce' }], ['sans JavaScript', { reducedMotion: 'reduce', javaScriptEnabled: false }]]) {
+    const ctx = await navigateur.newContext({ viewport: PETIT_TELEPHONE, ...opts });
+    const page = await ctx.newPage();
+    const etiquette = `${String(PETIT_TELEPHONE.width).padEnd(5)} /  ${mode} :`;
+    await page.goto(ORIGINE, { waitUntil: 'networkidle' });
+    if (opts.javaScriptEnabled !== false) {
+      await page.waitForFunction(() => document.documentElement.dataset.rendu, null, { timeout: 5000 }).catch(() => problemes.push(`${etiquette} rendu jamais terminé`));
+      await page.evaluate(() => document.fonts.ready);
+    }
+    const etat = etats[mode] = await page.evaluate(etatPremierEcran);
+    if (etat.nombre) problemes.push(`${etiquette} nombre de candidats en lice ${etat.nombre}`);
+    if (etat.aller) avertissements.push(`${etiquette} lien « Aller aux candidats » ${etat.aller}`);
+    if (!etat.jour) problemes.push(`${etiquette} rubrique des duels du jour absente ou sans date`);
+    await ctx.close();
+  }
+  const { 'sans animation': avec, 'sans JavaScript': sans } = etats;
+  if (avec.jour === sans.jour && JSON.stringify(avec.duels) !== JSON.stringify(sans.duels)) problemes.push(`375   /  duels du ${avec.jour} : la page générée et le navigateur n'affichent pas la même liste`);
 }
 // Page thème sans animation (prefers-reduced-motion) et sans JavaScript : axe statique par question, lisible ;
 // filtre des mesures masqué sans JavaScript (il ne fonctionnerait pas).

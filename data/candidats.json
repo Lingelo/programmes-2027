@@ -6634,76 +6634,249 @@
     {
       "nom": "Bernard Cazeneuve",
       "parti": "La Convention",
-      "retrait": "2026-12-18",
-      "note": "soutient Raphaël Glucksmann"
+      "motif": "sans-annonce",
+      "retrait": null,
+      "sources": [
+        {
+          "titre": "Présidentielle 2027. Bernard Cazeneuve suspend ses ambitions mais entend peser sur Raphaël Glucksmann",
+          "editeur": "Destimed",
+          "date": "2026-12-23",
+          "url": "https://www.destimed.fr/presidentielle-2027-bernard-cazeneuve-suspend-ses-ambitions-mais-entend-peser-sur-raphael-glucksmann/"
+        }
+      ],
+      "ralliement": {
+        "a": "Raphaël Glucksmann",
+        "source": {
+          "titre": "Présidentielle 2027: Bernard Cazeneuve officialise son soutien à la candidature de Raphaël Glucksmann",
+          "editeur": "LCP",
+          "date": "2026-12-18",
+          "url": "https://lcp.fr/actualites/presidentielle-2027-bernard-cazeneuve-officialise-son-soutien-a-la-candidature-de"
+        }
+      },
+      "verifieLe": "2026-12-24"
     },
     {
       "nom": "Marine Tondelier",
       "parti": "Les Écologistes",
+      "motif": "retrait",
       "retrait": "2026-12-13",
-      "note": "soutient Jean-Luc Mélenchon"
+      "sources": [
+        {
+          "titre": "Présidentielle 2027 : Les Écologistes actent leur ralliement à la candidature de Mélenchon",
+          "editeur": "France 24",
+          "date": "2026-12-13",
+          "url": "https://www.france24.com/fr/france/20261213-pr%C3%A9sidentielle-2027-les-%C3%A9cologistes-choisissent-67-soutenir-jean-luc-m%C3%A9lenchon-abandon-marine-tondelier"
+        }
+      ],
+      "ralliement": {
+        "a": "Jean-Luc Mélenchon",
+        "source": {
+          "titre": "À Lille, Marine Tondelier défend son ralliement à Jean-Luc Mélenchon",
+          "editeur": "AFP via Sud Radio",
+          "date": "2026-12-15",
+          "url": "https://www.sudradio.fr/societe/insoumis-et-verts-peuvent-gagner-la-presidentielle-dit-tondelier-en-meeting-avec-lfi"
+        }
+      },
+      "verifieLe": "2026-12-24"
     },
     {
       "nom": "Karim Bouamrane",
       "parti": "Parti socialiste",
+      "motif": "retrait",
       "retrait": "2026-12-03",
-      "note": "soutient Raphaël Glucksmann"
+      "sources": [
+        {
+          "titre": "Présidentielle 2027 : Karim Bouamrane retire sa candidature et rallie Raphaël Glucksmann",
+          "editeur": "Public Sénat",
+          "date": "2026-12-03",
+          "url": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-karim-bouamrane-retire-sa-candidature-et-rallie-raphael-glucksmann"
+        }
+      ],
+      "ralliement": {
+        "a": "Raphaël Glucksmann",
+        "source": {
+          "titre": "Présidentielle 2027 : Karim Bouamrane retire sa candidature et rallie Raphaël Glucksmann",
+          "editeur": "Public Sénat",
+          "date": "2026-12-03",
+          "url": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-karim-bouamrane-retire-sa-candidature-et-rallie-raphael-glucksmann"
+        }
+      },
+      "verifieLe": "2026-12-24"
     },
     {
       "nom": "François Ruffin",
       "parti": "Debout !",
-      "retrait": "2026-11-21"
+      "motif": "retrait",
+      "retrait": "2026-11-21",
+      "sources": [
+        {
+          "titre": "François Ruffin se retire de la présidentielle 2027 sans soutenir aucun des candidats de gauche encore en lice",
+          "editeur": "LCP",
+          "date": "2026-11-21",
+          "url": "https://lcp.fr/actualites/francois-ruffin-se-retire-de-la-presidentielle-2027-sans-soutenir-aucun-des-candidats-de"
+        }
+      ],
+      "ralliement": null,
+      "verifieLe": "2026-12-24"
     },
     {
       "nom": "Clémentine Autain",
       "parti": "L'Après",
-      "retrait": "2026-07-11"
+      "motif": "retrait",
+      "retrait": "2026-07-11",
+      "sources": [
+        {
+          "titre": "Présidentielle 2027 : Clémentine Autain renonce et ouvre la porte à un soutien à Mélenchon",
+          "editeur": "6Médias avec L'Express via Orange",
+          "date": "2026-07-11",
+          "url": "https://actu.orange.fr/politique/presidentielle-2027-clementine-autain-renonce-et-ouvre-la-porte-a-un-soutien-a-melenchon-magic-CNT000002qsy6X.html"
+        }
+      ],
+      "ralliement": {
+        "a": "Jean-Luc Mélenchon",
+        "source": {
+          "titre": "Les ex-insoumis de l'Après appellent à voter pour Jean-Luc Mélenchon mais « sans taire leurs critiques »",
+          "editeur": "HuffPost via Yahoo",
+          "date": "2026-12-17",
+          "url": "https://fr.news.yahoo.com/sport/ex-insoumis-l-apr%C3%A8s-appellent-130011325.html"
+        }
+      },
+      "verifieLe": "2026-12-24"
     },
     {
       "nom": "Benjamin Lucas-Lundy",
       "parti": "Génération.s",
-      "retrait": "2026-07-07"
+      "motif": "retrait",
+      "retrait": "2026-07-07",
+      "sources": [
+        {
+          "titre": "« Ma candidature à la primaire n'a plus de sens » : le député Benjamin Lucas, originaire d'Amiens, retire sa candidature à la primaire unitaire de la gauche",
+          "editeur": "France 3 Hauts-de-France",
+          "date": "2026-07-07",
+          "url": "https://france3-regions.franceinfo.fr/hauts-de-france/somme/amiens/ma-candidature-a-la-primaire-n-a-plus-de-sens-le-depute-benjamin-lucas-originaire-d-amiens-retire-sa-candidature-a-la-primaire-unitaire-de-la-gauche-3382807.html"
+        }
+      ],
+      "ralliement": {
+        "a": "Jean-Luc Mélenchon",
+        "source": {
+          "titre": "Présidentielle 2027: le parti Génération.s s'engage dans la campagne de La France insoumise",
+          "editeur": "BFMTV via Yahoo",
+          "date": "2026-11-23",
+          "url": "https://fr.news.yahoo.com/pr%C3%A9sidentielle-2027-parti-g%C3%A9n%C3%A9ration-s-142000388.html"
+        }
+      },
+      "verifieLe": "2026-12-24"
     },
     {
       "nom": "Lydie Massard",
       "parti": "Union démocratique bretonne",
-      "retrait": "2026-09-09"
+      "motif": "retrait",
+      "retrait": "2026-09-09",
+      "sources": [
+        {
+          "titre": "Présidentielle 2027 : qui sont les principaux candidats déjà déclarés ?",
+          "editeur": "Toute l'Europe",
+          "date": "2026-12-18",
+          "url": "https://www.touteleurope.eu/vie-politique-des-etats-membres/presidentielle-2027-qui-sont-les-candidats-deja-declares/"
+        }
+      ],
+      "ralliement": null,
+      "verifieLe": "2026-12-24"
     },
     {
       "nom": "Olivier Faure",
       "parti": "Parti socialiste",
-      "retrait": null,
-      "note": "retrait après la primaire de la gauche du 11 octobre 2026"
+      "motif": "primaire",
+      "retrait": "2026-10-11",
+      "sources": [
+        {
+          "titre": "Primaire socialiste: vainqueur dès le 1er tour, Raphaël Glucksmann sera le candidat de la gauche sociale-démocrate à la présidentielle",
+          "editeur": "LCP",
+          "date": "2026-10-11",
+          "url": "https://lcp.fr/actualites/primaire-socialiste-raphael-glucksmann-qui-l-emporte-des-le-1er-tour-designe-candidat-de"
+        }
+      ],
+      "ralliement": {
+        "a": "Raphaël Glucksmann",
+        "source": {
+          "titre": "[DOCUMENT] L'organigramme de campagne complet de Raphaël Glucksmann, Olivier Faure membre du comité politique",
+          "editeur": "Public Sénat",
+          "date": "2026-11-06",
+          "url": "https://www.publicsenat.fr/actualites/politique/document-lorganigramme-de-campagne-complet-de-raphael-glucksmann-olivier-faure-membre-du-comite-politique"
+        }
+      },
+      "verifieLe": "2026-12-24"
     },
     {
       "nom": "Ségolène Royal",
       "parti": "Divers gauche",
-      "retrait": null,
-      "note": "retrait après la primaire de la gauche du 11 octobre 2026"
+      "motif": "primaire",
+      "retrait": "2026-10-11",
+      "sources": [
+        {
+          "titre": "Primaire socialiste: vainqueur dès le 1er tour, Raphaël Glucksmann sera le candidat de la gauche sociale-démocrate à la présidentielle",
+          "editeur": "LCP",
+          "date": "2026-10-11",
+          "url": "https://lcp.fr/actualites/primaire-socialiste-raphael-glucksmann-qui-l-emporte-des-le-1er-tour-designe-candidat-de"
+        }
+      ],
+      "ralliement": null,
+      "verifieLe": "2026-12-24"
     },
     {
       "nom": "Emmanuel Maurel",
       "parti": "Gauche républicaine et socialiste",
-      "retrait": null,
-      "note": "retrait après la primaire de la gauche du 11 octobre 2026"
+      "motif": "primaire",
+      "retrait": "2026-10-11",
+      "sources": [
+        {
+          "titre": "Primaire socialiste: vainqueur dès le 1er tour, Raphaël Glucksmann sera le candidat de la gauche sociale-démocrate à la présidentielle",
+          "editeur": "LCP",
+          "date": "2026-10-11",
+          "url": "https://lcp.fr/actualites/primaire-socialiste-raphael-glucksmann-qui-l-emporte-des-le-1er-tour-designe-candidat-de"
+        }
+      ],
+      "ralliement": {
+        "a": "Raphaël Glucksmann",
+        "source": {
+          "titre": "Équipe de campagne de Raphaël Glucksmann: après les divisions de la primaire, l'heure du rassemblement?",
+          "editeur": "LCP",
+          "date": "2026-11-05",
+          "url": "https://lcp.fr/actualites/equipe-de-campagne-de-raphael-glucksmann-apres-les-divisions-de-la-primaire-l-heure-du"
+        }
+      },
+      "verifieLe": "2026-12-24"
     },
     {
       "nom": "Jérôme Guedj",
       "parti": "Parti socialiste",
-      "retrait": null,
-      "note": "retrait après la primaire de la gauche du 11 octobre 2026"
-    },
-    {
-      "nom": "Yaël Braun-Pivet",
-      "parti": "Renaissance",
-      "retrait": null,
-      "note": "a renoncé en mai 2026"
+      "motif": "primaire",
+      "retrait": "2026-10-11",
+      "sources": [
+        {
+          "titre": "Primaire socialiste: vainqueur dès le 1er tour, Raphaël Glucksmann sera le candidat de la gauche sociale-démocrate à la présidentielle",
+          "editeur": "LCP",
+          "date": "2026-10-11",
+          "url": "https://lcp.fr/actualites/primaire-socialiste-raphael-glucksmann-qui-l-emporte-des-le-1er-tour-designe-candidat-de"
+        }
+      ],
+      "ralliement": {
+        "a": "Raphaël Glucksmann",
+        "source": {
+          "titre": "Équipe de campagne de Raphaël Glucksmann: après les divisions de la primaire, l'heure du rassemblement?",
+          "editeur": "LCP",
+          "date": "2026-11-05",
+          "url": "https://lcp.fr/actualites/equipe-de-campagne-de-raphael-glucksmann-apres-les-divisions-de-la-primaire-l-heure-du"
+        }
+      },
+      "verifieLe": "2026-12-24"
     }
   ],
   "pressentis": [
     "Jordan Bardella",
     "Jean-Noël Barrot",
     "Aurore Bergé",
+    "Yaël Braun-Pivet",
     "Thierry Breton",
     "François Hollande",
     "Jean Lassalle",

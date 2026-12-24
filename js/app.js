@@ -67,6 +67,13 @@ function jourFr(iso) {
   if (isNaN(d) || d.toISOString().slice(0, 10) !== iso) return ''; // 30 février
   return dateFr(iso).replace(/^1 /, '1er ');
 }
+// Jour à Paris, AAAA-MM-JJ, quel que soit le fuseau du visiteur (ou du robot, en UTC). Même résultat que jourParis de
+// scripts/lib-dates.mjs, que ce fichier, chargé seul par le navigateur, ne peut pas importer : un test les compare.
+function jourParis(instant = new Date()) {
+  const parties = new Intl.DateTimeFormat('fr-FR', { timeZone: 'Europe/Paris', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(instant);
+  const lire = (type) => parties.find((p) => p.type === type).value;
+  return `${lire('year')}-${lire('month')}-${lire('day')}`;
+}
 function age(iso) {
   if (!iso || iso.length < 10) return null;
   const n = new Date(iso + 'T12:00:00'), a = new Date();
@@ -283,11 +290,16 @@ function documentsPerdus() {
       src ||= publiees[0];
       return publiees.length || [...(c.sources || []), ...Object.values(c.positions || {}).map((p) => p?.source), ...Object.values(c.propositions || {}).flat().map((p) => p.source)].includes(url);
     });
-    return { url, texte: citation(url, src), cites };
+    const anciens = (state.data.retires || []).filter((r) => {
+      const s = [...r.sources, r.ralliement?.source].find((x) => x?.url === url);
+      src ||= s;
+      return s;
+    }).map((r) => r.nom);
+    return { url, texte: citation(url, src), cites, anciens };
   }).sort((a, b) => a.texte.localeCompare(b.texte, 'fr'));
   if (!docs.length) return '<p>Aucun document perdu à ce jour.</p>';
   return `<p>${docs.length > 1 ? `Les ${docs.length} documents concernés` : 'Le document concerné'} à ce jour&nbsp;:</p>
-      <ul class="documents-perdus">${docs.map((x) => `<li>${esc(x.texte)}${x.cites.length ? ` (fiche${x.cites.length > 1 ? 's' : ''} ${x.cites.map((c) => esc(de(`${c.prenom} ${c.nom}`))).join(', ')})` : ''}<br><code>${esc(x.url)}</code></li>`).join('')}</ul>`;
+      <ul class="documents-perdus">${docs.map((x) => `<li>${esc(x.texte)}${x.cites.length ? ` (fiche${x.cites.length > 1 ? 's' : ''} ${x.cites.map((c) => esc(de(`${c.prenom} ${c.nom}`))).join(', ')})` : ''}${x.anciens.length ? ` (rubrique « Ils ne sont plus en lice » : ${x.anciens.map(esc).join(', ')})` : ''}<br><code>${esc(x.url)}</code></li>`).join('')}</ul>`;
 }
 
 // ---------- Chiffres de référence (data/reference.json) ----------
@@ -355,7 +367,7 @@ function vueAccueil() {
     <section class="hero">
       <span class="pill"><span class="dot-live"></span><span>1er tour · ${esc(dateFr(d.meta.election.tour1, { day: 'numeric', month: 'long' }))}</span></span>
       <h1>Alors comme ça, vous savez <span class="surligne-rose">pour qui voter</span>&nbsp;? <span class="surligne-noir">Comparons.</span></h1>
-      <p class="chapo">Les programmes des candidats à l'élection présidentielle 2027, mesure par mesure, <strong>avec les sources</strong>. Choisissez <span class="chip-inline">2 à 4 candidats</span> et mettez-les face à face.</p>
+      <p class="chapo">Les programmes des <strong data-en-lice>${plur(nbEnLice(), 'candidat').replace(' ', '&nbsp;')} en lice</strong> pour l'élection présidentielle 2027, mesure par mesure, <strong>avec les sources</strong>. Choisissez <span class="chip-inline">2 à 4 candidats</span> et mettez-les face à face.</p>
       <p class="hero__raccourcis"><a class="hero__aller" href="#candidats">Aller aux candidats ↓</a>${bq ? ' <a href="#boussole-accueil">La boussole ↓</a>' : ''}</p>
     </section>
 
@@ -395,7 +407,7 @@ function vueAccueil() {
       ${bq}
       <p class="mono small credit">Positions sourcées uniquement. ${nonPlaces.length ? `${plur(nonPlaces.length, 'candidat')} sans boussole, faute de ${SEUIL_BOUSSOLE} positions sourcées sur ${nbPropsGrille()}. ` : ''}<a href="${URLS.statistiques()}">Coordonnées et statistiques →</a> · ${aideTexte('grille')}</p>
     </section>` : ''}
-    ${blocDuelsPopulaires()}
+    ${blocDuelsDuJour()}
 
     <section class="section carte">
       <h2 class="section-titre">En trois lignes</h2>
@@ -1600,6 +1612,9 @@ function blocPositionsComparees(choisis) {
 
 // ---------- Liste officielle (Conseil constitutionnel, mars 2027) ----------
 const LO = () => state.listeOfficielle;
+// Nombre affiché avec « en lice » (introduction de l'accueil et en-tête) : une fois publiée, la liste officielle fait
+// foi, y compris pour un candidat qui n'a pas encore de fiche ici. « Candidats déclarés » (bandeau) est un autre nombre.
+const nbEnLice = () => (LO() ? LO().candidats : state.data.candidats).length;
 // « LE PEN » -> « Le Pen », « DUPONT-AIGNAN » -> « Dupont-Aignan »
 const casseNom = (s) => String(s).toLocaleLowerCase('fr').replace(/(^|[\s'’-])(\p{L})/gu, (m, sep, l) => sep + l.toLocaleUpperCase('fr'));
 const officiel = (c) => LO()?.candidats.find((x) => x.id === c.id) || null;
@@ -1769,19 +1784,53 @@ function blocDuels(c) {
       </section>`;
 }
 
-function blocDuelsPopulaires() {
-  const p = principaux();
-  const paires = [];
-  // Duels gauche/droite les plus parlants : extrêmes du spectre puis voisins
-  for (let i = 0; i < p.length; i++) for (let j = p.length - 1; j > i; j--) paires.push([p[i], p[j]]);
-  const choix = paires.sort((x, y) => (nbProps(y[0]) + nbProps(y[1])) - (nbProps(x[0]) + nbProps(x[1]))).slice(0, 8);
-  if (!choix.length) return '';
+// Duels de l'accueil : une rotation selon la date, pour que personne n'ait plus de place qu'un autre.
+// Aucun critère politique, de popularité ou de volume. Une seule implémentation : la génération des pages et le
+// navigateur exécutent cette fonction, avec le jour de Paris (jourParis).
+//
+// Tournoi toutes rondes, méthode du cercle : chacun une fois par jour, et tous les duels avant une répétition.
+//   ids  : tous ceux qui ont une page de duel. Leur ordre est sans effet : ils sont triés par identifiant.
+//   jour : AAAA-MM-JJ. Le même jour donne toujours la même liste [[idA, idB], …].
+// « 2 × jour » et non « jour » : sinon la personne qui ouvre la liste aurait toujours la même adversaire.
+function duelsDuJour(ids, jour) {
+  if (ids.length < 2) return [];
+  const l = [...ids].sort(); // unités de code : ne dépend pas de la langue du navigateur
+  if (l.length % 2) l.push(null); // nombre impair : qui tombe sur null se repose ce jour-là
+  const n = l.length;
+  const j = Date.parse(`${jour}T00:00:00Z`) / 86400000;
+  const r = (2 * j) % (n - 1);
+  const paires = [[l[r], l[n - 1]]];
+  for (let i = 1; i < n / 2; i++) paires.push([l[(r + i) % (n - 1)], l[(r - i + n - 1) % (n - 1)]]);
+  // Chacun ouvre la liste à son tour
+  const premier = paires.findIndex((p) => p.includes(l[j % n]));
+  return [...paires.slice(premier), ...paires.slice(0, premier)].filter((p) => !p.includes(null));
+}
+
+function blocDuelsDuJour(jour = jourParis()) {
+  const ids = principaux().map((c) => c.id);
+  const duels = duelsDuJour(ids, jour).map(([a, b]) => duelIds(parId(a), parId(b)).map(parId));
+  const n = ids.length;
+  const presence = n % 2
+    ? `Sur les ${n} personnes qui ont au moins trois mesures sourcées, ${n - 1} y figurent une fois et une se repose, à tour de rôle`
+    : `Chacune des ${n} personnes qui ont au moins trois mesures sourcées y figure une fois`;
   return `
-    <section class="section">
-      <h2 class="section-titre">Les duels</h2>
-      <div class="duels">${choix.map(([a, b]) => `<a class="duel" href="${lienDuel(a, b)}"><span class="duel__avatars">${avatar(a, 'sm')}${avatar(b, 'sm')}</span><span>${esc(a.nom)} <b>ou</b> ${esc(b.nom)}</span></a>`).join('')}</div>
+    <section class="section" id="duels-du-jour" data-jour="${esc(jour)}" aria-labelledby="titre-duels">
+      <h2 class="section-titre" id="titre-duels">Les duels</h2>
+      ${duels.length ? `<p class="duels__regle">Duels du ${esc(jourFr(jour))}. ${presence}&nbsp;; les paires et leur ordre changent chaque jour, selon la date seule. ${aideTexte('duels', 'Comment ça marche ?')}</p>` : ''}
+      <p class="duels__choisir"><a class="btn btn--noir" href="${URLS.comparer()}">Choisir moi-même deux noms</a></p>
+      ${duels.length ? `<div class="duels">${duels.map(([a, b]) => `<a class="duel" href="${lienDuel(a, b)}"><span class="duel__avatars">${avatar(a, 'sm')}${avatar(b, 'sm')}</span><span>${esc(a.nom)} <b>ou</b> ${esc(b.nom)}</span></a>`).join('')}</div>` : ''}
     </section>`;
 }
+
+// Anciens prétendants : le même gabarit pour tous. Un fait s'affiche avec sa source ; un jour ou un soutien non établi
+// (null dans data/candidats.json, contrôlé par scripts/lib-retraits.mjs) est dit tel quel, sans rien supposer.
+function finDeCandidature(r) {
+  if (r.motif === 'sans-annonce') return 'aucune annonce de retrait trouvée';
+  const jour = esc(jourFr(r.retrait));
+  if (!jour) return 'jour du retrait non établi';
+  return r.motif === 'primaire' ? `fin de candidature le ${jour}, à l'issue d'une primaire` : `retrait le ${jour}`;
+}
+const sourcesRetrait = (sources) => `(${sources.map((s) => sourceHtml(s.url, `${esc(s.editeur)}, ${esc(jourFr(s.date))}&nbsp;↗`, { src: s, attrs: ` title="${esc(s.titre)}"` })).join('&nbsp;; ')})`;
 
 function blocRetires() {
   const d = state.data;
@@ -1789,8 +1838,11 @@ function blocRetires() {
   return `
     <section class="section carte carte--creme">
       ${d.retires?.length ? `
-      <h2 class="section-titre">Ils se sont retirés</h2>
-      <ul class="liste-simple">${d.retires.map((r) => `<li><strong>${esc(r.nom)}</strong> <span class="small">(${esc(r.parti)})</span> — <span class="small">${[r.retrait ? `retrait le ${esc(dateFr(r.retrait))}` : '', esc(r.note || '')].filter(Boolean).join(', ')}</span></li>`).join('')}</ul>` : ''}
+      <h2 class="section-titre">Ils ne sont plus en lice</h2>
+      <ul class="liste-simple retires">${d.retires.map((r) => `<li><strong>${esc(r.nom)}</strong> <span class="small">(${esc(r.parti)})</span>
+        <span class="retires__fait">${finDeCandidature(r)} ${sourcesRetrait(r.sources)}</span>
+        <span class="retires__fait">${r.ralliement ? `soutient ${esc(r.ralliement.a)} ${sourcesRetrait([r.ralliement.source])}` : 'aucun ralliement annoncé à notre connaissance'}</span></li>`).join('')}</ul>
+      <p class="small retires__recherche">Dernière recherche&nbsp;: ${esc(jourFr(d.retires.map((r) => r.verifieLe).sort()[0]))}. ${aideTexte('retraits', 'Ce qui compte comme un ralliement')}</p>` : ''}
       ${d.pressentis?.length ? `
       <h2 class="section-titre" style="margin-top:18px">Pourraient se déclarer</h2>
       <p class="small" style="margin:0">${d.pressentis.map(esc).join(' · ')}</p>` : ''}
@@ -2576,7 +2628,7 @@ function renderTableauStats() {
 // ⚠ ANCRES STABLES — les id des sections (inclusion, sources, campagne-2027, fiche, grille,
 // mise-a-jour, corrections, neutralite, avertissement, statistiques) et des sous-parties citées par les
 // liens « ? » du site (phares, coup-d-oeil, statut-programme, echelle, boussole, proximite, stat-mesures,
-// stat-grille, stat-desaccords, stat-consensus, stat-limites, chiffres-reference, lectures-indicatives, date-programme) ne doivent JAMAIS changer ni disparaître :
+// stat-grille, stat-desaccords, stat-consensus, stat-limites, chiffres-reference, lectures-indicatives, date-programme, duels, retraits) ne doivent JAMAIS changer ni disparaître :
 // des liens envoyés aux campagnes et les liens contextuels du site en dépendent. On peut en ajouter, pas en renommer.
 // scripts/build-site.mjs échoue si l'une d'elles manque dans la page générée.
 // Chaque affirmation de cette page décrit le fonctionnement réel du code (scripts/, .github/workflows/) :
@@ -2644,8 +2696,11 @@ function vueMethodo() {
         <li>La fiche est ensuite créée lors d'une mise à jour relue par un humain, après lecture d'une source datée qui annonce la candidature pour 2027 (presse ou site de campagne). Cette étape n'a pas de délai garanti.</li>
         <li>La photo et la biographie s'ajoutent ensuite automatiquement (voir <a href="#fiche">Comment lire une fiche</a>).</li>
       </ul>
-      <h3>Un candidat se retire</h3>
-      <p>Le robot quotidien ne détecte pas les retraits. Un retrait est enregistré lors de la mise à jour hebdomadaire ou d'une correction, toujours relue par un humain. La fiche et les comparaisons du candidat ne sont alors plus publiées (son ancienne adresse affiche ${g('page introuvable')}). Son nom figure dans la rubrique ${g('Ils se sont retirés')}, avec la date du retrait quand elle est connue. Ses données restent dans l'historique public du site.</p>`)}
+      <h3 id="retraits">Un candidat se retire</h3>
+      <p>Le robot quotidien ne détecte pas les retraits. Un retrait est enregistré lors de la mise à jour hebdomadaire ou d'une correction, toujours relue par un humain. La fiche et les comparaisons du candidat ne sont alors plus publiées (son ancienne adresse affiche ${g('page introuvable')}). Ses données restent dans l'historique public du site.</p>
+      <p>Son nom figure dans la rubrique ${g('Ils ne sont plus en lice')}, avec la source de sa situation. Elle réunit ceux qui ont annoncé leur retrait, ceux dont une primaire a arrêté la candidature, et ceux qui ne se présentent plus sans que nous ayons trouvé d'annonce de retrait. Un jour incertain n'est pas affiché.</p>
+      <p>La même règle décide pour tous de ce qui est un ralliement. À partir de son retrait ou du résultat de la primaire, la personne annonce elle-même qu'elle soutient une candidature, ou votera pour elle, sans faire dépendre ce soutien d'une condition et sans se limiter au second tour&nbsp;; ou elle exerce une fonction nommée dans cette campagne (porte-parole, comité politique…). Sans annonce de retrait trouvée, ou si le jour n'est pas établi, la même règle s'applique, sans borne de date. Une attente, une exigence ou une critique exprimée à côté du soutien ne l'annule pas. Ne comptent pas&nbsp;: le vote de son parti, un engagement pris avant une primaire, un rapprochement prêté par la presse, un simple souhait de victoire.</p>
+      <p>${g('Aucun ralliement annoncé à notre connaissance')} veut dire que nous avons cherché, à la date indiquée sous la liste, sans trouver de source publique. Cela ne dit rien des intentions de la personne, et nous n'en déduisons rien. Si une annonce nous a échappé, <a href="#corrections">signalez-la</a>.</p>`)}
 
     ${section('sources', `
       ${titre('sources', 'D\'où viennent les mesures&nbsp;?')}
@@ -2850,8 +2905,9 @@ function vueMethodo() {
         <li>sur la page <a href="${URLS.statistiques()}">Statistiques</a>, le tableau suit l'ordre du site, sauf si vous triez une colonne&nbsp;; les listes ${g('ce qui rassemble, ce qui divise')} sont classées par nombre de candidats (voir <a href="#stat-consensus">leur définition</a>)&nbsp;;</li>
         <li>sur une fiche, ${g('les plus proches')} et ${g('les plus éloignés')} sont classés par <a href="#proximite">proximité</a>.</li>
       </ul>
-      <h3>Les pages de duel</h3>
-      <p>Une page de duel (${g('X ou Y')}) existe pour chaque paire de candidats ayant au moins trois mesures sourcées chacun. La rubrique ${g('Les duels')} de la page d'accueil montre les huit paires qui réunissent le plus de mesures. Tous les candidats restent comparables entre eux dans le <a href="${URLS.comparer()}">comparateur</a>.</p>
+      <h3 id="duels">Les pages de duel</h3>
+      <p>Une page de duel (${g('X ou Y')}) existe pour chaque paire de candidats ayant au moins trois mesures sourcées chacun. Tous les candidats, y compris ceux qui n'ont pas de page de duel, restent comparables entre eux dans le <a href="${URLS.comparer()}">comparateur</a>.</p>
+      <p>La rubrique ${g('Les duels')} de la page d'accueil donne la même place à chaque personne qui a une page de duel&nbsp;: elle y figure une fois par jour, une seule. Si leur nombre est impair, une personne se repose, à tour de rôle. Les paires et leur ordre changent chaque jour à minuit, heure de Paris, selon la date seule&nbsp;: ni le bord politique, ni la notoriété, ni le nombre de mesures n'interviennent. Tous les duels passent avant que l'un d'eux ne revienne, et chacun ouvre la liste à son tour. Dans une carte, les deux noms suivent l'ordre du site, de la gauche vers la droite, comme sur la page de duel. Le résultat est le même pour tous les visiteurs. Quand une personne arrive ou se retire, la rotation reprend avec la nouvelle liste.</p>
       <h3>Bords politiques et couleurs</h3>
       <p>Le bord politique suit le classement d'une source&nbsp;: la ${g('famille')} indiquée par France-Vote, ou l'usage de la presse et de Wikipédia. À défaut, le candidat est classé ${g(esc(d.bords.find((b) => b.id === 'autre')?.label || 'Hors clivage / divers'))}. C'est une simplification&nbsp;: un candidat peut être plus à gauche sur un sujet et plus à droite sur un autre. La couleur est celle du parti du candidat. Elle sert à le repérer, pas à le juger.</p>
       <h3>Les mots du candidat</h3>
@@ -3019,7 +3075,7 @@ function enTete() {
     `Mis à jour le ${dateFr(maj)}`,
   ];
   document.getElementById('ticker').textContent = (morceaux.join(' · ') + ' · ').repeat(2);
-  document.getElementById('countdown').innerHTML = `<span class="dot-live"></span>${n} candidats en lice<br>1<sup>er</sup> tour dans <b>${j} jours</b>`;
+  document.getElementById('countdown').innerHTML = `<span class="dot-live"></span>${plur(nbEnLice(), 'candidat')} en lice<br>1<sup>er</sup> tour dans <b>${j} jours</b>`;
   document.getElementById('footer-update').textContent = `Dernière mise à jour : ${dateFr(maj)}`;
   // Pied de page : la liste des candidats est repliée dans le HTML (téléphone) ; sur ordinateur, la place ne manque pas.
   // (DOM simulé de la génération : pas de matchMedia, le HTML généré reste replié.)
@@ -3062,7 +3118,7 @@ async function init() {
     state.reference = Array.isArray(reference?.indicateurs) ? reference : null;
     state.complements = complements;
     state.listeOfficielle = listeOfficielle?.statut === 'publiee' ? listeOfficielle : null;
-    // Un candidat « retiré » reste dans les données (historique) mais n'apparaît plus que dans « Ils se sont retirés ».
+    // Un candidat « retiré » reste dans les données (historique) mais n'apparaît plus que dans « Ils ne sont plus en lice ».
     state.data = { ...data, candidats: data.candidats.filter((c) => c.statut !== 'retiré') };
     state.veille = veille;
     state.parrainages = parrainages;

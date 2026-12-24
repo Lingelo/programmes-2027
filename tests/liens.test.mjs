@@ -82,6 +82,15 @@ test('C2 : l’inventaire réunit toutes les sources, sans doublon, avec leurs e
   assert.deepEqual(inv.get('https://x.fr/4'), ['a/imm1']);
 });
 
+test('les sources des anciens prétendants (retrait et ralliement) sont dans l’inventaire', () => {
+  const inv = inventaire({ candidats: { candidats: [], retires: [
+    { nom: 'Camille Dupont', sources: [{ url: 'https://x.fr/1' }, { url: 'https://x.fr/2' }], ralliement: { a: 'Alix Martin', source: { url: 'https://x.fr/2' } } },
+    { nom: 'Dominique Durand', sources: [{ url: 'https://x.fr/3' }], ralliement: null },
+  ] } });
+  assert.deepEqual([...inv], [['https://x.fr/1', ['retrait/Camille Dupont']], ['https://x.fr/2', ['retrait/Camille Dupont', 'ralliement/Camille Dupont']], ['https://x.fr/3', ['retrait/Dominique Durand']]]);
+  for (const retires of [null, 'x', [null], [{ nom: 'X', sources: 'x' }], [{ nom: 'X', sources: [null] }]]) assert.equal(inventaire({ candidats: { candidats: [], retires } }).size, 0, JSON.stringify(retires));
+});
+
 test('C2 : fichiers absents ou adresses non http(s) : pas de plantage, rien d’inventé', () => {
   assert.equal(inventaire({}).size, 0);
   assert.equal(inventaire({ candidats: { candidats: [{ id: 'a', sources: ['ftp://x.fr/1', 'javascript:alert(1)', '', null] }] } }).size, 0);
@@ -97,6 +106,7 @@ test('C2 : chaque source des données réelles est dans l’inventaire', () => {
     if (o && typeof o === 'object') for (const [k, v] of Object.entries(o)) if (k !== 'biographie') parcourir(v, dansSource || /^(source|sources|autresSources)$/.test(k));
   };
   parcourir(donnees.candidats.candidats, false);
+  parcourir(donnees.candidats.retires, false);
   parcourir(donnees.francevote.candidats, false);
   parcourir(donnees.complements.candidats, false);
   parcourir(donnees.reference.indicateurs, false);

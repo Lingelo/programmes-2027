@@ -26,6 +26,11 @@ export function inventaire({ candidats, francevote, complements, reference } = {
     for (const [enjeu, p] of Object.entries(c.positions || {})) noter(p?.source, `${c.id}/coup-d-oeil/${enjeu}`);
     for (const s of c.sources || []) noter(s, `${c.id}/sources`);
   }
+  // Liste écrite à la main : mal formée, c'est à check-data (lib-retraits) de le dire, pas à l'inventaire de planter
+  for (const r of Array.isArray(candidats?.retires) ? candidats.retires : []) {
+    for (const s of Array.isArray(r?.sources) ? r.sources : []) noter(s?.url, `retrait/${r.nom}`);
+    noter(r?.ralliement?.source?.url, `ralliement/${r?.nom}`);
+  }
   for (const donnees of [francevote, complements]) {
     for (const [id, c] of Object.entries(donnees?.candidats || {})) for (const [pid, s] of Object.entries(c?.sources || {})) noter(s?.url, `${id}/${pid}`);
   }

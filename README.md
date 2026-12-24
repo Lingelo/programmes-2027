@@ -11,6 +11,7 @@ Site non partisan pour comparer les programmes des candidats à l'élection pré
 - **Comparateur** jusqu'à 4 candidats : tableau « en un coup d'œil » + colonnes thème par thème (lien partageable)
 - **Compteur des parrainages** (500 signatures) : jauge par candidat, nombre de départements, courbe d'évolution, classement — d'après les données ouvertes du Conseil constitutionnel
 - Vue **par thème** : tous les candidats sur un même sujet, de la gauche à la droite
+- **Duels du jour** sur l'accueil : chaque personne ayant une page de duel y figure une fois par jour, selon une rotation calculée sur la date (à Paris), sans autre critère (`duelsDuJour` dans `js/app.js`)
 - Aucune dépendance côté site : HTML + CSS + JS, données dans `data/candidats.json`
 
 ## Lancer en local
@@ -154,6 +155,49 @@ Cas particuliers :
   date et le commit d'après l'historique ; il n'écrit que les dates absentes. Un écart de quelques jours est normal :
   l'historique donne le jour de la fusion, la commande celui de la modification.
 - **Limite** : une date changée à la main sans changement de contenu n'est pas détectée. Elle se voit dans la pull request.
+
+### Documenter un retrait
+
+Quand un candidat quitte la course : passer son `statut` à « retiré », puis l'ajouter à la liste `retires` de
+`data/candidats.json`. Elle alimente « Ils ne sont plus en lice », sur l'accueil et la page des candidatures.
+
+```jsonc
+{
+  "nom": "Camille Dupont", "parti": "Nom du parti",
+  "motif": "retrait",              // retrait (annoncé) | primaire (arrêtée par le résultat) | sans-annonce (rien trouvé)
+  "retrait": "2026-12-03",         // null si le jour n'est pas établi ; toujours null pour sans-annonce
+  "sources": [ { "titre": "…", "editeur": "…", "date": "2026-12-03", "url": "https://…" } ],   // une au moins
+  "ralliement": {                  // null : cherché, rien trouvé
+    "a": "Alix Martin",            // la personne soutenue, prénom et nom comme sur sa fiche
+    "source": { "titre": "…", "editeur": "…", "date": "2026-12-05", "url": "https://…" }
+  },
+  "verifieLe": "2026-12-24"        // jour de la dernière recherche
+}
+```
+
+Une personne seulement pressentie, sans candidature trouvée, va dans `pressentis` (« Pourraient se déclarer »), pas ici.
+
+**Ce qui compte comme un ralliement**, avec la même règle pour tous. À partir de son retrait ou du résultat de la primaire,
+la personne :
+
+- annonce elle-même qu'elle soutient une candidature ou votera pour elle, sans faire dépendre ce soutien d'une condition et
+  sans se limiter au second tour ;
+- ou exerce une fonction nommée dans cette campagne (porte-parole, comité politique…).
+
+Sans annonce de retrait trouvée (`sans-annonce`), ou si le jour n'est pas établi, la même règle s'applique, sans borne de
+date. Une attente, une exigence ou une critique exprimée à côté du soutien ne l'annule pas ; « je le soutiendrai si… » n'est
+pas un soutien annoncé.
+
+Ne comptent pas : le vote de son parti, un engagement pris avant une primaire, un rapprochement prêté par la presse, un
+simple souhait de victoire. Dans le doute : `null`. Le site écrit alors « aucun ralliement annoncé à notre connaissance ».
+
+- **Ouvrir chaque source** avant de l'écrire. Le jour d'un article n'est pas forcément celui du retrait : si la source ne
+  dit pas le jour, mettre `null`.
+- **Revérifier** : `check-data` avertit quand un « aucun ralliement » a plus de 30 jours, ou quand la personne soutenue
+  n'est plus en lice. Refaire la recherche, puis mettre `verifieLe` à jour, même si rien n'a changé.
+- `check-data` refuse un ralliement ou un retrait sans source précise et datée, un champ inconnu (il n'y a pas de note
+  libre), une date future, un ralliement antérieur au retrait, une personne encore en lice dans `candidats` et un doublon.
+  Règle : `scripts/lib-retraits.mjs`.
 
 ### Changer une date du calendrier
 

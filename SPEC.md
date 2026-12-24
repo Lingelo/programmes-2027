@@ -2,225 +2,255 @@
 risk: routine
 ---
 
-# Spec : chaque programme porte sa propre date — V1
+# Spec : un accueil qui ne met personne en avant, et des retraits documentés — V1
 
-Remplace la spec précédente (sources ouvrables, biographies, tableau mobile), livrée par la PR #35 et conservée
-dans git.
+Remplace la spec précédente (date de chaque programme), livrée par la PR #36 et conservée dans git.
 
 ## Objectif
 
-Un électeur ouvre une fiche et veut savoir si ce qu'il lit est récent. Aujourd'hui il ne voit que la date générale
-du site, renouvelée chaque jour par le robot : il peut croire qu'un programme vient d'être revu alors qu'il n'a pas
-bougé depuis des semaines.
+Un électeur ouvre l'accueil sur son téléphone. Le site se dit neutre, mais sa rubrique « Les duels » montre six
+personnes, dont l'une cinq fois. Rien de fixe ne lui dit combien de personnes sont comparées. Et la liste des anciens
+prétendants mentionne un soutien pour certains, rien pour les autres, sans source.
 
-Le succès : chaque fiche dit quand **nous** avons modifié son programme pour la dernière fois, sans
-laisser croire que c'est la date d'une annonce du candidat ; et cette date ne peut plus être oubliée.
+Le succès : aucune personne n'a plus de place qu'une autre dans les duels, l'étendue du comparatif se lit dès le
+premier écran, et chaque ancien prétendant a droit au même traitement, sourcé.
 
 ## Faits
 
 | Fait | Statut |
 |---|---|
-| Bandeau et pied de page affichent `veille.checkedAt`, à défaut `meta.contenuMisAJour` | **Lu** (`js/app.js`, `enTete`) |
-| `meta.contenuMisAJour` (2026-12-21) est commune à tous. Elle sert à la Méthodo, au `dateModified` des fiches et au `lastmod` du sitemap | **Lu** |
-| 35 candidats, dont 4 retirés (sans page publiée) | **Compté** |
-| L'historique de `data/candidats.json` donne une date pour 34 candidats sur 35 | **Calculé** le 24/12/2026 |
-| Quatre définitions du « changement » (brut ; sans la typographie ; puis sans les sources ; puis sans le thème) donnent les mêmes dates | **Calculé**, même passage |
-| `verifier.yml` et `refresh-programmes.yml` récupèrent le dépôt sans historique | **Lu** : `actions/checkout` sans `fetch-depth` |
-| La PR de `refresh-programmes.yml` n'embarque que `data/candidats.json` | **Lu** : `add-paths` |
-| Le robot quotidien n'écrit ni mesures ni positions dans `candidats.json` (photos et biographies seulement) | **Lu** (`sync-wikipedia.mjs`) |
-| Les tests `node --test tests/` ne sont lancés par aucun workflow | **Lu** ; dette, voir Hors périmètre |
+| `blocDuelsPopulaires` prend les 8 paires qui réunissent le plus de mesures | **Lu** (`js/app.js`) |
+| 31 candidats actifs ; 26 ont au moins 3 mesures, donc une page de duel : 325 duels. Sans page de duel : Bertrand, Durif, Markovic, Mathieu, Mlekuz | **Calculé** sur les données du 24/12/2026 |
+| Le nombre en lice n'est que dans le bandeau animé, et dans l'en-tête à partir de 1000 px | **Lu** (`css/style.css`) |
+| `blocRetires` sert à l'accueil **et** à la page `candidats/` | **Lu** |
+| Les pages sont régénérées par le robot deux fois par jour, au plus tôt à 6 h 17 et 19 h 23 à Paris (heure d'hiver), parfois avec des heures de retard | **Lu** (`sync.yml`) |
+| Les retraits (onze personnes) | **Recherchés** le 24/12/2026 : `tasks/retraits-recherche.md` |
+| Avant ce lot : 212 tests verts, en 31 s | **Mesuré** |
+| Playwright absent de ce poste | **Constaté** |
 
 ## Choix tranchés (mode headless, à relire par Angelo)
 
-1. **Deux champs par candidat**, placés juste après `programme` dans `data/candidats.json` :
+### Les duels de l'accueil
 
-   ```jsonc
-   "programmeModifieLe": "2026-12-23",      // AAAA-MM-JJ, ou null si on ne sait pas : rien n'est affiché
-   "programmeEmpreinte": "3f9a1c0b7e42"     // empreinte du contenu daté ; écrite par la commande, jamais à la main
-   ```
+1. **Tout le monde, chaque jour : 13 duels pour 26 personnes.** Chacune apparaît exactement une fois par jour.
 
-   Dans ce fichier et pas ailleurs : un fichier séparé serait absent de la PR de `refresh-programmes.yml`.
-
-2. **Ce qui compte comme un changement** : `propositions` (thème, titre, détail, source) et `positions` (enjeu,
-   valeur, source). Une source remplacée compte : sinon « notre dernière modification » serait faux.
-
-   | Ne compte pas | Pourquoi |
-   |---|---|
-   | Ordre des clés, des thèmes ou des mesures ; espaces, forme des apostrophes et des guillemets | mise en forme |
-   | `bio`, `biographie`, photo, slogan, statut, liste `sources` | ce ne sont ni des mesures ni des positions |
-   | `phares`, `programme` | choix et étiquette tirés des mesures. Effet visible : Xavier Bertrand est au 9 novembre, alors que ses phares ont été choisis le 24 |
-   | Grille des 40 propositions (`francevote.json`, `positions-complementaires.json`) | tenue par France-Vote pour la plupart des candidats : compter nos seuls relevés créerait deux règles. La Méthodo le dit |
-
-3. **Une empreinte plutôt qu'une comparaison avec git.** La CI n'a pas l'historique, et un contrôle qui se tait sans
-   historique ne garantit rien. L'empreinte marche partout : poste, CI, copie du dossier.
-   Trade-off : après une modification, il faut lancer une commande ; changer la date à la main ne suffit pas.
-   **Limite** : une date changée à la main sans changement de contenu n'est pas détectée ; elle se voit dans la PR.
-
-4. **Une commande, `node scripts/dater-programmes.mjs`** : date du jour et nouvelle empreinte pour les candidats dont
-   le contenu a changé, et eux seuls ; elle affiche lesquels. Relancée, elle n'écrit rien. Un candidat nouveau est
-   daté du jour s'il a au moins une mesure ou une position, sinon `null`.
-
-5. **Initialisation : `--depuis-git`**, dans la même commande. Elle recalcule et affiche la date et le
-   commit de tous les candidats, mais n'écrit que les champs absents : relancée, elle sert de vérification.
-   Versions de `candidats.json` sur la branche principale (`--first-parent`), de la plus ancienne à la plus récente ;
-   date = jour, à Paris, du commit où l'empreinte a changé pour la dernière fois. `null` dans deux cas :
-   - contenu présent dès la première version du fichier et jamais modifié depuis (il peut être plus ancien) ;
-   - contenu vide depuis toujours.
-
-   Elle refuse un clone superficiel et un `candidats.json` dont les mesures diffèrent du dernier commit.
-
-6. **Dates initiales attendues** (calculées le 24/12/2026 sur 244444b57, à retrouver par la commande) :
-
-   | Date | Commit | Candidats |
+   | Option | Sur mobile | Équité |
    |---|---|---|
-   | 2026-12-23 | 1b1f637d2 | attal, durif, glucksmann, le-pen, lisnard, melenchon, mikolajczak, polony, retailleau, villepin |
-   | 2026-12-16 | 99d68a174 | philippe, rohou, roussel |
-   | 2026-12-08 | 21c7e7670 | arthaud, becht, branco, dupont-aignan, egger, kazib, labib, mlekuz, philippot, riner, tondelier (retirée), zemmour |
-   | 2026-11-30 | ae622383b | asselineau, batho, bouamrane (retiré), lalanne, mathieu |
-   | 2026-11-24 | 488369983 | platret |
-   | 2026-11-20 | ab75e35e8 | ruffin (retiré) |
-   | 2026-11-09 | 5d6c014e8 | bertrand, cazeneuve (retiré) |
-   | `null` | — | markovic : ni mesure ni position depuis l'origine |
+   | **Retenue : tous, chaque jour** | 13 cartes au lieu de 8, soit environ 380 px de plus (estimé d'après le CSS), sous la boussole | exacte chaque jour, même si la liste change le lundi |
+   | Écartée : 6 duels par jour, en rotation | plus court | seulement en fin de cycle ; chaque nouvelle personne à 3 mesures la casse en cours de route |
 
-   Recoupement : le commit 1b1f637d2 annonce « 10 candidats », soit les 10 de la première ligne.
+2. **La rotation porte sur les paires et sur l'ordre.** Méthode du tournoi toutes rondes (algorithme dans le plan).
+   Vérifié par prototype sur les 26 personnes : les 325 duels passent en 25 jours, sans répétition d'un jour à l'autre ;
+   sur un cycle complet (650 jours), chaque duel sort 26 fois et chaque personne occupe chaque place aussi souvent.
+   Du 24 décembre au 10 avril (108 jours), chacune ouvre la liste entre 7 et 9 fois.
 
-7. **Affichage**, sous le titre « Le programme 2027 de … », même phrase pour tous :
+3. **Aucun critère politique, même caché.** Les personnes entrent dans la rotation triées par identifiant, jamais par bord
+   ni par nombre de mesures. Le seuil de 3 mesures n'est pas un choix de cette rubrique : c'est la condition d'existence
+   d'une page de duel. Il est écrit sur place. Dans une carte, l'ordre des deux noms reste celui de la page de duel.
 
-   > Dernière modification de ce programme sur notre site : 23 décembre 2026. Ce n'est pas la date des annonces de
-   > campagne. *Que veut dire cette date ?*
+4. **Nombre impair : une personne au repos, différente chaque jour.** Sur un cycle, chacune se repose autant. La phrase
+   sur place le dit alors. Moins de deux personnes : pas de liste, le lien vers le comparateur reste.
 
-   - « Sur notre site » et la deuxième phrase évitent de lire une date d'annonce ou une vérification. Pas de « à
-     jour », pas de « vérifié », pas de couleur ni d'alerte d'ancienneté : ce serait un jugement.
-   - La phrase ne détaille pas ce que la date couvre : six fiches datées n'ont pas de bloc « En un coup d'œil », le
-     citer serait faux pour elles. Le périmètre exact est dans la Méthodo.
-   - `<time datetime>`, « 1er » pour le premier du mois, lien vers une nouvelle ancre de la Méthodo.
-   - `null`, champ absent ou date illisible : la ligne n'existe pas. Aucun texte de remplacement.
+5. **Le jour est celui de Paris**, pour un visiteur de Nouméa comme pour le robot (en UTC). Calcul dans le code, sans
+   fichier ni appel réseau.
+   **Limite** : entre minuit et le passage du robot, la page générée porte les duels de la veille ; le navigateur les
+   remplace au chargement. La date est donc écrite dans la rubrique : sans JavaScript, on lit les duels d'un jour nommé,
+   jamais une fausse promesse.
 
-8. **« Aujourd'hui » se calcule à Paris**, pour dater comme pour refuser le futur. En UTC, une date posée à 0 h 30 à
-   Paris serait « dans le futur » pour la CI.
+6. **Texte sur place**, avant les cartes (nombres calculés) :
 
-9. **`check-data`, pour tous les candidats, retirés compris** :
+   > Duels du 24 décembre 2026. Chacune des 26 personnes qui ont au moins trois mesures sourcées y figure une fois ; les
+   > paires et leur ordre changent chaque jour, selon la date seule. *Comment ça marche ?* (lien vers la Méthodo)
 
-   | Cas | Résultat |
-   |---|---|
-   | Champ absent | erreur |
-   | Empreinte différente du contenu | erreur |
-   | Date dans le futur | erreur |
-   | Date au mauvais format ou inexistante (30 février) | erreur |
-   | Date `null` alors qu'il y a des mesures ou des positions | avertissement : c'est le cas « on ne sait pas », admis |
+   Puis un bouton **« Choisir moi-même deux noms »** vers `comparer/`, le comparateur existant, qui propose les 31.
+   Un simple lien : il marche sans JavaScript et n'ajoute pas un second outil de sélection.
 
-   Chaque erreur nomme le candidat ; une empreinte périmée ou absente donne la commande exacte à lancer.
+7. **Méthodo**, « Les pages de duel » : règle, seuil, jour de Paris, repos, et lien vers le comparateur pour les personnes
+   sans page de duel. Nouvelle ancre stable `duels`, ajoutée à `ANCRES_METHODO` et au commentaire des ancres.
 
-10. **Le contrôle bloque au commit et en CI, pas à chaque modification.** Le hook d'édition relance `check-data` après
-    chaque mesure modifiée : exiger la date à chaque fois ferait relancer la commande des dizaines de fois le lundi.
-    Il passe donc `--edition-en-cours`, qui transforme **la seule erreur d'empreinte périmée** en avertissement. Les
-    autres erreurs restent bloquantes, le hook de commit et la CI n'utilisent pas cette option.
+### Le nombre en lice
 
-11. **`refresh-programmes.mjs`** date un candidat seulement si la réponse a changé son contenu : ni un échec, ni une
-    réponse identique ou seulement remise en forme. `meta.contenuMisAJour` garde son sens (dernier passage).
+8. **Dans la phrase d'introduction**, sans ligne ajoutée : « Les programmes des **31 candidats en lice** pour l'élection
+   présidentielle 2027, mesure par mesure, avec les sources. » Texte ordinaire, présent dans la page générée, lu par les
+   lecteurs d'écran. Le bandeau reste.
+9. **Une seule fonction pour ce nombre**, `nbEnLice()`, partagée avec l'en-tête. Une fois la liste officielle publiée, c'est
+   elle qui fait foi : la fonction rend son effectif, même si un officiel n'a pas encore de fiche. Le bandeau garde
+   « N candidats déclarés », un autre nombre, à côté de l'effectif officiel qu'il affiche déjà.
 
-12. **Méthodo** :
-    - nouvelle rubrique « La date du programme » (ancre stable `date-programme`) dans « Comment lire une fiche » : ce
-      que la date couvre (mesures, « En un coup d'œil »), ce qu'elle ne couvre pas (grille des 40), pourquoi elle manque parfois, et les trois dates du site :
+### Les retraits
 
-      | Date | Ce qu'elle dit |
-      |---|---|
-      | Sur une fiche | nous avons modifié les mesures ou le résumé de ce candidat |
-      | « Dernière recherche de nouvelles annonces », dans « Les mises à jour » | dernier passage de la mise à jour hebdomadaire |
-      | En haut et en bas de chaque page | veille quotidienne du robot : liste des candidats, pas les programmes |
+10. **Un format structuré remplace la note libre**, où « soutient X » passait sans source :
 
-    - une date ancienne veut dire que nous n'avons rien modifié depuis, pas que le candidat n'a rien annoncé ;
-    - une fiche peut porter une date plus récente que la dernière recherche : la relecture et la mise en ligne prennent
-      parfois quelques jours. Sans cette phrase, « 21 décembre » et dix fiches au « 23 » sembleraient se contredire ;
-    - « Programmes vérifiés le … » devient « Dernière recherche de nouvelles annonces : … » ;
-    - « Le site n'enregistre pas la date de chaque mesure. Il ne mesure donc pas la fraîcheur d'un programme. » reste
-      vrai pour les mesures ; la phrase renvoie à la nouvelle date.
+    ```jsonc
+    {
+      "nom": "Karim Bouamrane", "parti": "Parti socialiste",
+      "motif": "retrait",               // retrait (annoncé) | primaire (arrêtée par le résultat) | sans-annonce
+      "retrait": "2026-12-03",          // AAAA-MM-JJ, ou null si le jour n'est pas établi ; toujours null pour sans-annonce
+      "sources": [ { "titre": "…", "editeur": "Public Sénat", "date": "2026-12-03", "url": "https://…" } ],
+      "ralliement": {                   // ou null : cherché, rien trouvé
+        "a": "Raphaël Glucksmann",
+        "source": { "titre": "…", "editeur": "…", "date": "2026-12-03", "url": "https://…" }
+      },
+      "verifieLe": "2026-12-24"         // jour de la dernière recherche
+    }
+    ```
 
-13. **Écart assumé entre les dates initiales et les suivantes.** Les premières sont celles de la mise en ligne
-    (fusion) ; les suivantes, celles du jour où la modification est écrite, quelques jours avant si la relecture dure.
-    La date n'annonce donc jamais plus récent que la réalité. La dernière recherche reste datée du 21 décembre :
-    `contenuMisAJour` n'est pas modifié pour masquer l'écart.
+11. **Ce qui compte comme ralliement**, avec la même règle pour les onze. Le jour de son retrait (ou du résultat de la primaire) ou
+    après, la personne :
+    - annonce elle-même qu'elle soutient une candidature ou votera pour elle, sans faire dépendre ce soutien d'une condition
+      et sans se limiter au second tour ;
+    - ou exerce une fonction nommée dans la campagne d'une candidature (porte-parole, comité politique).
+
+    Ne comptent pas : le vote de son parti, un engagement pris avant une primaire, un « rapprochement » prêté par la
+    presse, ni **un simple souhait de victoire**. Olivier Faure et François Ruffin en ont tous deux exprimé un : il ne
+    peut pas compter pour l'un et pas pour l'autre. Pour Olivier Faure, c'est sa place au comité politique qui compte.
+    Pour le motif `sans-annonce`, ou si le jour n'est pas établi, la règle s'applique sans borne de date.
+
+    Une attente, une exigence ou une critique exprimée à côté du soutien ne l'annule pas ; un soutien qui dépend d'une
+    condition ne compte pas. La même lecture vaut pour les cas proches :
+    - Emmanuel Maurel (« loyal et exigeant », le 11 octobre) : une exigence, pas une condition ; sa fonction de porte-parole
+      suffit de toute façon ;
+    - Clémentine Autain : des critiques, et un soutien annoncé ;
+    - Bernard Cazeneuve : soutien annoncé le 18 décembre, sans condition rapportée par LCP ni franceinfo. Sa lettre du 23
+      décembre dit que « l'aide proposée n'aura d'utilité que si elle rencontre l'aspiration du candidat […] à s'inscrire sur
+      un chemin de réalisme et de crédibilité » : lu comme une attente sur l'utilité de cette aide, pas comme un soutien
+      suspendu. Soutien gardé par décision d'Angelo, 24/12/2026 ;
+    - Ségolène Royal : sa phrase du 11 octobre applique la charte signée avant la primaire, donc un engagement antérieur,
+      exclu ; la suite (« Si ça dérive vers le macronisme […], ce sera sans moi », rapporté le 13 octobre) est une condition.
+      Donc `null`.
+
+12. **Affichage, même gabarit pour les onze** ; chaque source est un lien nommé par son éditeur et sa date :
+
+    | Cas | Texte |
+    |---|---|
+    | `retrait`, jour connu | retrait le 3 décembre 2026 |
+    | `primaire`, jour connu | fin de candidature le 11 octobre 2026, à l'issue d'une primaire |
+    | `retrait` ou `primaire`, jour `null` | jour du retrait non établi |
+    | `sans-annonce` | aucune annonce de retrait trouvée |
+    | ralliement | soutient Raphaël Glucksmann |
+    | sans ralliement | aucun ralliement annoncé à notre connaissance |
+
+    Sous la liste : « Dernière recherche : … » (la plus ancienne des dates `verifieLe`), avec un lien vers la Méthodo.
+    Le titre devient **« Ils ne sont plus en lice »** : « Ils se sont retirés » serait faux pour les quatre battus à une
+    primaire.
+
+13. **Un jour reste absent**, comme le veut la demande pour une date incertaine : Bernard Cazeneuve, `sans-annonce`. Le
+    18 décembre est le jour de son soutien. Yaël Braun-Pivet, sans candidature ni retrait trouvés, passe dans « Pourraient se
+    déclarer » (décision d'Angelo, 24/12/2026).
+
+    Mise à jour en construction (T4) : pour Lydie Massard, une source ouvrable a été trouvée. Toute l'Europe (18 décembre
+    2026) écrit qu'elle « s'est finalement retirée de la course le 9 septembre 2026 ». Le jour est donc affiché avec cette
+    source, et l'exception prévue à la règle « source ouverte » n'a plus lieu d'être. Réserve : source secondaire ; les deux
+    articles de presse régionale du même jour refusent l'accès automatique et n'ont pas été lus.
+
+14. **`check-data`** :
+
+    | Cas | Résultat |
+    |---|---|
+    | Ralliement sans nom, sans source, ou avec une source sans titre, éditeur, date ou page précise | erreur |
+    | Retrait sans aucune source | erreur |
+    | Champ `ralliement` absent (au lieu de `null`), motif inconnu, `verifieLe` absent | erreur |
+    | Motif `sans-annonce` avec un jour de retrait | erreur |
+    | Champ inconnu, dont l'ancienne `note` | erreur, avec le format attendu |
+    | Date illisible, inexistante, future (jour de Paris) ou source antérieure à 2025 | erreur |
+    | Source d'un ralliement antérieure au jour du retrait | erreur : un soutien antérieur n'est pas un ralliement |
+    | Personne encore en lice dans `candidats` (statut autre que « retiré ») | erreur |
+    | Personne présente deux fois dans `retires` | erreur |
+    | Personne soutenue qui n'est plus candidate | avertissement |
+    | « Aucun ralliement » vérifié il y a plus de 30 jours | avertissement |
+    | Candidat au statut « retiré » absent de la liste | avertissement |
+
+    Chaque message nomme la personne. Les erreurs ne dépendent que de `retires` et du `statut` des candidats, qu'aucun robot
+    quotidien n'écrit : il ne peut pas se bloquer tout seul.
+
+15. **Les sources des retraits entrent dans le contrôle des adresses du lundi** (`inventaire`) et s'affichent par
+    `sourceHtml`, comme les autres : un article disparu est signalé, puis cité sans lien.
+
+16. **Méthodo**, « Un candidat se retire » : la définition du ralliement, le sens de « à notre connaissance », et le fait
+    qu'un jour incertain n'est pas affiché.
 
 ## Commandes
 
 ```bash
-node scripts/dater-programmes.mjs               # date les programmes modifiés
-node scripts/dater-programmes.mjs --depuis-git  # première fois : date depuis l'historique
 node scripts/check-data.mjs                     # données
 node --test tests/                              # tests
+node --test tests/accueil.test.mjs              # duels et nombre en lice
+node --test tests/retraits.test.mjs             # retraits
 node scripts/build-site.mjs                     # pages
-node scripts/verifier-rendu.mjs --rapide        # rendu (Playwright : absent en local, lancé par la CI sur la PR)
+node scripts/verifier-rendu.mjs --rapide        # rendu (Playwright : absent ici, lancé par la CI sur la PR)
 ```
 
 ## Structure et style
 
-- `scripts/lib-dates.mjs` : fonctions pures. `scripts/dater-programmes.mjs` : fichiers et git.
-- `tests/dates.test.mjs` : `node:test`, comme les autres.
+- `js/app.js` : rotation, accueil, Méthodo. `scripts/lib-retraits.mjs` : règle des retraits, fonctions pures.
+- `tests/accueil.test.mjs`, `tests/retraits.test.mjs` : `node:test`, comme les autres.
 - Noms, commentaires et messages en français. Exemple de message attendu :
 
   ```
-  bertrand : mesures ou positions modifiées sans nouvelle date (lancer node scripts/dater-programmes.mjs)
+  retrait de Marine Tondelier : ralliement sans source précise et datée (voir README, « Documenter un retrait »)
   ```
 
 ## Stratégie de test
 
-- Pur : empreinte, datation, historique et contrôle, sur des candidats fictifs et un jour fixé.
-- De bout en bout, dans une copie temporaire du projet : `check-data`, la commande, et `refresh-programmes.mjs` avec un
-  faux SDK local (aucun appel réseau).
-- Rendu : `js/app.js` exécuté par `valeursCalculees`, avec des dates fictives.
-- Aucun test ne fige une date réelle : elles changeront chaque lundi.
+- Rotation : la vraie fonction de `js/app.js`, sur 2 à 31 personnes, cycles complets, et sur les données du site.
+- Règle des retraits : fonction pure, un cas par ligne du choix 14, puis `check-data` dans une copie temporaire du projet.
+- Rendu : `js/app.js` dans un DOM simulé, avec données fictives (nombre impair, liste officielle publiée, zéro retrait).
+- Mise en page réelle : `verifier-rendu.mjs`, en CI.
+- Aucun test ne fige un nombre de candidats ni un nom : ils changent chaque semaine.
 
 ## Critères de réussite
 
 | # | Critère | Vérification |
 |---|---|---|
-| C1 | Les 35 candidats portent les deux champs ; les dates sont celles du choix 6 | `node scripts/dater-programmes.mjs --depuis-git` (affiche date et commit) ; comparaison avec le tableau |
-| C2 | Historique : dernier changement retenu ; mise en forme et biographie ignorées ; cas indécidables à `null` ; clone superficiel refusé | `node --test tests/dates.test.mjs` |
-| C3 | Modifier, ajouter, retirer une mesure, ou changer une position ou une source sans dater : `check-data` échoue, nomme le candidat et donne la commande. Après la commande, il passe | idem, de bout en bout |
-| C4 | Date de demain à Paris refusée, date du jour acceptée, y compris entre 0 h et 2 h à Paris | idem |
-| C5 | Changer l'ordre, une espace, une apostrophe, la biographie ou les phares ne demande pas de date | idem |
-| C6 | La commande ne date que les candidats modifiés ; un second passage n'écrit rien | idem |
-| C7 | `refresh-programmes.mjs` : candidat modifié daté du jour ; réponse identique et échec non datés ; `check-data` passe ensuite sur ces dates | idem, faux SDK |
-| C8 | Toute fiche publiée datée affiche la phrase du choix 7 sous le titre du programme, identique à la date près ; sans date, rien | idem, rendu de toutes les fiches |
-| C9 | La Méthodo distingue les trois dates et explique qu'une fiche puisse être plus récente que la dernière recherche ; l'ancre `date-programme` existe et le lien de la fiche y mène | idem ; `node scripts/build-site.mjs` |
-| C10 | Le hook d'édition ne bloque pas pour une date en attente ; le hook de commit bloque | idem |
-| C11 | README et CLAUDE.md disent quand et comment dater | relecture |
-| C12 | Mesures, positions et grille inchangées : `data/candidats.json` ne gagne que les deux champs | `git diff origin/main -- data/` : lignes ajoutées seulement, deux par candidat (la branche locale `main` est en retard, ne pas s'en servir) |
-| C13 | Tout est vert, pages régénérées | `node scripts/check-data.mjs` ; `node --test tests/` ; un second `build-site` ne change rien |
-| C14 | La phrase tient sur un écran de 320 px sans déborder | `node scripts/verifier-rendu.mjs`, en CI sur la PR ; en local seulement si Playwright est présent |
+| C1 | Un même jour, personne n'apparaît deux fois ; toutes les personnes qui ont une page de duel sont là (toutes sauf une si leur nombre est impair) | `node --test tests/accueil.test.mjs`, 2 à 31 personnes |
+| C2 | Sur un cycle complet : même nombre de passages, même répartition des places, chaque duel aussi souvent. L'égalité à la première place sur une période courte est mesurée (choix 2), pas exigée : elle varie avec le nombre de personnes | idem |
+| C3 | Le résultat ne dépend ni de l'ordre du fichier, ni du bord, ni du nombre de mesures au-delà du seuil | idem : données mélangées, bords et mesures changés |
+| C4 | Même instant, fuseaux différents : même résultat ; il change à minuit à Paris, été comme hiver | idem, trois valeurs de `TZ` |
+| C5 | Page générée et navigateur : mêmes duels pour un même jour ; la date est affichée | idem (jour relu dans la page) ; `node scripts/verifier-rendu.mjs` en CI |
+| C6 | Chaque lien de duel mène à une page générée ; le bouton mène à `comparer/`, y compris sans JavaScript | idem, après `build-site` |
+| C7 | La phrase de règle est sur place et reste vraie si le nombre est impair ; la Méthodo dit la même chose ; l'ancre `duels` existe | idem ; `node scripts/build-site.mjs` |
+| C8 | Le nombre en lice est du texte fixe dans l'introduction, hors du bandeau, et suit les données et la liste officielle | idem |
+| C9 | À 375 × 667 px, animations désactivées : nombre visible en entier sans défiler | `node scripts/verifier-rendu.mjs`, en CI |
+| C10 | Les onze ont le même gabarit et au moins une source en lien, sur l'accueil et sur `candidats/` ; sans ralliement, la formule exacte du choix 12 | `node --test tests/retraits.test.mjs` |
+| C11 | `check-data` refuse un ralliement sans source, et chaque autre erreur du choix 14 | idem, dont de bout en bout |
+| C12 | Chaque source des retraits a été rouverte et dit ce que le site lui fait dire | relecture par l'agent `verificateur-sources` ; résultat noté dans `tasks/todo.md` |
+| C13 | Les sources des retraits sont dans l'inventaire des adresses | `node --test tests/liens.test.mjs` |
+| C14 | Mesures, positions, statuts et ordre des cartes inchangés ; aucune date de programme à refaire | `git diff origin/main -- data/` ne touche que `retires` et `pressentis` ; `node scripts/dater-programmes.mjs` n'écrit rien |
+| C15 | Tout est vert, pages régénérées | `node scripts/check-data.mjs` ; `node --test tests/` ; second `build-site` le même jour sans différence |
 
 ## Limites d'action
 
-- **Toujours** : branche dédiée, `check-data` et tests verts avant chaque commit, français avec accents.
-- **À demander** : nouvelle dépendance, changement d'un workflow.
-- **Jamais** : modifier une mesure, une position ou la grille ; écrire une date devinée ; éditer une page générée à la
-  main ; affaiblir un contrôle existant.
+- **Toujours** : branche dédiée, `check-data` et tests verts avant chaque commit, français avec accents, source ouverte
+  avant d'écrire une donnée.
+- **À demander** : nouvelle dépendance, changement d'un workflow, suppression d'une personne de la liste.
+- **Jamais** : modifier une mesure, une position, un statut ou l'ordre des cartes ; déduire un ralliement ; écrire une date
+  supposée ; éditer une page générée à la main ; affaiblir un contrôle existant.
 
 ## Risques
 
-1. **PR de programmes ouverte avant cette livraison.** Fusionnée sur un contrôle déjà vert, sans mise à jour de sa
-   branche, elle ferait échouer `check-data` sur `main` et bloquerait le robot quotidien, parrainages compris.
-   **Avant de fusionner cette livraison** : vérifier les PR de programmes ouvertes. Si le cas arrive, la commande répare.
-2. **Deux PR qui modifient le même candidat** : conflit git sur l'empreinte. Résoudre les mesures, garder l'une des
-   deux empreintes, puis lancer la commande.
-3. **Modification datée puis annulée en relecture** : le contenu est revenu à celui de `main`, mais la commande
-   laisserait la date du jour. Reprendre la date et l'empreinte de `main` pour ce candidat ; le README le dit.
-4. **`.claude/skills/` est refusé en écriture en mode headless** (constaté à la livraison précédente). La procédure vit
-   donc dans README et CLAUDE.md ; le texte pour `maj-programme` et `ajouter-candidat` ira dans le compte rendu si le
-   refus se répète. En attendant, le hook de commit rattrape l'oubli.
-5. **Playwright absent en local** : C14 dépendra de la CI.
+1. **Les positions bougent.** Ségolène Royal pourrait annoncer un soutien d'un jour à l'autre ; François Ruffin a annoncé
+   consulter ses soutiens avant Noël, sans résultat trouvé au 24 décembre 2026. La recherche est à refaire
+   juste avant d'écrire les données ; la date de recherche est affichée et un rappel arrive après 30 jours.
+2. **L'accueil s'allonge** d'environ 380 px sur mobile, loin sous la liste des candidats. Assumé (choix 1).
+3. **375 px non mesurable ici.** D'après le CSS, l'introduction commence vers 350 px de haut, dans un écran de 667. À
+   confirmer par la CI ; un échec y bloque la PR.
+4. **Presse qui refuse les robots** : certaines sources peuvent rester « non vérifiables » au contrôle du lundi.
+5. **`.claude/skills/maj-programme`** décrit l'ancien ajout dans `retires`, et l'écriture y était refusée à la livraison
+   précédente. Le message de `check-data` donne le format ; le texte exact ira dans le compte rendu si le refus se répète.
+6. **`origin/main` n'a pas été actualisé** pendant la conception (accès réseau de git non autorisé). À vérifier avant la PR.
 
 ## Hors périmètre
 
-- Date par mesure ; modification des mesures ou de la grille France-Vote (exclus par la demande).
-- Date sur les cartes, le comparateur, les pages thème et les statistiques : à voir après retour des lecteurs.
-- Libellé du bandeau et du pied de page (« Mis à jour le … ») : la Méthodo l'explique. Le renommer, par exemple en
-  « Veille du … », serait plus clair, mais touche toutes les pages.
-- `dateModified` des fiches et `lastmod` du sitemap, qui gardent la date commune. Ils décrivent la page entière
-  (biographie, grille et parrainages compris) : la date du programme y serait fausse aussi. À traiter à part.
-- Date de la grille relevée par le site (`positions-complementaires.json`).
-- Lancer `node --test tests/` en CI : dette réelle, changement de workflow à décider par Angelo.
+- Mesures, positions, statuts, ordre des cartes, questionnaire, sondage, mesure d'audience (exclus par la demande).
+- Seuil de 3 mesures pour une page de duel.
+- Étiquette de parti des anciens prétendants : Ségolène Royal est notée « Divers gauche », des sources la donnent PS.
+- Liste « Pourraient se déclarer » (`pressentis`), sans source elle non plus : même travail à faire, dans un autre lot.
+- Vocabulaire après le 1er tour (« en lice ») : à revoir avec le reste du site avant le scrutin.
+- Lancer `node --test tests/` en CI : dette connue, changement de workflow à décider par Angelo.
 
 ## Questions ouvertes
 
-Aucune ne bloque. À confirmer à la relecture : le libellé (choix 7).
+Aucune ne bloque la construction.
+
+1. **Yaël Braun-Pivet** : tranché par Angelo le 24/12/2026, elle passe dans « Pourraient se déclarer ».
+2. **Titre « Ils ne sont plus en lice »** : à confirmer à la relecture.

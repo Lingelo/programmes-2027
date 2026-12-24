@@ -296,6 +296,8 @@ const ENV = { ...Object.fromEntries(Object.entries(process.env).filter(([k]) => 
 
 const lancer = (dossier, commande, args, { env = {}, entree = '' } = {}) => new Promise((fin) => {
   const p = execFile(commande, args, { cwd: dossier, env: { ...ENV, ...env }, maxBuffer: 1e8 }, (e, stdout, stderr) => fin({ code: e ? e.code : 0, stdout, stderr }));
+  // Une commande rapide (git) peut finir avant qu'on ferme son entrée : seul son code de sortie, contrôlé, compte
+  p.stdin.on('error', (e) => { if (e.code !== 'EPIPE') throw e; });
   p.stdin.end(entree);
 });
 const node = (dossier, script, args = [], options = {}) => lancer(dossier, process.execPath, [join('scripts', script), ...args], options);

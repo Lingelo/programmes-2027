@@ -452,6 +452,10 @@ a.theme-pastille:hover { box-shadow: var(--ombre-sm); transform: translate(-1px,
 .programme-date { margin: 0 0 14px; }
 .liste-simple { margin: 0; padding-left: 18px; }
 .liste-simple li { margin: 4px 0; }
+.retires li { margin: 0 0 10px; }
+.retires__fait { display: block; font-size: .85rem; }
+.retires .source { display: inline; margin: 0; word-break: normal; overflow-wrap: anywhere; }
+.retires__recherche { margin: 0; }
 
 /* ---------- Parrainages ---------- */
 .cand__parr { padding: 0 14px 12px; }
@@ -487,6 +491,9 @@ a.theme-pastille:hover { box-shadow: var(--ombre-sm); transform: translate(-1px,
 .avatar--sm .avatar__init--petit { display: none; }
 
 /* ---------- Duels ---------- */
+.duels__regle { margin: 0 0 12px; max-width: 70ch; }
+.duels__choisir { margin: 0 0 16px; }
+.duels__choisir .btn { display: inline-flex; }
 .duels { display: grid; grid-template-columns: 1fr; gap: 10px; }
 @media (min-width: 560px) { .duels { grid-template-columns: 1fr 1fr; } }
 @media (min-width: 900px) { .duels { grid-template-columns: 1fr 1fr 1fr; } }
