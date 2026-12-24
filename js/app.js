@@ -60,6 +60,13 @@ function dateFr(iso, opts = { day: 'numeric', month: 'long', year: 'numeric' }) 
   const d = new Date(iso.length === 10 ? iso + 'T12:00:00' : iso);
   return isNaN(d) ? '' : d.toLocaleDateString('fr-FR', opts);
 }
+// Jour complet et réel, sinon rien : « 1er décembre 2026 ». Une date partielle ou inexistante n'est pas affichée.
+function jourFr(iso) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(iso ?? '')) return '';
+  const d = new Date(`${iso}T12:00:00Z`);
+  if (isNaN(d) || d.toISOString().slice(0, 10) !== iso) return ''; // 30 février
+  return dateFr(iso).replace(/^1 /, '1er ');
+}
 function age(iso) {
   if (!iso || iso.length < 10) return null;
   const n = new Date(iso + 'T12:00:00'), a = new Date();
@@ -739,6 +746,14 @@ function carteCandidat(c) {
   </article>`;
 }
 
+// Date de notre dernière modification des mesures ou des positions (scripts/lib-dates.mjs). Même phrase pour tous, sans
+// couleur ni alerte d'ancienneté : ce serait un jugement. Date inconnue : aucune ligne, plutôt qu'une date supposée.
+function ligneDateProgramme(c) {
+  const jour = jourFr(c.programmeModifieLe);
+  if (!jour) return '';
+  return `<p class="small programme-date">Dernière modification de ce programme sur notre site&nbsp;: <time datetime="${esc(c.programmeModifieLe)}">${jour}</time>. Ce n'est pas la date des annonces de campagne. ${aideTexte('date-programme', 'Que veut dire cette date\u00a0?')}</p>`;
+}
+
 function vueCandidat(id) {
   const c = parId(id);
   if (!c) return vue404();
@@ -797,6 +812,7 @@ function vueCandidat(id) {
 
       <section class="section">
         <h2 class="section-titre">Le programme 2027 ${esc(de(`${c.prenom} ${c.nom}`))} ${aide('sources', 'D\'où viennent les mesures ?')}</h2>
+        ${ligneDateProgramme(c)}
         ${themes.length ? themes.map((t, i) => `
           <details class="theme-bloc theme-bloc--couleur" style="${styleTheme(t)}" ${i < 2 ? 'open' : ''}>
             <summary>${picto(t)}${esc(t.label)} <span class="compte">${c.propositions[t.id].length}</span></summary>
@@ -2560,7 +2576,7 @@ function renderTableauStats() {
 // ⚠ ANCRES STABLES — les id des sections (inclusion, sources, campagne-2027, fiche, grille,
 // mise-a-jour, corrections, neutralite, avertissement, statistiques) et des sous-parties citées par les
 // liens « ? » du site (phares, coup-d-oeil, statut-programme, echelle, boussole, proximite, stat-mesures,
-// stat-grille, stat-desaccords, stat-consensus, stat-limites, chiffres-reference, lectures-indicatives) ne doivent JAMAIS changer ni disparaître :
+// stat-grille, stat-desaccords, stat-consensus, stat-limites, chiffres-reference, lectures-indicatives, date-programme) ne doivent JAMAIS changer ni disparaître :
 // des liens envoyés aux campagnes et les liens contextuels du site en dépendent. On peut en ajouter, pas en renommer.
 // scripts/build-site.mjs échoue si l'une d'elles manque dans la page générée.
 // Chaque affirmation de cette page décrit le fonctionnement réel du code (scripts/, .github/workflows/) :
@@ -2665,6 +2681,17 @@ function vueMethodo() {
         <li>${tagProgramme({ programme: 'partiel' })}&nbsp;: le candidat annonce ses mesures par étapes.</li>
         <li>${tagProgramme({ programme: 'non publié' })}&nbsp;: aucune mesure sourcée pour l'instant.</li>
       </ul>
+      <h3 id="date-programme">La date du programme</h3>
+      <p>Sous le titre du programme, la fiche donne la date de <strong>notre</strong> dernière modification des mesures ou du résumé ${g('En un coup d\'œil')} de ce candidat&nbsp;: ajout, retrait, texte corrigé ou source remplacée. Ce n'est pas la date d'une annonce du candidat. Même règle et même présentation pour tous.</p>
+      <p>Une date ancienne veut dire que nous n'avons rien modifié depuis, pas que le candidat n'a rien annoncé.</p>
+      <p>Cette date ne tient pas compte de la biographie, de la photo, du choix des mesures phares ni de la <a href="#grille">grille des ${nbProp} propositions</a>, tenue par France-Vote pour la plupart des candidats. La fiche n'affiche pas de date quand elle n'a jamais eu ni mesure ni résumé, ou quand l'historique du site ne permet pas de connaître cette date.</p>
+      <p>Trois dates du site ne disent donc pas la même chose&nbsp;:</p>
+      <ul>
+        <li><strong>sur une fiche</strong>, sous le titre du programme&nbsp;: nous avons modifié les mesures ou le résumé de ce candidat&nbsp;;</li>
+        <li><strong>${g('Dernière recherche de nouvelles annonces')}</strong>, dans <a href="#mise-a-jour">Les mises à jour</a>&nbsp;: dernier passage de la mise à jour hebdomadaire des programmes, tous candidats confondus&nbsp;;</li>
+        <li><strong>en haut et en bas de chaque page</strong>&nbsp;: veille quotidienne du robot. Il relit la liste des candidats, il ne modifie jamais les programmes.</li>
+      </ul>
+      <p>Une fiche peut porter une date plus récente que la dernière recherche&nbsp;: la relecture et la mise en ligne prennent parfois quelques jours.</p>
       <h3>Parrainages</h3>
       <p>Les chiffres viennent des données ouvertes du Conseil constitutionnel (ou de leur copie sur data.gouv.fr). Pendant la collecte, le Conseil publie les parrainages validés au moins deux fois par semaine. Le robot les relit deux fois par jour. Seules les signatures publiées à partir du 1<sup>er</sup>&nbsp;décembre 2026 sont comptées.${collecteOuverte() ? '' : ' La collecte n\'est pas encore ouverte.'}</p>
       <p>La mention ${g('qualifié')} est calculée par le site&nbsp;: au moins ${regles.seuil} signatures venant d'au moins ${regles.minDepartements} départements, en comptant au plus ${regles.maxParDepartement} signatures par département. Elle est indicative&nbsp;: seule la liste officielle arrêtée par le Conseil constitutionnel fait foi.</p>
@@ -2734,7 +2761,7 @@ function vueMethodo() {
       <p>La page montre les cinq premières propositions de chaque liste, puis la répartition des ${nbProp} propositions. Une proposition sur laquelle peu de candidats ont une position sourcée a moins de chances d'apparaître en tête. Ces chiffres comptent des candidats, pas des électeurs.</p>
       <h3 id="stat-limites">Limites et choix</h3>
       <ul>
-        <li>Le site n'enregistre pas la date de chaque mesure. Il ne mesure donc pas la fraîcheur d'un programme.</li>
+        <li>Le site n'enregistre pas la date de chaque mesure. Il ne mesure donc pas la fraîcheur d'un programme. Une fiche indique seulement, quand elle est connue, la <a href="#date-programme">date de notre dernière modification</a>.</li>
         <li>Pas de score global ni de classement. Les tableaux suivent l'ordre du site&nbsp;; vous pouvez les trier vous-même, colonne par colonne.</li>
         <li>La boussole, les proximités, les désaccords et la répartition des propositions reposent sur la grille de France-Vote, une lecture éditoriale, limitée aux positions dont elle publie la source (et aux positions relevées par le site). Un candidat peu documenté a peu de positions comptées, voire pas de boussole&nbsp;: cela décrit la documentation disponible, pas le candidat.</li>
         <li>Les chiffres changent à chaque mise à jour des données.</li>
@@ -2785,7 +2812,7 @@ function vueMethodo() {
       <p>Chaque lundi, les programmes sont mis à jour avec l'aide d'une intelligence artificielle, <strong>Claude</strong> (Anthropic). Elle cherche les nouvelles annonces de campagne et prépare une proposition de modification, avec la source de chaque mesure. <strong>Rien n'est publié directement</strong>&nbsp;: un humain ouvre et vérifie chaque source avant de publier. Ces propositions de modification sont publiques sur ${ext(`${DEPOT}/pulls?q=is%3Apr`, 'GitHub')}.</p>
       <h3>Dernière vérification</h3>
       <ul>
-        <li>Programmes vérifiés le ${esc(dateFr(d.meta.contenuMisAJour))}.</li>
+        <li>Dernière recherche de nouvelles annonces&nbsp;: ${esc(dateFr(d.meta.contenuMisAJour))}. Quand elle est connue, la date de chaque programme est sur sa fiche (<a href="#date-programme">ce qu'elle veut dire</a>).</li>
         ${state.veille?.checkedAt ? `<li>Liste des candidats vérifiée sur Wikipédia et France-Vote le ${esc(dateFr(state.veille.checkedAt))}.</li>` : ''}
         ${fv?.recupereLe ? `<li>Données France-Vote du ${esc(dateFr(fv.recupereLe))}.</li>` : ''}
         ${p?.verifieLe ? `<li>Parrainages vérifiés le ${esc(dateFr(p.verifieLe))}.</li>` : ''}

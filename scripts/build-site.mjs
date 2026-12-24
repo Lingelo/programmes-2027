@@ -327,7 +327,9 @@ const ANCRES_METHODO = ['inclusion', 'sources', 'campagne-2027', 'fiche', 'grill
   // Ajoutée avec les chiffres de référence (lignes « Aujourd'hui : … ») :
   'chiffres-reference',
   // Ajoutée avec la règle « calculs sur les seules positions sourcées » (lectures indicatives de France-Vote) :
-  'lectures-indicatives'];
+  'lectures-indicatives',
+  // Ajoutée avec la date de chaque programme (ligne sous le titre du programme, sur les fiches) :
+  'date-programme'];
 
 for (const p of pages) {
   const html = await rendre(p);

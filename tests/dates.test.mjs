@@ -8,6 +8,8 @@ import { cp, mkdir, mkdtemp, readdir, readFile, rm, stat, symlink, writeFile } f
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { JSDOM } from 'jsdom';
+import { valeursCalculees } from '../scripts/lib-calculs.mjs';
 import { controlerDates, dateHistorique, dater, empreinte, jourParis } from '../scripts/lib-dates.mjs';
 
 const mesure = (titre, detail = 'Un détail assez long pour être lu.', source = 'https://exemple.fr/article') => ({ titre, detail, source });
@@ -224,6 +226,66 @@ test('contrôle pendant une édition : seule l\'empreinte périmée devient un a
   assert.equal(r.erreurs.length, 1);
   assert.match(r.erreurs[0], /futur/);
   assert.equal(controle(candidat(), { editionEnCours: true }).erreurs.length, 1, 'champs absents : toujours une erreur');
+});
+
+// ---------- Ce que le lecteur voit : js/app.js exécuté avec des dates fictives ----------
+
+const lireTexte = (p) => readFile(new URL(`../${p}`, import.meta.url), 'utf8');
+const texteDe = (el) => el.textContent.replace(/\s+/g, ' ').trim();
+
+test('fiches : même phrase pour tous sous le titre du programme, à la date près ; rien sans date sûre', async () => {
+  const donnees = JSON.parse(await lireTexte('data/candidats.json'));
+  const publies = donnees.candidats.filter((c) => c.statut !== 'retiré');
+  const attendues = new Map(publies.map((c) => [c.id, ['2026-12-08', '8 décembre 2026']]));
+  const cas = [['2026-12-01', '1er décembre 2026'], ['2026-11-21', '21 novembre 2026'], [null, null], [undefined, null], ['', null], ['2026-02-30', null], ['2026-12', null], ['24/12/2026', null]];
+  cas.forEach((paire, i) => attendues.set(publies[i].id, paire));
+  for (const c of publies) c.programmeModifieLe = attendues.get(c.id)[0];
+
+  const fiches = await valeursCalculees({
+    donnees: { 'data/candidats.json': donnees },
+    extraction: 'JSON.stringify(state.data.candidats.map((c) => (vueCandidat(c.id), [c.id, app.innerHTML])))',
+  });
+  assert.equal(fiches.length, publies.length);
+  for (const [id, html] of fiches) {
+    const doc = new JSDOM(html).window.document;
+    const [iso, enClair] = attendues.get(id);
+    const titre = [...doc.querySelectorAll('h2')].find((h) => /^Le programme 2027 /.test(texteDe(h)));
+    assert.ok(titre, `${id} : titre du programme introuvable`);
+    if (!enClair) {
+      assert.doesNotMatch(html, /Dernière modification|date-programme|Invalid|undefined/, `${id} : ${iso}`);
+      continue;
+    }
+    const ligne = titre.nextElementSibling;
+    assert.equal(texteDe(ligne), `Dernière modification de ce programme sur notre site : ${enClair}. Ce n'est pas la date des annonces de campagne. Que veut dire cette date ?`, id);
+    assert.equal(ligne.querySelector('time').getAttribute('datetime'), iso, id);
+    assert.equal(ligne.querySelector('a').getAttribute('href'), '/programmes-2027/methodo/#date-programme', id);
+    assert.doesNotMatch(texteDe(ligne), /à jour|vérifi|récent/i, id);
+    assert.equal(doc.querySelectorAll('.programme-date').length, 1, id);
+  }
+});
+
+test('Méthodo : trois dates distinguées, périmètre et limites de la date du programme', async () => {
+  const html = await valeursCalculees({ extraction: '(vueMethodo(), JSON.stringify(app.innerHTML))' });
+  const doc = new JSDOM(html).window.document;
+  const titre = doc.getElementById('date-programme');
+  assert.ok(titre, 'ancre « date-programme » absente');
+  assert.ok(titre.closest('section').querySelector('#fiche, [id="fiche"]') || titre.closest('#fiche'), 'la rubrique est dans « Comment lire une fiche »');
+  let rubrique = '';
+  for (let el = titre.nextElementSibling; el && el.tagName !== 'H3'; el = el.nextElementSibling) rubrique += ` ${texteDe(el)}`;
+  assert.match(rubrique, /pas .*date d'une annonce du candidat/);
+  assert.match(rubrique, /En un coup d'œil/);
+  assert.match(rubrique, /grille des \d+ propositions/);
+  assert.match(rubrique, /n'affiche (aucune|pas de) date/);
+  assert.match(rubrique, /pas que le candidat n'a rien annoncé/);
+  assert.match(rubrique, /Dernière recherche de nouvelles annonces/);
+  assert.match(rubrique, /robot/);
+  assert.match(rubrique, /plus récente que la dernière recherche/);
+
+  const page = texteDe(doc.body);
+  assert.match(page, /Dernière recherche de nouvelles annonces : \d/);
+  assert.doesNotMatch(page, /Programmes vérifiés le/);
+  assert.equal(doc.querySelectorAll('a[href="#date-programme"]').length >= 2, true, 'renvois depuis « Limites et choix » et « Les mises à jour »');
+  assert.match(await lireTexte('scripts/build-site.mjs'), /ANCRES_METHODO = \[[^\]]*'date-programme'/, 'ancre stable, contrôlée à la génération');
 });
 
 // ---------- De bout en bout : les vrais scripts, dans une copie temporaire du projet ----------
