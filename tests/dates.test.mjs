@@ -1,8 +1,13 @@
 // Date de chaque programme (SPEC.md) : la règle, les données et leur contrôle, l'affichage.
 // Les jours sont fixés dans chaque test : aucune date réelle du site n'est attendue ici, elles changent chaque lundi.
 
-import { test } from 'node:test';
+import { describe, test } from 'node:test';
 import assert from 'node:assert/strict';
+import { execFile } from 'node:child_process';
+import { cp, mkdir, mkdtemp, readdir, readFile, rm, stat, symlink, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { controlerDates, dateHistorique, dater, empreinte, jourParis } from '../scripts/lib-dates.mjs';
 
 const mesure = (titre, detail = 'Un détail assez long pour être lu.', source = 'https://exemple.fr/article') => ({ titre, detail, source });
@@ -219,4 +224,190 @@ test('contrôle pendant une édition : seule l\'empreinte périmée devient un a
   assert.equal(r.erreurs.length, 1);
   assert.match(r.erreurs[0], /futur/);
   assert.equal(controle(candidat(), { editionEnCours: true }).erreurs.length, 1, 'champs absents : toujours une erreur');
+});
+
+// ---------- De bout en bout : les vrais scripts, dans une copie temporaire du projet ----------
+
+const RACINE = fileURLToPath(new URL('../', import.meta.url));
+// Sans les variables GIT_* : lancés depuis un hook git, ces tests écriraient sinon dans le vrai dépôt.
+const ENV = { ...Object.fromEntries(Object.entries(process.env).filter(([k]) => !k.startsWith('GIT_'))), GIT_CONFIG_GLOBAL: '/dev/null' };
+
+const lancer = (dossier, commande, args, { env = {}, entree = '' } = {}) => new Promise((fin) => {
+  const p = execFile(commande, args, { cwd: dossier, env: { ...ENV, ...env }, maxBuffer: 1e8 }, (e, stdout, stderr) => fin({ code: e ? e.code : 0, stdout, stderr }));
+  p.stdin.end(entree);
+});
+const node = (dossier, script, args = [], options = {}) => lancer(dossier, process.execPath, [join('scripts', script), ...args], options);
+
+async function dossierTemporaire(t) {
+  const dossier = await mkdtemp(join(tmpdir(), 'dates-'));
+  t.after(() => rm(dossier, { recursive: true, force: true }));
+  return dossier;
+}
+
+/** scripts/ et data/ copiés (Node suit les liens : un script lié écrirait dans le vrai dépôt), le reste relié. */
+async function copieProjet(t) {
+  const dossier = await dossierTemporaire(t);
+  for (const nom of await readdir(RACINE)) {
+    if (nom === '.git') continue;
+    if (['scripts', 'data'].includes(nom)) await cp(join(RACINE, nom), join(dossier, nom), { recursive: true });
+    else await symlink(join(RACINE, nom), join(dossier, nom));
+  }
+  return dossier;
+}
+
+const cheminDonnees = (dossier) => join(dossier, 'data/candidats.json');
+const lireDonnees = async (dossier) => JSON.parse(await readFile(cheminDonnees(dossier), 'utf8'));
+const ecrireDonnees = (dossier, donnees) => writeFile(cheminDonnees(dossier), JSON.stringify(donnees, null, 2) + '\n');
+const avecMesures = (donnees) => donnees.candidats.filter((c) => c.statut !== 'retiré' && Object.keys(c.positions).length && Object.values(c.propositions).flat().length > 3);
+const premiere = (c) => Object.values(c.propositions)[0];
+const lignes = (texte) => texte.trim().split('\n').sort();
+
+describe('de bout en bout', { concurrency: 4 }, () => {
+  test('mesures modifiées, ajoutées, retirées, position ou source changée : check-data échoue jusqu\'à la commande', async (t) => {
+    const dossier = await copieProjet(t);
+    const donnees = await lireDonnees(dossier);
+    const cibles = avecMesures(donnees).slice(0, 5);
+    const [a, b, c, d, e] = cibles;
+    premiere(a)[0].detail += ' Une phrase de plus.';
+    premiere(b).push({ titre: 'Une mesure nouvelle', detail: 'Une mesure ajoutée pour ce test, assez longue.', source: 'https://exemple.fr/article-2026' });
+    premiere(c).pop();
+    Object.values(d.positions)[0].valeur = 'Autre valeur';
+    premiere(e)[0].source = 'https://exemple.fr/autre-article-2026';
+    const retire = donnees.candidats.find((x) => x.statut === 'retiré' && Object.values(x.propositions).flat().length);
+    premiere(retire).pop();
+    const modifies = [...cibles, retire].map((x) => x.id);
+    await ecrireDonnees(dossier, donnees);
+
+    const avant = await node(dossier, 'check-data.mjs');
+    assert.equal(avant.code, 1);
+    assert.deepEqual(lignes(avant.stderr), modifies.map((id) => `${id} : mesures ou positions modifiées sans nouvelle date (lancer node scripts/dater-programmes.mjs)`).sort());
+
+    const jour = jourParis();
+    const commande = await node(dossier, 'dater-programmes.mjs');
+    assert.equal(commande.code, 0, commande.stderr);
+    for (const id of modifies) assert.match(commande.stdout, new RegExp(`\\b${id}\\b`));
+    const apres = await lireDonnees(dossier);
+    for (const x of apres.candidats) {
+      const attendu = modifies.includes(x.id) ? jour : donnees.candidats.find((y) => y.id === x.id).programmeModifieLe;
+      assert.equal(x.programmeModifieLe, attendu, x.id);
+    }
+    assert.equal((await node(dossier, 'check-data.mjs')).code, 0);
+
+    // Second passage : rien n'est réécrit, pas même à l'identique
+    const { mtimeMs } = await stat(cheminDonnees(dossier));
+    const second = await node(dossier, 'dater-programmes.mjs');
+    assert.equal(second.code, 0);
+    assert.match(second.stdout, /[Aa]ucun/);
+    assert.equal((await stat(cheminDonnees(dossier))).mtimeMs, mtimeMs);
+  });
+
+  test('ordre, espaces, apostrophes, biographie et phares : aucune date demandée', async (t) => {
+    const dossier = await copieProjet(t);
+    const donnees = await lireDonnees(dossier);
+    const c = avecMesures(donnees)[0];
+    premiere(c).reverse();
+    for (const m of premiere(c)) m.detail = m.detail.replaceAll('\'', '’').replaceAll(' ', '\u00a0');
+    c.bio += ' Une phrase de plus.';
+    c.phares.reverse();
+    await ecrireDonnees(dossier, donnees);
+    const r = await node(dossier, 'check-data.mjs');
+    assert.equal(r.code, 0, r.stderr);
+    assert.match((await node(dossier, 'dater-programmes.mjs')).stdout, /[Aa]ucun/);
+  });
+
+  test('check-data refuse une date future, accepte celle du jour à Paris', async (t) => {
+    const dossier = await copieProjet(t);
+    const donnees = await lireDonnees(dossier);
+    const [a, b] = avecMesures(donnees);
+    a.programmeModifieLe = jourParis();
+    b.programmeModifieLe = jourParis(new Date(Date.now() + 2 * 86400000));
+    await ecrireDonnees(dossier, donnees);
+    const r = await node(dossier, 'check-data.mjs');
+    assert.equal(r.code, 1);
+    assert.equal(lignes(r.stderr).length, 1);
+    assert.match(r.stderr, new RegExp(`^${b.id} : .*futur`));
+  });
+
+  test('une option inconnue est refusée, sans écriture', async (t) => {
+    const dossier = await copieProjet(t);
+    const donnees = await lireDonnees(dossier);
+    premiere(avecMesures(donnees)[0]).pop();
+    await ecrireDonnees(dossier, donnees);
+    const avant = await readFile(cheminDonnees(dossier), 'utf8');
+    const r = await node(dossier, 'dater-programmes.mjs', ['--depuis-gti']);
+    assert.notEqual(r.code, 0);
+    assert.match(r.stderr, /--depuis-git/);
+    assert.equal(await readFile(cheminDonnees(dossier), 'utf8'), avant);
+  });
+
+  // Petit dépôt git : une version de data/candidats.json par commit
+  const git = async (dossier, args, env) => {
+    const r = await lancer(dossier, 'git', ['-c', 'user.name=Test', '-c', 'user.email=test@exemple.fr', '-c', 'commit.gpgsign=false', ...args], { env });
+    assert.equal(r.code, 0, `git ${args.join(' ')} : ${r.stderr}`);
+    return r.stdout.trim();
+  };
+  const outils = (dossier) => cp(join(RACINE, 'scripts'), join(dossier, 'scripts'), { recursive: true });
+  async function depot(t, commits) {
+    const dossier = await dossierTemporaire(t);
+    await outils(dossier);
+    await mkdir(join(dossier, 'data'));
+    await git(dossier, ['init', '-q', '-b', 'main']);
+    for (const [date, candidats] of commits) {
+      await ecrireDonnees(dossier, { candidats });
+      await git(dossier, ['add', 'data']);
+      await git(dossier, ['commit', '-q', '-m', 'Version'], { GIT_AUTHOR_DATE: date, GIT_COMMITTER_DATE: date });
+    }
+    return dossier;
+  }
+  const ancien = () => ({ ...candidat(), id: 'ancien' });
+  const historique = () => [
+    ['2026-11-02T10:00:00Z', [candidat(), ancien(), sansContenu()]],
+    ['2026-11-09T23:30:00Z', [modifie((c) => c.propositions.travail.pop()), ancien(), sansContenu()]],
+    ['2026-11-16T10:00:00Z', [modifie((c) => { c.propositions.travail.pop(); c.bio = 'Autre.'; }), ancien(), sansContenu()]],
+  ];
+
+  test('--depuis-git : dernier changement, au jour de Paris ; null quand l\'historique ne tranche pas', async (t) => {
+    const dossier = await depot(t, historique());
+    const commit = await git(dossier, ['rev-parse', '--short=9', 'HEAD~1']);
+    const r = await node(dossier, 'dater-programmes.mjs', ['--depuis-git']);
+    assert.equal(r.code, 0, r.stderr);
+    const { candidats } = await lireDonnees(dossier);
+    assert.deepEqual(candidats.map((c) => [c.id, c.programmeModifieLe, c.programmeEmpreinte === empreinte(c)]), [['dupont', '2026-11-10', true], ['ancien', null, true], ['vide', null, true]]);
+    assert.match(r.stdout, new RegExp(`dupont.*2026-11-10.*${commit}`));
+    assert.match(r.stdout, /ancien/);
+
+    // Relancée : elle vérifie, sans rien réécrire, même une date posée depuis par la commande simple
+    candidats[0].programmeModifieLe = '2026-11-05';
+    await ecrireDonnees(dossier, { candidats });
+    const avant = await readFile(cheminDonnees(dossier), 'utf8');
+    const second = await node(dossier, 'dater-programmes.mjs', ['--depuis-git']);
+    assert.equal(second.code, 0, second.stderr);
+    assert.match(second.stdout, /dupont.*2026-11-10.*2026-11-05/);
+    assert.equal(await readFile(cheminDonnees(dossier), 'utf8'), avant);
+  });
+
+  test('--depuis-git refuse un clone superficiel', async (t) => {
+    const origine = await depot(t, historique());
+    const dossier = join(await dossierTemporaire(t), 'clone');
+    await git(origine, ['clone', '-q', '--depth', '1', `file://${origine}`, dossier]);
+    await outils(dossier);
+    const avant = await readFile(cheminDonnees(dossier), 'utf8');
+    const r = await node(dossier, 'dater-programmes.mjs', ['--depuis-git']);
+    assert.equal(r.code, 1);
+    assert.match(r.stderr, /superficiel/);
+    assert.equal(await readFile(cheminDonnees(dossier), 'utf8'), avant);
+  });
+
+  test('--depuis-git refuse des mesures qui diffèrent du dernier commit', async (t) => {
+    const dossier = await depot(t, historique());
+    const donnees = await lireDonnees(dossier);
+    donnees.candidats[1].propositions.travail.pop();
+    await ecrireDonnees(dossier, donnees);
+    const avant = await readFile(cheminDonnees(dossier), 'utf8');
+    const r = await node(dossier, 'dater-programmes.mjs', ['--depuis-git']);
+    assert.equal(r.code, 1);
+    assert.match(r.stderr, /ancien/);
+    assert.doesNotMatch(r.stderr, /dupont/);
+    assert.equal(await readFile(cheminDonnees(dossier), 'utf8'), avant);
+  });
 });
