@@ -3,6 +3,7 @@
 import { readFile, readdir } from 'node:fs/promises';
 import { estNoteWikipedia } from './lib-bio.mjs';
 import { controlerCoherence,controlerCopies, controlerPages, controlerSources } from './lib-calendrier.mjs';
+import { controlerDates, jourParis } from './lib-dates.mjs';
 import { controlerRelus, inventaire } from './lib-liens.mjs';
 
 /** Chemins (relatifs à la racine) des fichiers dont le nom correspond au motif, dans ces dossiers et leurs sous-dossiers. */
@@ -96,6 +97,15 @@ for (const c of d.candidats) {
     if (s.includes('"')) avertissements.push(`${qui} : guillemets droits (utiliser « ») dans « ${s.slice(0, 60)}… »`);
     if (/[^\s  (\d][:?!](\s|$)/.test(s)) avertissements.push(`${qui} : espace manquante avant « : », « ? » ou « ! » dans « ${s.slice(0, 60)}… »`);
   }
+}
+
+// Date de chaque programme (scripts/lib-dates.mjs) : une mesure ou une position ne change pas sans elle, et elle
+// n'est jamais dans le futur. Candidats retirés compris.
+// --edition-en-cours (hook d'édition seulement) : la date en attente n'est qu'un avertissement, sinon il faudrait
+// relancer dater-programmes après chaque mesure. Le hook de commit et la CI n'utilisent pas cette option.
+{
+  const r = controlerDates(d.candidats, jourParis(), { editionEnCours: process.argv.includes('--edition-en-cours') });
+  erreurs.push(...r.erreurs); avertissements.push(...r.avertissements);
 }
 
 // Thèmes : couleur (code le thème, jamais un parti) et questions de la grille rattachées.

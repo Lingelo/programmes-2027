@@ -113,12 +113,47 @@ Tout est dans `data/candidats.json` :
   "couleur": "#1D3E8F",            // couleur du parti
   "wiki": "Édouard_Philippe",      // titre fr.wikipedia -> photo automatique
   "programme": "partiel",          // complet | partiel | non publié
+  "programmeModifieLe": "2026-12-16",       // écrits par dater-programmes.mjs, jamais à la main
+  "programmeEmpreinte": "3f9a1c0b7e42",     // (voir « Dater un programme »)
   "positions": { "retraite": "..." },          // tableau « en un coup d'œil »
   "propositions": { "travail": [ { "titre": "...", "detail": "...", "source": "https://..." } ] }
 }
 ```
 
 `npm run check` vérifie la cohérence avant publication.
+
+### Dater un programme
+
+Chaque fiche affiche la date de **notre** dernière modification des mesures ou des positions du candidat
+(`programmeModifieLe`). Ce n'est pas la date d'une annonce. `programmeEmpreinte` résume le contenu daté : si une mesure
+change sans nouvelle date, `check-data` échoue, au commit comme sur la pull request.
+
+**Après toute modification de mesures ou de positions, en dernier, juste avant le commit** :
+
+```bash
+node scripts/dater-programmes.mjs     # date du jour (à Paris) pour les candidats modifiés, et eux seuls
+node scripts/check-data.mjs
+node scripts/build-site.mjs
+```
+
+La relancer après chaque retouche demandée en relecture. `refresh-programmes.mjs` date lui-même les candidats qu'il modifie.
+
+| Compte comme un changement | Ne compte pas |
+|---|---|
+| mesure ajoutée, retirée, reformulée, changée de thème ; position modifiée ; source remplacée | ordre, espaces, forme des apostrophes et des guillemets ; biographie, photo, slogan, statut, phares ; grille des 40 propositions |
+
+Cas particuliers :
+
+- **`null`** : on ne sait pas, ou il n'y a encore ni mesure ni position. La fiche n'affiche rien. Ne jamais écrire une
+  date supposée.
+- **Conflit git entre deux pull requests** sur le même candidat : résoudre les mesures, garder l'une des deux
+  empreintes, puis lancer la commande.
+- **Modification annulée en relecture** : le contenu est revenu à celui de `main`, mais la commande laisserait la date
+  du jour. Recopier les deux champs de `main` pour ce candidat.
+- **Vérifier ou retrouver une date** : `node scripts/dater-programmes.mjs --depuis-git` affiche, pour chaque candidat, la
+  date et le commit d'après l'historique ; il n'écrit que les dates absentes. Un écart de quelques jours est normal :
+  l'historique donne le jour de la fusion, la commande celui de la modification.
+- **Limite** : une date changée à la main sans changement de contenu n'est pas détectée. Elle se voit dans la pull request.
 
 ### Changer une date du calendrier
 

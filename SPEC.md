@@ -2,284 +2,225 @@
 risk: routine
 ---
 
-# Spec : des sources qu'on peut ouvrir, des biographies propres, un tableau qui tient sur mobile — V1
+# Spec : chaque programme porte sa propre date — V1
 
-Remplace la spec précédente (calendrier du 11 et 25 avril), livrée par la PR #32 et conservée dans git.
+Remplace la spec précédente (sources ouvrables, biographies, tableau mobile), livrée par la PR #35 et conservée
+dans git.
 
 ## Objectif
 
-Un électeur vérifie une position sur son téléphone. Aujourd'hui, trois défauts l'en empêchent ou le trompent :
+Un électeur ouvre une fiche et veut savoir si ce qu'il lit est récent. Aujourd'hui il ne voit que la date générale
+du site, renouvelée chaque jour par le robot : il peut croire qu'un programme vient d'être revu alors qu'il n'a pas
+bougé depuis des semaines.
 
-1. des liens « source » ouvrent un autre document que celui qui est cité ;
-2. cinq biographies commencent par un message interne de Wikipédia ;
-3. le « Tableau des coordonnées », une fois ouvert, élargit la page et rend sa partie droite inaccessible.
-
-Le succès : aucun lien connu comme trompeur n'est cliquable, la source reste citée, la règle est la même pour
-tous et elle est publiée ; les biographies commencent par la personne ; la page garde la largeur de l'écran.
+Le succès : chaque fiche dit quand **nous** avons modifié son programme pour la dernière fois, sans
+laisser croire que c'est la date d'une annonce du candidat ; et cette date ne peut plus être oubliée.
 
 ## Faits
 
 | Fait | Statut |
 |---|---|
-| 571 adresses de sources distinctes sur 115 sites, dont 281 citées par France-Vote seul | **Compté** dans `data/*.json` |
-| Le PDF `fhf.fr` d'Éric Zemmour (8 positions) redirige vers l'accueil de `pourunerepubliquedelasante.fr` | **Mesuré** le 23/12/2026 |
-| `rassemblementnational.fr/22-mesures` (3 positions de Marine Le Pen) renvoie à l'accueil du RN | **Constaté par Angelo** dans un navigateur. **Un robot ne peut pas le voir** : il reçoit un code 307 sans destination et une page de protection anti-robot (Sucuri) |
-| Un contrôle complet prend 92 s : 550 réponses 200, 18 réponses 401/403, une 307, une 404, une 500 | **Mesuré** le 23/12/2026, une fois, depuis une seule machine |
-| 21 adresses à examiner : 18 redirections vers une autre adresse, la 404, la 500 et la 307 du RN | **Mesuré**, même passage |
-| Beaucoup de ces redirections ont l'air de simples renommages (`publicsenat.fr`, `pcf.fr`, `natachapolony2027.fr` → `npolony.fr`) | **Deviné** d'après les adresses, contenus non lus |
-| Les cinq débuts de biographie fautifs viennent de paragraphes placés dans `div.bandeau-container` ; les vrais paragraphes sont hors de ces blocs | **Lu** dans le HTML des cinq articles |
-| Le tableau élargit le bloc à 535 px pour un écran de 375 | **Constaté par Angelo**. Cause probable, lue dans le CSS mais **non mesurée** : `.bq` est une grille sans largeur de colonne bornée |
-| Sur ordinateur, la boussole d'une fiche est dans une colonne de 300 px (`.boussole-bloc`) : le tableau ouvert doit y déborder aussi | **Déduit** du CSS, non mesuré |
+| Bandeau et pied de page affichent `veille.checkedAt`, à défaut `meta.contenuMisAJour` | **Lu** (`js/app.js`, `enTete`) |
+| `meta.contenuMisAJour` (2026-12-21) est commune à tous. Elle sert à la Méthodo, au `dateModified` des fiches et au `lastmod` du sitemap | **Lu** |
+| 35 candidats, dont 4 retirés (sans page publiée) | **Compté** |
+| L'historique de `data/candidats.json` donne une date pour 34 candidats sur 35 | **Calculé** le 24/12/2026 |
+| Quatre définitions du « changement » (brut ; sans la typographie ; puis sans les sources ; puis sans le thème) donnent les mêmes dates | **Calculé**, même passage |
+| `verifier.yml` et `refresh-programmes.yml` récupèrent le dépôt sans historique | **Lu** : `actions/checkout` sans `fetch-depth` |
+| La PR de `refresh-programmes.yml` n'embarque que `data/candidats.json` | **Lu** : `add-paths` |
+| Le robot quotidien n'écrit ni mesures ni positions dans `candidats.json` (photos et biographies seulement) | **Lu** (`sync-wikipedia.mjs`) |
+| Les tests `node --test tests/` ne sont lancés par aucun workflow | **Lu** ; dette, voir Hors périmètre |
 
 ## Choix tranchés (mode headless, à relire par Angelo)
 
-### Sources
+1. **Deux champs par candidat**, placés juste après `programme` dans `data/candidats.json` :
 
-1. **Le robot constate, un humain décide, et seule la décision change l'affichage.** Les mesures l'imposent :
-   le robot ne voit pas le cas du RN, et il signale des renommages légitimes. Un affichage automatique serait
-   faux dans les deux sens.
-
-   ```
-   data/*.json ──► controler-liens.mjs ──► data/liens-controle.json   (automatique : constats)
-                                                    │ relecture humaine
-                                                    ▼
-                                           data/liens-relus.json      (humain : décisions)
-                                                    │
-                                                    ▼
-                                      js/app.js ──► lien, ou citation + mention
+   ```jsonc
+   "programmeModifieLe": "2026-12-23",      // AAAA-MM-JJ, ou null si on ne sait pas : rien n'est affiché
+   "programmeEmpreinte": "3f9a1c0b7e42"     // empreinte du contenu daté ; écrite par la commande, jamais à la main
    ```
 
-   Le script n'écrit jamais dans `liens-relus.json`. Deux fichiers plutôt qu'un : c'est déjà la convention du
-   dépôt (« automatique, ne pas éditer » d'un côté, « humain » de l'autre).
+   Dans ce fichier et pas ailleurs : un fichier séparé serait absent de la PR de `refresh-programmes.yml`.
 
-2. **Classement des réponses** (`scripts/lib-liens.mjs`, fonctions pures) :
+2. **Ce qui compte comme un changement** : `propositions` (thème, titre, détail, source) et `positions` (enjeu,
+   valeur, source). Une source remplacée compte : sinon « notre dernière modification » serait faux.
 
-   | Réponse | Constat | Liste |
+   | Ne compte pas | Pourquoi |
+   |---|---|
+   | Ordre des clés, des thèmes ou des mesures ; espaces, forme des apostrophes et des guillemets | mise en forme |
+   | `bio`, `biographie`, photo, slogan, statut, liste `sources` | ce ne sont ni des mesures ni des positions |
+   | `phares`, `programme` | choix et étiquette tirés des mesures. Effet visible : Xavier Bertrand est au 9 novembre, alors que ses phares ont été choisis le 24 |
+   | Grille des 40 propositions (`francevote.json`, `positions-complementaires.json`) | tenue par France-Vote pour la plupart des candidats : compter nos seuls relevés créerait deux règles. La Méthodo le dit |
+
+3. **Une empreinte plutôt qu'une comparaison avec git.** La CI n'a pas l'historique, et un contrôle qui se tait sans
+   historique ne garantit rien. L'empreinte marche partout : poste, CI, copie du dossier.
+   Trade-off : après une modification, il faut lancer une commande ; changer la date à la main ne suffit pas.
+   **Limite** : une date changée à la main sans changement de contenu n'est pas détectée ; elle se voit dans la PR.
+
+4. **Une commande, `node scripts/dater-programmes.mjs`** : date du jour et nouvelle empreinte pour les candidats dont
+   le contenu a changé, et eux seuls ; elle affiche lesquels. Relancée, elle n'écrit rien. Un candidat nouveau est
+   daté du jour s'il a au moins une mesure ou une position, sinon `null`.
+
+5. **Initialisation : `--depuis-git`**, dans la même commande. Elle recalcule et affiche la date et le
+   commit de tous les candidats, mais n'écrit que les champs absents : relancée, elle sert de vérification.
+   Versions de `candidats.json` sur la branche principale (`--first-parent`), de la plus ancienne à la plus récente ;
+   date = jour, à Paris, du commit où l'empreinte a changé pour la dernière fois. `null` dans deux cas :
+   - contenu présent dès la première version du fichier et jamais modifié depuis (il peut être plus ancien) ;
+   - contenu vide depuis toujours.
+
+   Elle refuse un clone superficiel et un `candidats.json` dont les mesures diffèrent du dernier commit.
+
+6. **Dates initiales attendues** (calculées le 24/12/2026 sur 244444b57, à retrouver par la commande) :
+
+   | Date | Commit | Candidats |
    |---|---|---|
-   | 200, même adresse (à `http`/`https`, `www.`, `/` final et encodage près) | — | aucune |
-   | Redirection vers l'accueil du même site | `accueil` | à vérifier |
-   | Redirection vers un autre domaine ou sous-domaine | `autre-domaine` | à vérifier |
-   | Redirection vers une autre page du même site | `autre-page` | à vérifier |
-   | Adresse en `.pdf` qui rend une page HTML | `autre-format` | à vérifier |
-   | 404, 410, autre 4xx, 5xx, boucle de redirections | `erreur` | à vérifier |
-   | Panne réseau, délai dépassé | `injoignable` | à vérifier |
-   | 3xx sans destination (cas du RN) | `redirection-illisible` | à vérifier, dans un navigateur |
-   | 401, 402, 403, 429 | `non-verifiable` | à part, jamais « perdue » |
+   | 2026-12-23 | 1b1f637d2 | attal, durif, glucksmann, le-pen, lisnard, melenchon, mikolajczak, polony, retailleau, villepin |
+   | 2026-12-16 | 99d68a174 | philippe, rohou, roussel |
+   | 2026-12-08 | 21c7e7670 | arthaud, becht, branco, dupont-aignan, egger, kazib, labib, mlekuz, philippot, riner, tondelier (retirée), zemmour |
+   | 2026-11-30 | ae622383b | asselineau, batho, bouamrane (retiré), lalanne, mathieu |
+   | 2026-11-24 | 488369983 | platret |
+   | 2026-11-20 | ab75e35e8 | ruffin (retiré) |
+   | 2026-11-09 | 5d6c014e8 | bertrand, cazeneuve (retiré) |
+   | `null` | — | markovic : ni mesure ni position depuis l'origine |
 
-   `erreur` 5xx, `injoignable` : un second essai en fin de passage avant de signaler.
-   **Limite** : une page remplacée qui répond 200 sans rediriger n'est pas détectée. La Méthodo le dit.
+   Recoupement : le commit 1b1f637d2 annonce « 10 candidats », soit les 10 de la première ligne.
 
-3. **Politesse** : au moins 1 s entre deux requêtes au même site, 10 sites en parallèle au plus, délai de
-   15 s, 5 redirections au plus, corps de réponse non téléchargé. User-Agent :
-   `programmes-2027/1.0 (+https://github.com/lingelo/programmes-2027)`. Seules les adresses `http(s)` sont
-   demandées. Aucune tentative de passer une protection anti-robot.
+7. **Affichage**, sous le titre « Le programme 2027 de … », même phrase pour tous :
 
-4. **Fréquence : le lundi matin**, dans `sync.yml` (5 h 17 UTC), donc avant la tâche claude.ai du lundi
-   (11 h 23 d'après le README), qui ouvre une PR relue par un humain ; et à chaque lancement manuel. Deux passages par jour chez 115 sites
-   n'apporteraient rien. **Non bloquant par le script, pas par la CI** (changé pendant la construction : le
-   garde-fou Kaizen refuse `continue-on-error`, et rendre la CI non bloquante est interdit) : réseau coupé, sites en
-   panne ou plus de 8 minutes, il n'écrit rien et se termine sans erreur. Une erreur de code, elle, reste visible.
-   Le fichier n'est réécrit que si un constat change, sinon le robot créerait un commit pour rien. Il est
-   écrit en une fois, à la fin. Si plus d'un quart des adresses sont `injoignable`, le réseau du robot est
-   en cause : rien n'est écrit.
+   > Dernière modification de ce programme sur notre site : 23 décembre 2026. Ce n'est pas la date des annonces de
+   > campagne. *Que veut dire cette date ?*
 
-5. **Contenu de `data/liens-relus.json`**, indexé par l'adresse exacte :
+   - « Sur notre site » et la deuxième phrase évitent de lire une date d'annonce ou une vérification. Pas de « à
+     jour », pas de « vérifié », pas de couleur ni d'alerte d'ancienneté : ce serait un jugement.
+   - La phrase ne détaille pas ce que la date couvre : six fiches datées n'ont pas de bloc « En un coup d'œil », le
+     citer serait faux pour elles. Le périmètre exact est dans la Méthodo.
+   - `<time datetime>`, « 1er » pour le premier du mois, lien vers une nouvelle ancre de la Méthodo.
+   - `null`, champ absent ou date illisible : la ligne n'existe pas. Aucun texte de remplacement.
 
-   ```json
-   {
-     "adresses": {
-       "https://exemple.fr/document.pdf": {
-         "decision": "perdue",
-         "reluLe": "2026-12-24",
-         "constat": "Redirige vers l'accueil d'un autre site.",
-         "citation": { "titre": "…", "editeur": "…", "date": "2022-03-16" }
-       },
-       "https://exemple.fr/ancienne-adresse": {
-         "decision": "verifiee",
-         "reluLe": "2026-12-24",
-         "constat": "Même article, adresse renommée.",
-         "vers": "https://exemple.fr/nouvelle-adresse"
-       }
-     }
-   }
-   ```
+8. **« Aujourd'hui » se calcule à Paris**, pour dater comme pour refuser le futur. En UTC, une date posée à 0 h 30 à
+   Paris serait « dans le futur » pour la CI.
 
-   `verifiee` : le lien reste affiché tel quel. Si la destination change ensuite, l'adresse redevient à relire.
-   `citation.editeur` est obligatoire pour toute adresse `perdue`. À l'affichage, titre, éditeur et date publiés par
-   France-Vote ou la position relevée passent d'abord ; `citation` sert aux sources de `candidats.json`, qui sont des
-   adresses nues. Un titre ou une date introuvable vaut `null` et n'est
-   pas affiché : on n'invente pas.
+9. **`check-data`, pour tous les candidats, retirés compris** :
 
-6. **Affichage d'une source perdue : une seule fonction**, pour tous les endroits qui affichent une source.
+   | Cas | Résultat |
+   |---|---|
+   | Champ absent | erreur |
+   | Empreinte différente du contenu | erreur |
+   | Date dans le futur | erreur |
+   | Date au mauvais format ou inexistante (30 février) | erreur |
+   | Date `null` alors qu'il y a des mesures ou des positions | avertissement : c'est le cas « on ne sait pas », admis |
 
-   | Forme | Où | Rendu |
-   |---|---|---|
-   | Complète | fiche (coup d'œil, mesures, 40 propositions, bloc SOURCES), pages thème (mesures, panneau de la scène), chiffres de référence | « Titre », éditeur, date — **document plus en ligne à cette adresse** |
-   | Compacte | cases du comparateur, « Qui pense quoi » (visages et liste des autres questions) | dans une case : la mention et un numéro ; sous un visage (46 px) : le numéro seul. Mention et citation complètes juste sous le tableau ou la question, une fois par document |
+   Chaque erreur nomme le candidat ; une empreinte périmée ou absente donne la commande exacte à lancer.
 
-   Pourquoi la forme compacte : la citation d'Éric Zemmour, répétée huit fois dans une colonne de 120 px,
-   serait illisible. La mention est du texte visible, jamais une infobulle (rien au toucher). Un visage dont la
-   source est perdue n'est plus un lien.
+10. **Le contrôle bloque au commit et en CI, pas à chaque modification.** Le hook d'édition relance `check-data` après
+    chaque mesure modifiée : exiger la date à chaque fois ferait relancer la commande des dizaines de fois le lundi.
+    Il passe donc `--edition-en-cours`, qui transforme **la seule erreur d'empreinte périmée** en avertissement. Les
+    autres erreurs restent bloquantes, le hook de commit et la CI n'utilisent pas cette option.
 
-7. **La position reste, les calculs ne bougent pas.** `estSourcee` ne change pas : la source a existé et reste
-   citée. Boussole, proximités et statistiques sont identiques avec et sans `liens-relus.json`.
-   `data/francevote.json` n'est pas modifié.
+11. **`refresh-programmes.mjs`** date un candidat seulement si la réponse a changé son contenu : ni un échec, ni une
+    réponse identique ou seulement remise en forme. `meta.contenuMisAJour` garde son sens (dernier passage).
 
-8. **Même règle pour tous : toutes les adresses à vérifier sont relues dans cette livraison**, pas seulement
-   celles de Marine Le Pen et d'Éric Zemmour. Une décision est écrite pour chacune. Parmi elles : une 404 citée
-   sur la fiche de Jean-Luc Mélenchon, une 500 (David Lisnard, `san3`) et des redirections pour David Lisnard
-   (`edu3`) et Nicolas Dupont-Aignan (`imm2`). Celles qu'on ne peut pas trancher restent « à relire », lien
-   conservé, et figurent dans le compte rendu. Les 18 réponses 401/403 ne demandent pas de décision, mais leur liste
-   est donnée dans le compte rendu, « à ouvrir dans un navigateur » : le cas du RN n'a été vu que de cette façon.
+12. **Méthodo** :
+    - nouvelle rubrique « La date du programme » (ancre stable `date-programme`) dans « Comment lire une fiche » : ce
+      que la date couvre (mesures, « En un coup d'œil »), ce qu'elle ne couvre pas (grille des 40), pourquoi elle manque parfois, et les trois dates du site :
 
-9. **Méthodo `#sources`** : le paragraphe « Source sans date ou disparue » est réécrit. Il affirme que les liens
-   ne sont pas vérifiés et qu'une mesure sans autre source est retirée, ce qui devient faux. Il donne la règle,
-   ses limites et la **liste des documents perdus**, produite depuis les données. L'ancre reste.
+      | Date | Ce qu'elle dit |
+      |---|---|
+      | Sur une fiche | nous avons modifié les mesures ou le résumé de ce candidat |
+      | « Dernière recherche de nouvelles annonces », dans « Les mises à jour » | dernier passage de la mise à jour hebdomadaire |
+      | En haut et en bas de chaque page | veille quotidienne du robot : liste des candidats, pas les programmes |
 
-10. **`check-data`** :
+    - une date ancienne veut dire que nous n'avons rien modifié depuis, pas que le candidat n'a rien annoncé ;
+    - une fiche peut porter une date plus récente que la dernière recherche : la relecture et la mise en ligne prennent
+      parfois quelques jours. Sans cette phrase, « 21 décembre » et dix fiches au « 23 » sembleraient se contredire ;
+    - « Programmes vérifiés le … » devient « Dernière recherche de nouvelles annonces : … » ;
+    - « Le site n'enregistre pas la date de chaque mesure. Il ne mesure donc pas la fraîcheur d'un programme. » reste
+      vrai pour les mesures ; la phrase renvoie à la nouvelle date.
 
-    | Cas | Résultat |
-    |---|---|
-    | Dans `liens-relus.json` : fichier illisible, décision inconnue, date invalide, `perdue` sans `citation.editeur` | erreur |
-    | Page générée qui contient encore un lien vers une adresse perdue | erreur « relancer build-site » |
-    | Adresse à vérifier sans décision ; `verifiee` dont la destination a changé, ou qui redirige alors que `vers` est absent | avertissement « à relire » |
-    | `liens-controle.json` absent ou illisible | avertissement |
-    | Décision sur une adresse qui n'est plus citée ; adresse « perdue » qui répond à nouveau ; titre ou date `null` | avertissement |
-
-    Les erreurs ne dépendent que du fichier humain et des pages générées, jamais de `liens-controle.json` ni de
-    `francevote.json` : le robot les écrit juste avant `check-data`, et une erreur arrêterait toute la synchro,
-    parrainages compris.
-
-### Biographies
-
-11. **Retrait par la structure, puis par le texte.** `lib-bio.mjs` lit la section 0 avec jsdom (déjà dépendance
-    du projet, installée par le robot) et retire les bandeaux, notes d'homonymie, encadrés, tableaux et exposants
-    avant de lire les paragraphes. Ensuite, une fonction `estNoteWikipedia(texte)` écarte ce qui resterait. Elle
-    couvre aussi le résumé de secours et accepte les deux apostrophes (`'` et `’`).
-12. **La synchro nettoie aussi toutes les biographies déjà enregistrées**, même si Wikipédia ne répond pas, y compris
-    celles des candidats retirés ou sans `wiki`, et enregistre le résultat. Chaque
-    paragraphe retiré par le texte est écrit dans le log.
-13. **`check-data` : erreur**, avec la même fonction que la synchro. Le robot ne peut pas se bloquer lui-même,
-    puisqu'il vient d'appliquer ce filtre à toutes les biographies ; un test le prouve. Compromis : un nouveau
-    modèle de bandeau, inconnu des deux filtres, passerait sans être signalé.
-14. **Les cinq biographies sont corrigées par ce filtre, sans synchro complète**, qui changerait aussi photos,
-    veille et autres fiches. Un paragraphe de plus pourra apparaître au passage suivant du robot : le bandeau
-    occupait une partie des 1 400 caractères.
-
-### Tableau
-
-15. **Correction à la source** : la colonne de la boussole ne dépasse plus son conteneur, le tableau défile dans
-    son cadre. Elle vaut à toutes les largeurs, pas
-    seulement sur téléphone : voir la colonne de 300 px des fiches. Pas de `overflow: hidden` ajouté, qui cacherait la partie droite au lieu de la rendre accessible.
-    Le cadre est atteignable au clavier et nommé (`tabindex="0"`, `role="region"`, `aria-label`).
-16. **`verifier-rendu` ouvre le tableau** à 320, 375, 768 et 1280 px, sur `statistiques/` et deux fiches avec
-    boussole, y compris en mode `--rapide`. `body` masque les débordements : on mesure donc les bords des blocs,
-    et on vérifie que la dernière colonne est lisible après défilement du cadre. 320 px n'est pas ajouté aux
-    autres pages, hors périmètre.
+13. **Écart assumé entre les dates initiales et les suivantes.** Les premières sont celles de la mise en ligne
+    (fusion) ; les suivantes, celles du jour où la modification est écrite, quelques jours avant si la relecture dure.
+    La date n'annonce donc jamais plus récent que la réalité. La dernière recherche reste datée du 21 décembre :
+    `contenuMisAJour` n'est pas modifié pour masquer l'écart.
 
 ## Commandes
 
 ```bash
-node scripts/controler-liens.mjs     # contrôle des adresses, écrit data/liens-controle.json (environ 2 min)
-node scripts/check-data.mjs          # données, calendrier, liens relus, biographies
-node --test tests/                   # tests
-node scripts/build-site.mjs          # régénère les pages
-node scripts/verifier-rendu.mjs      # rendu réel (Playwright) ; --rapide
+node scripts/dater-programmes.mjs               # date les programmes modifiés
+node scripts/dater-programmes.mjs --depuis-git  # première fois : date depuis l'historique
+node scripts/check-data.mjs                     # données
+node --test tests/                              # tests
+node scripts/build-site.mjs                     # pages
+node scripts/verifier-rendu.mjs --rapide        # rendu (Playwright : absent en local, lancé par la CI sur la PR)
 ```
 
-## Structure touchée
+## Structure et style
 
-```
-data/liens-controle.json        → nouveau, automatique
-data/liens-relus.json           → nouveau, humain
-data/candidats.json             → biographie des cinq candidats seulement
-scripts/lib-liens.mjs           → nouveau : inventaire des adresses, classement, contrôle réseau
-scripts/controler-liens.mjs     → nouveau : commande
-scripts/lib-bio.mjs, scripts/sync-wikipedia.mjs → nettoyage
-scripts/check-data.mjs, scripts/verifier-rendu.mjs → contrôles
-js/app.js, css/style.css        → affichage des sources, Méthodo, tableau
-.github/workflows/sync.yml      → une étape
-tests/liens.test.mjs, tests/bio.test.mjs, tests/affichage-sources.test.mjs → nouveaux
-README.md, CLAUDE.md, .claude/skills/maj-programme/SKILL.md → procédure de relecture
-pages générées, sitemap.xml     → build-site
-```
+- `scripts/lib-dates.mjs` : fonctions pures. `scripts/dater-programmes.mjs` : fichiers et git.
+- `tests/dates.test.mjs` : `node:test`, comme les autres.
+- Noms, commentaires et messages en français. Exemple de message attendu :
 
-## Style
-
-Code, commentaires et messages en français, modules ES, aucune dépendance ajoutée. Les messages disent quoi faire.
-
-```js
-// Seule la relecture humaine change l'affichage : un constat du robot ne retire jamais un lien.
-const estPerdue = (url) => state.liensRelus?.adresses?.[url]?.decision === 'perdue';
-```
+  ```
+  bertrand : mesures ou positions modifiées sans nouvelle date (lancer node scripts/dater-programmes.mjs)
+  ```
 
 ## Stratégie de test
 
-`node:test` et `node:assert/strict`, rouge d'abord, sans réseau externe.
-
-- **Unitaire** : classement de chaque ligne du choix 2 ; `estNoteWikipedia`, avec vrais positifs et faux positifs.
-- **Réseau simulé** : serveur HTTP local (redirections, codes, coupure, lenteur) ; on mesure l'espacement et le
-  User-Agent reçus.
-- **Biographies** : extraits réduits du HTML réel des cinq articles, plus un article sain.
-- **Affichage** : `js/app.js` dans jsdom avec un `liens-relus.json` fictif, sur chaque type de page.
-- **Rendu** : `verifier-rendu`, exécuté par la CI de la PR. jsdom ne calcule aucune mise en page.
-
-Les tests n'exigent pas que telle adresse réelle soit perdue : la liste évoluera.
+- Pur : empreinte, datation, historique et contrôle, sur des candidats fictifs et un jour fixé.
+- De bout en bout, dans une copie temporaire du projet : `check-data`, la commande, et `refresh-programmes.mjs` avec un
+  faux SDK local (aucun appel réseau).
+- Rendu : `js/app.js` exécuté par `valeursCalculees`, avec des dates fictives.
+- Aucun test ne fige une date réelle : elles changeront chaque lundi.
 
 ## Critères de réussite
 
 | # | Critère | Vérification |
 |---|---|---|
-| C1 | Chaque ligne du tableau du choix 2 donne le constat prévu ; 401, 402, 403 et 429 ne donnent jamais « à vérifier », un 3xx sans destination toujours | `node --test tests/liens.test.mjs` |
-| C2 | L'inventaire couvre mesures, coup d'œil, sources de fiche, France-Vote, positions relevées et références, sans doublon | `node --test tests/liens.test.mjs` |
-| C3 | Au moins 1 s entre deux requêtes au même site ; User-Agent exact ; second essai sur 5xx et panne | `node --test tests/liens.test.mjs` |
-| C4 | Deux passages identiques laissent le fichier inchangé ; réseau coupé : rien n'est écrit et la commande se termine sans erreur ; `liens-relus.json` n'est jamais modifié | `node --test tests/liens.test.mjs` |
-| C5 | L'étape de `sync.yml` ne peut pas bloquer le robot, a une durée limite et précède `check-data` ; quel que soit `liens-controle.json`, et si France-Vote retire une source, `check-data` ne donne aucune erreur ; tests existants des workflows inchangés | `node --test tests/workflows.test.mjs` et `tests/liens.test.mjs` |
-| C6 | Pour une adresse perdue, aucun lien vers elle sur aucun type de page ; titre, éditeur, date et mention sont visibles ; les autres liens sont inchangés | `node --test tests/affichage-sources.test.mjs` |
-| C7 | Sans `liens-relus.json`, ou s'il est illisible, le site s'affiche comme aujourd'hui | `node --test tests/affichage-sources.test.mjs` |
-| C8 | Boussole, proximités, statistiques et répartition identiques avec et sans `liens-relus.json` | `node --test tests/affichage-sources.test.mjs` |
-| C9 | Les deux adresses de la demande sont `perdue` ; chaque autre adresse à vérifier a une décision, ou est nommée dans le compte rendu avec la raison | `node scripts/check-data.mjs` : aucun avertissement « à relire » hors de cette liste |
-| C10 | La Méthodo donne la règle, la limite et la liste des documents perdus ; ancre `#sources` conservée | `node scripts/build-site.mjs` et `node --test tests/affichage-sources.test.mjs` |
-| C11 | Les cinq biographies commencent par le nom du candidat ; les biographies saines ne perdent aucun paragraphe | `node --test tests/bio.test.mjs` et `git diff data/candidats.json` |
-| C12 | HTML de Wikipédia avec bandeau, ou bandeau déjà enregistré : la synchro ne l'écrit pas ; `check-data` échoue si on en remet un, en nommant le candidat | `node --test tests/bio.test.mjs` |
-| C13 | Tableau ouvert : aucun bloc ne dépasse l'écran à 320, 375, 768 et 1280 px ; dernière colonne lisible en défilant le cadre. Le contrôle est rouge sur l'ancien CSS | `node scripts/verifier-rendu.mjs` |
-| C14 | Périmètre : `francevote.json`, mesures, statuts et ordre des candidats intacts ; dans `candidats.json`, seules cinq biographies changent | `git diff --stat main` et `git diff data/candidats.json` |
-| C15 | Pages régénérées ; tout est vert ; `check-data` reste sous 20 s (le hook coupe à 30 s) | `node scripts/build-site.mjs`, `node scripts/check-data.mjs`, `node --test tests/` |
+| C1 | Les 35 candidats portent les deux champs ; les dates sont celles du choix 6 | `node scripts/dater-programmes.mjs --depuis-git` (affiche date et commit) ; comparaison avec le tableau |
+| C2 | Historique : dernier changement retenu ; mise en forme et biographie ignorées ; cas indécidables à `null` ; clone superficiel refusé | `node --test tests/dates.test.mjs` |
+| C3 | Modifier, ajouter, retirer une mesure, ou changer une position ou une source sans dater : `check-data` échoue, nomme le candidat et donne la commande. Après la commande, il passe | idem, de bout en bout |
+| C4 | Date de demain à Paris refusée, date du jour acceptée, y compris entre 0 h et 2 h à Paris | idem |
+| C5 | Changer l'ordre, une espace, une apostrophe, la biographie ou les phares ne demande pas de date | idem |
+| C6 | La commande ne date que les candidats modifiés ; un second passage n'écrit rien | idem |
+| C7 | `refresh-programmes.mjs` : candidat modifié daté du jour ; réponse identique et échec non datés ; `check-data` passe ensuite sur ces dates | idem, faux SDK |
+| C8 | Toute fiche publiée datée affiche la phrase du choix 7 sous le titre du programme, identique à la date près ; sans date, rien | idem, rendu de toutes les fiches |
+| C9 | La Méthodo distingue les trois dates et explique qu'une fiche puisse être plus récente que la dernière recherche ; l'ancre `date-programme` existe et le lien de la fiche y mène | idem ; `node scripts/build-site.mjs` |
+| C10 | Le hook d'édition ne bloque pas pour une date en attente ; le hook de commit bloque | idem |
+| C11 | README et CLAUDE.md disent quand et comment dater | relecture |
+| C12 | Mesures, positions et grille inchangées : `data/candidats.json` ne gagne que les deux champs | `git diff origin/main -- data/` : lignes ajoutées seulement, deux par candidat (la branche locale `main` est en retard, ne pas s'en servir) |
+| C13 | Tout est vert, pages régénérées | `node scripts/check-data.mjs` ; `node --test tests/` ; un second `build-site` ne change rien |
+| C14 | La phrase tient sur un écran de 320 px sans déborder | `node scripts/verifier-rendu.mjs`, en CI sur la PR ; en local seulement si Playwright est présent |
 
-## Limites
+## Limites d'action
 
-- **Toujours** : `check-data` et les tests verts avant chaque commit ; pages produites par `build-site` ; une
-  décision `perdue` ou `verifiee` seulement après avoir ouvert l'adresse, ou sur un constat humain cité.
-- **Demander d'abord** (noté pour Angelo, pas fait) : changer les déclencheurs ou permissions des workflows ;
-  remplacer une source ; ajouter une dépendance.
-- **Jamais** : modifier `francevote.json` ; retirer une position ; proposer une copie archivée par un tiers ;
-  contourner une protection anti-robot ; commenter la disparition d'un document ; affaiblir un contrôle.
-
-## Hors périmètre (reporté)
-
-- Questionnaire, grille France-Vote, mesures, statuts, ordre des candidats, services tiers : exclus par la demande.
-- **Lien vers une archive** (Wayback Machine) : utile au lecteur, mais c'est un service tiers.
-- **Signaler les adresses mortes à France-Vote** : à faire par Angelo, le site ne corrige pas leurs données.
-- **Remplacer une adresse renommée** par la nouvelle dans `candidats.json` : à la tâche du lundi.
-- **Pages remplacées sans redirection** : les détecter demanderait de lire le contenu.
-- **`tests/` n'est pas exécuté par la CI**, seulement par la porte locale de Kaizen. Ajouter l'étape à
-  `verifier.yml` serait un renforcement simple, à décider à part.
+- **Toujours** : branche dédiée, `check-data` et tests verts avant chaque commit, français avec accents.
+- **À demander** : nouvelle dépendance, changement d'un workflow.
+- **Jamais** : modifier une mesure, une position ou la grille ; écrire une date devinée ; éditer une page générée à la
+  main ; affaiblir un contrôle existant.
 
 ## Risques
 
-1. **Le robot de `main` tourne encore avec l'ancien code** : il peut réécrire les bandeaux avant la fusion, et il
-   régénère les pages. Si `main` avance : l'intégrer, relancer le nettoyage et `build-site`, sans fusionner les
-   pages à la main.
-2. **Décision fausse** : déclarer perdu un document encore en ligne nuirait à un candidat. D'où une preuve écrite
-   par adresse et la relecture d'Angelo dans la PR.
-3. **Résultats différents depuis GitHub** : plus de 403 probables depuis ses serveurs. Sans effet sur l'affichage,
-   mais le fichier automatique peut changer au premier passage.
-4. **Pas de navigateur en local** : `npx playwright install chromium` échoue (`/opt/hermes/tools` non accessible en
-   écriture) et l'installation dans `node_modules` (`PLAYWRIGHT_BROWSERS_PATH=0`) demande une autorisation que le mode
-   headless ne peut pas donner. Sans elle, C13 n'est prouvé que par la CI de la PR, qui bloque, et le passage au
-   rouge sur l'ancien CSS n'est pas constaté. Le compte rendu doit le dire.
+1. **PR de programmes ouverte avant cette livraison.** Fusionnée sur un contrôle déjà vert, sans mise à jour de sa
+   branche, elle ferait échouer `check-data` sur `main` et bloquerait le robot quotidien, parrainages compris.
+   **Avant de fusionner cette livraison** : vérifier les PR de programmes ouvertes. Si le cas arrive, la commande répare.
+2. **Deux PR qui modifient le même candidat** : conflit git sur l'empreinte. Résoudre les mesures, garder l'une des
+   deux empreintes, puis lancer la commande.
+3. **Modification datée puis annulée en relecture** : le contenu est revenu à celui de `main`, mais la commande
+   laisserait la date du jour. Reprendre la date et l'empreinte de `main` pour ce candidat ; le README le dit.
+4. **`.claude/skills/` est refusé en écriture en mode headless** (constaté à la livraison précédente). La procédure vit
+   donc dans README et CLAUDE.md ; le texte pour `maj-programme` et `ajouter-candidat` ira dans le compte rendu si le
+   refus se répète. En attendant, le hook de commit rattrape l'oubli.
+5. **Playwright absent en local** : C14 dépendra de la CI.
+
+## Hors périmètre
+
+- Date par mesure ; modification des mesures ou de la grille France-Vote (exclus par la demande).
+- Date sur les cartes, le comparateur, les pages thème et les statistiques : à voir après retour des lecteurs.
+- Libellé du bandeau et du pied de page (« Mis à jour le … ») : la Méthodo l'explique. Le renommer, par exemple en
+  « Veille du … », serait plus clair, mais touche toutes les pages.
+- `dateModified` des fiches et `lastmod` du sitemap, qui gardent la date commune. Ils décrivent la page entière
+  (biographie, grille et parrainages compris) : la date du programme y serait fausse aussi. À traiter à part.
+- Date de la grille relevée par le site (`positions-complementaires.json`).
+- Lancer `node --test tests/` en CI : dette réelle, changement de workflow à décider par Angelo.
 
 ## Questions ouvertes
 
-Aucune bloquante. À relire en priorité par Angelo : les choix 1 (deux fichiers), 4 (contrôle hebdomadaire),
-6 (forme compacte) et 13 (erreur plutôt qu'avertissement).
+Aucune ne bloque. À confirmer à la relecture : le libellé (choix 7).

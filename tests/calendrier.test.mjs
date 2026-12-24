@@ -11,6 +11,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { valeursCalculees } from '../scripts/lib-calculs.mjs';
 import { controlerCoherence, controlerCopies, controlerPages, controlerSources, dateFr } from '../scripts/lib-calendrier.mjs';
+import { dater, jourParis } from '../scripts/lib-dates.mjs';
 
 const RACINE = fileURLToPath(new URL('../', import.meta.url));
 const lireJson = (p) => JSON.parse(readFileSync(RACINE + p, 'utf8'));
@@ -341,6 +342,7 @@ test('un seul endroit à modifier : meta.election, puis synchro et build, et che
   const etrangere = new Date(Date.parse(`${e.clotureParrainages}T00:00:00Z`) + 86400000).toISOString().slice(0, 10); // lendemain de la clôture
   const mesure = donnees.candidats.flatMap((c) => Object.values(c.propositions || {}).flat())[0];
   mesure.detail += ` Référendum le ${dateFr(etrangere)}, avant le 1er tour.`;
+  dater(donnees.candidats, jourParis()); // une mesure modifiée porte une nouvelle date (tests/dates.test.mjs)
   ecrire('data/candidats.json', JSON.stringify(donnees, null, 2));
   ecrire('scripts/exemple.mjs', "// 1er tour du 18 avril 2025\n// mesuré le 12/01/2027\nexport const MENTIONS_MAJ = '2027-02-10';\n");
   // Un candidat sans page non plus : la CI et le robot lancent check-data avant build-site.

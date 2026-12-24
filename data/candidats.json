@@ -218,6 +218,8 @@
       "statut": "déclarée",
       "declaration": "2025-12-08",
       "programme": "partiel",
+      "programmeModifieLe": "2026-12-08",
+      "programmeEmpreinte": "ecee3680b104",
       "site": "https://www.nathalie-arthaud.info",
       "bio": "Porte-parole de Lutte ouvrière, professeure d'économie-gestion. Quatrième candidature à la présidentielle après 2012, 2017 et 2022.",
       "phares": [
@@ -343,6 +345,8 @@
       "statut": "déclaré",
       "declaration": "2026-06-01",
       "programme": "partiel",
+      "programmeModifieLe": "2026-12-08",
+      "programmeEmpreinte": "e4c8883af3b9",
       "site": "https://anasse2027.fr",
       "bio": "Cheminot et syndicaliste, porte-parole de Révolution permanente.",
       "phares": [
@@ -494,6 +498,8 @@
       "statut": "désignée",
       "declaration": "2026-06-17",
       "programme": "partiel",
+      "programmeModifieLe": "2026-12-08",
+      "programmeEmpreinte": "0e6eb8a947b4",
       "site": "https://npa-revolutionnaires.org",
       "bio": "Conductrice de bus et syndicaliste, porte-parole du NPA – Révolutionnaires. Désignée candidate par le comité national du parti en juin 2026.",
       "phares": [
@@ -572,6 +578,8 @@
       "statut": "déclaré",
       "declaration": "2026-05-03",
       "programme": "complet",
+      "programmeModifieLe": "2026-12-23",
+      "programmeEmpreinte": "e461d1a57526",
       "site": "https://melenchon2027.fr",
       "bio": "Fondateur de La France insoumise, ancien ministre et député. Quatrième candidature consécutive (2012, 2017, 2022). Programme 2027 en cours de réécriture : nouvelle version annoncée les 6 et 7 novembre 2026. Soutenu par Les Écologistes : accord de coalition annoncé le 30 novembre 2026 et ratifié par leurs adhérents le 13 décembre 2026, sous la bannière « Union populaire pour la 6e République », avec un programme commun en 11 points et 95 circonscriptions législatives réservées aux écologistes.",
       "phares": [
@@ -1059,6 +1067,8 @@
       "statut": "désigné",
       "declaration": "2026-09-06",
       "programme": "partiel",
+      "programmeModifieLe": "2026-12-16",
+      "programmeEmpreinte": "b42d81dbe84d",
       "site": "https://www.fabienroussel2027.fr",
       "bio": "Secrétaire national du PCF, candidat en 2022 (2,28 %). Investi par 72 % des adhérents en septembre 2026, il défend une candidature autonome.",
       "phares": [
@@ -1237,6 +1247,8 @@
       "statut": "retiré",
       "declaration": "2025-04-01",
       "programme": "partiel",
+      "programmeModifieLe": "2026-11-20",
+      "programmeEmpreinte": "d843417f62fd",
       "site": "https://nouspresident.fr",
       "bio": "Député de la Somme, journaliste et réalisateur. A quitté LFI et fondé le mouvement Debout ! Se maintient en l'absence de primaire commune.",
       "phares": [
@@ -1526,6 +1538,8 @@
       "statut": "déclaré",
       "declaration": "2025-12-19",
       "programme": "complet",
+      "programmeModifieLe": "2026-12-08",
+      "programmeEmpreinte": "456d9268a1ed",
       "site": "https://ruches.org/",
       "bio": "Avocat et essayiste. Candidat déclaré depuis le 19 décembre 2025, soutenu par le mouvement citoyen Les Ruches, organisé en groupes locaux sans structure partisane.",
       "phares": [
@@ -1693,6 +1707,8 @@
       "statut": "retiré",
       "declaration": "2026-09-21",
       "programme": "complet",
+      "programmeModifieLe": "2026-12-08",
+      "programmeEmpreinte": "c4684aa5a521",
       "site": "https://lesecologistes.fr",
       "bio": "Secrétaire nationale des Écologistes, conseillère municipale d'Hénin-Beaumont. Programme : « Pour une prospérité écologique » (juillet 2026).",
       "phares": [
@@ -1981,6 +1997,8 @@
       "statut": "déclaré",
       "declaration": "2026-08-23",
       "programme": "partiel",
+      "programmeModifieLe": "2026-12-23",
+      "programmeEmpreinte": "e16d632ffb6f",
       "site": "https://glucks2027.fr",
       "bio": "Eurodéputé, co-fondateur de Place publique. Vainqueur de la primaire de la gauche sociale-démocrate le 11 octobre 2026 (≈ 66 %).",
       "phares": [
@@ -2238,6 +2256,8 @@
       "statut": "retiré",
       "declaration": "2026-06-09",
       "programme": "partiel",
+      "programmeModifieLe": "2026-11-30",
+      "programmeEmpreinte": "043275b534d5",
       "site": "https://karimbouamrane2027.org",
       "bio": "Maire de Saint-Ouen-sur-Seine. Candidat sans passer par la primaire socialiste.",
       "phares": [
@@ -2351,6 +2371,8 @@
       "statut": "déclarée",
       "declaration": "2025-11-25",
       "programme": "partiel",
+      "programmeModifieLe": "2026-11-30",
+      "programmeEmpreinte": "e4bc461ae922",
       "site": "https://delphinebatho.fr",
       "bio": "Députée, présidente de Génération écologie, ancienne ministre de l'Écologie. Opposée à une primaire unitaire de la gauche.",
       "phares": [
@@ -2485,6 +2507,8 @@
       "statut": "retiré",
       "declaration": "2026-07-16",
       "programme": "complet",
+      "programmeModifieLe": "2026-11-09",
+      "programmeEmpreinte": "3f82aaa4c41a",
       "site": "https://www.la-convention.fr",
       "bio": "Ancien Premier ministre (2016-2017). Candidat hors primaire, sur la base d'un « contrat » avec les électeurs.",
       "phares": [
@@ -2705,6 +2729,8 @@
       "statut": "déclaré",
       "declaration": "2026-05-22",
       "programme": "partiel",
+      "programmeModifieLe": "2026-12-23",
+      "programmeEmpreinte": "4238738ccaf2",
       "site": "https://attalpresident.fr",
       "bio": "Secrétaire général de Renaissance, ancien Premier ministre (2024). Candidat depuis mai 2026 ; propose une « grande primaire des démocrates ».",
       "phares": [
@@ -3169,6 +3195,8 @@
       "statut": "déclaré",
       "declaration": "2026-09-24",
       "programme": "complet",
+      "programmeModifieLe": "2026-12-08",
+      "programmeEmpreinte": "459180522f59",
       "site": "https://becht2027.fr",
       "bio": "Ancien ministre délégué au Commerce extérieur.",
       "phares": [
@@ -3374,6 +3402,8 @@
       "statut": "déclaré",
       "declaration": "2024-09-03",
       "programme": "complet",
+      "programmeModifieLe": "2026-12-16",
+      "programmeEmpreinte": "1cc9cfe632ff",
       "site": "https://www.edouardphilippe.fr",
       "bio": "Maire du Havre, président d'Horizons, ancien Premier ministre (2017-2020). Mise sur le travail et la baisse des dépenses publiques.",
       "phares": [
@@ -3781,6 +3811,8 @@
       "statut": "désigné",
       "declaration": "2026-04-19",
       "programme": "partiel",
+      "programmeModifieLe": "2026-12-23",
+      "programmeEmpreinte": "5731495c6932",
       "site": "https://www.avecretailleau.fr",
       "bio": "Président des Républicains, ancien ministre de l'Intérieur. Désigné par les adhérents LR en avril 2026.",
       "phares": [
@@ -4051,6 +4083,8 @@
       "statut": "déclaré",
       "declaration": "2026-03-31",
       "programme": "partiel",
+      "programmeModifieLe": "2026-12-23",
+      "programmeEmpreinte": "c6dbdb30639b",
       "site": "https://www.unenouvelleenergie.fr",
       "bio": "Maire de Cannes, président de l'Association des maires de France jusqu'en 2025. A quitté LR pour fonder Nouvelle Énergie ; souhaite toujours une primaire de la droite.",
       "phares": [
@@ -4355,6 +4389,8 @@
       "statut": "déclaré",
       "declaration": "2026-08-27",
       "programme": "partiel",
+      "programmeModifieLe": "2026-11-09",
+      "programmeEmpreinte": "3e3fa2a7a31c",
       "site": "https://nousfrance.fr",
       "bio": "Président de la région Hauts-de-France, ancien ministre.",
       "phares": [
@@ -4458,6 +4494,8 @@
       "statut": "déclaré",
       "declaration": "2026-10-08",
       "programme": "partiel",
+      "programmeModifieLe": "2026-11-24",
+      "programmeEmpreinte": "de09d05fc681",
       "site": null,
       "bio": "Maire de Chalon-sur-Saône.",
       "phares": [
@@ -4591,6 +4629,8 @@
       "statut": "déclaré",
       "declaration": "2025-03-08",
       "programme": "partiel",
+      "programmeModifieLe": "2026-12-08",
+      "programmeEmpreinte": "90e7b4d3873b",
       "site": "https://www.dupontaignan.fr",
       "bio": "Président de Debout la France, maire honoraire de Yerres. Candidat en 2012, 2017 et 2022.",
       "phares": [
@@ -4730,6 +4770,8 @@
       "statut": "déclaré",
       "declaration": "2026-05-09",
       "programme": "partiel",
+      "programmeModifieLe": "2026-12-08",
+      "programmeEmpreinte": "2a794b69ff9a",
       "site": "https://www.les-patriotes.fr",
       "bio": "Président des Patriotes. Prône la sortie de l'Union européenne (Frexit). Se retirerait au profit d'un candidat souverainiste plus rassembleur.",
       "phares": [
@@ -4875,6 +4917,8 @@
       "statut": "déclaré",
       "declaration": "2026-09-26",
       "programme": "partiel",
+      "programmeModifieLe": "2026-11-30",
+      "programmeEmpreinte": "f1e537943877",
       "site": "https://www.upr.fr",
       "bio": "Président de l'UPR, candidat en 2017. Défend la sortie de l'UE, de l'euro et de l'OTAN.",
       "phares": [
@@ -4981,6 +5025,8 @@
       "statut": "déclarée",
       "declaration": "2026-07-07",
       "programme": "partiel",
+      "programmeModifieLe": "2026-12-23",
+      "programmeEmpreinte": "f3033d6de9f4",
       "site": "https://rassemblementnational.fr",
       "bio": "Présidente du groupe RN à l'Assemblée nationale. Candidature confirmée en juillet 2026, après sa condamnation en appel (7 juillet 2026) à une peine d'inéligibilité sans exécution provisoire. Son pourvoi est pendant devant la Cour de cassation, qui doit se prononcer avant le premier tour (au plus tard début avril 2027) ; les questions prioritaires de constitutionnalité sont examinées le 16 décembre 2026. Quatrième candidature.",
       "phares": [
@@ -5236,6 +5282,8 @@
       "statut": "déclaré",
       "declaration": "2026-09-17",
       "programme": "partiel",
+      "programmeModifieLe": "2026-12-08",
+      "programmeEmpreinte": "5b95ae1b76cb",
       "site": "https://www.parti-reconquete.fr",
       "bio": "Président de Reconquête, candidat en 2022 (7,07 %). Programme 2027 en consultation (« Le Programme pour la France »).",
       "phares": [
@@ -5376,6 +5424,8 @@
       "statut": "déclarée",
       "declaration": "2026-10-14",
       "programme": "partiel",
+      "programmeModifieLe": "2026-12-23",
+      "programmeEmpreinte": "96bca55e9b9b",
       "site": "https://natachapolony2027.fr",
       "bio": "Journaliste et essayiste, ancienne directrice de la rédaction de Marianne.",
       "phares": [
@@ -5574,6 +5624,8 @@
       "statut": "déclaré",
       "declaration": "2026-11-09",
       "programme": "partiel",
+      "programmeModifieLe": "2026-12-08",
+      "programmeEmpreinte": "da29bbd7df31",
       "site": null,
       "bio": "Judoka, champion olympique. Il annonce le 9 novembre 2026 sa candidature, sans parti, en se disant « ni de droite, ni de gauche ».",
       "phares": [
@@ -5656,6 +5708,8 @@
       "statut": "déclarée",
       "declaration": "2026-04-20",
       "programme": "complet",
+      "programmeModifieLe": "2026-12-08",
+      "programmeEmpreinte": "a0e7f5f92d0f",
       "site": "https://solutiondemocratique.fr",
       "bio": "Candidate de Solution démocratique, centrée sur la démocratie directe.",
       "phares": [
@@ -5774,6 +5828,8 @@
       "statut": "déclaré",
       "declaration": "2026-11-20",
       "programme": "complet",
+      "programmeModifieLe": "2026-12-23",
+      "programmeEmpreinte": "e2b4762ec1a1",
       "site": "https://lafrancehumaniste.fr",
       "bio": "Ancien Premier ministre (2005-2007), fondateur du mouvement La France humaniste. Il annonce sa candidature le 20 novembre 2026 et présente un programme de 258 propositions, « Réussir à nouveau ».",
       "phares": [
@@ -6112,6 +6168,8 @@
       "statut": "désigné",
       "declaration": null,
       "programme": "partiel",
+      "programmeModifieLe": "2026-12-16",
+      "programmeEmpreinte": "55016aa15837",
       "site": "https://les-ecologistes-mei.org",
       "bio": "Ingénieur de formation, responsable de la maintenance du tramway de Luxembourg et membre du bureau national du Mouvement écologiste indépendant, qui l'a désigné candidat fin août 2026.",
       "phares": [
@@ -6178,6 +6236,8 @@
       "statut": "déclarée",
       "declaration": "2026-10-02",
       "programme": "non publié",
+      "programmeModifieLe": null,
+      "programmeEmpreinte": "4f53cda18c2b",
       "site": "https://parti-animaliste.fr/mira-markovic-2027",
       "bio": "Candidate du Parti animaliste.",
       "phares": [],
@@ -6204,6 +6264,8 @@
       "statut": "désigné",
       "declaration": "2026-06-27",
       "programme": "partiel",
+      "programmeModifieLe": "2026-12-23",
+      "programmeEmpreinte": "8e1b05f5b350",
       "site": "https://parti-equinoxe.fr",
       "bio": "Désigné par le parti Équinoxe ; programme présenté à Mulhouse.",
       "phares": [
@@ -6312,6 +6374,8 @@
       "statut": "déclaré",
       "declaration": "2026-08-19",
       "programme": "partiel",
+      "programmeModifieLe": "2026-11-30",
+      "programmeEmpreinte": "4cbb62d4859a",
       "site": "https://dieudolalanne2027.com",
       "bio": "Chanteur.",
       "phares": [
@@ -6434,6 +6498,8 @@
       "statut": "déclaré",
       "declaration": "2026-08-23",
       "programme": "partiel",
+      "programmeModifieLe": "2026-12-23",
+      "programmeEmpreinte": "d90908606ec5",
       "site": null,
       "bio": "Candidat sans étiquette.",
       "phares": [
@@ -6490,6 +6556,8 @@
       "statut": "déclaré",
       "declaration": "2026-03-30",
       "programme": "partiel",
+      "programmeModifieLe": "2026-11-30",
+      "programmeEmpreinte": "f2e788bb75ef",
       "site": "https://benoitmathieu2027.fr",
       "bio": "Professeur de 27 ans, candidat sans parti. Il parcourt la France à vélo (12 000 km) pour réunir ses 500 parrainages.",
       "phares": [
@@ -6530,6 +6598,8 @@
       "statut": "déclaré",
       "declaration": null,
       "programme": "partiel",
+      "programmeModifieLe": "2026-12-08",
+      "programmeEmpreinte": "5df08556cd25",
       "site": "https://trajectoire2027.fr",
       "bio": "Candidat du mouvement Trajectoire, en recherche de parrainages.",
       "phares": [
