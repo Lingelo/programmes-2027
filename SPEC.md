@@ -24,7 +24,7 @@ premier écran, et chaque ancien prétendant a droit au même traitement, sourc�
 | Le nombre en lice n'est que dans le bandeau animé, et dans l'en-tête à partir de 1000 px | **Lu** (`css/style.css`) |
 | `blocRetires` sert à l'accueil **et** à la page `candidats/` | **Lu** |
 | Les pages sont régénérées par le robot deux fois par jour, au plus tôt à 6 h 17 et 19 h 23 à Paris (heure d'hiver), parfois avec des heures de retard | **Lu** (`sync.yml`) |
-| Les douze retraits | **Recherchés** le 24/12/2026 : `tasks/retraits-recherche.md` |
+| Les retraits (onze personnes) | **Recherchés** le 24/12/2026 : `tasks/retraits-recherche.md` |
 | Avant ce lot : 212 tests verts, en 31 s | **Mesuré** |
 | Playwright absent de ce poste | **Constaté** |
 
@@ -95,17 +95,30 @@ premier écran, et chaque ancien prétendant a droit au même traitement, sourc�
     }
     ```
 
-11. **Ce qui compte comme ralliement**, avec la même règle pour les douze. Le jour de son retrait ou après, la personne :
-    - annonce elle-même qu'elle soutient une candidature ou votera pour elle, sans condition et sans se limiter au second
-      tour ;
+11. **Ce qui compte comme ralliement**, avec la même règle pour les onze. Le jour de son retrait (ou du résultat de la primaire) ou
+    après, la personne :
+    - annonce elle-même qu'elle soutient une candidature ou votera pour elle, sans faire dépendre ce soutien d'une condition
+      et sans se limiter au second tour ;
     - ou exerce une fonction nommée dans la campagne d'une candidature (porte-parole, comité politique).
 
     Ne comptent pas : le vote de son parti, un engagement pris avant une primaire, un « rapprochement » prêté par la
     presse, ni **un simple souhait de victoire**. Olivier Faure et François Ruffin en ont tous deux exprimé un : il ne
     peut pas compter pour l'un et pas pour l'autre. Pour Olivier Faure, c'est sa place au comité politique qui compte.
-    Pour le motif `sans-annonce`, il n'y a pas de jour de retrait : la règle s'applique sans borne de date.
+    Pour le motif `sans-annonce`, ou si le jour n'est pas établi, la règle s'applique sans borne de date.
 
-12. **Affichage, même gabarit pour les douze** ; chaque source est un lien nommé par son éditeur et sa date :
+    Une attente, une exigence ou une critique exprimée à côté du soutien ne l'annule pas ; un soutien qui dépend d'une
+    condition ne compte pas. La même lecture vaut pour les cas proches :
+    - Emmanuel Maurel (« loyal et exigeant », le 11 octobre) : une exigence, pas une condition ; sa fonction de porte-parole
+      suffit de toute façon ;
+    - Clémentine Autain : des critiques, et un soutien annoncé ;
+    - Bernard Cazeneuve : soutien annoncé le 18 décembre, sans condition rapportée par LCP ni franceinfo. Sa lettre du 23
+      décembre dit que « l'aide proposée n'aura d'utilité que si elle rencontre l'aspiration du candidat […] à s'inscrire sur
+      un chemin de réalisme et de crédibilité » : lu comme une attente sur l'utilité de cette aide, pas comme un soutien
+      suspendu. Soutien gardé par décision d'Angelo, 24/12/2026 ;
+    - Ségolène Royal (« Si ça dérive vers le macronisme […], ce sera sans moi », rapporté le 13 octobre) : une condition,
+      donc `null`.
+
+12. **Affichage, même gabarit pour les onze** ; chaque source est un lien nommé par son éditeur et sa date :
 
     | Cas | Texte |
     |---|---|
@@ -120,10 +133,10 @@ premier écran, et chaque ancien prétendant a droit au même traitement, sourc�
     Le titre devient **« Ils ne sont plus en lice »** : « Ils se sont retirés » serait faux pour les quatre battus à une
     primaire.
 
-13. **Deux jours restent absents**, comme le veut la demande pour une date incertaine :
-    - Bernard Cazeneuve, `sans-annonce` : le 18 décembre, publié aujourd'hui, est le jour de son soutien ;
-    - Yaël Braun-Pivet, `sans-annonce` : aucune candidature déclarée trouvée, et « a renoncé en mai 2026 » est contredit
-      par ses propos de décembre. Ses sources sont citées ;
+13. **Un jour reste absent**, comme le veut la demande pour une date incertaine : Bernard Cazeneuve, `sans-annonce`. Le
+    18 décembre est le jour de son soutien. Yaël Braun-Pivet, sans candidature ni retrait trouvés, passe dans « Pourraient se
+    déclarer » (décision d'Angelo, 24/12/2026).
+
     Mise à jour en construction (T4) : pour Lydie Massard, une source ouvrable a été trouvée. Toute l'Europe (18 décembre
     2026) écrit qu'elle « s'est finalement retirée de la course le 9 septembre 2026 ». Le jour est donc affiché avec cette
     source, et l'exception prévue à la règle « source ouverte » n'a plus lieu d'être. Réserve : source secondaire ; les deux
@@ -140,12 +153,14 @@ premier écran, et chaque ancien prétendant a droit au même traitement, sourc�
     | Champ inconnu, dont l'ancienne `note` | erreur, avec le format attendu |
     | Date illisible, inexistante, future (jour de Paris) ou source antérieure à 2025 | erreur |
     | Source d'un ralliement antérieure au jour du retrait | erreur : un soutien antérieur n'est pas un ralliement |
+    | Personne encore en lice dans `candidats` (statut autre que « retiré ») | erreur |
+    | Personne présente deux fois dans `retires` | erreur |
     | Personne soutenue qui n'est plus candidate | avertissement |
     | « Aucun ralliement » vérifié il y a plus de 30 jours | avertissement |
     | Candidat au statut « retiré » absent de la liste | avertissement |
 
-    Chaque message nomme la personne. Les erreurs ne dépendent que d'un fichier écrit à la main : le robot quotidien ne
-    peut pas se bloquer tout seul.
+    Chaque message nomme la personne. Les erreurs ne dépendent que de `retires` et du `statut` des candidats, qu'aucun robot
+    quotidien n'écrit : il ne peut pas se bloquer tout seul.
 
 15. **Les sources des retraits entrent dans le contrôle des adresses du lundi** (`inventaire`) et s'affichent par
     `sourceHtml`, comme les autres : un article disparu est signalé, puis cité sans lien.
@@ -195,11 +210,11 @@ node scripts/verifier-rendu.mjs --rapide        # rendu (Playwright : absent ici
 | C7 | La phrase de règle est sur place et reste vraie si le nombre est impair ; la Méthodo dit la même chose ; l'ancre `duels` existe | idem ; `node scripts/build-site.mjs` |
 | C8 | Le nombre en lice est du texte fixe dans l'introduction, hors du bandeau, et suit les données et la liste officielle | idem |
 | C9 | À 375 × 667 px, animations désactivées : nombre visible en entier sans défiler | `node scripts/verifier-rendu.mjs`, en CI |
-| C10 | Les douze ont le même gabarit et au moins une source en lien, sur l'accueil et sur `candidats/` ; sans ralliement, la formule exacte du choix 12 | `node --test tests/retraits.test.mjs` |
+| C10 | Les onze ont le même gabarit et au moins une source en lien, sur l'accueil et sur `candidats/` ; sans ralliement, la formule exacte du choix 12 | `node --test tests/retraits.test.mjs` |
 | C11 | `check-data` refuse un ralliement sans source, et chaque autre erreur du choix 14 | idem, dont de bout en bout |
 | C12 | Chaque source des retraits a été rouverte et dit ce que le site lui fait dire | relecture par l'agent `verificateur-sources` ; résultat noté dans `tasks/todo.md` |
 | C13 | Les sources des retraits sont dans l'inventaire des adresses | `node --test tests/liens.test.mjs` |
-| C14 | Mesures, positions, statuts et ordre des cartes inchangés ; aucune date de programme à refaire | `git diff origin/main -- data/` ne touche que `retires` ; `node scripts/dater-programmes.mjs` n'écrit rien |
+| C14 | Mesures, positions, statuts et ordre des cartes inchangés ; aucune date de programme à refaire | `git diff origin/main -- data/` ne touche que `retires` et `pressentis` ; `node scripts/dater-programmes.mjs` n'écrit rien |
 | C15 | Tout est vert, pages régénérées | `node scripts/check-data.mjs` ; `node --test tests/` ; second `build-site` le même jour sans différence |
 
 ## Limites d'action
@@ -236,6 +251,5 @@ node scripts/verifier-rendu.mjs --rapide        # rendu (Playwright : absent ici
 
 Aucune ne bloque la construction.
 
-1. **Yaël Braun-Pivet** : aucune candidature déclarée trouvée. La garder dans cette liste, la déplacer dans « Pourraient se
-   déclarer », ou la retirer ? Par défaut, elle reste, avec « aucune annonce de retrait trouvée » et ses sources.
+1. **Yaël Braun-Pivet** : tranché par Angelo le 24/12/2026, elle passe dans « Pourraient se déclarer ».
 2. **Titre « Ils ne sont plus en lice »** : à confirmer à la relecture.

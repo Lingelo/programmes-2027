@@ -6868,40 +6868,13 @@
         }
       },
       "verifieLe": "2026-12-24"
-    },
-    {
-      "nom": "Yaël Braun-Pivet",
-      "parti": "Renaissance",
-      "motif": "sans-annonce",
-      "retrait": null,
-      "sources": [
-        {
-          "titre": "Présidentielle 2027: Yaël Braun-Pivet veut « un vrai candidat du centre » et exclut toute idée d'alliance avec le Rassemblement national",
-          "editeur": "LCP",
-          "date": "2026-12-18",
-          "url": "https://lcp.fr/actualites/presidentielle-2027-yael-braun-pivet-veut-un-vrai-candidat-du-centre-et-exclut-toute"
-        },
-        {
-          "titre": "Présidentielle 2027 : Yaël Braun-Pivet n'exclut plus de se présenter, « ce n'est pas impossible »",
-          "editeur": "Le Tribunal du Net",
-          "date": "2026-12-09",
-          "url": "https://www.letribunaldunet.fr/politique/presidentielle-2027-yael-braun-pivet-nexclut-plus-de-se-presenter-ce-nest-pas-impossible.html"
-        },
-        {
-          "titre": "Election présidentielle 2027 : Yaël Braun-Pivet ne veut pas « ajouter une candidature »",
-          "editeur": "franceinfo",
-          "date": "2026-05-02",
-          "url": "https://www.franceinfo.fr/elections/presidentielle/election-presidentielle-2027-yael-braun-pivet-ne-veut-pas-ajouter-une-candidature_7978979.html"
-        }
-      ],
-      "ralliement": null,
-      "verifieLe": "2026-12-24"
     }
   ],
   "pressentis": [
     "Jordan Bardella",
     "Jean-Noël Barrot",
     "Aurore Bergé",
+    "Yaël Braun-Pivet",
     "Thierry Breton",
     "François Hollande",
     "Jean Lassalle",

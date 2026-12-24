@@ -46,7 +46,7 @@ Avant chaque commit : `node scripts/check-data.mjs` et `node --test tests/` vert
   - Dépendances : aucune
   - Fichiers : `scripts/lib-retraits.mjs`, `scripts/lib-liens.mjs`, `tests/retraits.test.mjs`, `tests/liens.test.mjs`
 
-- [x] **T4 : les douze retraits sourcés, contrôlés et affichés** (M, un seul commit)
+- [x] **T4 : les retraits sourcés, contrôlés et affichés** (M, un seul commit)
   - Description : rouvrir chaque source, refaire la recherche de ralliement pour les quatre personnes sans soutien
     (Ruffin, Massard, Royal, Braun-Pivet), écrire les données, brancher `check-data`, réécrire `blocRetires` et la
     rubrique de la Méthodo, qui cite aussi l'ancien titre « Ils se sont retirés » (choix 10 à 16). Pour Lydie Massard,
@@ -63,7 +63,7 @@ Avant chaque commit : `node scripts/check-data.mjs` et `node --test tests/` vert
   - Fichiers : `data/candidats.json`, `scripts/check-data.mjs`, `js/app.js`, `tests/retraits.test.mjs`, `css/style.css` si nécessaire
 
 ### Point de contrôle : après T3 et T4
-- [x] `check-data` et tous les tests verts ; les douze lignes relues une par une contre `tasks/retraits-recherche.md`
+- [x] `check-data` et tous les tests verts ; chaque ligne relue contre `tasks/retraits-recherche.md`
 
 ## Phase 3 : livrer
 
@@ -103,12 +103,15 @@ citées ont été ouvertes et disent ce que le site leur fait dire ; cinq source
 **Non vérifiés ici** : C5 et C9 dans un vrai navigateur, ainsi que la hauteur et le contraste réels. Playwright est absent et
 son installation n'est pas autorisée. Le contrôle est écrit et bloquant dans `verifier-rendu.mjs` : la CI de la PR tranche.
 
-**Skill `maj-programme`** : l'écriture y est soumise à autorisation. Un script l'a modifié par erreur ; le retour en arrière
-par git a été refusé. Le fichier reste donc modifié dans le worktree, hors de tout commit. Au choix d'Angelo :
-`git restore .claude/skills/maj-programme/SKILL.md`, ou garder ce texte et le commiter. Il remplace la phrase « Candidat retiré : … ajout dans `retires`. » par :
+**Skill `maj-programme`** : non modifié, il garde l'ancienne consigne ; l'écriture dans `.claude/` est réservée à Angelo.
+Texte prêt, à appliquer par ses soins, qui remplace la phrase « Candidat retiré : … ajout dans `retires`. » par :
 
 > Candidat retiré : `statut: "retiré"` et ajout dans `retires`, avec ses sources et son ralliement éventuel (README,
 > « Documenter un retrait »). Refaire aussi la recherche des « aucun ralliement » que `check-data` signale.
 
 **Test instable corrigé** : `tests/dates.test.mjs` échouait au hasard (`write EPIPE`, 24 fois sur 60 sous charge), défaut
 antérieur à ce lot. 60 passages sur 60 après correction.
+
+**Après la revue de la PR (24/12/2026)** : la liste passe de douze à onze personnes, Yaël Braun-Pivet étant désormais dans
+« Pourraient se déclarer ». `check-data` refuse une personne à la fois en lice et retirée, et un doublon. La règle publiée
+couvre les personnes sans annonce de retrait et distingue une condition d'une attente (spec, choix 11).

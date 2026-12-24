@@ -88,6 +88,31 @@ for (const [cas, retires, motif] of [
   assert.match(r.avertissements[0], motif);
 });
 
+test('une personne ne peut pas être à la fois en lice et retirée, quelle que soit la graphie du nom', () => {
+  for (const nom of ['Alix Martin', 'alix  martin', 'Alix Màrtin']) {
+    const { erreurs } = controler([entree({ nom, ralliement: null })]);
+    assert.equal(erreurs.length, 1, nom);
+    assert.match(erreurs[0], /^retrait d'alix +m[aà]rtin : encore en lice.*statut.*README/i);
+  }
+  // Le statut « retiré » lève la contradiction
+  assert.deepEqual(controler([entree()]).erreurs, []);
+});
+
+test('un doublon dans « retires » : une seule erreur, qui nomme la personne', () => {
+  for (const nom of ['Camille Dupont', 'camille dupont ']) {
+    const { erreurs } = controler([entree(), entree({ nom })]);
+    assert.equal(erreurs.length, 1, nom);
+    assert.match(erreurs[0], /^retrait de camille dupont ? : déjà dans la liste.*README/i);
+  }
+  // Deux noms absents ne sont pas un doublon : le champ manquant suffit
+  assert.ok(controler([entree({ nom: null }), entree({ nom: null })]).erreurs.every((x) => !/déjà dans la liste/.test(x)));
+});
+
+test('données réelles : personne à la fois dans « retires » et dans « pressentis »', () => {
+  const { retires, pressentis } = lireJson('data/candidats.json');
+  assert.deepEqual(retires.map((r) => r.nom).filter((nom) => pressentis.includes(nom)), []);
+});
+
 test('30 jours tout juste, ou un ralliement établi : pas de rappel', () => {
   assert.deepEqual(controler([entree({ ralliement: null, verifieLe: '2026-11-24' })]).avertissements, []);
   assert.deepEqual(controler([entree({ verifieLe: '2026-06-01', retrait: '2026-05-01' })]).avertissements, []);
@@ -175,13 +200,17 @@ test('la Méthodo définit le ralliement et dit ce qui n’est pas affiché', as
   const { methodo } = await rendre({ methodo: '(vueMethodo(), app.innerHTML)' });
   let texte = '';
   for (let e = methodo.getElementById('retraits').nextElementSibling; e && e.tagName !== 'H3'; e = e.nextElementSibling) texte += ` ${compact(e.textContent)}`;
-  for (const attendu of [/Ils ne sont plus en lice/, /à notre connaissance/, /souhait/, /vote de son parti/, /avant une primaire/, /jour.*n'est pas affiché/]) assert.match(texte, attendu);
+  for (const attendu of [/Ils ne sont plus en lice/, /à notre connaissance/, /souhait/, /vote de son parti/, /avant une primaire/, /jour.*n'est pas affiché/,
+    /avec la source de sa situation/, /sans que nous ayons trouvé d'annonce de retrait/, /Sans annonce de retrait trouvée, ou si le jour n'est pas établi, la même règle s'applique, sans borne de date/,
+    /attente, une exigence ou une critique/, /sans faire dépendre ce soutien d'une condition/]) assert.match(texte, attendu);
+  // Une personne sans annonce de retrait n'a pas forcément été « seulement citée » (Bernard Cazeneuve)
+  assert.doesNotMatch(texte, /cités? comme candidat|avec la source du retrait/);
   assert.doesNotMatch(compact(methodo.body.textContent), /Ils se sont retirés/);
 });
 
 // ---------- De bout en bout : le vrai check-data, dans une copie temporaire du projet ----------
 
-test('C11 : check-data refuse un ralliement sans source, puis une note libre, en nommant la personne', async (t) => {
+test('C11 : check-data refuse un ralliement sans source, une note libre, une personne en lice et un doublon, en nommant la personne', async (t) => {
   const dossier = await mkdtemp(join(tmpdir(), 'retraits-'));
   t.after(() => rm(dossier, { recursive: true, force: true }));
   for (const nom of await readdir(RACINE)) {
@@ -191,7 +220,7 @@ test('C11 : check-data refuse un ralliement sans source, puis une note libre, en
   }
   const verifier = async (modifier) => {
     const d = lireJson('data/candidats.json');
-    modifier(d.retires);
+    modifier(d.retires, d.candidats);
     await writeFile(join(dossier, 'data/candidats.json'), JSON.stringify(d, null, 2));
     return spawnSync(process.execPath, ['scripts/check-data.mjs'], { cwd: dossier, encoding: 'utf8' });
   };
@@ -204,4 +233,15 @@ test('C11 : check-data refuse un ralliement sans source, puis une note libre, en
   const note = await verifier((l) => { l[0].note = 'soutient Alix Martin'; });
   assert.equal(note.status, 1);
   assert.match(note.stderr, new RegExp(`${nom} : champ inconnu « note »`));
+  let enLice;
+  const deuxListes = await verifier((l, candidats) => {
+    const c = candidats.find((x) => x.statut !== 'retiré');
+    enLice = `${c.prenom} ${c.nom}`;
+    l[0].nom = enLice;
+  });
+  assert.equal(deuxListes.status, 1);
+  assert.match(deuxListes.stderr, new RegExp(`${enLice} : encore en lice`));
+  const doublon = await verifier((l) => { l.push(l[0]); });
+  assert.equal(doublon.status, 1);
+  assert.match(doublon.stderr, new RegExp(`${nom} : déjà dans la liste`));
 });

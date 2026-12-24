@@ -1,7 +1,7 @@
 // Anciens prétendants : liste « retires » de data/candidats.json (voir README, « Documenter un retrait »).
 // Un soutien ou un retrait ne s'affiche qu'avec une source datée ; ce qui n'est pas établi vaut null, jamais une supposition.
-// Fonctions pures. Les erreurs ne dépendent que de cette liste, écrite à la main : le robot quotidien ne peut pas se
-// bloquer tout seul. Ce que le temps ou les autres données font changer n'est qu'un avertissement.
+// Fonctions pures. Les erreurs ne dépendent que de cette liste et du « statut » des candidats, qu'aucun robot quotidien
+// n'écrit : il ne peut pas se bloquer tout seul. Ce que le temps ou les autres données font changer n'est qu'un avertissement.
 
 import { isoValide } from './lib-calendrier.mjs';
 
@@ -15,6 +15,8 @@ const RAPPEL = 30; // jours au-delà desquels « aucun ralliement » est à rev�
 const objet = (x) => (x && typeof x === 'object' && !Array.isArray(x) ? x : null);
 const texte = (x) => typeof x === 'string' && x.trim() !== '';
 const de = (nom) => (/^[aeiouyàâäéèêëîïôöùûü]/i.test(nom) ? `d'${nom}` : `de ${nom}`);
+// Deux graphies d'un même nom (accents, casse, espaces) ne doivent pas échapper au contrôle des doublons
+const cle = (nom) => nom.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/\s+/g, ' ').trim();
 const joursEntre = (a, b) => Math.round((Date.parse(`${b}T00:00:00Z`) - Date.parse(`${a}T00:00:00Z`)) / 86400000);
 
 /** Ce qui ne va pas dans une date, ou null. */
@@ -44,6 +46,7 @@ export function controlerRetraits(retires, { candidats, jour, pagePrecise }) {
   if (!Array.isArray(retires)) return { erreurs: [`data/candidats.json : liste « retires » absente ou illisible ${AIDE}`], avertissements };
   const nomComplet = (c) => `${c.prenom} ${c.nom}`;
   const enLice = new Set(candidats.filter((c) => c.statut !== 'retiré').map(nomComplet));
+  const clesEnLice = new Set([...enLice].map(cle)), dejaVus = new Set();
 
   retires.forEach((r, i) => {
     const nomme = texte(r?.nom);
@@ -52,6 +55,12 @@ export function controlerRetraits(retires, { candidats, jour, pagePrecise }) {
     if (!objet(r)) return erreur('entrée illisible');
     for (const k of Object.keys(r)) if (!CHAMPS.includes(k)) erreur(`champ inconnu « ${k} », attendu : ${CHAMPS.join(', ')}`);
     for (const k of ['nom', 'parti']) if (!texte(r[k])) erreur(`champ « ${k} » manquant`);
+    if (nomme) {
+      const k = cle(r.nom);
+      if (clesEnLice.has(k)) erreur('encore en lice dans « candidats » : passer son statut à « retiré », ou l\'enlever de « retires »');
+      if (dejaVus.has(k)) erreur('déjà dans la liste « retires » : garder une seule entrée');
+      dejaVus.add(k);
+    }
     if (!MOTIFS.includes(r.motif)) erreur(`motif ${texte(r.motif) ? `inconnu « ${r.motif} »` : 'absent'}, attendu : ${MOTIFS.join(' / ')}`);
 
     let jourRetrait = null;

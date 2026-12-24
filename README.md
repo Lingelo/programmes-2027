@@ -175,10 +175,18 @@ Quand un candidat quitte la course : passer son `statut` à « retiré », puis 
 }
 ```
 
-**Ce qui compte comme un ralliement**, avec la même règle pour tous. À partir de son retrait, la personne :
+Une personne seulement pressentie, sans candidature trouvée, va dans `pressentis` (« Pourraient se déclarer »), pas ici.
 
-- annonce elle-même qu'elle soutient une candidature ou votera pour elle, sans condition et sans se limiter au second tour ;
+**Ce qui compte comme un ralliement**, avec la même règle pour tous. À partir de son retrait ou du résultat de la primaire,
+la personne :
+
+- annonce elle-même qu'elle soutient une candidature ou votera pour elle, sans faire dépendre ce soutien d'une condition et
+  sans se limiter au second tour ;
 - ou exerce une fonction nommée dans cette campagne (porte-parole, comité politique…).
+
+Sans annonce de retrait trouvée (`sans-annonce`), ou si le jour n'est pas établi, la même règle s'applique, sans borne de
+date. Une attente, une exigence ou une critique exprimée à côté du soutien ne l'annule pas ; « je le soutiendrai si… » n'est
+pas un soutien annoncé.
 
 Ne comptent pas : le vote de son parti, un engagement pris avant une primaire, un rapprochement prêté par la presse, un
 simple souhait de victoire. Dans le doute : `null`. Le site écrit alors « aucun ralliement annoncé à notre connaissance ».
@@ -188,7 +196,8 @@ simple souhait de victoire. Dans le doute : `null`. Le site écrit alors « aucu
 - **Revérifier** : `check-data` avertit quand un « aucun ralliement » a plus de 30 jours, ou quand la personne soutenue
   n'est plus en lice. Refaire la recherche, puis mettre `verifieLe` à jour, même si rien n'a changé.
 - `check-data` refuse un ralliement ou un retrait sans source précise et datée, un champ inconnu (il n'y a pas de note
-  libre), une date future et un ralliement antérieur au retrait. Règle : `scripts/lib-retraits.mjs`.
+  libre), une date future, un ralliement antérieur au retrait, une personne encore en lice dans `candidats` et un doublon.
+  Règle : `scripts/lib-retraits.mjs`.
 
 ### Changer une date du calendrier
 

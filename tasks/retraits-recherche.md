@@ -1,4 +1,8 @@
-# Recherche : douze retraits et leurs ralliements (24/12/2026)
+# Recherche : les retraits et leurs ralliements (24/12/2026)
+
+> **Décisions d'Angelo, 24/12/2026** : la liste publiée compte **onze** personnes. Yaël Braun-Pivet passe dans « Pourraient se
+> déclarer » ; ses sources ne sont plus citées que dans ce fichier. Le soutien de Bernard Cazeneuve est gardé (spec, choix 11).
+> La suite est la recherche d'origine, qui portait sur douze personnes.
 
 Matière pour T4. Trois relectures indépendantes, en lecture seule. **Rien n'est encore dans `data/`.**
 
