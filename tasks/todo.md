@@ -21,10 +21,11 @@ Avant chaque commit : `node scripts/check-data.mjs` et `node --test tests/` vert
   - Fichiers : `js/app.js`, `scripts/build-site.mjs` (ancre), `tests/accueil.test.mjs`, `css/style.css` si nécessaire
 
 - [ ] **T2 : le nombre en lice dans l'introduction** (S)
-  - Description : `nbEnLice()`, partagé par l'introduction, l'en-tête et le bandeau (choix 8 et 9).
+  - Description : `nbEnLice()`, partagé par l'introduction et l'en-tête (choix 8 et 9). Le bandeau ne change pas.
   - Acceptation :
     - [ ] Le nombre est dans l'introduction, hors de tout `aria-hidden`, et suit les données : un retrait le fait baisser.
-    - [ ] Liste officielle publiée : même effectif dans l'introduction, l'en-tête, le bandeau et le bloc par bord (C8).
+    - [ ] Liste officielle publiée : son effectif dans l'introduction et l'en-tête, y compris si un officiel n'a pas de fiche ;
+      « N candidats déclarés » du bandeau inchangé (C8).
   - Vérification : `node --test tests/accueil.test.mjs`
   - Dépendances : aucune (après T1, même fichier)
   - Fichiers : `js/app.js`, `tests/accueil.test.mjs`
@@ -48,7 +49,8 @@ Avant chaque commit : `node scripts/check-data.mjs` et `node --test tests/` vert
 - [ ] **T4 : les douze retraits sourcés, contrôlés et affichés** (M, un seul commit)
   - Description : rouvrir chaque source, refaire la recherche de ralliement pour les quatre personnes sans soutien
     (Ruffin, Massard, Royal, Braun-Pivet), écrire les données, brancher `check-data`, réécrire `blocRetires` et la
-    rubrique de la Méthodo (choix 10 à 16).
+    rubrique de la Méthodo, qui cite aussi l'ancien titre « Ils se sont retirés » (choix 10 à 16). Pour Lydie Massard,
+    chercher d'abord une source ouvrable ; à défaut, l'exception du choix 13.
   - Acceptation :
     - [ ] Relecture par l'agent `verificateur-sources` : chaque source dit ce que le site lui fait dire ; résultat noté
       ci-dessous. Une source qui ne le dit pas : fait retiré (`null`), pas reformulé (C12).

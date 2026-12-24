@@ -73,8 +73,9 @@ premier écran, et chaque ancien prétendant a droit au même traitement, sourc�
 8. **Dans la phrase d'introduction**, sans ligne ajoutée : « Les programmes des **31 candidats en lice** pour l'élection
    présidentielle 2027, mesure par mesure, avec les sources. » Texte ordinaire, présent dans la page générée, lu par les
    lecteurs d'écran. Le bandeau reste.
-9. **Une seule fonction pour ce nombre**, `nbEnLice()`, partagée avec l'en-tête et le bandeau. Une fois la liste officielle
-   publiée, elle rend son effectif : sinon l'accueil dirait 31 au-dessus d'un bloc « Les 12 candidats officiels ».
+9. **Une seule fonction pour ce nombre**, `nbEnLice()`, partagée avec l'en-tête. Une fois la liste officielle publiée, c'est
+   elle qui fait foi : la fonction rend son effectif, même si un officiel n'a pas encore de fiche. Le bandeau garde
+   « N candidats déclarés », un autre nombre, à côté de l'effectif officiel qu'il affiche déjà.
 
 ### Les retraits
 
@@ -83,8 +84,8 @@ premier écran, et chaque ancien prétendant a droit au même traitement, sourc�
     ```jsonc
     {
       "nom": "Karim Bouamrane", "parti": "Parti socialiste",
-      "motif": "retrait",               // retrait (l'a annoncé) | primaire (candidature arrêtée par le résultat)
-      "retrait": "2026-12-03",          // AAAA-MM-JJ, ou null si le jour n'est pas établi
+      "motif": "retrait",               // retrait (annoncé) | primaire (arrêtée par le résultat) | sans-annonce
+      "retrait": "2026-12-03",          // AAAA-MM-JJ, ou null si le jour n'est pas établi ; toujours null pour sans-annonce
       "sources": [ { "titre": "…", "editeur": "Public Sénat", "date": "2026-12-03", "url": "https://…" } ],
       "ralliement": {                   // ou null : cherché, rien trouvé
         "a": "Raphaël Glucksmann",
@@ -94,9 +95,14 @@ premier écran, et chaque ancien prétendant a droit au même traitement, sourc�
     }
     ```
 
-11. **Ce qui compte comme ralliement** : la personne elle-même annonce, le jour de son retrait ou après, qu'elle soutient
-    une candidature ou votera pour elle, sans condition et sans se limiter au second tour. Ne comptent pas : le vote de
-    son parti, un engagement pris avant une primaire, un souhait, un « rapprochement » prêté par la presse.
+11. **Ce qui compte comme ralliement**, avec la même règle pour les douze. Le jour de son retrait ou après, la personne :
+    - annonce elle-même qu'elle soutient une candidature ou votera pour elle, sans condition et sans se limiter au second
+      tour ;
+    - ou exerce une fonction nommée dans la campagne d'une candidature (porte-parole, comité politique).
+
+    Ne comptent pas : le vote de son parti, un engagement pris avant une primaire, un « rapprochement » prêté par la
+    presse, ni **un simple souhait de victoire**. Olivier Faure et François Ruffin en ont tous deux exprimé un : il ne
+    peut pas compter pour l'un et pas pour l'autre. Pour Olivier Faure, c'est sa place au comité politique qui compte.
 
 12. **Affichage, même gabarit pour les douze** ; chaque source est un lien nommé par son éditeur et sa date :
 
@@ -104,7 +110,8 @@ premier écran, et chaque ancien prétendant a droit au même traitement, sourc�
     |---|---|
     | `retrait`, jour connu | retrait le 3 décembre 2026 |
     | `primaire`, jour connu | fin de candidature le 11 octobre 2026, à l'issue d'une primaire |
-    | jour `null` | jour du retrait non établi |
+    | `retrait` ou `primaire`, jour `null` | jour du retrait non établi |
+    | `sans-annonce` | aucune annonce de retrait trouvée |
     | ralliement | soutient Raphaël Glucksmann |
     | sans ralliement | aucun ralliement annoncé à notre connaissance |
 
@@ -113,9 +120,12 @@ premier écran, et chaque ancien prétendant a droit au même traitement, sourc�
     primaire.
 
 13. **Trois jours restent absents**, comme le veut la demande pour une date incertaine :
-    - Bernard Cazeneuve : le 18 décembre, publié aujourd'hui, est le jour de son soutien, pas d'un retrait annoncé ;
-    - Yaël Braun-Pivet : « a renoncé en mai 2026 » est contredit par ses propos de décembre. Ses sources sont citées ;
-    - Lydie Massard : le 9 septembre est probable, mais l'article n'a pas pu être ouvert. Le jour revient s'il est lu.
+    - Bernard Cazeneuve, `sans-annonce` : le 18 décembre, publié aujourd'hui, est le jour de son soutien ;
+    - Yaël Braun-Pivet, `sans-annonce` : aucune candidature déclarée trouvée, et « a renoncé en mai 2026 » est contredit
+      par ses propos de décembre. Ses sources sont citées ;
+    - Lydie Massard, `retrait` : le retrait est confirmé par un extrait de presse, pas son jour (9 septembre probable).
+      Les deux articles refusent l'accès automatique. T4 cherche une autre source ouvrable ; à défaut, le site cite
+      Le Télégramme sans jour : **seule exception** à la règle « source ouverte », signalée à Angelo, à lire par un humain.
 
 14. **`check-data`** :
 
@@ -124,6 +134,7 @@ premier écran, et chaque ancien prétendant a droit au même traitement, sourc�
     | Ralliement sans nom, sans source, ou avec une source sans titre, éditeur, date ou page précise | erreur |
     | Retrait sans aucune source | erreur |
     | Champ `ralliement` absent (au lieu de `null`), motif inconnu, `verifieLe` absent | erreur |
+    | Motif `sans-annonce` avec un jour de retrait | erreur |
     | Champ inconnu, dont l'ancienne `note` | erreur, avec le format attendu |
     | Date illisible, inexistante, future (jour de Paris) ou source antérieure à 2025 | erreur |
     | Source d'un ralliement antérieure au jour du retrait | erreur : un soutien antérieur n'est pas un ralliement |
@@ -174,7 +185,7 @@ node scripts/verifier-rendu.mjs --rapide        # rendu (Playwright : absent ici
 | # | Critère | Vérification |
 |---|---|---|
 | C1 | Un même jour, personne n'apparaît deux fois ; toutes les personnes qui ont une page de duel sont là (toutes sauf une si leur nombre est impair) | `node --test tests/accueil.test.mjs`, 2 à 31 personnes |
-| C2 | Sur un cycle complet : même nombre de passages, même répartition des places, chaque duel aussi souvent. Sur 108 jours, l'écart entre deux personnes à la première place reste de 3 au plus avec les données du site | idem |
+| C2 | Sur un cycle complet : même nombre de passages, même répartition des places, chaque duel aussi souvent. L'égalité à la première place sur une période courte est mesurée (choix 2), pas exigée : elle varie avec le nombre de personnes | idem |
 | C3 | Le résultat ne dépend ni de l'ordre du fichier, ni du bord, ni du nombre de mesures au-delà du seuil | idem : données mélangées, bords et mesures changés |
 | C4 | Même instant, fuseaux différents : même résultat ; il change à minuit à Paris, été comme hiver | idem, trois valeurs de `TZ` |
 | C5 | Page générée et navigateur : mêmes duels pour un même jour ; la date est affichée | idem (jour relu dans la page) ; `node scripts/verifier-rendu.mjs` en CI |
@@ -184,7 +195,7 @@ node scripts/verifier-rendu.mjs --rapide        # rendu (Playwright : absent ici
 | C9 | À 375 × 667 px, animations désactivées : nombre visible en entier sans défiler | `node scripts/verifier-rendu.mjs`, en CI |
 | C10 | Les douze ont le même gabarit et au moins une source en lien, sur l'accueil et sur `candidats/` ; sans ralliement, la formule exacte du choix 12 | `node --test tests/retraits.test.mjs` |
 | C11 | `check-data` refuse un ralliement sans source, et chaque autre erreur du choix 14 | idem, dont de bout en bout |
-| C12 | Chaque source des retraits a été rouverte et dit ce que le site lui fait dire | relecture par l'agent `verificateur-sources` ; résultat noté dans `tasks/todo.md` |
+| C12 | Chaque source des retraits a été rouverte et dit ce que le site lui fait dire (exception possible : Lydie Massard, choix 13) | relecture par l'agent `verificateur-sources` ; résultat noté dans `tasks/todo.md` |
 | C13 | Les sources des retraits sont dans l'inventaire des adresses | `node --test tests/liens.test.mjs` |
 | C14 | Mesures, positions, statuts et ordre des cartes inchangés ; aucune date de programme à refaire | `git diff origin/main -- data/` ne touche que `retires` ; `node scripts/dater-programmes.mjs` n'écrit rien |
 | C15 | Tout est vert, pages régénérées | `node scripts/check-data.mjs` ; `node --test tests/` ; second `build-site` le même jour sans différence |
@@ -192,7 +203,7 @@ node scripts/verifier-rendu.mjs --rapide        # rendu (Playwright : absent ici
 ## Limites d'action
 
 - **Toujours** : branche dédiée, `check-data` et tests verts avant chaque commit, français avec accents, source ouverte
-  avant d'écrire une donnée.
+  avant d'écrire une donnée (exception : choix 13).
 - **À demander** : nouvelle dépendance, changement d'un workflow, suppression d'une personne de la liste.
 - **Jamais** : modifier une mesure, une position, un statut ou l'ordre des cartes ; déduire un ralliement ; écrire une date
   supposée ; éditer une page générée à la main ; affaiblir un contrôle existant.
@@ -223,5 +234,5 @@ node scripts/verifier-rendu.mjs --rapide        # rendu (Playwright : absent ici
 Aucune ne bloque la construction.
 
 1. **Yaël Braun-Pivet** : aucune candidature déclarée trouvée. La garder dans cette liste, la déplacer dans « Pourraient se
-   déclarer », ou la retirer ? Par défaut, elle reste, sans date et avec ses sources.
+   déclarer », ou la retirer ? Par défaut, elle reste, avec « aucune annonce de retrait trouvée » et ses sources.
 2. **Titre « Ils ne sont plus en lice »** : à confirmer à la relecture.

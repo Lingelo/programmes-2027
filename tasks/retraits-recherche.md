@@ -12,7 +12,7 @@ Matière pour T4. Trois relectures indépendantes, en lecture seule. **Rien n'es
 
 | Personne | Motif | Jour | Soutien annoncé |
 |---|---|---|---|
-| Bernard Cazeneuve | retrait | **`null`** (le site affiche le 18/12 : non étayé) | Raphaël Glucksmann |
+| Bernard Cazeneuve | sans-annonce | **`null`** (le site affiche le 18/12 : non étayé) | Raphaël Glucksmann |
 | Marine Tondelier | retrait | 2026-12-13 | Jean-Luc Mélenchon |
 | Karim Bouamrane | retrait | 2026-12-03 | Raphaël Glucksmann |
 | François Ruffin | retrait | 2026-11-21 | aucun trouvé |
@@ -23,7 +23,7 @@ Matière pour T4. Trois relectures indépendantes, en lecture seule. **Rien n'es
 | Ségolène Royal | primaire | 2026-10-11 | aucun établi, **position mouvante** |
 | Emmanuel Maurel | primaire | 2026-10-11 | Raphaël Glucksmann (nouveau) |
 | Jérôme Guedj | primaire | 2026-10-11 | Raphaël Glucksmann (nouveau) |
-| Yaël Braun-Pivet | retrait | **`null`** (« a renoncé en mai 2026 » n'est plus exact) | aucun trouvé |
+| Yaël Braun-Pivet | sans-annonce | **`null`** (« a renoncé en mai 2026 » n'est plus exact) | aucun trouvé |
 
 ## Sources retenues
 
@@ -42,7 +42,8 @@ Toutes ouvertes, sauf mention contraire.
 | Lucas-Lundy | soutien | BFMTV via Yahoo, 2026-11-23 | Présidentielle 2027: le parti Génération.s s'engage dans la campagne de La France insoumise | https://fr.news.yahoo.com/pr%C3%A9sidentielle-2027-parti-g%C3%A9n%C3%A9ration-s-142000388.html |
 | Massard | retrait (**non ouverte**, accès refusé) | Le Télégramme, 2026-09-09 selon un tiers | « Le PS et Place publique l'ont enterrée » : la cantinière pontivyenne Lydie Massard se retire de la primaire de la gauche pour la présidentielle 2027 | https://www.letelegramme.fr/morbihan/pontivy-56300/le-ps-et-place-publique-lont-enterree-la-cantiniere-pontivyenne-lydie-massard-se-retire-de-la-primaire-de-la-gauche-pour-la-presidentielle-2027-7114497.php |
 | Faure, Royal, Maurel, Guedj | primaire | Public Sénat, 2026-10-11 | Primaire de la gauche : Raphaël Glucksmann plie le match et remporte le scrutin dès le premier tour avec 66 % | https://www.publicsenat.fr/actualites/politique/primaire-de-la-gauche-raphael-glucksmann-plie-le-match-et-remporte-le-scrutin-des-le-premier-tour-avec-66 |
-| Faure | soutien | France 24, 2026-10-17 | Présidentielle : Olivier Faure souhaite « la victoire » de Raphaël Glucksmann | https://www.france24.com/fr/info-en-continu/20261017-pr%C3%A9sidentielle-olivier-faure-souhaite-la-victoire-de-rapha%C3%ABl-glucksmann |
+| Faure | soutien | Public Sénat, 2026-11-06 | [DOCUMENT] L'organigramme de campagne complet de Raphaël Glucksmann, Olivier Faure membre du comité politique | https://www.publicsenat.fr/actualites/politique/document-lorganigramme-de-campagne-complet-de-raphael-glucksmann-olivier-faure-membre-du-comite-politique |
+| Faure | souhait, **insuffisant seul** | France 24, 2026-10-17 | Présidentielle : Olivier Faure souhaite « la victoire » de Raphaël Glucksmann | https://www.france24.com/fr/info-en-continu/20261017-pr%C3%A9sidentielle-olivier-faure-souhaite-la-victoire-de-rapha%C3%ABl-glucksmann |
 | Maurel | soutien | LCP, 2026-10-11 | Victoire de Raphaël Glucksmann à la primaire socialiste: premières réactions des candidats vaincus et des autres partis de gauche | https://lcp.fr/actualites/victoire-de-raphael-glucksmann-a-la-primaire-socialiste-premieres-reactions-des |
 | Guedj | soutien | LCP, 2026-11-05 | Équipe de campagne de Raphaël Glucksmann: après les divisions de la primaire, l'heure du rassemblement? | https://lcp.fr/actualites/equipe-de-campagne-de-raphael-glucksmann-apres-les-divisions-de-la-primaire-l-heure-du |
 | Braun-Pivet | situation, mai | franceinfo, 2026-05-02 | Election présidentielle 2027 : Yaël Braun-Pivet ne veut pas « ajouter une candidature » | https://www.franceinfo.fr/elections/presidentielle/election-presidentielle-2027-yael-braun-pivet-ne-veut-pas-ajouter-une-candidature_7978979.html |
@@ -79,9 +80,36 @@ ralliement.
   dérive ; le 27/11, « la porte n'est pas fermée » avec Jean-Luc Mélenchon ; le 07/12, l'AFP parle d'un soutien de moins en
   moins caché, sans citation ; le 24/12, « éventuel soutien ». Aucune annonce. **À rechercher de nouveau en T4.**
 
+**Faure.** « Je souhaite sa victoire à la présidence de la République » (17/10) est un souhait, comme celui de Ruffin le
+22/11 : il ne suffit pas (spec, choix 11). C'est sa place « parmi les membres » du comité politique qui compte.
+
 **Braun-Pivet.** Aucune candidature déclarée trouvée. Elle écarte l'idée le 02/05, puis dit le 08/12 que ce n'est « pas
 impossible ». Le 18/12, LCP rapporte que sa préoccupation n'est pas d'être candidate. Citer les trois sources, sans
 date de retrait. Sa place dans cette liste est une question pour Angelo.
+
+## Autres pages utiles
+
+| Personne | Page | Ouverte | Adresse |
+|---|---|---|---|
+| Cazeneuve | AFP via Paris Match Belgique, 18/12 | oui | https://www.parismatch.be/actualites/monde/2026/12/18/presidentielle-francaise-raphael-glucksmann-recoit-le-soutien-de-lancien-premier-ministre-bernard-cazeneuve-5PX2RMVBJFEEJJRQJ63KB6VGGA/ |
+| Cazeneuve | Public Sénat, 17/07 | oui | https://www.publicsenat.fr/actualites/politique/presidentielle-2027-la-candidature-de-bernard-cazeneuve-traduit-la-difficulte-de-notre-personnel-politique-a-se-renouveler-selon-bruno-cautres |
+| Cazeneuve | Destimed, 23/12 | oui | https://www.destimed.fr/presidentielle-2027-bernard-cazeneuve-suspend-ses-ambitions-mais-entend-peser-sur-raphael-glucksmann/ |
+| Cazeneuve | Ouest-France, vers le 16/12 | non (403) | https://www.ouest-france.fr/elections/presidentielle/presidentielle-2027-ma-candidature-nest-pas-dactualite-bernard-cazeneuve-officialisera-son-soutien-a-raphael-glucksmann-vendredi-9d193990-f96f-11f1-bc35-f5b0b2963f67 |
+| Tondelier | AFP via The Times of Israël, 14/12 | oui | https://fr.timesofisrael.com/publications-antisemites-lerreur-est-humaine-repond-melenchon-a-tondelier/ |
+| Bouamrane | franceinfo, 03/12 | oui | https://www.franceinfo.fr/elections/le-maire-de-saint-ouen-karim-bouamrane-annonce-le-retrait-de-sa-candidature-a-l-election-presidentielle-et-son-soutien-a-raphael-glucksmann_8312481.html |
+| Ruffin | franceinfo, 21/11 | oui | https://www.franceinfo.fr/elections/francois-ruffin-retire-sa-candidature-a-l-election-presidentielle-et-souhaite-bonne-campagne-aux-candidats-de-gauche-encore-en-lice_8294003.html |
+| Ruffin | L'Express/6Médias via Orange, 22/11 | oui | https://actu.orange.fr/politique/presidentielle-2027-francois-ruffin-espere-une-victoire-de-jean-luc-melenchon-mais-ne-rallie-pas-sa-candidature-l-express-via-6medias-CNT000002u03Vq.html |
+| Autain | son site, 19/11 | oui | https://clementine-autain.fr/construire-le-chemin-de-la-victoire/ |
+| Autain | HuffPost via Yahoo, 17/12 | oui | https://fr.news.yahoo.com/sport/ex-insoumis-l-apr%C3%A8s-appellent-130011325.html |
+| Massard | extrait du Télégramme, sans date absolue | oui | https://www.titrespresse.com/20671392603/ps-place-lydie |
+| Massard | Ouest-France, 09/09 selon Wikipédia | non (accès refusé) | https://www.ouest-france.fr/elections/presidentielle/porter-ca-dune-autre-maniere-a-pontivy-lydie-massard-renonce-a-la-primaire-de-la-gauche-pour-la-presidentielle-1fe99272-ac6b-11f1-8346-c9d5c99462af |
+| Royal | BFMTV via Yahoo, 13/10 | oui | https://fr.news.yahoo.com/%C3%A7a-d%C3%A9rive-macronisme-sera-s%C3%A9gol%C3%A8ne-080223945.html |
+| Royal | L'Express/6Médias via Orange, 27/11 | oui | https://actu.orange.fr/politique/presidentielle-2027-segolene-royal-ne-ferme-pas-la-porte-a-un-rapprochement-avec-jean-luc-melenchon-l-express-via-6medias-CNT000002u5sOz.html |
+| Royal | AFP via Yahoo, 07/12 | oui | https://fr.news.yahoo.com/glucksmann-marque-point-face-%C3%A0-155950415.html |
+| Royal | armenews.com, 24/12, citant Le Canard enchaîné | oui (original non lu) | https://armenews.com/segolene-royal-viserait-la-circonscription-dalfortville |
+| Guedj | Politique Matin, 21/12 | oui | https://www.politiquematin.fr/jerome-guedj-lci-second-tour-lisnard-glucksmann-20-decembre-2026 |
+
+La réaction de Royal du 11/10 est dans l'article LCP du même jour, cité plus haut pour Maurel.
 
 ## Recherches sans résultat
 
