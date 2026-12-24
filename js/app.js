@@ -2869,7 +2869,7 @@ function vueMethodo() {
         <li data-periode="francevote"><strong>Positions reprises de France-Vote</strong>&nbsp;: ${agesFV}</li>
         <li data-periode="relevees"><strong>Positions relevées par le site</strong>&nbsp;: ${agesReleves}</li>
       </ul>
-      <p>L'année de la source est écrite à côté de chaque position reprise de France-Vote ou relevée par le site. ${g('Sans date')} veut dire que la source n'en donne pas. Un résumé du site n'a pas d'année, puisque sa date n'est pas enregistrée.</p>
+      <p>L'année de la source est écrite à côté de chaque position reprise de France-Vote ou relevée par le site. Pour France-Vote, c'est la date que France-Vote publie, sans correction. ${g('Sans date')} veut dire qu'aucune date n'est connue. Un résumé du site n'a pas d'année, puisque sa date n'est pas enregistrée.</p>
       <h3>Source sans date, ou document plus en ligne</h3>
       <p>Pour ce que relève le site, une page sans date n'est acceptée que si elle présente le programme 2027 du candidat.</p>
       <p>Chaque lundi, un robot demande toutes les adresses citées, celles de France-Vote comme celles du site. Il relève celles qui répondent par une erreur ou qui mènent à une autre page. Chaque cas est ensuite relu&nbsp;; en attendant, le lien reste. Le robot ne retire jamais un lien lui-même.</p>

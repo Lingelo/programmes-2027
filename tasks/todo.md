@@ -30,7 +30,7 @@ Avant chaque commit : `node scripts/check-data.mjs` et `node --test tests/` vert
   - Fichiers : `js/app.js`, `scripts/build-site.mjs`, `tests/ordre.test.mjs`
 
 ### Point de contrôle : après T1 et T2
-- [ ] Tous les tests verts ; accueil, une page thème et un duel régénérés et relus
+- [x] Tous les tests verts ; accueil, une page thème et un duel régénérés et relus
 
 ## Phase 2 : l'âge des sources
 
@@ -60,7 +60,7 @@ Avant chaque commit : `node scripts/check-data.mjs` et `node --test tests/` vert
   - Fichiers : `js/app.js`, `css/style.css`, `tests/dates-sources.test.mjs`, `scripts/verifier-rendu.mjs`
 
 ### Point de contrôle : après T3 et T4
-- [ ] `check-data` et tous les tests verts ; Méthodo relue en entier : aucune autre phrase ne contredit les données
+- [x] `check-data` et tous les tests verts ; Méthodo relue en entier : aucune autre phrase ne contredit les données
 
 ## Phase 3 : la mise en page
 
@@ -101,17 +101,17 @@ Avant chaque commit : `node scripts/check-data.mjs` et `node --test tests/` vert
   - Fichiers : `js/app.js`, `css/style.css`, `scripts/verifier-rendu.mjs`, `tests/boussole.test.mjs`
 
 ### Point de contrôle : après T5 à T7
-- [ ] Tous les tests verts ; texte de la Méthodo sur la boussole et la loupe conforme au nouveau dessin
+- [x] Tous les tests verts ; texte de la Méthodo sur la boussole et la loupe conforme au nouveau dessin
 
 ## Phase 4 : livrer
 
-- [ ] **T8 : documenter, régénérer, vérifier** (S, plus les pages générées)
+- [x] **T8 : documenter, régénérer, vérifier** (S, plus les pages générées)
   - Description : README (ordre, périodes, nombre de pages), CLAUDE.md (règle d'ordre, cas de France-Vote dans la règle 1,
     nouveau contrôle). Régénérer, puis passer C1 à C14 en revue.
   - Acceptation :
-    - [ ] `git diff origin/main -- data/ .claude/` : seul `meta.regle` change ; `dater-programmes` n'écrit rien (C13).
-    - [ ] Second `build-site` le même jour sans différence (C14).
-    - [ ] Chaque critère vérifié, ou noté ci-dessous comme non vérifiable ici (C1, C4 et C5 : navigateur).
+    - [x] `git diff origin/main -- data/ .claude/` : seul `meta.regle` change ; `dater-programmes` n'écrit rien (C13).
+    - [x] Second `build-site` le même jour sans différence (C14).
+    - [x] Chaque critère vérifié, ou noté ci-dessous comme non vérifiable ici (C1, C4 et C5 : navigateur).
   - Vérification : `node scripts/check-data.mjs` ; `node --test tests/` ; `node scripts/build-site.mjs` ;
     `node scripts/dater-programmes.mjs`
   - Dépendances : T1 à T7
@@ -125,3 +125,4 @@ Avant chaque commit : `node scripts/check-data.mjs` et `node --test tests/` vert
 - T5 : Largeurs mesurées dans Chromium (écart de 0 px) : 146 px de libellés et 206 px au moins par candidat dès 720 px ; 122 et 160 px sur téléphone, pour qu'une colonne entière tienne à côté des libellés dès 320 px. Conséquence : sur téléphone, l'année passe sous « Opposition nette ». Ajouts : invitation à faire glisser au-dessus des tableaux sur téléphone, et mots des libellés jamais coupés. Le contrôle navigateur a d'abord trouvé un vrai défaut : « Service-public ↗ » sortait de sa case. Suite complète : 311 réussis, 0 échec.
 - T6 : Les 14 noms tiennent à 8,4 unités, reliés par un trait quand ils sont éloignés. Le libellé « Loupe ×N » sort du dessin et passe dans la barre au-dessus : un obstacle de moins. Une page fiche nomme toujours son candidat ; si le nom choisi en plus ne tient pas, le panneau le donne. L'infobulle de survol ne peut plus être coupée au bord.
 - T7 : Mesuré dans Chromium à 320, 375, 768 et 1280 px, avec et sans JavaScript, 14 candidats choisis un par un et 3 loupes : aucun défaut. Contre-épreuve sur une copie : un nom masqué, des colonnes automatiques et la ligne des sources retirée sont bien refusés. Le contrôle a d'abord trouvé deux défauts réels : libellés d'axe trop serrés à 320 px (interligne augmenté, dessin de 336 à 342 unités de haut).
+- T8 : C1, C4 et C5 vérifiés ici dans Chromium : verifier-rendu complet, 105 pages × 4 largeurs, aucun défaut ni avertissement. C13 : dans data/, seul meta.regle change ; .claude/ inchangé ; dater-programmes n'écrit rien. Suite complète : 322 réussis, 0 échec. Non vérifié : l'état actuel de main sur GitHub (git fetch refusé), Safari et Firefox. À signaler à France-Vote : « 22 mesures pour 2022 » daté du 21 juillet 2026 (3 positions).

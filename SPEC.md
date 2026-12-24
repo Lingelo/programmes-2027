@@ -152,6 +152,22 @@ Le succès : aucune différence de présentation entre candidats sans règle éc
 
     Aucune donnée écrite par le robot ne peut donc le bloquer.
 
+### Précisions apportées pendant la construction
+
+21. **Mesuré dans un vrai navigateur** : Playwright a pu être installé sur ce poste (sans changer `package.json`). Les
+    largeurs, les tailles et les chevauchements ne sont donc plus seulement estimés.
+22. **Largeurs du comparateur** (choix 8) : 206 px au moins par candidat dès 720 px, assez pour « Opposition nette ↗ 2022 ».
+    Sur téléphone, 160 px : une colonne entière tient à côté des libellés dès 320 px, et l'année passe sous la pastille. Une
+    phrase invite à faire glisser le tableau, sinon rien ne montrerait la deuxième colonne à 320 px.
+23. **Scène animée** (choix 19) : la ligne nomme aussi les sources sans date.
+24. **Loupe** : « Loupe ×N » sort du dessin et passe dans la barre au-dessus.
+25. **Après le choix d'un candidat sur téléphone**, la phrase devient « Autres noms masqués, faute de place. »
+26. **Fiche** : si le nom d'un candidat choisi en plus ne tient pas, celui de la fiche reste, et le panneau donne l'autre.
+27. **Date d'une source de France-Vote** : c'est celle que France-Vote publie, et la Méthodo le dit. Un cas douteux connu :
+    « 22 mesures pour 2022 » y est daté du 21 juillet 2026 (3 positions de Marine Le Pen). Le site affiche donc 2026 et
+    compte ces positions parmi les récentes. À signaler à France-Vote, pas à corriger ici.
+28. **Ordre** : la règle alphabétique vaut aussi pour les anciens prétendants et les personnes pressenties.
+
 ## Commandes
 
 ```bash
@@ -212,8 +228,8 @@ node scripts/verifier-rendu.mjs --rapide        # rendu réel (Playwright : inst
 
 ## Risques
 
-1. **Rien n'est mesuré dans un vrai navigateur avant la CI.** Les largeurs du dessin et des textes sont estimées. C1, C4 et
-   C5 ne seront prouvés que par la CI de la pull request, et un échec la bloque.
+1. **Un seul navigateur mesuré** : Chromium, sur ce poste et en CI. Ni Safari ni Firefox. Sans *container queries*, les noms
+   restent masqués pour tous.
 2. **Les noms peuvent disparaître du grand écran** quand d'autres candidats atteindront 15 positions sourcées : le risque
    devient réel vers 18 candidats placés (voir les faits). C'est la règle « tous ou aucun » qui s'applique ; `verifier-rendu` le signale par un avertissement.
 3. **À égalité de proximité, l'ordre affiché change** : aujourd'hui, seule la fiche de Gabriel Attal est touchée parmi les
@@ -222,7 +238,8 @@ node scripts/verifier-rendu.mjs --rapide        # rendu réel (Playwright : inst
    la scène peut dépasser l'écran : avertissement existant, à relire dans la CI.
 5. **La règle 1 de CLAUDE.md** exige une source de 2025 ou 2026 pour toute position, ce que France-Vote ne respecte pas. La
    documentation le précisera sans changer la règle.
-6. **`origin/main` n'a pas été actualisé** pendant la conception : à vérifier avant la pull request.
+6. **`origin/main` n'a pas été actualisé** (commande refusée sur ce poste) : si le robot a publié entre-temps, régénérer les
+   pages après la fusion de `main`.
 
 ## Hors périmètre
 

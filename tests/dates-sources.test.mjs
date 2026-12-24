@@ -79,6 +79,7 @@ test('choix 17 : les phrases que les données contredisent ont disparu', () => {
   const t = compact(new JSDOM(html).window.document.body.textContent);
   assert.doesNotMatch(t, /2025-2026|2025 ou 2026|Une source sans date n'est pas acceptée|avec une source datée qui correspond/);
   assert.match(t, /Il ne porte pas sur les sources choisies par France-Vote/, 'refus des adresses d’élections passées');
+  assert.match(t, /c'est la date que France-Vote publie, sans correction/);
   assert.match(t, /Pour ce que relève le site, une page sans date n'est acceptée que si elle présente le programme 2027 du candidat/);
 });
 
