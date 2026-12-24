@@ -1,75 +1,95 @@
-# Plan d'implémentation : un accueil qui ne met personne en avant, et des retraits documentés
+# Plan d'implémentation : graphique, comparateur, ordre et Méthodo
 
-Spec source : `SPEC.md` (V1, `risk: routine`). Recherche sur les retraits : `tasks/retraits-recherche.md`. Le plan
-précédent (date de chaque programme) est livré par la PR #36, entièrement coché, et conservé dans git.
+Spec source : `SPEC.md` (V1, `risk: routine`). Le plan précédent (accueil équitable et retraits) est livré par la PR #37,
+entièrement coché, et conservé dans git.
 
 ## Vue d'ensemble
 
-Trois tranches indépendantes, chacune utile seule : les duels, le nombre en lice, les retraits. Puis le contrôle dans un
-vrai navigateur, la documentation et les pages.
+Quatre sujets, chacun utile seul : l'ordre, la Méthodo et l'âge des sources, les colonnes, le graphique. Chaque tâche
+apporte son contrôle. La dernière documente, régénère et vérifie.
 
 ## Graphe de dépendances
 
 ```
-T1 duels du jour + Méthodo ──────────┐
-T2 nombre en lice ───────────────────┼─► T5 contrôle de rendu ─► T6 docs, pages, vérification
-T3 règle des retraits + inventaire ──┤
- └─► T4 données + check-data + page ─┘
+T1 ordre ──► T2 adresses de duel, colonnes triées ──► T5 colonnes égales ──┐
+   │                                                       ▲               │
+   └──────► T6 placement des noms ──► T7 noms à l'écran ───┼───────────────┼──► T8 docs, pages, vérification
+                                                           │               │
+T3 Méthodo et contrôle ──► T4 années visibles ─────────────┘───────────────┘
 ```
 
-T1, T2 et T3 ne dépendent pas l'une de l'autre, mais T1, T2 et T4 modifient toutes `js/app.js` : les faire à la suite.
+- T4 avant T5 : l'année allonge le contenu des cases, donc la largeur minimale d'une colonne.
+- T1 avant T6 : l'ordre des candidats entre dans le calcul des points écartés et du placement.
+- Presque tout modifie `js/app.js` : faire les tâches à la suite, un commit par tâche.
 
 ## Décisions d'architecture
 
-- **La rotation est une fonction pure dans `js/app.js`**, `duelsDuJour(ids, jour)`. Le navigateur et `build-site.mjs`
-  exécutent déjà ce même fichier : une seule implémentation. Les tests la lisent par
-  `valeursCalculees({ extraction })`, comme les autres calculs.
-- **`jourParis()` existe déjà dans `scripts/lib-dates.mjs`**, mais `js/app.js` est chargé seul par le navigateur et ne
-  peut pas l'importer. Deux versions, et un test qui les compare sur les mêmes instants.
-- **La règle des retraits vit dans `scripts/lib-retraits.mjs`** (fonctions pures), comme `lib-dates` et `lib-liens`.
-  `check-data.mjs` ne fait que l'appeler.
-- **T4 en un seul commit** : le nouveau format casse l'ancien affichage, et le hook de commit lance `check-data`.
-- **`check-data` ne contrôle pas les duels des pages générées** : il tourne avant `build-site`, et la page de la veille
-  est normale. La comparaison page générée / navigateur se fait dans `verifier-rendu.mjs`, après la génération.
+- **L'ordre vit dans `candidatsTries()`**, que presque toutes les vues utilisent déjà. `duelIds`, les égalités et les listes
+  qui lisent `state.data.candidats` directement passent par lui. `build-site.mjs` lit l'ordre des clés de
+  `calculs.candidats`, déjà rempli par `candidatsTries()`, au lieu de sa copie.
+- **Comparaison sans `localeCompare`** : son résultat peut varier avec la version de l'outil. On compare des clés sans
+  accents ni majuscules, par unités de code.
+- **Pages aux anciennes adresses** : une page complète, rendue par la même fonction, avec un `canonical` différent. Comme
+  `vueComparer` trie les candidats choisis, le contenu est identique sans code particulier.
+- **Placement des noms : fonction pure**, séparée de `svgBoussole`, pour la tester sans DOM.
+- **Deux groupes de noms dans le SVG**, « tous » et « choisi ». Le CSS montre l'un ou l'autre selon la largeur de
+  `.bq__dessin` (`container-type: inline-size`). Sans prise en charge : le groupe « tous » reste masqué.
+- **Le contrôle du texte lit des repères**, pas des phrases devinées : chaque provenance de la Méthodo porte
+  `data-periode="mesures|francevote|relevees|demande"`, chaque nombre `data-fait="…"`.
 
 ## Interfaces
 
 ```js
 // js/app.js
-jourParis(instant = new Date())   // « 2026-12-24 », fuseau Europe/Paris, quel que soit celui du visiteur
-duelsDuJour(ids, jour)            // [[idA, idB], …] ; ordre des « ids » reçus sans effet ; [] si moins de deux
-nbEnLice()                        // liste officielle publiée : son effectif ; sinon les candidats actifs
-blocDuelsDuJour(jour = jourParis())
+REGLE_ORDRE                       // la phrase du choix 15, seule définition
+comparerCandidats(a, b)           // bord, puis nom affiché, puis prénom, puis id
+candidatsTries()                  // inchangé à l'appel ; ne dépend plus de l'ordre du fichier
+choisisTries()                    // candidats du comparateur, dans l'ordre du site
+
+ANNEE_CAMPAGNE = 2025             // seule valeur ; un test la compare à PREMIER_JOUR de scripts/lib-retraits.mjs
+anneeSource(src)                  // « 2022 », ou « sans date » si la date manque ou est illisible
+periodesSources()                 // { francevote: { total, recentes, anciennes, sansDate, plusAncienne }, relevees: {…} }
+
+placerNoms(points, { taille, essaisMax })   // [{ id, x, y, ancre, trait }] pour TOUS les points, ou []
+
+// scripts/lib-periodes.mjs — n'importe rien de js/app.js : c'est le recomptage indépendant
+compterPeriodes({ candidats, francevote, complements })
+controlerPeriodes({ html, candidats, francevote, complements })   // { erreurs, avertissements }
 ```
 
-Algorithme de `duelsDuJour` (tournoi toutes rondes, méthode du cercle), vérifié par prototype le 24/12/2026 :
+### Placement des noms (prototype du 24/12/2026)
 
 ```
-l = ids triés par unités de code, + un repos (null) si leur nombre est impair ;  N = taille de l
-j = nombre de jours entre le 1er janvier 1970 et « jour » ;  r = 2j mod (N-1)
-paires = (l[r], l[N-1]), puis (l[r+i], l[r-i]) modulo N-1, pour i de 1 à N/2-1
-liste  = paires, en commençant par celle qui contient l[j mod N], sans celle du repos
+emplacements d'un nom : 16 directions × 8 distances (0 à 86 unités), dans le cadre, hors de tout point
+incompatibles         : deux noms qui se touchent, un trait qui traverse un nom ou un autre trait
+recherche             : le candidat qui a le moins d'emplacements d'abord, retour arrière, 3 000 essais au plus
+échec                 : liste vide
 ```
 
-Pourquoi `2j` et non `j` : avec `j`, la personne qui ouvre la liste tomberait toujours sur la même adversaire, `l[N-1]`.
+Mesuré : 14 essais et quelques millisecondes sur les vraies données (police de 10,5 unités, largeur estimée à 0,62 fois la
+taille par caractère), au plus 85 ms sur les cas fictifs. Seuil : 12 px ÷ 10,5 unités × 300 unités = 343 px, arrondi à 344.
+Le prototype ne tenait pas compte des traits de rappel vers la vraie position : à ajouter aux obstacles.
 
-```js
-// scripts/lib-retraits.mjs
-controlerRetraits(retires, { candidats, jour })   // { erreurs, avertissements }
+### Largeurs du comparateur
+
+```
+table  : table-layout: fixed ; width: 100% ; min-width: calc(libellé + n × minimum)
+colonnes : <colgroup> : la première a une largeur, les autres aucune (parts égales)
 ```
 
-`sourceValide` est aujourd'hui interne à `check-data.mjs` : la passer en paramètre ou la déplacer, sans la recopier ni
-l'assouplir.
+`min-width` sur une case est sans effet en disposition fixe : le minimum se pose sur le tableau. Valeur de départ : 190 px
+par candidat, à ajuster d'après « Opposition nette ↗ 2022 » et « avatar + Dupont-Aignan ».
 
 ## Risques
 
 | Risque | Impact | Parade |
 |---|---|---|
-| Playwright absent sur ce poste (constaté) : 375 px, contraste et hauteur non mesurés ici | Moyen | contrôle écrit en T5, exécuté par la CI sur la PR ; test jsdom de structure en local ; le compte rendu le dit |
-| Un article de source disparaît ou refuse les robots | Faible | sources des retraits dans l'inventaire du lundi (T3) |
-| Le soutien change après la recherche | Moyen | relire chaque source en T4 avant d'écrire ; avertissement si la personne soutenue n'est plus candidate |
-| `check-data` refuse un exemple de date écrit près de « 1er tour » dans README ou CLAUDE.md | Faible | dates d'exemple loin de ces mots ; lancer `check-data` après la rédaction |
-| Écriture refusée dans `.claude/skills/` (constaté à la livraison précédente) | Faible | README, CLAUDE.md et message de `check-data` portent le format ; texte exact dans le compte rendu |
+| Pas de Playwright sur ce poste : largeurs et tailles non mesurées ici | Moyen | contrôles écrits dans `verifier-rendu.mjs`, exécutés par la CI ; marges dans les estimations ; le compte rendu le dit |
+| Le contrôle du texte bloque le robot | Élevé | jamais de comparaison avec une page sur disque ; tests avec des données France-Vote modifiées, sans date ou illisibles |
+| Un texte SVG masqué a un rectangle vide, que `verifier-rendu` croirait « coupé au bord » | Moyen | ignorer les textes non rendus, et vérifier à part leur nombre (0 ou tous) : le contrôle reste aussi strict |
+| Des tests existants attendent l'ancien ordre ou l'ordre des clics | Faible | les corriger seulement si la spec change la règle, en le notant dans `tasks/todo.md` |
+| Libellés d'axes agrandis qui se touchent à 320 px | Faible | passer sur deux lignes ; contrôlé par C4 |
+| 36 pages de plus : génération et `check-data` plus longs | Faible | mesurer avant et après en T2 |
 
 ## Questions ouvertes
 

@@ -2,255 +2,232 @@
 risk: routine
 ---
 
-# Spec : un accueil qui ne met personne en avant, et des retraits documentés — V1
+# Spec : graphique, comparateur, ordre et Méthodo, la même présentation pour tous — V1
 
-Remplace la spec précédente (date de chaque programme), livrée par la PR #36 et conservée dans git.
+Remplace la spec précédente (accueil équitable et retraits documentés), livrée par la PR #37 et conservée dans git.
 
 ## Objectif
 
-Un électeur ouvre l'accueil sur son téléphone. Le site se dit neutre, mais sa rubrique « Les duels » montre six
-personnes, dont l'une cinq fois. Rien de fixe ne lui dit combien de personnes sont comparées. Et la liste des anciens
-prétendants mentionne un soutien pour certains, rien pour les autres, sans source.
+Un électeur compare des candidats, le plus souvent sur son téléphone. Aujourd'hui, la page lui laisse quatre raisons de
+douter : cinq points sans nom sur le graphique, des colonnes de largeurs différentes, un ordre qui n'est pas expliqué, et
+une Méthodo qui ne décrit pas les sources qu'il trouve.
 
-Le succès : aucune personne n'a plus de place qu'une autre dans les duels, l'étendue du comparatif se lit dès le
-premier écran, et chaque ancien prétendant a droit au même traitement, sourcé.
+Le succès : aucune différence de présentation entre candidats sans règle écrite, et un texte que les données confirment.
 
 ## Faits
 
 | Fait | Statut |
 |---|---|
-| `blocDuelsPopulaires` prend les 8 paires qui réunissent le plus de mesures | **Lu** (`js/app.js`) |
-| 31 candidats actifs ; 26 ont au moins 3 mesures, donc une page de duel : 325 duels. Sans page de duel : Bertrand, Durif, Markovic, Mathieu, Mlekuz | **Calculé** sur les données du 24/12/2026 |
-| Le nombre en lice n'est que dans le bandeau animé, et dans l'en-tête à partir de 1000 px | **Lu** (`css/style.css`) |
-| `blocRetires` sert à l'accueil **et** à la page `candidats/` | **Lu** |
-| Les pages sont régénérées par le robot deux fois par jour, au plus tôt à 6 h 17 et 19 h 23 à Paris (heure d'hiver), parfois avec des heures de retard | **Lu** (`sync.yml`) |
-| Les retraits (onze personnes) | **Recherchés** le 24/12/2026 : `tasks/retraits-recherche.md` |
-| Avant ce lot : 212 tests verts, en 31 s | **Mesuré** |
-| Playwright absent de ce poste | **Constaté** |
+| 14 candidats placés sur la boussole ; un nom sans place est abandonné sans rien dire (`placer`, dans `svgBoussole`) | **Lu** (`js/app.js`) |
+| Le dessin mesure environ 246 px de large à 320 px, 301 à 375, 460 au plus | **Calculé** d'après le CSS, pas mesuré dans un navigateur |
+| À une taille lisible (12 px), les 14 noms ne tiennent pas à 320 px, ni en unités équivalentes à 375 px | **Prototype** du 24/12/2026 : recherche épuisée sans solution, sur les emplacements essayés |
+| À partir d'environ 344 px de dessin, les 14 noms tiennent | **Prototype** : solution en 14 essais, largeur de texte estimée |
+| Avec 16 candidats placés, tous les noms tiennent 13 fois sur 20 ; avec 18, 2 fois sur 20 | **Prototype**, positions fictives |
+| Les libellés d'axes font environ 8 px à 320 px | **Calculé** |
+| Les trois tableaux du comparateur laissent le navigateur choisir les largeurs | **Lu** (`css/style.css`, `.matrice`) |
+| L'ordre du fichier sert aussi à l'adresse des duels, aux égalités (date d'annonce, parrainages, proximité), à « Aucun parrainage publié » et, recopié, à `build-site.mjs` | **Lu** |
+| L'ordre alphabétique change l'adresse de 19 pages de duel sur 325 ; 36 duels opposent deux candidats d'un même bord | **Calculé** |
+| Candidats en lice : 421 positions France-Vote sourcées, dont 134 d'avant 2025 (la plus ancienne : 1998), aucune sans date | **Calculé** sur `data/francevote.json` du 23/12/2026 |
+| En comptant les candidats retirés : 472 positions, dont 143 d'avant 2025 (la demande disait « au moins 141 ») | **Calculé** |
+| 18 positions relevées par le site : 15 de 2026, 3 sans date (site de campagne de Francis Lalanne). La Méthodo dit pourtant « Une source sans date n'est pas acceptée » | **Calculé** |
+| Les mesures n'ont pas de date de source dans les données, seulement une adresse | **Lu** |
+| Le robot lance `check-data` avant `build-site`, et la CI ne lance pas `node --test` | **Lu** (`.github/workflows/`) |
+| Avant ce lot : 272 tests verts ; `check-data` vert, avec 4 avertissements | **Mesuré** |
+| Playwright n'est pas une dépendance du projet : la CI l'installe | **Lu** |
 
 ## Choix tranchés (mode headless, à relire par Angelo)
 
-### Les duels de l'accueil
+### Le graphique
 
-1. **Tout le monde, chaque jour : 13 duels pour 26 personnes.** Chacune apparaît exactement une fois par jour.
+1. **Tous les noms ou aucun, selon la largeur réelle du dessin.**
 
-   | Option | Sur mobile | Équité |
+   | Largeur du dessin | Sans action du lecteur | Exemples d'écran |
    |---|---|---|
-   | **Retenue : tous, chaque jour** | 13 cartes au lieu de 8, soit environ 380 px de plus (estimé d'après le CSS), sous la boussole | exacte chaque jour, même si la liste change le lundi |
-   | Écartée : 6 duels par jour, en rotation | plus court | seulement en fin de cycle ; chaque nouvelle personne à 3 mesures la casse en cours de route |
+   | moins de 344 px | aucun nom | 320, 375, 390 px |
+   | 344 px ou plus | tous les noms, reliés à leur point par un trait s'ils en sont éloignés | 768, 1280 px |
 
-2. **La rotation porte sur les paires et sur l'ordre.** Méthode du tournoi toutes rondes (algorithme dans le plan).
-   Vérifié par prototype sur les 26 personnes : les 325 duels passent en 25 jours, sans répétition d'un jour à l'autre ;
-   sur un cycle complet (650 jours), chaque duel sort 26 fois et chaque personne occupe chaque place aussi souvent.
-   Du 24 décembre au 10 avril (108 jours), chacune ouvre la liste entre 7 et 9 fois.
+   | Option écartée | Pourquoi |
+   |---|---|
+   | Tous les noms sur téléphone | ils ne tiennent pas à une taille lisible (prototype) |
+   | Initiales dans des points agrandis, avec légende | ce ne sont pas des noms, et des points deux fois plus grands s'écartent davantage de leur vraie position |
 
-3. **Aucun critère politique, même caché.** Les personnes entrent dans la rotation triées par identifiant, jamais par bord
-   ni par nombre de mesures. Le seuil de 3 mesures n'est pas un choix de cette rubrique : c'est la condition d'existence
-   d'une page de duel. Il est écrit sur place. Dans une carte, l'ordre des deux noms reste celui de la page de duel.
+   Conséquence assumée : sur téléphone, il faut toucher un point ou ouvrir la liste pour lire un nom.
 
-4. **Nombre impair : une personne au repos, différente chaque jour.** Sur un cycle, chacune se repose autant. La phrase
-   sur place le dit alors. Moins de deux personnes : pas de liste, le lien vers le comparateur reste.
+2. **L'invariant est dans le calcul.** Le placement rend tous les noms ou une liste vide, jamais une partie. Si de nouveaux
+   candidats rendent le dessin trop dense, plus aucun nom n'est affiché, à aucune largeur. La recherche est bornée par un
+   nombre d'essais, pas par une durée : page générée et navigateur donnent le même dessin.
+3. **La page le dit**, juste sous le dessin, quand les noms sont masqués :
 
-5. **Le jour est celui de Paris**, pour un visiteur de Nouméa comme pour le robot (en UTC). Calcul dans le code, sans
-   fichier ni appel réseau.
-   **Limite** : entre minuit et le passage du robot, la page générée porte les duels de la veille ; le navigateur les
-   remplace au chargement. La date est donc écrite dans la rubrique : sans JavaScript, on lit les duels d'un jour nommé,
-   jamais une fausse promesse.
+   > Noms masqués pour tous, faute de place. Touchez un point, ou ouvrez la liste des 14 candidats placés.
 
-6. **Texte sur place**, avant les cartes (nombres calculés) :
+   Le seuil est une règle CSS sur la largeur du dessin (*container query*) : il marche sans JavaScript. Un navigateur qui
+   ne la connaît pas n'affiche aucun nom, jamais une partie.
+4. **Après une action** : le candidat choisi est nommé dans le dessin et dans le panneau. Sur grand écran, les autres noms ne
+   bougent pas. La loupe, ouverte par le lecteur, nomme les candidats de la zone à toutes les largeurs : tous, ou aucun
+   s'ils ne tiennent pas (le panneau les liste déjà).
+5. **Lisibilité** : noms de 12 px au moins et libellés d'axes de 11 px au moins, à l'écran, dès 320 px.
+6. **Même composant, même règle** sur `candidats/` et `statistiques/`. Sur une fiche et dans le comparateur, seuls les
+   candidats de la page sont nommés : c'est leur sujet. Leurs noms suivent la même taille minimale.
 
-   > Duels du 24 décembre 2026. Chacune des 26 personnes qui ont au moins trois mesures sourcées y figure une fois ; les
-   > paires et leur ordre changent chaque jour, selon la date seule. *Comment ça marche ?* (lien vers la Méthodo)
+### Le comparateur
 
-   Puis un bouton **« Choisir moi-même deux noms »** vers `comparer/`, le comparateur existant, qui propose les 31.
-   Un simple lien : il marche sans JavaScript et n'ajoute pas un second outil de sélection.
+7. **Largeurs égales par construction**, dans les trois tableaux (« En un coup d'œil », « En chiffres », les 40 propositions,
+   bloc replié compris) : `table-layout: fixed`, une première colonne de largeur fixe, les autres à parts égales. Classe
+   dédiée : `.matrice` sert aussi à d'autres pages.
+8. **Largeur minimale par candidat**, la même pour tous, assez grande pour « Opposition nette ↗ 2022 » et pour l'en-tête
+   « Dupont-Aignan ». Au-delà de l'écran, le tableau défile dans son cadre, avec la première colonne fixe, comme aujourd'hui.
+9. **Les cartes « Thème par thème »** suivent la même exigence : le contrôle les mesure aussi.
 
-7. **Méthodo**, « Les pages de duel » : règle, seuil, jour de Paris, repos, et lien vers le comparateur pour les personnes
-   sans page de duel. Nouvelle ancre stable `duels`, ajoutée à `ANCRES_METHODO` et au commentaire des ancres.
+### L'ordre
 
-### Le nombre en lice
+10. **La règle** : de la gauche vers la droite par bord politique, puis, dans un même bord, par ordre alphabétique du nom.
+    Le nom est pris tel qu'il s'affiche, sans tenir compte des accents ni des majuscules ; à nom égal, le prénom départage.
+    « de Villepin » est donc à D, « Le Pen » à L : aucune exception, chacun peut vérifier d'après ce qu'il lit.
+11. **Une seule implémentation**, dans `js/app.js`. `build-site.mjs` la lit au lieu d'en garder une copie. Elle ne dépend
+    pas de la langue du navigateur.
+12. **Partout** : listes, tableaux, sélecteur, pied de page, données structurées, noms dans une carte de duel, et toutes les
+    égalités (date d'annonce, parrainages, proximité). Les classements qui ont leur propre critère le gardent.
+13. **Les colonnes du comparateur suivent aussi cet ordre**, et non plus celui des clics. Trade-off : un candidat ajouté peut
+    s'insérer entre deux autres. En échange, un même choix donne la même page à tout le monde.
+14. **Les anciennes adresses de duel restent valables.** Pour deux candidats d'un même bord, la page existe aux deux adresses,
+    avec le même contenu ; `rel="canonical"` désigne la nouvelle, seule dans le plan du site. 36 pages de plus. Une simple
+    page de redirection serait refusée par `check-data`, qui exige le bandeau du calendrier sur toutes les pages.
+15. **Écrite là où l'ordre se voit**, par une phrase unique partagée : candidats par bord et liste de l'accueil, liste de la
+    boussole, pages thème, tableau des statistiques, sélecteur du comparateur, Méthodo.
 
-8. **Dans la phrase d'introduction**, sans ligne ajoutée : « Les programmes des **31 candidats en lice** pour l'élection
-   présidentielle 2027, mesure par mesure, avec les sources. » Texte ordinaire, présent dans la page générée, lu par les
-   lecteurs d'écran. Le bandeau reste.
-9. **Une seule fonction pour ce nombre**, `nbEnLice()`, partagée avec l'en-tête. Une fois la liste officielle publiée, c'est
-   elle qui fait foi : la fonction rend son effectif, même si un officiel n'a pas encore de fiche. Le bandeau garde
-   « N candidats déclarés », un autre nombre, à côté de l'effectif officiel qu'il affiche déjà.
+    > De la gauche vers la droite ; dans un même bord, par ordre alphabétique du nom.
 
-### Les retraits
+### La Méthodo et l'âge des sources
 
-10. **Un format structuré remplace la note libre**, où « soutient X » passait sans source :
+16. **Trois provenances, trois phrases**, dans une rubrique « De quand datent les sources » (nouvelle ancre stable
+    `dates-sources`). Les nombres sont calculés au rendu, jamais écrits :
 
-    ```jsonc
-    {
-      "nom": "Karim Bouamrane", "parti": "Parti socialiste",
-      "motif": "retrait",               // retrait (annoncé) | primaire (arrêtée par le résultat) | sans-annonce
-      "retrait": "2026-12-03",          // AAAA-MM-JJ, ou null si le jour n'est pas établi ; toujours null pour sans-annonce
-      "sources": [ { "titre": "…", "editeur": "Public Sénat", "date": "2026-12-03", "url": "https://…" } ],
-      "ralliement": {                   // ou null : cherché, rien trouvé
-        "a": "Raphaël Glucksmann",
-        "source": { "titre": "…", "editeur": "…", "date": "2026-12-03", "url": "https://…" }
-      },
-      "verifieLe": "2026-12-24"         // jour de la dernière recherche
-    }
-    ```
+    > - **Mesures et résumés « en un coup d'œil »** : relevés par le site, d'après une source publiée depuis 2025 qui les
+    >   attribue au candidat pour 2027. Cette date est vérifiée à la lecture ; le site n'enregistre que l'adresse.
+    > - **Positions reprises de France-Vote** : France-Vote choisit ses sources, et certaines sont plus anciennes. Sur
+    >   421 positions sourcées, 287 ont une source datée de 2025 ou après, 134 une source antérieure, la plus ancienne de
+    >   1998. Le site les reprend telles quelles, et elles comptent dans les calculs. Une source ancienne montre ce qui
+    >   était défendu à sa date ; elle ne prouve pas que le candidat le propose pour 2027.
+    > - **Positions relevées par le site** : 18, dont 15 avec une source datée de 2025 ou après et 3 tirées d'une page de
+    >   programme sans date de publication.
 
-11. **Ce qui compte comme ralliement**, avec la même règle pour les onze. Le jour de son retrait (ou du résultat de la primaire) ou
-    après, la personne :
-    - annonce elle-même qu'elle soutient une candidature ou votera pour elle, sans faire dépendre ce soutien d'une condition
-      et sans se limiter au second tour ;
-    - ou exerce une fonction nommée dans la campagne d'une candidature (porte-parole, comité politique).
+17. **Les phrases fausses sont corrigées** : `meta.regle` (`data/candidats.json`), « Une source sans date n'est pas
+    acceptée », le refus des adresses d'élections passées (il ne vaut pas pour France-Vote) et la consigne de la rubrique
+    « Signaler une erreur ». Une page sans date est admise seulement si elle présente le programme 2027 du candidat : c'est
+    ce que montrent les données.
+18. **« Depuis 2025 » plutôt que « 2025 ou 2026 »** : la seconde formule deviendrait fausse dès le 1er janvier 2027.
+19. **L'année est visible à côté de chaque position datée**, pour tous et quel que soit son âge : aucune alerte ni couleur, ce
+    serait un jugement. Position sans date : « sans date ».
 
-    Ne comptent pas : le vote de son parti, un engagement pris avant une primaire, un « rapprochement » prêté par la
-    presse, ni **un simple souhait de victoire**. Olivier Faure et François Ruffin en ont tous deux exprimé un : il ne
-    peut pas compter pour l'un et pas pour l'autre. Pour Olivier Faure, c'est sa place au comité politique qui compte.
-    Pour le motif `sans-annonce`, ou si le jour n'est pas établi, la règle s'applique sans borne de date.
+    | Endroit | Aujourd'hui | Après |
+    |---|---|---|
+    | Fiche | date complète | inchangé |
+    | Comparateur, 40 propositions et « En un coup d'œil » | une flèche | la flèche et l'année |
+    | « Qui pense quoi », axe fixe et autres questions | au survol seulement | l'année près du nom |
+    | « Qui pense quoi », scène animée | après avoir touché un visage | une ligne « Sources d'avant 2025 : Roussel 2022, … » sous les visages |
 
-    Une attente, une exigence ou une critique exprimée à côté du soutien ne l'annule pas ; un soutien qui dépend d'une
-    condition ne compte pas. La même lecture vaut pour les cas proches :
-    - Emmanuel Maurel (« loyal et exigeant », le 11 octobre) : une exigence, pas une condition ; sa fonction de porte-parole
-      suffit de toute façon ;
-    - Clémentine Autain : des critiques, et un soutien annoncé ;
-    - Bernard Cazeneuve : soutien annoncé le 18 décembre, sans condition rapportée par LCP ni franceinfo. Sa lettre du 23
-      décembre dit que « l'aide proposée n'aura d'utilité que si elle rencontre l'aspiration du candidat […] à s'inscrire sur
-      un chemin de réalisme et de crédibilité » : lu comme une attente sur l'utilité de cette aide, pas comme un soutien
-      suspendu. Soutien gardé par décision d'Angelo, 24/12/2026 ;
-    - Ségolène Royal : sa phrase du 11 octobre applique la charte signée avant la primaire, donc un engagement antérieur,
-      exclu ; la suite (« Si ça dérive vers le macronisme […], ce sera sans moi », rapporté le 13 octobre) est une condition.
-      Donc `null`.
-
-12. **Affichage, même gabarit pour les onze** ; chaque source est un lien nommé par son éditeur et sa date :
-
-    | Cas | Texte |
-    |---|---|
-    | `retrait`, jour connu | retrait le 3 décembre 2026 |
-    | `primaire`, jour connu | fin de candidature le 11 octobre 2026, à l'issue d'une primaire |
-    | `retrait` ou `primaire`, jour `null` | jour du retrait non établi |
-    | `sans-annonce` | aucune annonce de retrait trouvée |
-    | ralliement | soutient Raphaël Glucksmann |
-    | sans ralliement | aucun ralliement annoncé à notre connaissance |
-
-    Sous la liste : « Dernière recherche : … » (la plus ancienne des dates `verifieLe`), avec un lien vers la Méthodo.
-    Le titre devient **« Ils ne sont plus en lice »** : « Ils se sont retirés » serait faux pour les quatre battus à une
-    primaire.
-
-13. **Un jour reste absent**, comme le veut la demande pour une date incertaine : Bernard Cazeneuve, `sans-annonce`. Le
-    18 décembre est le jour de son soutien. Yaël Braun-Pivet, sans candidature ni retrait trouvés, passe dans « Pourraient se
-    déclarer » (décision d'Angelo, 24/12/2026).
-
-    Mise à jour en construction (T4) : pour Lydie Massard, une source ouvrable a été trouvée. Toute l'Europe (18 décembre
-    2026) écrit qu'elle « s'est finalement retirée de la course le 9 septembre 2026 ». Le jour est donc affiché avec cette
-    source, et l'exception prévue à la règle « source ouverte » n'a plus lieu d'être. Réserve : source secondaire ; les deux
-    articles de presse régionale du même jour refusent l'accès automatique et n'ont pas été lus.
-
-14. **`check-data`** :
+    La scène animée n'a pas la place d'une année par visage : elle ne liste que les sources d'avant 2025, avec la même règle
+    de date pour tous. Une source perdue garde son année.
+20. **Le contrôle est dans `check-data`**, que lancent la CI, le robot et le hook de commit. Il rend la Méthodo avec les
+    données du moment et la compare à un recomptage indépendant. Il ne lit pas la page sur le disque : elle date de la
+    génération précédente, et chaque mise à jour de France-Vote bloquerait le robot.
 
     | Cas | Résultat |
     |---|---|
-    | Ralliement sans nom, sans source, ou avec une source sans titre, éditeur, date ou page précise | erreur |
-    | Retrait sans aucune source | erreur |
-    | Champ `ralliement` absent (au lieu de `null`), motif inconnu, `verifieLe` absent | erreur |
-    | Motif `sans-annonce` avec un jour de retrait | erreur |
-    | Champ inconnu, dont l'ancienne `note` | erreur, avec le format attendu |
-    | Date illisible, inexistante, future (jour de Paris) ou source antérieure à 2025 | erreur |
-    | Source d'un ralliement antérieure au jour du retrait | erreur : un soutien antérieur n'est pas un ralliement |
-    | Personne encore en lice dans `candidats` (statut autre que « retiré ») | erreur |
-    | Personne présente deux fois dans `retires` | erreur |
-    | Personne soutenue qui n'est plus candidate | avertissement |
-    | « Aucun ralliement » vérifié il y a plus de 30 jours | avertissement |
-    | Candidat au statut « retiré » absent de la liste | avertissement |
+    | Un nombre ou une année de la rubrique diffère du recomptage | erreur |
+    | Phrase de la Méthodo qui donne une période de sources sans dire de quelle provenance elle parle (l'ancienne `meta.regle`, par exemple) | erreur, avec la phrase |
+    | Position relevée par le site avec une source d'avant 2025 | erreur, avec le candidat et la proposition |
+    | France-Vote : plus de source ancienne, nouvelle source ancienne, source sans date | le texte s'adapte, aucune erreur |
+    | France-Vote : date illisible | comptée comme « sans date », avertissement |
 
-    Chaque message nomme la personne. Les erreurs ne dépendent que de `retires` et du `statut` des candidats, qu'aucun robot
-    quotidien n'écrit : il ne peut pas se bloquer tout seul.
-
-15. **Les sources des retraits entrent dans le contrôle des adresses du lundi** (`inventaire`) et s'affichent par
-    `sourceHtml`, comme les autres : un article disparu est signalé, puis cité sans lien.
-
-16. **Méthodo**, « Un candidat se retire » : la définition du ralliement, le sens de « à notre connaissance », et le fait
-    qu'un jour incertain n'est pas affiché.
+    Aucune donnée écrite par le robot ne peut donc le bloquer.
 
 ## Commandes
 
 ```bash
-node scripts/check-data.mjs                     # données
-node --test tests/                              # tests
-node --test tests/accueil.test.mjs              # duels et nombre en lice
-node --test tests/retraits.test.mjs             # retraits
+node scripts/check-data.mjs                     # données, et texte de la Méthodo
+node --test tests/                              # tous les tests (41 s mesurées avant ce lot)
+node --test tests/ordre.test.mjs                # ordre et adresses de duel
+node --test tests/dates-sources.test.mjs        # Méthodo, années, contrôle
+node --test tests/comparateur.test.mjs          # colonnes
+node --test tests/boussole.test.mjs             # graphique
 node scripts/build-site.mjs                     # pages
-node scripts/verifier-rendu.mjs --rapide        # rendu (Playwright : absent ici, lancé par la CI sur la PR)
+node scripts/verifier-rendu.mjs --rapide        # rendu réel (Playwright : installé par la CI)
 ```
 
 ## Structure et style
 
-- `js/app.js` : rotation, accueil, Méthodo. `scripts/lib-retraits.mjs` : règle des retraits, fonctions pures.
-- `tests/accueil.test.mjs`, `tests/retraits.test.mjs` : `node:test`, comme les autres.
-- Noms, commentaires et messages en français. Exemple de message attendu :
+- `js/app.js` : ordre, boussole, comparateur, Méthodo. `css/style.css` : largeurs, seuil des noms.
+- `scripts/lib-periodes.mjs` : recomptage et contrôle du texte, fonctions pures appelées par `check-data.mjs`.
+- Un fichier de test par sujet, `node:test`, comme les autres. Noms, commentaires et messages en français.
 
   ```
-  retrait de Marine Tondelier : ralliement sans source précise et datée (voir README, « Documenter un retrait »)
+  Méthodo : « 120 positions d'avant 2025 » affichées, 134 dans les données (rubrique « De quand datent les sources »)
   ```
 
 ## Stratégie de test
 
-- Rotation : la vraie fonction de `js/app.js`, sur 2 à 31 personnes, cycles complets, et sur les données du site.
-- Règle des retraits : fonction pure, un cas par ligne du choix 14, puis `check-data` dans une copie temporaire du projet.
-- Rendu : `js/app.js` dans un DOM simulé, avec données fictives (nombre impair, liste officielle publiée, zéro retrait).
-- Mise en page réelle : `verifier-rendu.mjs`, en CI.
-- Aucun test ne fige un nombre de candidats ni un nom : ils changent chaque semaine.
+- **Fonctions pures** : ordre et placement des noms sur des populations fictives (1 à 31 candidats, dessins trop denses) ;
+  contrôle des périodes, un cas par ligne du choix 20.
+- **DOM simulé** : `js/app.js` avec les vraies données, puis avec le fichier mélangé.
+- **De bout en bout** : `check-data` dans une copie temporaire du projet, texte et données faussés tour à tour.
+- **Navigateur** : largeurs, tailles et chevauchements réels, dans `verifier-rendu.mjs`, en CI.
+- Aucun test ne fige un nombre de candidats, de positions, ni un nom.
 
 ## Critères de réussite
 
 | # | Critère | Vérification |
 |---|---|---|
-| C1 | Un même jour, personne n'apparaît deux fois ; toutes les personnes qui ont une page de duel sont là (toutes sauf une si leur nombre est impair) | `node --test tests/accueil.test.mjs`, 2 à 31 personnes |
-| C2 | Sur un cycle complet : même nombre de passages, même répartition des places, chaque duel aussi souvent. L'égalité à la première place sur une période courte est mesurée (choix 2), pas exigée : elle varie avec le nombre de personnes | idem |
-| C3 | Le résultat ne dépend ni de l'ordre du fichier, ni du bord, ni du nombre de mesures au-delà du seuil | idem : données mélangées, bords et mesures changés |
-| C4 | Même instant, fuseaux différents : même résultat ; il change à minuit à Paris, été comme hiver | idem, trois valeurs de `TZ` |
-| C5 | Page générée et navigateur : mêmes duels pour un même jour ; la date est affichée | idem (jour relu dans la page) ; `node scripts/verifier-rendu.mjs` en CI |
-| C6 | Chaque lien de duel mène à une page générée ; le bouton mène à `comparer/`, y compris sans JavaScript | idem, après `build-site` |
-| C7 | La phrase de règle est sur place et reste vraie si le nombre est impair ; la Méthodo dit la même chose ; l'ancre `duels` existe | idem ; `node scripts/build-site.mjs` |
-| C8 | Le nombre en lice est du texte fixe dans l'introduction, hors du bandeau, et suit les données et la liste officielle | idem |
-| C9 | À 375 × 667 px, animations désactivées : nombre visible en entier sans défiler | `node scripts/verifier-rendu.mjs`, en CI |
-| C10 | Les onze ont le même gabarit et au moins une source en lien, sur l'accueil et sur `candidats/` ; sans ralliement, la formule exacte du choix 12 | `node --test tests/retraits.test.mjs` |
-| C11 | `check-data` refuse un ralliement sans source, et chaque autre erreur du choix 14 | idem, dont de bout en bout |
-| C12 | Chaque source des retraits a été rouverte et dit ce que le site lui fait dire | relecture par l'agent `verificateur-sources` ; résultat noté dans `tasks/todo.md` |
-| C13 | Les sources des retraits sont dans l'inventaire des adresses | `node --test tests/liens.test.mjs` |
-| C14 | Mesures, positions, statuts et ordre des cartes inchangés ; aucune date de programme à refaire | `git diff origin/main -- data/` ne touche que `retires` et `pressentis` ; `node scripts/dater-programmes.mjs` n'écrit rien |
-| C15 | Tout est vert, pages régénérées | `node scripts/check-data.mjs` ; `node --test tests/` ; second `build-site` le même jour sans différence |
+| C1 | À 320, 375 et 1280 px, noms visibles sans action : tous ou aucun, sur l'accueil, `candidats/` et `statistiques/`, avec et sans JavaScript | `node scripts/verifier-rendu.mjs --rapide`, en CI |
+| C2 | Le placement rend tous les noms ou aucun, sans chevauchement (nom, point, trait), de 1 à 31 candidats ; deux exécutions identiques | `node --test tests/boussole.test.mjs` |
+| C3 | Données actuelles : les noms sont tous affichés à 1280 px ; quand ils sont masqués, la phrase du choix 3 est visible | idem pour le calcul ; `verifier-rendu` en CI |
+| C4 | Noms ≥ 12 px et axes ≥ 11 px à l'écran, à 320, 375 et 1280 px ; rien de coupé ni superposé, loupe et candidat choisi compris | `node scripts/verifier-rendu.mjs --rapide`, en CI |
+| C5 | 2, 3 et 4 candidats, à 320, 375, 768 et 1280 px : largeurs de colonne égales à 1 px près dans chaque tableau et dans les cartes, aucun contenu hors de sa case | idem |
+| C6 | Les tableaux du comparateur ont une disposition fixe et des colonnes de candidats sans largeur propre | `node --test tests/comparateur.test.mjs` |
+| C7 | Ordre conforme à la règle partout où il s'applique ; fichier de données mélangé : même ordre sur toutes les pages | `node --test tests/ordre.test.mjs` |
+| C8 | La phrase de la règle est à chaque endroit du choix 15 ; « ordre du fichier » n'est plus affiché nulle part | idem |
+| C9 | Chaque adresse de duel d'avant ce lot existe encore, avec le contenu et le `canonical` de la nouvelle ; plan du site sans doublon | idem, après `node scripts/build-site.mjs` |
+| C10 | Les nombres de la Méthodo sont ceux des données, retirés exclus | `node --test tests/dates-sources.test.mjs` |
+| C11 | `check-data` échoue si le texte et les données se contredisent, et passe dans chaque cas France-Vote du choix 20 | idem, dont de bout en bout |
+| C12 | L'année est lisible, sans survol ni action, près de chaque position d'avant 2025, sur la fiche, le comparateur et les pages thème | idem ; scène animée : `verifier-rendu` en CI |
+| C13 | Mesures, positions, sources, biographies et `data/francevote.json` inchangés ; `.claude/` aussi | `git diff origin/main -- data/ .claude/` ne montre que `meta.regle` ; `node scripts/dater-programmes.mjs` n'écrit rien |
+| C14 | Tout est vert, pages régénérées | `node scripts/check-data.mjs` ; `node --test tests/` ; second `build-site` le même jour sans différence |
 
 ## Limites d'action
 
-- **Toujours** : branche dédiée, `check-data` et tests verts avant chaque commit, français avec accents, source ouverte
-  avant d'écrire une donnée.
-- **À demander** : nouvelle dépendance, changement d'un workflow, suppression d'une personne de la liste.
-- **Jamais** : modifier une mesure, une position, un statut ou l'ordre des cartes ; déduire un ralliement ; écrire une date
-  supposée ; éditer une page générée à la main ; affaiblir un contrôle existant.
+- **Toujours** : `check-data` et tests verts avant chaque commit, test écrit et vu rouge d'abord, français avec accents.
+- **À demander** : nouvelle dépendance, changement d'un workflow.
+- **Jamais** : modifier une mesure, une position, une source ou une biographie ; toucher à `.claude/` ; éditer une page
+  générée ; affaiblir un contrôle existant ; signaler une source ancienne par une couleur ou un adjectif.
 
 ## Risques
 
-1. **Les positions bougent.** Ségolène Royal pourrait annoncer un soutien d'un jour à l'autre ; François Ruffin a annoncé
-   consulter ses soutiens avant Noël, sans résultat trouvé au 24 décembre 2026. La recherche est à refaire
-   juste avant d'écrire les données ; la date de recherche est affichée et un rappel arrive après 30 jours.
-2. **L'accueil s'allonge** d'environ 380 px sur mobile, loin sous la liste des candidats. Assumé (choix 1).
-3. **375 px non mesurable ici.** D'après le CSS, l'introduction commence vers 350 px de haut, dans un écran de 667. À
-   confirmer par la CI ; un échec y bloque la PR.
-4. **Presse qui refuse les robots** : certaines sources peuvent rester « non vérifiables » au contrôle du lundi.
-5. **`.claude/skills/maj-programme`** décrit l'ancien ajout dans `retires`, et l'écriture y était refusée à la livraison
-   précédente. Le message de `check-data` donne le format ; le texte exact ira dans le compte rendu si le refus se répète.
-6. **`origin/main` n'a pas été actualisé** pendant la conception (accès réseau de git non autorisé). À vérifier avant la PR.
+1. **Rien n'est mesuré dans un vrai navigateur avant la CI.** Les largeurs du dessin et des textes sont estimées. C1, C4 et
+   C5 ne seront prouvés que par la CI de la pull request, et un échec la bloque.
+2. **Les noms peuvent disparaître du grand écran** quand d'autres candidats atteindront 15 positions sourcées (voir les
+   faits). C'est la règle « tous ou aucun » qui s'applique ; `verifier-rendu` le signale par un avertissement.
+3. **À égalité de proximité, l'ordre affiché change** : aujourd'hui, seule la fiche de Gabriel Attal est touchée parmi les
+   quatre plus proches (Bertrand passe devant Lisnard, tous deux à 81 %). Aucun pourcentage ne change.
+4. **La ligne ajoutée à la scène animée** prend de la hauteur, jusqu'à sept noms pour une question. Sur un petit téléphone,
+   la scène peut dépasser l'écran : avertissement existant, à relire dans la CI.
+5. **La règle 1 de CLAUDE.md** exige une source de 2025 ou 2026 pour toute position, ce que France-Vote ne respecte pas. La
+   documentation le précisera sans changer la règle.
+6. **`origin/main` n'a pas été actualisé** pendant la conception : à vérifier avant la pull request.
 
 ## Hors périmètre
 
-- Mesures, positions, statuts, ordre des cartes, questionnaire, sondage, mesure d'audience (exclus par la demande).
-- Seuil de 3 mesures pour une page de duel.
-- Étiquette de parti des anciens prétendants : Ségolène Royal est notée « Divers gauche », des sources la donnent PS.
-- Liste « Pourraient se déclarer » (`pressentis`), sans source elle non plus : même travail à faire, dans un autre lot.
-- Vocabulaire après le 1er tour (« en lice ») : à revoir avec le reste du site avant le scrutin.
+- Mesures, positions, sources, biographies, données France-Vote, questionnaire, `.claude/` (exclus par la demande).
+- Exclure les sources anciennes des calculs, ou les pondérer : ce serait changer la boussole.
+- Couleur d'un bord : c'est celle de son premier candidat dans le fichier. L'ordre alphabétique la changerait sans raison.
+- Contraste du texte blanc sur certaines couleurs de parti (`couleurTexte`) : calculé sous 4,5:1 pour 10 candidats en
+  lice sur 31.
+- Enregistrer la date de la source de chaque mesure : utile, mais 631 mesures à rouvrir.
 - Lancer `node --test tests/` en CI : dette connue, changement de workflow à décider par Angelo.
 
 ## Questions ouvertes
 
 Aucune ne bloque la construction.
 
-1. **Yaël Braun-Pivet** : tranché par Angelo le 24/12/2026, elle passe dans « Pourraient se déclarer ».
-2. **Titre « Ils ne sont plus en lice »** : à confirmer à la relecture.
+1. **À partir du 1er janvier 2027**, une source de 2027 est-elle admise ? CLAUDE.md et les consignes des mises à jour disent
+   « 2025 ou 2026 ». Le site écrira « depuis 2025 » ; la règle elle-même est à trancher par Angelo.
+2. **Pages de programme sans date** (choix 17) : le texte décrit les trois cas existants. À confirmer comme règle.
