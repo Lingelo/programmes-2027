@@ -20,12 +20,12 @@ Avant chaque commit : `node scripts/check-data.mjs` et `node --test tests/` vert
   - Dépendances : aucune
   - Fichiers : `scripts/lib-liens.mjs`, `tests/liens.test.mjs`
 
-- [ ] **T2 : reconnaître un PDF remplacé par une page, même après une redirection** (XS)
+- [x] **T2 : reconnaître un PDF remplacé par une page, même après une redirection** (XS)
   - Description : dans `classer`, lire l'extension sur l'adresse finale, avant de classer la redirection (choix 3).
   - Acceptation :
-    - [ ] Destination `.pdf` qui rend du HTML : `autre-format`, `vers` conservé, sur le même site comme sur un autre ;
+    - [x] Destination `.pdf` qui rend du HTML : `autre-format`, `vers` conservé, sur le même site comme sur un autre ;
       signalé par `aRelire` si la destination avait été relue (C5).
-    - [ ] Destination `.pdf` en vrai PDF ou sans type, et `.pdf` redirigé vers une page ordinaire ou un accueil : constat
+    - [x] Destination `.pdf` en vrai PDF ou sans type, et `.pdf` redirigé vers une page ordinaire ou un accueil : constat
       inchangé (C5).
   - Vérification : `node --test tests/liens.test.mjs`
   - Dépendances : T1
@@ -76,3 +76,5 @@ Avant chaque commit : `node scripts/check-data.mjs` et `node --test tests/` vert
 
 - **T1** : 7 tests vus rouges avant le correctif (404, 500, boucle, 307, autre format ou inconnu, chaîne complète, données
   réelles). `injoignable`, 404 sans redirection et retour à la normale passaient déjà : tests de garde. Après : 282 verts.
+- **T2** : 2 tests vus rouges avant le correctif. Après : 284 verts. Hors de `lib-liens.mjs`, aucun code ne lit les types de
+  constat (recherche dans `js/`, `templates/`, `scripts/`) : pas de page à régénérer.

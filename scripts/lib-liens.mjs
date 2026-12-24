@@ -59,11 +59,12 @@ export function classer({ url, code = null, vers = null, type = '', erreur = nul
   if ([401, 402, 403, 429].includes(code)) return rendre('non-verifiable');
   if (code >= 300 && code < 400) return rendre('redirection-illisible');
   if (code >= 400) return rendre('erreur');
+  // L'extension de l'adresse finale : un .pdf qui redirige vers une page ordinaire a pu devenir une page web
+  if (/\.pdf$/i.test(enUrl(ailleurs || url).pathname) && /^text\/html\b/i.test(type || '')) return rendre('autre-format');
   if (ailleurs) {
     if (siteDe(url) !== siteDe(ailleurs)) return rendre('autre-domaine');
     return rendre(estAccueil(ailleurs) ? 'accueil' : 'autre-page');
   }
-  if (/\.pdf$/i.test(enUrl(url).pathname) && /^text\/html\b/i.test(type || '')) return rendre('autre-format');
   return null;
 }
 

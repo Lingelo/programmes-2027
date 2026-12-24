@@ -50,6 +50,20 @@ test('C1 : un .pdf qui rend une page HTML = autre-format ; un vrai PDF ne donne 
   assert.equal(classer({ url, code: 200, vers: url, type: '' }), null);
 });
 
+test('après une redirection, c’est l’extension de l’adresse finale qui dit si un PDF est devenu une page', () => {
+  const ancien = 'https://exemple.fr/programme.pdf';
+  for (const url of [U, ancien]) for (const vers of ['https://exemple.fr/docs/programme-2027.PDF', 'https://autre.fr/programme-2027.pdf?v=2']) {
+    const normal = vers.includes('autre.fr') ? 'autre-domaine' : 'autre-page';
+    assert.deepEqual(classer({ url, code: 200, vers, type: HTML }), { constat: 'autre-format', code: 200, vers });
+    for (const type of ['application/pdf', '']) assert.equal(classer({ url, code: 200, vers, type }).constat, normal, `${vers}, type « ${type} »`);
+    assert.equal(classer({ url, code: 404, vers, type: HTML }).constat, 'erreur', 'une page d’erreur reste une erreur');
+  }
+  // Un PDF devenu légitimement une page web : le constat ne change pas
+  for (const [vers, attendu] of [['https://exemple.fr/programme', 'autre-page'], ['https://autre.fr/programme', 'autre-domaine'], ['https://exemple.fr/', 'accueil']]) {
+    assert.equal(classer({ url: ancien, code: 200, vers, type: HTML }).constat, attendu);
+  }
+});
+
 test('la destination n’est notée que si elle diffère de l’adresse demandée', () => {
   assert.deepEqual(classer({ url: U, code: 404, vers: U }), { constat: 'erreur', code: 404, vers: null });
   assert.deepEqual(classer({ url: U, code: 200, vers: 'https://exemple.fr/' }), { constat: 'accueil', code: 200, vers: 'https://exemple.fr/' });
@@ -275,6 +289,12 @@ test('aRelire, adresse déjà relue : la même page répond de nouveau après un
     assert.equal(constat.constat, attendu);
     assert.deepEqual(signaler(constat, '2027-01-04', { ...VERIFIEE, vers }), [], attendu);
   }
+});
+
+test('aRelire, adresse déjà relue : le PDF relu est remplacé par une page → signalé', () => {
+  const vers = 'https://exemple.fr/programme-2027.pdf', decision = { ...VERIFIEE, vers };
+  assert.match(signaler(classer({ url: U, code: 200, vers, type: HTML }), '2027-01-04', decision)[0]?.raison ?? '', /^autre-format \(200\) vers .*programme-2027\.pdf, constaté le 2027-01-04/);
+  assert.deepEqual(signaler(classer({ url: U, code: 200, vers, type: 'application/pdf' }), '2027-01-04', decision), []);
 });
 
 test('chaîne complète : la page relue meurt, elle est signalée ; relue ou rétablie, elle ne l’est plus', async () => {
