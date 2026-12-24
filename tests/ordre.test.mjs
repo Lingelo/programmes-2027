@@ -196,3 +196,59 @@ test('C7 : données structurées, pied de page, thèmes et plan du site : même 
   }
   assert.deepEqual(avant.duels, apres.duels);
 });
+
+test('C9 : deux candidats d’un même bord : la page existe aux deux adresses, avec le même contenu et la même adresse canonique', (t) => {
+  const site = generer(t, quelques);
+  const plan = [...site.lire('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  assert.equal(new Set(plan).size, plan.length, 'adresse en double dans le plan du site');
+  const ids = [...gardes], bord = (id) => actifs.find((c) => c.id === id).bord;
+  let memeBord = 0;
+  for (let i = 0; i < ids.length; i++) for (let j = i + 1; j < ids.length; j++) {
+    const adresses = [`${ids[i]}-vs-${ids[j]}`, `${ids[j]}-vs-${ids[i]}`];
+    const ecrites = adresses.filter((a) => site.duels.includes(a));
+    const auPlan = adresses.filter((a) => plan.some((u) => u.endsWith(`/comparer/${a}/`)));
+    assert.equal(auPlan.length, 1, `${adresses} : une seule adresse dans le plan du site`);
+    if (bord(ids[i]) !== bord(ids[j])) { assert.deepEqual(ecrites, auPlan); continue; }
+    memeBord++;
+    assert.equal(ecrites.length, 2, `${adresses} : une adresse a disparu`);
+    const [un, deux] = adresses.map((a) => site.lire(`comparer/${a}/index.html`));
+    assert.ok(un === deux, `${adresses} : contenus différents`);
+    assert.ok(un.match(/<link rel="canonical" href="([^"]+)"/)[1].endsWith(`/comparer/${auPlan[0]}/`));
+  }
+  assert.ok(memeBord >= 2, 'aucun duel dans un même bord : le test ne vérifie rien');
+});
+
+// ---------- Le comparateur ----------
+
+test('C7 : un même choix donne la même page, quel que soit l’ordre des clics ou de l’adresse', async () => {
+  const demande = (ids) => `(vueComparer(${JSON.stringify(ids.join(','))}), app.innerHTML)`;
+  const { ordre, a, b, panier, ajout } = await rendre({
+    ordre: `candidatsTries().map((c) => c.id).filter((id) => ${JSON.stringify(quatre)}.includes(id))`,
+    a: demande(quatre), b: demande([...quatre].reverse()),
+    panier: '(history.replaceState(null, "", URLS.accueil()), majTray(), document.getElementById("tray").innerHTML)',
+    ajout: '(vueComparer(), app.querySelectorAll("[data-sel][aria-pressed=true]")[0].click(), location.search)',
+  });
+  assert.ok(a === b, 'la page dépend de l’ordre de l’adresse');
+  const doc = document(a);
+  assert.deepEqual([...doc.querySelectorAll('#compare-cols .col__tete a')].map((x) => x.getAttribute('href').match(/candidat\/(.+)\/$/)[1]), ordre);
+  for (const table of doc.querySelectorAll('table.matrice')) if (table.querySelector('.th-cand')) {
+    assert.deepEqual([...table.querySelectorAll('thead .th-cand')].map((x) => compact(x.textContent)), ordre.map((id) => actifs.find((c) => c.id === id).nom));
+  }
+  assert.match(panier, new RegExp(`comparer/\\?c=${ordre.join(',')}"`));
+  assert.equal(ajout, `?c=${ordre.slice(1).join(',')}`, 'adresse après un clic');
+});
+
+test('comparateur plein : le premier choisi laisse sa place, et non le premier affiché', async () => {
+  const cinquieme = actifs.find((c) => !quatre.includes(c.id)).id;
+  const choix = await valeursCalculees({ extraction: `(${JSON.stringify([...quatre, cinquieme])}.forEach(basculerCompare), JSON.stringify(state.compare))` });
+  assert.deepEqual(choix, [...quatre.slice(1), cinquieme]);
+});
+
+test('C7 : le lien partagé et son titre suivent l’ordre du site', async () => {
+  const { partage, ordre } = await rendre({
+    ordre: `candidatsTries().filter((c) => ${JSON.stringify(quatre)}.includes(c.id)).map((c) => [c.id, c.nom])`,
+    partage: `(() => { let recu; navigator.share = (x) => { recu = x; }; state.compare = ${JSON.stringify([...quatre].reverse())}; partager(); return recu; })()`,
+  });
+  assert.equal(partage.title, `${ordre.map(([, nom]) => nom).join(' vs ')} — Programmes 2027`);
+  assert.ok(partage.url.endsWith(`?c=${ordre.map(([id]) => id).join(',')}`));
+});

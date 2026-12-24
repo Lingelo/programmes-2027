@@ -18,13 +18,13 @@ Avant chaque commit : `node scripts/check-data.mjs` et `node --test tests/` vert
   - Dépendances : aucune
   - Fichiers : `js/app.js`, `scripts/build-site.mjs`, `tests/ordre.test.mjs`
 
-- [ ] **T2 : adresses de duel conservées, comparateur dans l'ordre du site** (S)
+- [x] **T2 : adresses de duel conservées, comparateur dans l'ordre du site** (S)
   - Description : `duelIds` et `choisisTries` ; pour deux candidats d'un même bord, page complète aussi à l'adresse inversée,
     `canonical` vers la nouvelle, hors plan du site (choix 13 et 14).
   - Acceptation :
-    - [ ] Relever les 325 adresses de duel avant le changement : toutes existent après, avec le contenu de la nouvelle (C9).
-    - [ ] `comparer/?c=` dans n'importe quel ordre donne les mêmes colonnes ; panier et texte de partage dans le même ordre.
-    - [ ] Aucun doublon dans `sitemap.xml` ; durée de `build-site` et de `check-data` notée ci-dessous.
+    - [x] Relever les 325 adresses de duel avant le changement : toutes existent après, avec le contenu de la nouvelle (C9).
+    - [x] `comparer/?c=` dans n'importe quel ordre donne les mêmes colonnes ; panier et texte de partage dans le même ordre.
+    - [x] Aucun doublon dans `sitemap.xml` ; durée de `build-site` et de `check-data` notée ci-dessous.
   - Vérification : `node scripts/build-site.mjs`, puis `node --test tests/ordre.test.mjs`
   - Dépendances : T1
   - Fichiers : `js/app.js`, `scripts/build-site.mjs`, `tests/ordre.test.mjs`
@@ -119,3 +119,4 @@ Avant chaque commit : `node scripts/check-data.mjs` et `node --test tests/` vert
 
 ## Relevés de construction
 - T1 : la règle vaut aussi pour les anciens prétendants et les pressentis (listes sans bord : ordre alphabétique du nom). Deux tests de `retraits.test.mjs` attendaient l'ordre du fichier : seul l'ordre attendu change.
+- T2 : 325 adresses de duel d'avant ce lot, 0 absente ; 19 ont une nouvelle adresse canonique, avec le même contenu. Génération complète : 48,6 s pour 374 pages et 36 aux anciennes adresses ; `check-data` : 1,4 s (copie temporaire, 24/12/2026). Les pages du dépôt sont régénérées en T8.

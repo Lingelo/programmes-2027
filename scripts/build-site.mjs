@@ -165,6 +165,9 @@ for (let i = 0; i < principaux.length; i++) {
     const [a, b] = [principaux[i], principaux[j]];
     ajouter({
       chemin: `comparer/${a.id}-vs-${b.id}/`,
+      // Même bord : l'ordre des deux noms suivait l'ancien ordre du fichier. L'adresse inversée reste valable, avec la même
+      // page (donc le même « canonical ») ; elle n'est pas dans le plan du site.
+      alias: a.bord === b.bord ? `comparer/${b.id}-vs-${a.id}/` : null,
       titre: `${a.nom} ou ${b.nom} : comparatif des programmes 2027`,
       description: couper(`${nomComplet(a)} (${a.partiCourt}) ou ${nomComplet(b)} (${b.partiCourt}) : retraite, SMIC, impôts, nucléaire, immigration, Europe. Les programmes pour la présidentielle 2027 face à face, avec les sources.`, 158),
       priorite: '0.7', frequence: 'weekly',
@@ -346,9 +349,11 @@ for (const p of pages) {
     p.lastmod = html.match(p.lastmodDepuisPage)?.[1];
     if (!p.lastmod) throw new Error(`/${p.chemin} : date de mise à jour introuvable dans la page générée (route absente de js/app.js ?)`);
   }
-  const dest = p.chemin ? `${p.chemin}index.html` : 'index.html';
-  await mkdir(new URL('.', fichier(dest)), { recursive: true });
-  await writeFile(fichier(dest), html);
+  for (const chemin of [p.chemin, p.alias].filter((x) => x != null)) {
+    const dest = `${chemin}index.html`;
+    await mkdir(new URL('.', fichier(dest)), { recursive: true });
+    await writeFile(fichier(dest), html);
+  }
 }
 
 // Page 404 (GitHub Pages la sert pour toute adresse inconnue)
@@ -368,4 +373,4 @@ await writeFile(fichier('manifest.webmanifest'), JSON.stringify({
   icons: [{ src: `${BASE}img/icone-192.png`, sizes: '192x192', type: 'image/png' }, { src: `${BASE}img/icone-512.png`, sizes: '512x512', type: 'image/png' }],
 }, null, 2) + '\n');
 
-console.log(`${pages.length} pages générées (dont ${principaux.length * (principaux.length - 1) / 2} duels), sitemap.xml, robots.txt, 404.html.`);
+console.log(`${pages.length} pages générées (dont ${principaux.length * (principaux.length - 1) / 2} duels) et ${pages.filter((p) => p.alias).length} aux anciennes adresses de duel, sitemap.xml, robots.txt, 404.html.`);

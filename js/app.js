@@ -145,6 +145,10 @@ const comparerNomsComplets = (a, b) => { const nom = (s) => s.slice(s.indexOf(' 
 // Ordre canonique d'un duel : l'ordre du site
 const duelIds = (a, b) => [a, b].sort(comparerCandidats).map((c) => c.id);
 const lienDuel = (a, b) => URLS.duel(...duelIds(a, b));
+// Candidats du comparateur, dans l'ordre du site : un même choix donne la même page à tout le monde. state.compare garde
+// l'ordre des clics, qui ne sert qu'à basculerCompare (quand le comparateur est plein, le premier choisi sort).
+const choisisTries = () => state.compare.map(parId).filter(Boolean).sort(comparerCandidats);
+const lienChoisis = () => URLS.comparer(choisisTries().map((c) => c.id));
 
 // ---------- Photos (Wikipédia / Wikimedia Commons) ----------
 const PHOTO_TTL = 7 * 86400000;
@@ -908,7 +912,7 @@ function blocBoussoleFiche(c) {
   // Proximités : indépendantes de la boussole (au moins MIN_COMMUNES positions sourcées en commun).
   // Les plus éloignés ne reprennent jamais un des plus proches (liste courte quand peu de proximités sont calculables).
   const autres = f ? parProximite(c) : [];
-  const lienAvec = (x) => (estPrincipal(c) && estPrincipal(x) ? lienDuel(c, x) : URLS.comparer([c.id, x.id]));
+  const lienAvec = (x) => (estPrincipal(c) && estPrincipal(x) ? lienDuel(c, x) : URLS.comparer(duelIds(c, x)));
   const ligneProche = ({ x, p }) => `<a class="proche" href="${lienAvec(x)}" style="${styleCouleur(x)}" data-proche="${x.id}" data-p="${p}">${avatar(x, 'sm')}<span>${esc(x.prenom)} ${esc(x.nom)}</span><b>${p}&nbsp;%</b></a>`;
   const eloignes = autres.slice(Math.max(NB_VOISINS, autres.length - 3)).reverse();
   // Peu de proximités calculables (moins de 4 + 3) : « les plus proches » serait trompeur (un candidat à 30 % y figurerait).
@@ -1399,7 +1403,7 @@ function infoBoussole(cfg) {
   const voisins = avecBoussole().filter((x) => x.id !== c.id && Math.hypot(fvDe(x).boussole.eco - b.eco, fvDe(x).boussole.soc - b.soc) <= VOISINAGE);
   const ctx = cfg.contexte && cfg.contexte !== c.id ? parId(cfg.contexte) : null;
   const px = ctx ? proximite(ctx, c) : null;
-  const lienCmp = ctx && (estPrincipal(ctx) && estPrincipal(c) ? lienDuel(ctx, c) : URLS.comparer([ctx.id, c.id]));
+  const lienCmp = ctx && (estPrincipal(ctx) && estPrincipal(c) ? lienDuel(ctx, c) : URLS.comparer(duelIds(ctx, c)));
   return `<p class="bq__titre"><span class="pastille" style="background:${c.couleur}"></span><b>${esc(c.prenom)} ${esc(c.nom)}</b> ${pastilleParti(c)}</p>
     <p class="small">${lireBoussole(b)}</p>
     <p class="small">Calculée sur ${texteSourcees(nbSourceesDe(c))}.</p>
@@ -1882,7 +1886,7 @@ function vueComparer(param) {
     const ids = param.split(',').filter(parId).slice(0, MAX_COMPARE);
     if (ids.length) { state.compare = ids; ecrireCompare(); }
   }
-  const choisis = state.compare.map(parId).filter(Boolean);
+  const choisis = choisisTries();
   const themesDispo = d.themes.filter((t) => choisis.some((c) => c.propositions?.[t.id]?.length));
   if (!themesDispo.find((t) => t.id === state.themeCompare)) state.themeCompare = themesDispo[0]?.id || null;
   const notes = notesPerdues();
@@ -1941,7 +1945,7 @@ function vueComparer(param) {
 
   app.querySelectorAll('[data-sel]').forEach((b) => b.addEventListener('click', () => {
     basculerCompare(b.dataset.sel);
-    history.replaceState(null, '', URLS.comparer(state.compare));
+    history.replaceState(null, '', lienChoisis());
     vueComparer();
   }));
   app.querySelectorAll('[data-theme]').forEach((b) => b.addEventListener('click', () => {
@@ -2004,8 +2008,8 @@ function renderColonnes(choisis) {
 }
 
 async function partager() {
-  const url = new URL(URLS.comparer(state.compare), location.origin).href;
-  const noms = state.compare.map(parId).map((c) => c.nom).join(' vs ');
+  const url = new URL(lienChoisis(), location.origin).href;
+  const noms = choisisTries().map((c) => c.nom).join(' vs ');
   try {
     if (navigator.share) await navigator.share({ title: `${noms} — Programmes 2027`, url });
     else { await navigator.clipboard.writeText(url); alert('Lien copié !'); }
@@ -3016,10 +3020,10 @@ function vue404() {
 function majTray() {
   const tray = document.getElementById('tray');
   const route = routeCourante().route;
-  const choisis = state.compare.map(parId).filter(Boolean);
+  const choisis = choisisTries();
   if (!choisis.length || route === 'comparer') { tray.hidden = true; return; }
   tray.hidden = false;
-  tray.innerHTML = `<a class="btn btn--rouge" href="${URLS.comparer(choisis.map((c) => c.id))}">
+  tray.innerHTML = `<a class="btn btn--rouge" href="${lienChoisis()}">
     <span class="tray__avatars">${choisis.map((c) => avatar(c, 'sm')).join('')}</span>
     <span>COMPARER ! <small>${choisis.length}/${MAX_COMPARE}</small></span>
   </a>`;
