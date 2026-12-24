@@ -10,7 +10,7 @@ import { valeursCalculees } from '../scripts/lib-calculs.mjs';
 import { mesurerNoms } from '../scripts/lib-rendu.mjs';
 
 const calculer = (extraction) => valeursCalculees({ extraction: `JSON.stringify(${extraction})` });
-const dom = (html) => new JSDOM(html).window.document;
+const dom = (html) => JSDOM.fragment(html); // sans monter une page par dessin : dix fois plus rapide
 
 // ---------- Géométrie de contrôle ----------
 const CADRE = { l: 26, r: 274, t: 30, b: 278 };
@@ -158,6 +158,17 @@ test('choix 4 : la loupe nomme tous les candidats qu’elle montre', async () =>
   }
 });
 
+/** Chaque candidat mis en avant (contour) est nommé dans le dessin, ou la phrase dit que son nom manque. */
+function phraseJuste(doc, d, quoi) {
+  const absents = [...doc.querySelectorAll('[data-bp].bp--focus')].map((a) => a.dataset.bp).filter((id) => !d.avant.some((x) => x.id === id));
+  const phrase = doc.querySelector('.bq__sans-noms');
+  if (!absents.length) { assert.equal(phrase, null, `${quoi} : phrase alors que rien ne manque`); return 0; }
+  assert.ok(phrase, `${quoi} : ${absents} sans nom, et rien ne le dit`);
+  assert.deepEqual(phrase.dataset.sansNom.split(' ').sort(), absents.sort(), quoi);
+  for (const id of absents) assert.ok(phrase.textContent.includes(placesActuels.find((c) => c.id === id).nom), `${quoi} : ${id} absent de la phrase`);
+  return absents.length;
+}
+
 test('choix 6 : une fiche nomme toujours son candidat, même quand le lecteur en choisit un autre', async () => {
   const fiches = await calculer(`${JSON.stringify(placesActuels.map((c) => c.id))}.map((id) => {
     const cfg = { focus: [id], etiquettes: false, loupe: null };
@@ -167,10 +178,12 @@ test('choix 6 : une fiche nomme toujours son candidat, même quand le lecteur en
     assert.deepEqual(lireDessin(dom(seul)).avant.map((x) => x.id), [id]);
     sansDefaut(lireDessin(dom(seul)), id);
     assert.equal(dom(seul).querySelector('.bq__sans-noms'), null, 'rien n’est masqué : seul le candidat de la fiche est annoncé');
+    const [base] = lireDessin(dom(seul)).avant;
     for (const h of choix) {
       const d = lireDessin(dom(h));
-      assert.ok(d.avant.some((x) => x.id === id), id);
+      assert.deepEqual(d.avant.find((x) => x.id === id), base, `${id} : le nom de la fiche a bougé ou disparu`);
       sansDefaut(d, id);
+      phraseJuste(dom(h), d, id);
     }
   }
 });
@@ -190,6 +203,53 @@ test('choix 6 : comparateur : les noms des candidats comparés tous dans le dess
   assert.ok(complets > dessins.length * 0.7, `${complets} dessins nommés sur ${dessins.length}`);
 });
 
+test('choix 4 et 6 : comparateur : choisir un candidat n’enlève ni ne déplace aucun nom comparé, et la page dit quel nom manque', async () => {
+  const ids = placesActuels.map((c) => c.id), groupes = [];
+  ids.forEach((a, i) => ids.slice(i + 1).forEach((b) => groupes.push([a, b])));
+  for (let i = 0; i < ids.length; i++) groupes.push([0, 3, 7].map((k) => ids[(i + k) % ids.length]), [0, 1, 2, 3].map((k) => ids[(i + k) % ids.length]));
+  const dessins = await calculer(`${JSON.stringify(groupes)}.map((focus) => [null, ...avecBoussole().map((c) => c.id)].map((sel) => [sel, dessinBoussole({ focus, sel, etiquettes: false, loupe: null })]))`);
+  const bilan = { choisiNomme: 0, choisiAbsent: 0, pageMasquee: 0 };
+  dessins.forEach(([[, seul], ...choix], i) => {
+    const groupe = groupes[i], base = lireDessin(dom(seul)), trier = (xs) => [...xs].sort((a, b) => a.id.localeCompare(b.id));
+    phraseJuste(dom(seul), base, groupe.join());
+    if (!base.avant.length) bilan.pageMasquee++;
+    for (const [sel, h] of choix) {
+      const doc = dom(h), d = lireDessin(doc), quoi = `${groupe} + ${sel}`;
+      assert.deepEqual(trier(d.points), trier(base.points), quoi);
+      const page = d.avant.filter((x) => groupe.includes(x.id));
+      if (base.avant.length) assert.deepEqual(trier(page), trier(base.avant), `${quoi} : un nom comparé a bougé ou disparu`);
+      else assert.ok(d.avant.some((x) => x.id === sel), `${quoi} : la place est libre, le candidat choisi doit être nommé`);
+      sansDefaut(d, quoi);
+      const absents = phraseJuste(doc, d, quoi);
+      if (!groupe.includes(sel)) bilan[d.avant.some((x) => x.id === sel) ? 'choisiNomme' : 'choisiAbsent']++;
+      if (base.avant.length) assert.ok(absents <= 1, quoi);
+    }
+  });
+  assert.ok(bilan.choisiAbsent && bilan.pageMasquee && bilan.choisiNomme > 4 * bilan.choisiAbsent, `le test doit couvrir tous les cas : ${JSON.stringify(bilan)}`);
+});
+
+test('choix 4 : comparateur, vrai clic dans la liste : les deux noms comparés restent, même quand celui du candidat choisi ne tient pas', async () => {
+  // Trouvé en revue avec Mélenchon et Philippe comparés, puis Philippot choisi. Les cas sont cherchés dans les données du moment
+  const cas = await calculer(`(() => {
+    const ids = avecBoussole().map((c) => c.id), serres = [];
+    ids.forEach((a, i) => ids.slice(i + 1).forEach((b) => ids.forEach((sel) => {
+      if (sel !== a && sel !== b && dessinBoussole({ focus: [a, b], sel, etiquettes: false, loupe: null }).includes('data-sans-nom')) serres.push([a, b, sel]);
+    })));
+    return serres.filter((_, i) => i % Math.ceil(serres.length / 16) === 0).map(([a, b, sel]) => {
+      vueComparer(a + ',' + b);
+      const lire = () => app.querySelector('.bq__dessin').outerHTML, avant = lire();
+      app.querySelector('.bq__liste [data-bq-sel="' + sel + '"]').click();
+      return { a, b, sel, avant, apres: lire() };
+    });
+  })()`);
+  assert.ok(cas.length >= 8, `${cas.length} cas serrés : le test ne prouve plus rien`);
+  for (const { a, b, sel, avant, apres } of cas) {
+    const quoi = `${a}, ${b} + ${sel}`, d = lireDessin(dom(apres));
+    assert.deepEqual(d.avant, lireDessin(dom(avant)).avant, quoi);
+    assert.equal(phraseJuste(dom(apres), d, quoi), 1);
+  }
+});
+
 // ---------- Le seuil et la mesure dans le navigateur ----------
 
 test('choix 1 : sans @container, aucun nom ; le seuil de 430 px donne des noms de 12 px au moins', () => {
@@ -206,10 +266,20 @@ test('choix 1 : sans @container, aucun nom ; le seuil de 430 px donne des noms d
 
 test('C1, C4 : la mesure du navigateur détecte un nom manquant, une phrase absente, un texte trop petit ou superposé', async () => {
   const html = await calculer("(vueAccueil(), app.querySelector('.bq__dessin').outerHTML)");
+  // Comparateur : deux candidats comparés, un troisième choisi : une fois nommé, une fois sans place pour son nom
+  const [nomme, absent] = await calculer(`(() => {
+    const ids = avecBoussole().map((c) => c.id), vus = {};
+    for (const a of ids) for (const b of ids) for (const sel of ids) {
+      if (new Set([a, b, sel]).size < 3 || (vus.nomme && vus.absent)) continue;
+      const cas = { sel, html: '<div class="bq__dessin">' + dessinBoussole({ focus: [a, b], sel, etiquettes: false, loupe: null }) + '</div>' };
+      vus[cas.html.includes('data-sans-nom') ? 'absent' : 'nomme'] ??= cas;
+    }
+    return [vus.nomme, vus.absent];
+  })()`);
   const n = placesActuels.length;
   // Largeurs et styles fournis ici : le DOM simulé ne met rien en page
-  const mesurer = ({ visibles = () => true, phrase = false, echelle = 1.5, options = { attendu: 'tous-ou-aucun' }, deplacer = () => null }) => {
-    const w = new JSDOM(html, { pretendToBeVisual: true }).window, doc = w.document, noms = [...doc.querySelectorAll('.bp__noms--tous .bp__nom')];
+  const mesurer = ({ visibles = () => true, phrase = false, echelle = 1.5, options = { attendu: 'tous-ou-aucun' }, deplacer = () => null, dessin = html }) => {
+    const w = new JSDOM(dessin, { pretendToBeVisual: true }).window, doc = w.document, noms = [...doc.querySelectorAll('.bp__noms--tous .bp__nom, svg:not(:has(.bp__noms--tous)) .bp__nom')];
     const place = new w.Map([...doc.querySelectorAll('svg *')].map((e, i) => [e, { left: 10 + i * 20, top: 10, width: 15, height: 15 }]));
     const svg = doc.querySelector('svg.boussole');
     svg.getBoundingClientRect = () => ({ left: 0, top: 0, right: 1e5, bottom: 1e5, width: 300 * echelle, height: 1e5 });
@@ -232,6 +302,12 @@ test('C1, C4 : la mesure du navigateur détecte un nom manquant, une phrase abse
   assert.match(mesurer({ echelle: 1 }).problemes.join(), /Libérale → » en 10\.0 px \(11 px au moins\)/);
   assert.match(mesurer({ deplacer: (e, noms) => (e === noms[1] ? noms[0].getBoundingClientRect() : null) }).problemes.join(), /chevauche/);
   assert.match(mesurer({ visibles: () => false, phrase: true, options: { attendu: 'choisi', id: placesActuels[0].id } }).problemes.join(), /choisi mais pas nommé/);
+  const page = (cas, reste) => mesurer({ dessin: cas.html, options: { attendu: 'page', id: cas.sel }, ...reste }).problemes;
+  assert.deepEqual(page(nomme, {}), []);
+  assert.deepEqual(page(absent, { phrase: true }), [], 'le nom manque, et la page le dit');
+  assert.match(page(absent, { phrase: false }).join(), new RegExp(`« ${absent.sel} » mis en avant sans nom, et rien ne le dit`));
+  assert.match(page(nomme, { visibles: (i) => i !== 0 }).join(), /une partie seulement des candidats comparés/);
+  assert.match(page(nomme, { visibles: (i) => i === 2 }).join(), /mis en avant sans nom, et rien ne le dit/, 'le défaut trouvé en revue : seul le candidat choisi reste nommé');
 });
 
 test('la Méthodo dit la règle des noms : pour tous, ou pour aucun', async () => {

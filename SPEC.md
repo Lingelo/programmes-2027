@@ -66,12 +66,13 @@ Le succès : aucune différence de présentation entre candidats sans règle éc
    Le seuil est une règle CSS sur la largeur du dessin (*container query*) : il marche sans JavaScript. Un navigateur qui
    ne la connaît pas n'affiche aucun nom, jamais une partie.
 4. **Après une action** : le candidat choisi est nommé dans le dessin et dans le panneau. Son point est marqué par un
-   contour, sans grossir : les autres points et les autres noms ne bougent pas. Les points s'estompent, pas les
+   contour, sans grossir : les autres points et les autres noms ne bougent pas et ne disparaissent pas (choix 29). Les points s'estompent, pas les
    noms. La loupe, ouverte par le lecteur, nomme les candidats de la zone à toutes les largeurs : tous, ou aucun s'ils ne
    tiennent pas (le panneau les liste déjà).
 5. **Lisibilité** : noms de 12 px au moins et libellés d'axes de 11 px au moins, à l'écran, dès 320 px.
 6. **Même composant, même règle** sur `candidats/` et `statistiques/`. Sur une fiche et dans le comparateur, seuls les
-   candidats de la page sont mis en avant : c'est leur sujet. Une fiche nomme toujours le sien. Dans le comparateur, les
+   candidats de la page sont mis en avant : c'est leur sujet. Une fiche nomme le sien (vérifié pour les 14 candidats
+   placés ; si un jour il ne tient plus, la page le dit). Dans le comparateur, les
    deux à quatre noms sont tous dans le dessin, ou aucun ; dans tous les cas, ils sont listés juste dessous avec la couleur
    de leur point.
 
@@ -169,6 +170,29 @@ Le succès : aucune différence de présentation entre candidats sans règle éc
     « 22 mesures pour 2022 » y est daté du 21 juillet 2026 (3 positions de Marine Le Pen). Le site affiche donc 2026 et
     compte ces positions parmi les récentes. À signaler à France-Vote, pas à corriger ici.
 28. **Ordre** : la règle alphabétique vaut aussi pour les anciens prétendants et les personnes pressenties.
+
+### Corrections après la revue
+
+29. **Choisir un candidat n'enlève et ne déplace aucun nom déjà écrit.** Les noms de la page sont placés d'abord, puis figés ;
+    celui du candidat choisi prend la place qui reste. S'il n'y en a pas, une phrase le dit :
+
+    > Faute de place, le nom de Philippot n'est pas écrit dans le dessin : son point est entouré.
+
+    Calculé sur toutes les paires comparées et chaque troisième candidat (1 092 cas) :
+
+    | | Avant | Après |
+    |---|---|---|
+    | Les deux noms comparés disparaissent | 64 | 0 |
+    | Un nom comparé change de place | 148 | 0 |
+    | Aucun nom dans le dessin | 13 | 0 |
+    | Le candidat choisi n'est pas nommé dans le dessin | 13, sans le dire | 128, et la page le dit |
+
+    Trade-off : 64 de ces 128 noms tiendraient si l'on déplaçait les noms comparés. Écarté : un nom qui saute quand on
+    touche un autre point fait perdre le fil, et le panneau nomme déjà le candidat choisi.
+30. **Un nom qui manque mais que la page annonce n'est plus une erreur** de `verifier-rendu` : pour les candidats de la page,
+    c'est un avertissement. Sinon, une mise à jour de France-Vote qui place d'autres candidats bloquerait la publication.
+    Un nom qui manque sans être annoncé reste une erreur.
+31. **L'invitation à faire glisser** s'affiche si, et seulement si, le tableau dépasse son cadre, selon le nombre de candidats.
 
 ## Commandes
 

@@ -69,6 +69,8 @@ test('C7 : accents, majuscules, trait d’union, particule, homonymes', async ()
     'mêmes nom et prénom : résultat stable': [[b, 'Anne', 'Martin', '2'], [b, 'Anne', 'Martin', '1']],
   };
   for (const [nom, fictifs] of Object.entries(cas)) assert.deepEqual(await ranger(fictifs), fictifs.map((c) => c[3]).sort(), nom);
+  // Identifiants dans l'ordre inverse des prénoms : eux seuls ne donneraient pas ce résultat
+  assert.deepEqual(await ranger([[b, 'Anne', 'Martin', '3'], [b, 'Zoé', 'Martin', '1'], [b, 'Émile', 'Martin', '2']]), ['3', '2', '1'], 'homonymes : le prénom, pas l’identifiant');
 });
 
 test('C7 : les candidats réels suivent la règle, relue ici sans js/app.js', async () => {

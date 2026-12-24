@@ -341,8 +341,22 @@ main { display: block; max-width: 1100px; margin: 0 auto; padding: 22px 16px 120
    l'année passe alors sous la pastille. */
 .matrice--egale { --libelle: 146px; --mini: 206px; table-layout: fixed; min-width: calc(var(--libelle) + var(--n) * var(--mini)); }
 @media (max-width: 719px) { .matrice--egale { --libelle: 122px; --mini: 160px; } }
-.glisser { margin: 0 0 8px; }
-@media (min-width: 720px) { .glisser { display: none; } }
+/* Invitation à faire glisser : seulement quand le tableau dépasse son cadre. Seuil = --libelle + n × --mini + 6 px de
+   bordures (.matrice--egale, ci-dessus) : à changer avec ces largeurs ; verifier-rendu le contrôle. */
+.glisser { container-type: inline-size; margin: 0; }
+.bloc-indicatif .glisser { margin: 10px 10px 0; }
+.glisser span { display: none; padding-bottom: 8px; }
+@media (max-width: 719px) {
+  @container (max-width: 447.9px) { .glisser--2 span { display: block; } }
+  @container (max-width: 607.9px) { .glisser--3 span { display: block; } }
+  @container (max-width: 767.9px) { .glisser--4 span { display: block; } }
+}
+@media (min-width: 720px) {
+  @container (max-width: 563.9px) { .glisser--2 span { display: block; } }
+  @container (max-width: 769.9px) { .glisser--3 span { display: block; } }
+  @container (max-width: 975.9px) { .glisser--4 span { display: block; } }
+}
+@supports not (container-type: inline-size) { @media (max-width: 719px) { .glisser span { display: block; } } }
 .matrice--egale .col-libelle { width: var(--libelle); }
 .matrice--egale th, .matrice--egale td, .matrice--egale tbody th { min-width: 0; max-width: none; overflow-wrap: break-word; }
 .matrice--egale .th-cand, .matrice--egale .ref__source { white-space: normal; }

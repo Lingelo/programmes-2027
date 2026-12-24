@@ -39,12 +39,25 @@ export function mesurerColonnes(n) {
   return out;
 }
 
+/** Comparateur : « faites glisser » est affiché au-dessus d'un tableau si, et seulement si, ce tableau défile. */
+export function mesurerInvitation() {
+  const out = [];
+  document.querySelectorAll('#app details').forEach((d) => { if (d.querySelector('table')) d.open = true; });
+  document.querySelectorAll('.glisser').forEach((p, k) => {
+    const cadre = p.nextElementSibling, defile = cadre.scrollWidth > cadre.clientWidth + 1, invite = p.getBoundingClientRect().height > 0;
+    if (defile !== invite) out.push(`tableau ${k + 1} : ${defile ? 'défile sans que rien ne le dise' : 'invitation à faire glisser alors que tout est visible'} (${cadre.scrollWidth} px pour ${cadre.clientWidth})`);
+  });
+  return out;
+}
+
 /**
  * Boussole : noms visibles, tailles à l'écran, chevauchements. Seuls les textes rendus comptent : un nom masqué par le CSS
  * n'a pas de taille. Rend { visibles, places, problemes }.
  *   attendu : 'tous-ou-aucun' (accueil, candidats, statistiques, sans action du lecteur ; aussi la loupe) ;
  *             'choisi' (le candidat choisi par le lecteur est nommé, les autres tous ou aucun ; id : le candidat) ;
- *             'page' (fiche, comparateur : les candidats mis en avant, tous ou aucun, et listés dessous s'ils sont plusieurs).
+ *             'page' (fiche, comparateur : les candidats de la page, tous ou aucun, et listés dessous s'ils sont plusieurs ;
+ *             id : le candidat choisi en plus par le lecteur, s'il y en a un).
+ * Un candidat mis en avant peut manquer dans le dessin, à condition que la phrase le nomme (data-sans-nom).
  */
 export function mesurerNoms({ attendu, id = null, nomMin = 12, axeMin = 11 }) {
   const problemes = [];
@@ -61,13 +74,16 @@ export function mesurerNoms({ attendu, id = null, nomMin = 12, axeMin = 11 }) {
   const nommes = new Set(noms.map((n) => n.id)), manquants = points.filter((p) => !nommes.has(p.id)).map((p) => p.id);
   if (nommes.size !== noms.length) problemes.push('un candidat est nommé deux fois');
   const phrase = document.querySelector('.bq__sans-noms'), phraseVisible = !!phrase && rendu(phrase);
+  const annonces = new Set(phraseVisible ? (phrase.dataset.sansNom || '').split(' ') : []);
   if (attendu === 'page') {
-    const absents = points.filter((p) => p.avant && !nommes.has(p.id)), avant = points.filter((p) => p.avant);
+    const avant = points.filter((p) => p.avant && p.id !== id), absents = avant.filter((p) => !nommes.has(p.id));
+    const muets = points.filter((p) => p.avant && !nommes.has(p.id) && !annonces.has(p.id));
+    muets.forEach((p) => problemes.push(`« ${p.id} » mis en avant sans nom, et rien ne le dit`));
+    if (phraseVisible && points.every((p) => !p.avant || nommes.has(p.id))) problemes.push('« pas écrit dans le dessin » affiché alors que tous les noms y sont');
     if (absents.length && absents.length < avant.length) problemes.push(`une partie seulement des candidats comparés est nommée (sans nom : ${absents.map((p) => p.id).join(', ')})`);
-    if (avant.length === 1 && absents.length) problemes.push('le candidat de la fiche n\'est pas nommé');
     if (avant.length > 1 && [...document.querySelectorAll('.bq__legende li')].filter(rendu).length !== avant.length) problemes.push('liste des candidats comparés absente ou incomplète sous le dessin');
   } else {
-    if (attendu === 'choisi' && !nommes.has(id)) problemes.push(`« ${id} » choisi mais pas nommé dans le dessin`);
+    if (attendu === 'choisi' && !nommes.has(id) && !annonces.has(id)) problemes.push(`« ${id} » choisi mais pas nommé dans le dessin`);
     const seul = attendu === 'choisi' && nommes.size === 1;
     if (nommes.size && manquants.length && !seul) problemes.push(`une partie seulement des noms est visible (${nommes.size} sur ${points.length} ; sans nom : ${manquants.join(', ')})`);
     if (manquants.length && !phraseVisible) problemes.push('des noms sont masqués et rien ne le dit');

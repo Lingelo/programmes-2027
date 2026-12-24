@@ -44,6 +44,17 @@ for (const n of [2, 3, 4]) test(`C6 : ${n} candidats : disposition fixe, aucune 
   }
 });
 
+test('C5 : l’invitation à faire glisser apparaît quand le tableau dépasse son cadre, d’après les mêmes largeurs', () => {
+  const valeur = (bloc, nom) => +bloc.match(new RegExp(`--${nom}: (\\d+)px`))[1];
+  const grand = css.match(/\.matrice--egale \{[^}]*\}/)[0], petit = css.match(/@media \(max-width: 719px\) \{ \.matrice--egale \{[^}]*\}/)[0];
+  const zone = css.slice(css.indexOf('.glisser span'), css.indexOf('@supports not (container-type'));
+  const [, telephone, ordinateur] = zone.split('@media');
+  for (const [regles, largeurs] of [[telephone, petit], [ordinateur, grand]]) for (const n of [2, 3, 4]) {
+    const seuil = +regles.match(new RegExp(`max-width: ([\\d.]+)px\\) \\{ \\.glisser--${n} `))[1];
+    assert.equal(Math.ceil(seuil), valeur(largeurs, 'libelle') + n * valeur(largeurs, 'mini') + 6, `${n} candidats`);
+  }
+});
+
 test('C6 : les autres tableaux du site ne changent pas', async () => {
   for (const vue of ['vueStatistiques()', 'vueCandidatures()', `vueCandidat(${JSON.stringify(couverts[0].id)})`, `vueTheme(${JSON.stringify(themes[0].id)})`]) {
     const w = await rendre(vue);

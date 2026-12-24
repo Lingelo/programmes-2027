@@ -23,7 +23,7 @@ import { readFile, readdir } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { mesurerColonnes, mesurerNoms } from './lib-rendu.mjs';
+import { mesurerColonnes, mesurerInvitation, mesurerNoms } from './lib-rendu.mjs';
 import { PREMIER_JOUR } from './lib-retraits.mjs';
 
 const RACINE = fileURLToPath(new URL('../', import.meta.url));
@@ -454,8 +454,12 @@ for (const w of LARGEURS_TABLEAU) {
 }
 
 // Boussole : tous les noms ou aucun, aussi en mode --rapide. Sans action du lecteur, avec et sans JavaScript ; puis chaque
-// candidat choisi et chaque loupe ouverte, au plus petit et au plus grand écran ; enfin deux fiches et un comparateur.
+// candidat choisi et chaque loupe ouverte, au plus petit et au plus grand écran ; enfin deux fiches et deux comparateurs, où
+// choisir un candidat ne doit retirer aucun nom déjà écrit.
 const LARGEURS_NOMS = [320, 375, 768, 1280];
+const fichesNoms = fichesTableau.map((f) => f.split('/')[1]);
+// Cas trouvé en revue : choisir Philippot effaçait les deux noms. Écarté si l'un des deux n'est plus candidat
+const pairesNoms = [fichesNoms, ['melenchon', 'philippe']].filter((p) => p.every((id) => data.candidats.some((c) => c.id === id)));
 for (const w of LARGEURS_NOMS) {
   for (const js of [true, false]) {
     const ctx = await navigateur.newContext({ viewport: { width: w, height: 900 }, javaScriptEnabled: js });
@@ -465,6 +469,7 @@ for (const w of LARGEURS_NOMS) {
       if (js) await page.waitForFunction(() => document.documentElement.dataset.rendu, null, { timeout: 5000 }).catch(() => problemes.push(`${w} /${u} rendu jamais terminé`));
       await page.evaluate(() => document.fonts.ready);
     };
+    const cliquer = (selecteur) => page.evaluate((s) => document.querySelector(s).click(), selecteur);
     const noter = (u, quoi, r) => { for (const x of new Set(r.problemes)) problemes.push(`${String(w).padEnd(5)} /${u} boussole${js ? '' : ' sans JavaScript'}${quoi} : ${x}`); };
     for (const u of ['', 'candidats/', 'statistiques/']) {
       await ouvrir(u);
@@ -472,7 +477,6 @@ for (const w of LARGEURS_NOMS) {
       noter(u, '', r);
       if (w >= 768 && !r.visibles) avertissements.push(`${String(w).padEnd(5)} /${u} boussole : plus aucun nom sur grand écran (${r.places} candidats placés, dessin trop dense ?)`);
       if (u || !js || ![320, 1280].includes(w)) continue;
-      const cliquer = (selecteur) => page.evaluate((s) => document.querySelector(s).click(), selecteur);
       for (const id of await page.evaluate(() => [...document.querySelectorAll('.bq__liste [data-bq-sel]')].map((b) => b.dataset.bqSel))) {
         await cliquer(`.bq__liste [data-bq-sel="${id}"]`);
         noter(u, `, « ${id} » choisi`, await page.evaluate(mesurerNoms, { attendu: 'choisi', id }));
@@ -484,9 +488,20 @@ for (const w of LARGEURS_NOMS) {
         await cliquer('[data-bq-loupe="sortir"]');
       }
     }
-    if (js) for (const u of [...fichesTableau, `comparer/?c=${fichesTableau.map((f) => f.split('/')[1]).join(',')}`]) {
+    if (js) for (const u of [...fichesTableau, ...pairesNoms.map((p) => `comparer/?c=${p.join(',')}`)]) {
       await ouvrir(u);
-      noter(u, '', await page.evaluate(mesurerNoms, { attendu: 'page' }));
+      const seul = await page.evaluate(mesurerNoms, { attendu: 'page' });
+      noter(u, '', seul);
+      if (!seul.visibles) avertissements.push(`${String(w).padEnd(5)} /${u} boussole : les candidats de la page ne sont pas nommés dans le dessin, faute de place (la page le dit)`);
+      if (![320, 1280].includes(w)) continue;
+      const autres = await page.evaluate(() => [...document.querySelectorAll('.bq__liste [data-bq-sel]')].map((b) => b.dataset.bqSel).filter((id) => !document.querySelector(`[data-bp="${id}"].bp--focus`)));
+      for (const id of autres) {
+        await cliquer(`.bq__liste [data-bq-sel="${id}"]`);
+        const r = await page.evaluate(mesurerNoms, { attendu: 'page', id });
+        if (r.visibles < seul.visibles) r.problemes.push(`${seul.visibles} noms avant le choix, ${r.visibles} après`);
+        noter(u, `, « ${id} » choisi`, r);
+        await cliquer(`.bq__liste [data-bq-sel="${id}"]`);
+      }
     }
     await ctx.close();
   }
@@ -494,7 +509,8 @@ for (const w of LARGEURS_NOMS) {
 
 // Comparateur : colonnes égales à 2, 3 et 4 candidats, aussi en mode --rapide. Contenus inégaux exprès : les noms les plus
 // longs parmi les candidats couverts par France-Vote, et des candidats sans aucune position.
-const LARGEURS_COMPARATEUR = [320, 375, 768, 1280];
+// 600, 700 et 900 px : là où le tableau défile ou non selon le nombre de candidats.
+const LARGEURS_COMPARATEUR = [320, 375, 600, 700, 768, 900, 1280];
 {
   const couvertsFV = JSON.parse(await readFile(join(RACINE, 'data/francevote.json'), 'utf8')).candidats;
   const longs = data.candidats.filter((c) => couvertsFV[c.id]).sort((a, b) => b.nom.length - a.nom.length);
@@ -510,6 +526,7 @@ const LARGEURS_COMPARATEUR = [320, 375, 768, 1280];
       await page.waitForFunction(() => document.documentElement.dataset.rendu, null, { timeout: 5000 }).catch(() => problemes.push(`${etiquette} rendu jamais terminé`));
       await page.evaluate(() => document.fonts.ready);
       for (const x of new Set(await page.evaluate(mesurerColonnes, n))) problemes.push(`${etiquette} ${x}`);
+      for (const x of new Set(await page.evaluate(mesurerInvitation))) problemes.push(`${etiquette} ${x}`);
     }
     await page.close();
   }

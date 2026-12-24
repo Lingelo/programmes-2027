@@ -1247,7 +1247,8 @@ function etalerPoints(pts) {
 const TAILLE_NOM = { tous: 8.4, avant: 14.6 };
 const DISTANCES_NOM = [0, 6, 12, 20, 32, 46, 64, 86]; // du bord du point au nom ; au-delà de 0, un trait les relie
 const ESSAIS_NOMS = 3000;
-function placerNoms(points, { nommes, taille, essaisMax = ESSAIS_NOMS }) {
+// fixes : noms déjà placés (rendus par un appel précédent sur les mêmes points), que rien ne déplace ; le résultat les contient.
+function placerNoms(points, { nommes, taille, fixes = [], essaisMax = ESSAIS_NOMS }) {
   const ids = new Set(nommes);
   const cadre = { l: BQ.M + 2, r: BQ.W - BQ.M - 2, t: BQ.HAUT + 2, b: BQ.HAUT + BQ.L - 2 };
   const autour = (x, y, m) => ({ l: x - m, r: x + m, t: y - m, b: y + m });
@@ -1294,10 +1295,11 @@ function placerNoms(points, { nommes, taille, essaisMax = ESSAIS_NOMS }) {
   if (!listes.length || !listes[0].length) return [];
   // Le candidat qui a le moins d'emplacements d'abord ; impasse : retour au précédent
   const choix = [];
+  const libres = listes.map((l) => l.filter((e) => !fixes.some((f) => incompatibles(f, e))));
   let essais = 0;
   const chercher = (i) => {
-    if (i === listes.length) return true;
-    for (const e of listes[i]) {
+    if (i === libres.length) return true;
+    for (const e of libres[i]) {
       if (choix.some((c) => incompatibles(c, e))) continue;
       if (++essais > essaisMax) return false;
       choix.push(e);
@@ -1309,8 +1311,8 @@ function placerNoms(points, { nommes, taille, essaisMax = ESSAIS_NOMS }) {
   };
   if (!chercher(0)) return [];
   // Une place s'est peut-être libérée plus près : deux passes suffisent
-  for (let passe = 0; passe < 2; passe++) listes.forEach((l, i) => { choix[i] = l.find((e) => e === choix[i] || !choix.some((c, j) => j !== i && incompatibles(c, e))); });
-  return choix.map(({ z, ...nom }) => nom);
+  for (let passe = 0; passe < 2; passe++) libres.forEach((l, i) => { choix[i] = l.find((e) => e === choix[i] || !choix.some((c, j) => j !== i && incompatibles(c, e))); });
+  return [...fixes, ...choix];
 }
 
 // Loupe : une fenêtre carrée de la boussole { e0, s0, cote } (en unités −100…+100) agrandie à la taille du cadre.
@@ -1341,10 +1343,16 @@ function svgBoussole({ focus = [], choisi = null, etiquettes = false, fenetre = 
   const nommer = (ids, taille) => placerNoms(pts, { nommes: ids, taille });
   const tous = etiquettes && !fenetre ? nommer(pts.map((o) => o.id), TAILLE_NOM.tous) : [];
   const voulus = fenetre ? pts.map((o) => o.id) : [...enAvant];
-  let avant = nommer(voulus, TAILLE_NOM.avant);
-  // Pas la place pour tous : au moins le candidat de la fiche, ou celui que le lecteur vient de choisir
-  if (!avant.length) avant = nommer(focus.length === 1 ? focus : [choisi].filter((id) => ou.has(id)), TAILLE_NOM.avant);
-  Object.assign(sortie, { tous: tous.length > 0, manquants: voulus.length - avant.length, nommes: avant.length });
+  // Les candidats de la page d'abord (dans la loupe : tous ceux qu'elle montre), tous ou aucun ; puis le candidat choisi, là où il reste de la place. Le choisir n'enlève
+  // et ne déplace donc aucun nom déjà écrit. S'il ne tient pas, la page le dit (phraseNoms).
+  const page = focus.filter((id) => ou.has(id));
+  let avant = nommer(fenetre ? voulus : page, TAILLE_NOM.avant);
+  if (fenetre && !avant.length) avant = nommer(page, TAILLE_NOM.avant);
+  if (ou.has(choisi) && !avant.some((n) => n.id === choisi)) {
+    const avecChoisi = placerNoms(pts, { nommes: [choisi], taille: TAILLE_NOM.avant, fixes: avant });
+    if (avecChoisi.length) avant = avecChoisi;
+  }
+  Object.assign(sortie, { tous: tous.length > 0, nommes: avant.length, absents: voulus.filter((id) => !avant.some((n) => n.id === id)) });
   const groupe = (nom, places) => (places.length ? `<g class="bp__noms bp__noms--${nom}" aria-hidden="true">${places.map((n) => `<g data-bp-nom="${n.id}">${n.trait ? `<line x1="${n.trait.x1}" y1="${n.trait.y1}" x2="${n.trait.x2}" y2="${n.trait.y2}" class="bp__trait"/>` : ''}<text x="${n.x}" y="${n.y}" text-anchor="${n.ancre}" class="bp__nom${n.id === choisi ? ' bp__nom--choisi' : ''}">${esc(ou.get(n.id).c.nom)}</text></g>`).join('')}</g>` : '');
   const lesFocus = pts.filter((o) => estFocus(o.c)).map((o) => o.c);
 
@@ -1444,14 +1452,28 @@ function blocBoussole(id, { focus = [], contexte = null, etiquettes = false, lis
   </div>`;
 }
 
+// Des noms manquent dans le dessin : le dire, juste dessous. data-sans-nom : candidats mis en avant mais pas nommés
+function phraseNoms(cfg, { absents, nommes }) {
+  const paragraphe = (texte, ids = []) => `<p class="small bq__sans-noms"${ids.length ? ` data-sans-nom="${esc(ids.join(' '))}"` : ''}>${texte}</p>`;
+  const avant = cfg.loupe ? absents.filter((id) => id === cfg.sel || cfg.focus.includes(id)) : absents;
+  // « Faute de place, le nom de Philippot n'est pas écrit dans le dessin : son point est entouré. »
+  const noms = avant.map((id) => esc(de(parId(id).nom)));
+  const pasEcrits = noms.length > 1
+    ? `Faute de place, les noms ${noms.slice(0, -1).join(', ')} et ${noms.at(-1)} ne sont pas écrits dans le dessin&nbsp;: leurs points sont entourés.`
+    : noms.length ? `Faute de place, le nom ${noms[0]} n'est pas écrit dans le dessin&nbsp;: son point est entouré.` : '';
+  // Fiche, comparateur : seuls les candidats mis en avant sont annoncés
+  if (!cfg.loupe && !cfg.etiquettes) return avant.length ? paragraphe(pasEcrits, avant) : '';
+  if (cfg.loupe && !absents.length) return '';
+  // Tous les candidats : la phrase n'apparaît que si le dessin est trop petit pour leurs noms (style.css)
+  const suite = cfg.loupe || cfg.liste === 'aucune' ? 'Touchez un point.' : `Touchez un point, ou ${cfg.liste === 'ouverte' ? 'un nom dans' : 'ouvrez'} la liste des ${avecBoussole().length} candidats placés.`;
+  return paragraphe(`${nommes ? 'Autres noms masqués' : 'Noms masqués pour tous'}, faute de place. ${suite}${pasEcrits && ` ${pasEcrits}`}`, avant);
+}
+
 function dessinBoussole(cfg) {
   const sortie = {};
   const svg = svgBoussole({ focus: cfg.focus, choisi: cfg.sel, etiquettes: cfg.etiquettes, fenetre: cfg.loupe?.fenetre || null }, sortie);
   cfg.pts = sortie.pts;
-  // Des noms manquent : le dire. Avec « tous », la phrase n'apparaît que sur un petit dessin (style.css)
-  const masques = cfg.loupe ? sortie.manquants > 0 : cfg.etiquettes;
-  const suite = cfg.loupe || cfg.liste === 'aucune' ? 'Touchez un point.' : `Touchez un point, ou ${cfg.liste === 'ouverte' ? 'un nom dans' : 'ouvrez'} la liste des ${avecBoussole().length} candidats placés.`;
-  const phrase = masques ? `<p class="small bq__sans-noms">${sortie.nommes ? 'Autres noms masqués' : 'Noms masqués pour tous'}, faute de place. ${suite}</p>` : '';
+  const phrase = phraseNoms(cfg, sortie);
   // Comparateur : les noms, avec la couleur du point, même quand le dessin n'a pas la place de les écrire
   const compares = cfg.focus.length > 1 ? `<ul class="bq__legende">${cfg.focus.map(parId).map((c) => `<li><span class="pastille" style="background:${c.couleur}"></span>${esc(c.nom)}</li>`).join('')}</ul>` : '';
   return `<div class="bq__cadre${sortie.tous ? ' bq__cadre--noms' : ''}">${svg}${phrase}${compares}</div>`;
@@ -1696,7 +1718,7 @@ function blocPositionsComparees(choisis) {
       ${legendeNiveaux()}
       <p class="small" style="margin:0 0 10px">Positions sourcées en clair, avec leur source (↗) et l'année de cette source. <span class="indicatif-cle">Grisé, en pointillés</span>&nbsp;: lecture indicative de France-Vote, sans source publiée, qui n'entre dans aucun calcul. ${choisis.length === 2 ? (proxi.p != null ? `Proximité calculée sur ${plur(proxi.n, 'proposition')} où les deux ont une position sourcée.` : `Proximité non calculée&nbsp;: ${plur(proxi.n, 'proposition')} avec une position sourcée des deux côtés (il en faut ${MIN_COMMUNES}).`) : ''}</p>
       ${nbPrincipal ? `
-      ${GLISSER}<div class="matrice-wrap">
+      ${glisser(choisis.length)}<div class="matrice-wrap">
         ${tableau()}
           <tbody>${corps(auMoinsUne)}
           </tbody>
@@ -1706,7 +1728,7 @@ function blocPositionsComparees(choisis) {
       <details class="theme-bloc bloc-indicatif">
         <summary>${resteIndicatif ? titreIndicatives(nbReste) : `Propositions sans position sourcée (${nbReste})`}</summary>
         ${resteIndicatif ? noteIndicatives() : ''}
-        ${GLISSER}<div class="matrice-wrap">
+        ${glisser(choisis.length)}<div class="matrice-wrap">
           ${tableau()}
             <tbody>${corps((p) => !auMoinsUne(p))}
             </tbody>
@@ -1969,7 +1991,8 @@ function prop(p, c = null) {
 }
 
 // Téléphone : une seule colonne tient à côté des libellés, rien ne montrerait qu'il y en a d'autres
-const GLISSER = '<p class="mono small glisser">← faites glisser pour voir tous les candidats →</p>';
+// Affichée seulement si le tableau de n candidats est plus large que son cadre (style.css, .glisser)
+const glisser = (n) => `<p class="mono small glisser glisser--${n}"><span>← faites glisser pour voir tous les candidats →</span></p>`;
 // Début d'un tableau du comparateur : la même largeur pour chaque candidat, quel que soit son contenu. Seule la colonne
 // des libellés a une largeur (css, .matrice--egale) ; les autres se partagent le reste. À fermer par </table>.
 const debutTableau = (choisis, coin, { classe = '', sous = () => '' } = {}) => `<table class="matrice matrice--egale${classe && ` ${classe}`}" style="--n:${choisis.length}">
@@ -2011,7 +2034,7 @@ function vueComparer(param) {
 
     <section class="section">
       <h2 class="section-titre">En un coup d'œil ${aide('coup-d-oeil', 'D\'où viennent les résumés « en un coup d\'œil » ?')}</h2>
-      ${GLISSER}<div class="matrice-wrap">
+      ${glisser(choisis.length)}<div class="matrice-wrap">
         ${debutTableau(choisis, 'Enjeu')}
           <tbody>
             ${d.enjeux.map((e) => { const t = themeDEnjeu(e.id); return `<tr><th scope="row"${t ? ` class="th-theme" style="${styleTheme(t)}"` : ''}>${t ? picto(t) : ''}${esc(e.label)}${refEnTete(e.id)}</th>${choisis.map((c) => `<td>${celluleEnjeu(c, e, notes)}</td>`).join('')}</tr>`; }).join('')}
@@ -2066,7 +2089,7 @@ function blocChiffresCompare(choisis) {
   return `
     <section class="section">
       <h2 class="section-titre">En chiffres ${aide('statistiques', 'Comment sont calculées ces statistiques ?')}</h2>
-      ${GLISSER}<div class="matrice-wrap">
+      ${glisser(choisis.length)}<div class="matrice-wrap">
         ${debutTableau(choisis, 'Statistique', { classe: 'matrice--chiffres' })}
           <tbody>
             ${ligne('Programme', 'statut-programme', 'Que veut dire le statut du programme ?', (s, c) => tagProgramme(c))}
