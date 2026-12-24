@@ -79,6 +79,10 @@ test('choix 17 : les phrases que les données contredisent ont disparu', () => {
   const t = compact(new JSDOM(html).window.document.body.textContent);
   assert.doesNotMatch(t, /2025-2026|2025 ou 2026|Une source sans date n'est pas acceptée|avec une source datée qui correspond/);
   assert.match(t, /Il ne porte pas sur les sources choisies par France-Vote/, 'refus des adresses d’élections passées');
+  // Vrai pour les positions sourcées seulement : une lecture indicative n'a pas de source, et la scène animée n'écrit pas tout
+  assert.match(t, /à côté de chaque position sourcée, .*Dans la version animée .* nomme les sources les plus anciennes et celles sans date/);
+  assert.match(t, /Une lecture indicative n'a pas d'année/);
+  assert.match(t, /remplacé par la position correspondante de la grille, de France-Vote ou relevée par le site ; sa source peut être plus ancienne, ou ne pas être publiée/);
   assert.match(t, /c'est la date que France-Vote publie, sans correction/);
   assert.match(t, /Pour ce que relève le site, une page sans date n'est acceptée que si elle présente le programme 2027 du candidat/);
 });

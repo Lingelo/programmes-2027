@@ -1450,7 +1450,7 @@ function dessinBoussole(cfg) {
   cfg.pts = sortie.pts;
   // Des noms manquent : le dire. Avec « tous », la phrase n'apparaît que sur un petit dessin (style.css)
   const masques = cfg.loupe ? sortie.manquants > 0 : cfg.etiquettes;
-  const suite = cfg.loupe || cfg.liste === 'aucune' ? 'Touchez un point.' : `Touchez un point, ou ouvrez la liste des ${avecBoussole().length} candidats placés.`;
+  const suite = cfg.loupe || cfg.liste === 'aucune' ? 'Touchez un point.' : `Touchez un point, ou ${cfg.liste === 'ouverte' ? 'un nom dans' : 'ouvrez'} la liste des ${avecBoussole().length} candidats placés.`;
   const phrase = masques ? `<p class="small bq__sans-noms">${sortie.nommes ? 'Autres noms masqués' : 'Noms masqués pour tous'}, faute de place. ${suite}</p>` : '';
   // Comparateur : les noms, avec la couleur du point, même quand le dessin n'a pas la place de les écrire
   const compares = cfg.focus.length > 1 ? `<ul class="bq__legende">${cfg.focus.map(parId).map((c) => `<li><span class="pastille" style="background:${c.couleur}"></span>${esc(c.nom)}</li>`).join('')}</ul>` : '';
@@ -2353,9 +2353,9 @@ function activerQuiPenseQuoi() {
           <div class="qpq__colonnes" aria-hidden="true">${AXE_NIVEAUX.map((v) => `<div class="qpq__colonne qpq__colonne--${classeNiveau(v)}"><span class="qpq__entete" title="${NIVEAUX[v]}"><span class="qpq__entete-long">${NIVEAUX[v]}</span><span class="qpq__entete-court">${NIVEAUX_COURTS[v]}</span></span></div>`).join('')}</div>
           ${cands.map((c) => `<button type="button" class="qpq__v" data-id="${c.id}">${visage(c)}</button>`).join('')}
         </div>
-        <p class="qpq__anciennes"></p>
         <details class="qpq__sans"><summary></summary><ul class="qpq__visages qpq__visages--gris"></ul></details>
         <div class="qpq__info" aria-live="polite"></div>
+        <p class="qpq__anciennes"></p>
       </div>`;
   statique.hidden = true;
   statique.after(piste);
@@ -2865,11 +2865,11 @@ function vueMethodo() {
       <h3 id="dates-sources">De quand datent les sources</h3>
       <p>Cela dépend de qui les a choisies&nbsp;:</p>
       <ul>
-        <li data-periode="mesures"><strong>Mesures et résumés ${g('en un coup d\'œil')}</strong>&nbsp;: relevés par le site, d'après une source qui les attribue au candidat pour 2027&nbsp;: publiée depuis ${ANNEE_CAMPAGNE}, ou page de son programme 2027 sans date de publication. Ce point est vérifié à la lecture&nbsp;; le site n'enregistre que l'adresse. Dans le comparateur, un résumé manquant est remplacé par la position de France-Vote, dont la source peut être plus ancienne.</li>
+        <li data-periode="mesures"><strong>Mesures et résumés ${g('en un coup d\'œil')}</strong>&nbsp;: relevés par le site, d'après une source qui les attribue au candidat pour 2027&nbsp;: publiée depuis ${ANNEE_CAMPAGNE}, ou page de son programme 2027 sans date de publication. Ce point est vérifié à la lecture&nbsp;; le site n'enregistre que l'adresse. Dans le comparateur, un résumé manquant est remplacé par la position correspondante de la grille, de France-Vote ou relevée par le site&nbsp;; sa source peut être plus ancienne, ou ne pas être publiée.</li>
         <li data-periode="francevote"><strong>Positions reprises de France-Vote</strong>&nbsp;: ${agesFV}</li>
         <li data-periode="relevees"><strong>Positions relevées par le site</strong>&nbsp;: ${agesReleves}</li>
       </ul>
-      <p>L'année de la source est écrite à côté de chaque position reprise de France-Vote ou relevée par le site. Pour France-Vote, c'est la date que France-Vote publie, sans correction. ${g('Sans date')} veut dire qu'aucune date n'est connue. Un résumé du site n'a pas d'année, puisque sa date n'est pas enregistrée.</p>
+      <p>L'année de la source est écrite à côté de chaque position sourcée, sur les fiches, dans le comparateur et sur les pages thème. Dans la version animée de ${g('Qui pense quoi')}, une ligne sous les visages nomme les sources les plus anciennes et celles sans date&nbsp;; les autres dates s'affichent quand on touche un visage. Une lecture indicative n'a pas d'année, puisque sa source n'est pas publiée. Pour France-Vote, c'est la date que France-Vote publie, sans correction. ${g('Sans date')} veut dire qu'aucune date n'est connue. Un résumé du site n'a pas d'année, puisque sa date n'est pas enregistrée.</p>
       <h3>Source sans date, ou document plus en ligne</h3>
       <p>Pour ce que relève le site, une page sans date n'est acceptée que si elle présente le programme 2027 du candidat.</p>
       <p>Chaque lundi, un robot demande toutes les adresses citées, celles de France-Vote comme celles du site. Il relève celles qui répondent par une erreur ou qui mènent à une autre page. Chaque cas est ensuite relu&nbsp;; en attendant, le lien reste. Le robot ne retire jamais un lien lui-même.</p>

@@ -107,14 +107,14 @@ const sansDefaut = (d, quoi) => { for (const g of ['tous', 'avant']) assert.deep
 
 test('C3 : accueil, candidats et statistiques : tous les candidats placés ont leur nom pour un grand dessin', async () => {
   const pages = await calculer(`['vueAccueil', 'vueCandidatures', 'vueStatistiques'].map((v) => { eval(v)(); return app.querySelector('.bq__dessin').outerHTML; })`);
-  for (const html of pages) {
+  for (const [i, html] of pages.entries()) {
     const doc = dom(html), d = lireDessin(doc);
     assert.deepEqual(d.points.map((p) => p.id).sort(), placesActuels.map((c) => c.id).sort());
     assert.deepEqual(d.tous.map((x) => x.nom).sort(), placesActuels.map((c) => c.nom).sort());
     assert.deepEqual(d.avant, [], 'sans action, personne n’est mis en avant');
     sansDefaut(d, 'vue entière');
     const phrase = doc.querySelector('.bq__sans-noms').textContent.replace(/\s+/g, ' ').trim();
-    assert.equal(phrase, `Noms masqués pour tous, faute de place. Touchez un point, ou ouvrez la liste des ${placesActuels.length} candidats placés.`);
+    assert.equal(phrase, `Noms masqués pour tous, faute de place. Touchez un point, ou ${i === 2 ? 'un nom dans' : 'ouvrez'} la liste des ${placesActuels.length} candidats placés.`, 'la liste est déjà ouverte sur la page Statistiques');
   }
 });
 

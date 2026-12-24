@@ -111,7 +111,8 @@ Le succès : aucune différence de présentation entre candidats sans règle éc
     > - **Mesures et résumés « en un coup d'œil »** : relevés par le site, d'après une source qui les attribue au candidat
     >   pour 2027 : publiée depuis 2025, ou page de son programme 2027 sans date de publication. Ce point est vérifié à la
     >   lecture ; le site n'enregistre que l'adresse. Dans le comparateur, un résumé manquant est remplacé par la position
-    >   de France-Vote, dont la source peut être plus ancienne.
+    >   correspondante de la grille, de France-Vote ou relevée par le site ; sa source peut être plus ancienne, ou ne pas être
+    >   publiée.
     > - **Positions reprises de France-Vote** : France-Vote choisit ses sources, et certaines sont plus anciennes. Sur
     >   421 positions sourcées, 287 ont une source datée de 2025 ou après, 134 une source antérieure, la plus ancienne de
     >   1998. Le site les reprend telles quelles, et elles comptent dans les calculs. Une source ancienne montre ce qui
@@ -159,7 +160,8 @@ Le succès : aucune différence de présentation entre candidats sans règle éc
 22. **Largeurs du comparateur** (choix 8) : 206 px au moins par candidat dès 720 px, assez pour « Opposition nette ↗ 2022 ».
     Sur téléphone, 160 px : une colonne entière tient à côté des libellés dès 320 px, et l'année passe sous la pastille. Une
     phrase invite à faire glisser le tableau, sinon rien ne montrerait la deuxième colonne à 320 px.
-23. **Scène animée** (choix 19) : la ligne nomme aussi les sources sans date.
+23. **Scène animée** (choix 19) : la ligne nomme aussi les sources sans date. Elle est placée sous le panneau
+    d'information, pour ne jamais le pousser hors d'un petit écran ; `verifier-rendu` le contrôle.
 24. **Loupe** : « Loupe ×N » sort du dessin et passe dans la barre au-dessus.
 25. **Après le choix d'un candidat sur téléphone**, la phrase devient « Autres noms masqués, faute de place. »
 26. **Fiche** : si le nom d'un candidat choisi en plus ne tient pas, celui de la fiche reste, et le panneau donne l'autre.
@@ -234,8 +236,9 @@ node scripts/verifier-rendu.mjs --rapide        # rendu réel (Playwright : inst
    devient réel vers 18 candidats placés (voir les faits). C'est la règle « tous ou aucun » qui s'applique ; `verifier-rendu` le signale par un avertissement.
 3. **À égalité de proximité, l'ordre affiché change** : aujourd'hui, seule la fiche de Gabriel Attal est touchée parmi les
    quatre plus proches (Bertrand passe devant Lisnard, tous deux à 81 %). Aucun pourcentage ne change.
-4. **La ligne ajoutée à la scène animée** prend de la hauteur, jusqu'à sept noms pour une question. Sur un petit téléphone,
-   la scène peut dépasser l'écran : avertissement existant, à relire dans la CI.
+4. **La ligne ajoutée à la scène animée** prend de la hauteur, jusqu'à sept noms pour une question. Mesuré
+   dans Chromium : elle tient à l'écran à 360×640 et 375×667 tant qu'aucun visage n'est touché. À 320×568, la scène
+   dépasse l'écran sur 6 thèmes sur 8 même sans cette ligne ; la ligne y est coupée, et le panneau donne l'année du visage touché.
 5. **La règle 1 de CLAUDE.md** exige une source de 2025 ou 2026 pour toute position, ce que France-Vote ne respecte pas. La
    documentation le précisera sans changer la règle.
 6. **`origin/main` n'a pas été actualisé** (commande refusée sur ce poste) : si le robot a publié entre-temps, régénérer les

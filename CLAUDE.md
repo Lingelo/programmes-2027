@@ -47,7 +47,8 @@ Langue : tout (code, commentaires, commits, PR, textes du site) est en **frança
     `comparerCandidats` et `candidatsTries()` dans `js/app.js` ; ne jamais lire l'ordre du fichier de données pour afficher
     une liste. Seule phrase affichée : `REGLE_ORDRE`.
 15. **Même présentation pour tous** : sur la boussole, tous les noms ou aucun (`placerNoms`) ; dans le comparateur, des
-    colonnes de même largeur (`.matrice--egale`) ; l'année de la source à côté de chaque position, sans couleur ni alerte.
+    colonnes de même largeur (`.matrice--egale`) ; l'année de la source à côté de chaque position sourcée, sans couleur ni alerte
+    (scène animée : une ligne nomme les sources anciennes ou sans date).
 16. **Date des sources dans la Méthodo** : `check-data` compare le texte aux données (README, « Dire de quand datent les
     sources »). Ne jamais y écrire un nombre de positions à la main, ni une période sans dire pour quelle provenance.
 

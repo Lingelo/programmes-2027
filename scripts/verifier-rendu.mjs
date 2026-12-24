@@ -292,6 +292,8 @@ function etatQpq(annee) {
     const nom = x.querySelector('.qpq__nom').textContent, a = x.querySelector('.annee').textContent;
     if (Number(a) < annee && !lue.includes(`${nom} ${a}`)) out.push(`source ancienne non nommée : « ${nom} ${a} »`);
   }
+  // Sur un petit écran, la scène peut dépasser : la ligne passe après le panneau (nom, position, source), sans le pousser
+  if (ligne && ligne.getBoundingClientRect().top < piste.querySelector('.qpq__info').getBoundingClientRect().bottom - 1) out.push('la ligne des sources anciennes pousse le panneau d\'information vers le bas');
   const scene = piste.querySelector('.qpq__scene').getBoundingClientRect();
   if (scene.height > innerHeight + 1) out.push(`ALERTE : scène plus haute que l'écran (${Math.round(scene.height)} px)`);
   return out;
