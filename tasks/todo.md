@@ -64,14 +64,14 @@ Avant chaque commit : `node scripts/check-data.mjs` et `node --test tests/` vert
 
 ## Phase 3 : la mise en page
 
-- [ ] **T5 : des colonnes égales dans le comparateur** (M)
+- [x] **T5 : des colonnes égales dans le comparateur** (M)
   - Description : classe dédiée, `<colgroup>` et largeur minimale pour les trois tableaux ; contrôle dans le navigateur
     (choix 7 à 9).
   - Acceptation :
-    - [ ] Trois tableaux en disposition fixe, bloc replié compris, de 2 à 4 candidats ; aucune autre page touchée (C6).
-    - [ ] `verifier-rendu`, aussi en `--rapide` : 2, 3 et 4 candidats × 320, 375, 768 et 1280 px, écart de 1 px au plus, aucun
+    - [x] Trois tableaux en disposition fixe, bloc replié compris, de 2 à 4 candidats ; aucune autre page touchée (C6).
+    - [x] `verifier-rendu`, aussi en `--rapide` : 2, 3 et 4 candidats × 320, 375, 768 et 1280 px, écart de 1 px au plus, aucun
       contenu hors de sa case, cartes « Thème par thème » comprises (C5).
-    - [ ] Un test montre que cette mesure détecte des colonnes inégales.
+    - [x] Un test montre que cette mesure détecte des colonnes inégales.
   - Vérification : `node --test tests/comparateur.test.mjs` ; exécution réelle par la CI
   - Dépendances : T2, T4
   - Fichiers : `js/app.js`, `css/style.css`, `scripts/verifier-rendu.mjs`, `tests/comparateur.test.mjs`
@@ -122,3 +122,4 @@ Avant chaque commit : `node scripts/check-data.mjs` et `node --test tests/` vert
 - T2 : 325 adresses de duel d'avant ce lot, 0 absente ; 19 ont une nouvelle adresse canonique, avec le même contenu. Génération complète : 48,6 s pour 374 pages et 36 aux anciennes adresses ; `check-data` : 1,4 s (copie temporaire, 24/12/2026). Les pages du dépôt sont régénérées en T8.
 - T3 : Contrôle du texte (scripts/lib-periodes.mjs) : 14 tests, dont un de bout en bout sur le vrai check-data. Suite complète : 300 réussis, 0 échec. « Chaque source est ouverte et lue » précisé : celles choisies par le site.
 - T4 : Playwright et Chromium installés sur ce poste (--no-save, package.json inchangé) : les contrôles navigateur tournent aussi ici. verifier-rendu --rapide vert sur une copie générée ; scène animée regardée à 375 px. La ligne de la scène nomme aussi les sources sans date. Suite complète : 306 réussis, 0 échec.
+- T5 : Largeurs mesurées dans Chromium (écart de 0 px) : 146 px de libellés et 206 px au moins par candidat dès 720 px ; 122 et 160 px sur téléphone, pour qu'une colonne entière tienne à côté des libellés dès 320 px. Conséquence : sur téléphone, l'année passe sous « Opposition nette ». Ajouts : invitation à faire glisser au-dessus des tableaux sur téléphone, et mots des libellés jamais coupés. Le contrôle navigateur a d'abord trouvé un vrai défaut : « Service-public ↗ » sortait de sa case. Suite complète : 311 réussis, 0 échec.

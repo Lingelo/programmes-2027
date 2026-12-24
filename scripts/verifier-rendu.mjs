@@ -9,7 +9,8 @@
 //  - le tableau des coordonnées qui, une fois ouvert, élargit la page ou garde sa dernière colonne cachée ;
 //  - à 375 px, le nombre de candidats en lice hors du premier écran de l'accueil ;
 //  - des duels du jour différents entre la page générée et le navigateur ;
-//  - « Qui pense quoi » : une source ancienne que la scène animée ne nomme pas, ou une scène qui saute d'une question à l'autre.
+//  - « Qui pense quoi » : une source ancienne que la scène animée ne nomme pas, ou une scène qui saute d'une question à l'autre ;
+//  - comparateur : des colonnes de candidats de largeurs différentes, ou un contenu hors de sa case.
 //
 // Usage :
 //   node scripts/verifier-rendu.mjs            (toutes les fiches, un duel sur six, pages principales, 4 largeurs)
@@ -21,6 +22,7 @@ import { readFile, readdir } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { mesurerColonnes } from './lib-rendu.mjs';
 import { PREMIER_JOUR } from './lib-retraits.mjs';
 
 const RACINE = fileURLToPath(new URL('../', import.meta.url));
@@ -445,6 +447,29 @@ for (const w of LARGEURS_TABLEAU) {
     for (const x of new Set(await page.evaluate(etatTableau))) problemes.push(`${etiquette} ${x}`);
   }
   await page.close();
+}
+
+// Comparateur : colonnes égales à 2, 3 et 4 candidats, aussi en mode --rapide. Contenus inégaux exprès : les noms les plus
+// longs parmi les candidats couverts par France-Vote, et des candidats sans aucune position.
+const LARGEURS_COMPARATEUR = [320, 375, 768, 1280];
+{
+  const couvertsFV = JSON.parse(await readFile(join(RACINE, 'data/francevote.json'), 'utf8')).candidats;
+  const longs = data.candidats.filter((c) => couvertsFV[c.id]).sort((a, b) => b.nom.length - a.nom.length);
+  const vides = data.candidats.filter((c) => !couvertsFV[c.id]).sort((a, b) => b.nom.length - a.nom.length);
+  const choix = [longs[0], vides[0], longs[1], vides[1]].filter(Boolean).map((c) => c.id);
+  if (choix.length < 4) problemes.push('comparateur : moins de quatre candidats à comparer, contrôle incomplet');
+  for (const w of LARGEURS_COMPARATEUR) {
+    const page = await navigateur.newPage({ viewport: { width: w, height: 900 } });
+    for (const n of [2, 3, 4]) {
+      const u = `comparer/?c=${choix.slice(0, n).join(',')}`;
+      const etiquette = `${String(w).padEnd(5)} /${u} :`;
+      await page.goto(ORIGINE + u, { waitUntil: 'networkidle' });
+      await page.waitForFunction(() => document.documentElement.dataset.rendu, null, { timeout: 5000 }).catch(() => problemes.push(`${etiquette} rendu jamais terminé`));
+      await page.evaluate(() => document.fonts.ready);
+      for (const x of new Set(await page.evaluate(mesurerColonnes, n))) problemes.push(`${etiquette} ${x}`);
+    }
+    await page.close();
+  }
 }
 
 // Accueil sans animation (prefers-reduced-motion) et sans JavaScript : la frise doit être entièrement dessinée

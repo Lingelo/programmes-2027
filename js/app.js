@@ -1079,7 +1079,7 @@ const dateSource = (src) => (anneeSource(src) === SANS_DATE ? SANS_DATE : dateFr
 // du lien : elle reste quand le document est perdu, avant la mention, qui se termine par le numéro de la note.
 function sourceEtAnnee(src, contenu, options) {
   const annee = `<span class="annee">${anneeSource(src)}</span>`, source = sourceHtml(src.url, contenu, { ...options, src });
-  return estPerdue(src.url) ? `${annee} ${source}` : `${source}&nbsp;${annee}`;
+  return estPerdue(src.url) ? `${annee} ${source}` : `<span class="source-annee">${source} ${annee}</span>`;
 }
 // Positions sourcées des candidats en lice, par provenance et par âge de source. Affichées dans la Méthodo, et recomptées
 // à part par scripts/lib-periodes.mjs (check-data).
@@ -1621,7 +1621,7 @@ function blocPositionsComparees(choisis) {
   // Les propositions où au moins un des candidats choisis a une position sourcée d'abord ;
   // celles où aucun n'en a sont regroupées dans un bloc replié (lectures indicatives seulement, ou rien).
   const auMoinsUne = (p) => choisis.some((c) => estSourcee(fvDe(c), p.id));
-  const tete = `<thead><tr><th scope="col">Proposition</th>${choisis.map((c) => `<th scope="col"><span class="th-cand">${avatar(c, 'sm')}${esc(c.nom)}</span><span class="th-nb small">${nbSourceesDe(c)}/${nb} sourcées</span></th>`).join('')}</tr></thead>`;
+  const tableau = () => debutTableau(choisis, 'Proposition', { classe: 'matrice--pos', sous: (c) => `<span class="th-nb small">${nbSourceesDe(c)}/${nb} sourcées</span>` });
   const corps = (filtre) => Object.entries(FV().themes).map(([tid, tlib]) => {
     const ps = FV().propositions.filter((p) => p.theme === tid && filtre(p));
     if (!ps.length) return '';
@@ -1639,9 +1639,8 @@ function blocPositionsComparees(choisis) {
       ${legendeNiveaux()}
       <p class="small" style="margin:0 0 10px">Positions sourcées en clair, avec leur source (↗) et l'année de cette source. <span class="indicatif-cle">Grisé, en pointillés</span>&nbsp;: lecture indicative de France-Vote, sans source publiée, qui n'entre dans aucun calcul. ${choisis.length === 2 ? (proxi.p != null ? `Proximité calculée sur ${plur(proxi.n, 'proposition')} où les deux ont une position sourcée.` : `Proximité non calculée&nbsp;: ${plur(proxi.n, 'proposition')} avec une position sourcée des deux côtés (il en faut ${MIN_COMMUNES}).`) : ''}</p>
       ${nbPrincipal ? `
-      <div class="matrice-wrap">
-        <table class="matrice matrice--pos">
-          ${tete}
+      ${GLISSER}<div class="matrice-wrap">
+        ${tableau()}
           <tbody>${corps(auMoinsUne)}
           </tbody>
         </table>
@@ -1650,9 +1649,8 @@ function blocPositionsComparees(choisis) {
       <details class="theme-bloc bloc-indicatif">
         <summary>${resteIndicatif ? titreIndicatives(nbReste) : `Propositions sans position sourcée (${nbReste})`}</summary>
         ${resteIndicatif ? noteIndicatives() : ''}
-        <div class="matrice-wrap">
-          <table class="matrice matrice--pos">
-            ${tete}
+        ${GLISSER}<div class="matrice-wrap">
+          ${tableau()}
             <tbody>${corps((p) => !auMoinsUne(p))}
             </tbody>
           </table>
@@ -1913,6 +1911,14 @@ function prop(p, c = null) {
   </div>`;
 }
 
+// Téléphone : une seule colonne tient à côté des libellés, rien ne montrerait qu'il y en a d'autres
+const GLISSER = '<p class="mono small glisser">← faites glisser pour voir tous les candidats →</p>';
+// Début d'un tableau du comparateur : la même largeur pour chaque candidat, quel que soit son contenu. Seule la colonne
+// des libellés a une largeur (css, .matrice--egale) ; les autres se partagent le reste. À fermer par </table>.
+const debutTableau = (choisis, coin, { classe = '', sous = () => '' } = {}) => `<table class="matrice matrice--egale${classe && ` ${classe}`}" style="--n:${choisis.length}">
+          <colgroup><col class="col-libelle">${'<col>'.repeat(choisis.length)}</colgroup>
+          <thead><tr><th scope="col">${coin}</th>${choisis.map((c) => `<th scope="col"><span class="th-cand">${avatar(c, 'sm')}<span>${esc(c.nom)}</span></span>${sous(c)}</th>`).join('')}</tr></thead>`;
+
 function vueComparer(param) {
   const d = state.data;
   if (param) {
@@ -1948,9 +1954,8 @@ function vueComparer(param) {
 
     <section class="section">
       <h2 class="section-titre">En un coup d'œil ${aide('coup-d-oeil', 'D\'où viennent les résumés « en un coup d\'œil » ?')}</h2>
-      <div class="matrice-wrap">
-        <table class="matrice">
-          <thead><tr><th scope="col">Enjeu</th>${choisis.map((c) => `<th scope="col"><span class="th-cand">${avatar(c, 'sm')}${esc(c.nom)}</span></th>`).join('')}</tr></thead>
+      ${GLISSER}<div class="matrice-wrap">
+        ${debutTableau(choisis, 'Enjeu')}
           <tbody>
             ${d.enjeux.map((e) => { const t = themeDEnjeu(e.id); return `<tr><th scope="row"${t ? ` class="th-theme" style="${styleTheme(t)}"` : ''}>${t ? picto(t) : ''}${esc(e.label)}${refEnTete(e.id)}</th>${choisis.map((c) => `<td>${celluleEnjeu(c, e, notes)}</td>`).join('')}</tr>`; }).join('')}
           </tbody>
@@ -2004,9 +2009,8 @@ function blocChiffresCompare(choisis) {
   return `
     <section class="section">
       <h2 class="section-titre">En chiffres ${aide('statistiques', 'Comment sont calculées ces statistiques ?')}</h2>
-      <div class="matrice-wrap">
-        <table class="matrice matrice--chiffres">
-          <thead><tr><th scope="col">Statistique</th>${choisis.map((c) => `<th scope="col"><span class="th-cand">${avatar(c, 'sm')}${esc(c.nom)}</span></th>`).join('')}</tr></thead>
+      ${GLISSER}<div class="matrice-wrap">
+        ${debutTableau(choisis, 'Statistique', { classe: 'matrice--chiffres' })}
           <tbody>
             ${ligne('Programme', 'statut-programme', 'Que veut dire le statut du programme ?', (s, c) => tagProgramme(c))}
             ${ligne('Mesures relevées', 'stat-mesures', 'Que comptent les mesures relevées ?', (s) => `<b>${s.mesures}</b> <span class="small">sur ${plur(s.themes, 'thème')}</span>`)}
