@@ -290,6 +290,14 @@ main { display: block; max-width: 1100px; margin: 0 auto; padding: 22px 16px 120
 .prop h4 { margin: 0; font-size: 1.02rem; }
 .prop p { margin: 4px 0 0; }
 .source { font-family: var(--mono); font-size: .75rem; color: var(--gris); text-decoration: underline; word-break: break-all; display: inline-block; margin-top: 4px; }
+/* Document plus en ligne : la source reste citée, en texte (pas de soulignement : ce n'est plus un lien) */
+.source-perdue, .pos__texte .source-perdue { font-family: var(--mono); font-size: .75rem; font-weight: 400; line-height: 1.4; color: var(--gris); text-transform: none; letter-spacing: 0; overflow-wrap: anywhere; }
+.panneau .source-perdue { color: #c9b77a; }
+.prop > .source-perdue { display: block; margin-top: 4px; }
+.appel-note { position: relative; font-family: var(--mono); font-size: .7rem; font-weight: 700; line-height: 1; margin-left: 2px; }
+.notes-perdues { margin: 10px 0 0; padding-left: 1.7em; font-family: var(--mono); font-size: .75rem; color: var(--gris); }
+.notes-perdues li + li { margin-top: 4px; }
+.documents-perdus code { overflow-wrap: anywhere; }
 .vide { font-family: var(--mono); font-size: .85rem; color: var(--gris); padding: 14px; }
 
 /* ---------- Comparateur ---------- */
@@ -558,8 +566,8 @@ body:has(> .tray:not([hidden])) .footer { padding-bottom: 110px; }
 .th-nb { display: block; font-family: var(--mono); font-weight: 400; text-transform: none; letter-spacing: 0; margin-top: 2px; }
 .bq__nb { opacity: .75; margin-left: 4px; white-space: nowrap; }
 .rep__n { opacity: .75; }
-.boussole-bloc { display: grid; gap: 18px; }
-@media (min-width: 720px) { .boussole-bloc { grid-template-columns: 300px 1fr; align-items: start; } .boussole-bloc--large { grid-template-columns: minmax(300px, 460px) 1fr; } }
+.boussole-bloc { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
+@media (min-width: 720px) { .boussole-bloc { grid-template-columns: 300px minmax(0, 1fr); align-items: start; } .boussole-bloc--large { grid-template-columns: minmax(300px, 460px) 1fr; } }
 .boussole { width: 100%; max-width: 460px; height: auto; display: block; }
 .boussole__fond { fill: var(--creme); stroke: var(--encre); stroke-width: 3; rx: 14; }
 .boussole__axe { stroke: var(--encre); stroke-width: 1.5; stroke-dasharray: 5 5; opacity: .5; }
@@ -836,7 +844,8 @@ body:has(> .tray:not([hidden])) .footer { padding-bottom: 110px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 /* ---------- Boussole interactive ---------- */
-.bq { display: grid; gap: 12px; }
+/* Colonne bornée (minmax(0, …)) : sinon le tableau des coordonnées, une fois ouvert, élargit la page au lieu de défiler */
+.bq { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
 .bq__dessin .boussole { margin: 0 auto; }
 /* Loupe */
 .bq__outils { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 8px; }
@@ -1017,6 +1026,7 @@ a.qpq__item:hover .visage { box-shadow: 0 0 0 3px var(--encre); }
 .qpq__autre-nb { font-family: var(--mono); font-size: .78rem; white-space: nowrap; }
 .qpq__autre-pos { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: .9rem; }
 .qpq__autre-pos .qpq__item { display: inline; min-width: 0; font-size: inherit; font-weight: 500; text-decoration: underline; }
+.qpq__autre-pos span.qpq__item { text-decoration: none; }
 .qpq__autres > .small { margin: 10px 0 0; }
 @media (min-width: 720px) {
   .qpq { padding: 30px 24px 22px; }

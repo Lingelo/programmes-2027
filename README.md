@@ -47,7 +47,7 @@ cd .. && python3 -m http.server 8080
 
 | Robot | Fréquence | Ce qu'il fait |
 |---|---|---|
-| `sync.yml` | 2 fois par jour | Lit Wikipédia et Wikidata : photos des nouveaux candidats, biographies, **parrainages** (Conseil constitutionnel, dès l'ouverture de la collecte début 2027), **liste officielle des candidats** (décision du Conseil constitutionnel, recherchée automatiquement de février à mai 2027), signale les nouveaux candidats déclarés repérés sur **Wikipédia et France-Vote** (`data/veille.json`, affiché sur le site), redéploie |
+| `sync.yml` | 2 fois par jour | Lit Wikipédia et Wikidata : photos des nouveaux candidats, biographies, **parrainages** (Conseil constitutionnel, dès l'ouverture de la collecte début 2027), **liste officielle des candidats** (décision du Conseil constitutionnel, recherchée automatiquement de février à mai 2027), signale les nouveaux candidats déclarés repérés sur **Wikipédia et France-Vote** (`data/veille.json`, affiché sur le site), redéploie. Le lundi matin et à chaque lancement manuel : contrôle les **adresses des sources** (`data/liens-controle.json`, voir « Relire les adresses de sources ») |
 | Tâche programmée claude.ai | chaque lundi, 11 h 23 | Une session Claude cherche les nouvelles annonces de programme (sources 2027 uniquement) et **ouvre une Pull Request à relire** (rien n'est publié sans validation humaine) |
 | `refresh-programmes.yml` | chaque lundi (optionnel) | Même travail via l'API Anthropic, seulement si le secret `ANTHROPIC_API_KEY` est configuré ; sinon il s'arrête sans rien faire |
 | `verifier.yml` | à chaque modification et pull request | Vérifie les données et **régénère les pages statiques** ; GitHub Pages (mode « Deploy from a branch », `main`, racine) publie ensuite |
@@ -133,6 +133,48 @@ node scripts/check-data.mjs           # refuse toute date qui diverge de meta.el
 ```
 
 L'image de partage de l'accueil affiche aussi le 1er tour : la régénérer avec `npm run og`.
+
+### Relire les adresses de sources
+
+Le robot **constate**, un humain **décide**, et seule la décision change le site.
+
+```
+controler-liens.mjs ──> data/liens-controle.json ──> relecture ──> data/liens-relus.json ──> affichage
+   (lundi matin)              (constats)             (humain)           (décisions)
+```
+
+Quand : à la tâche du lundi, dès que `check-data` affiche « à relire ». Qui : la personne ou la session qui prépare
+la PR ; le propriétaire du site relit avant la fusion.
+
+1. Ouvrir **chaque** adresse dans un navigateur et comparer avec le document cité : même titre, même éditeur, même
+   date, et la position y figure. Même exigence pour tous les candidats.
+2. Écrire la décision dans `data/liens-relus.json`, à l'adresse exacte :
+
+   ```jsonc
+   "https://exemple.fr/document.pdf": {
+     "decision": "perdue",            // le document n'est plus là : cité sans lien
+     "reluLe": "2026-12-24",
+     "constat": "Redirige vers l'accueil d'un autre site.",   // ce qui a été vu
+     "citation": { "titre": "…", "editeur": "…", "date": "2022-03-16" }   // éditeur obligatoire ; null si inconnu
+   },
+   "https://exemple.fr/ancienne-adresse": {
+     "decision": "verifiee",          // même document, adresse renommée : le lien reste
+     "reluLe": "2026-12-24",
+     "constat": "Même article, adresse renommée.",
+     "vers": "https://exemple.fr/nouvelle-adresse"            // recopier « vers » du constat
+   }
+   ```
+
+3. `node scripts/build-site.mjs`, puis `node scripts/check-data.mjs` (il refuse une page qui garde un lien vers un
+   document perdu).
+
+- Une erreur 404 ou 5xx peut être passagère : la revoir à un autre moment avant d'écrire `perdue`.
+- Au moindre doute, ne rien écrire : le lien reste et l'adresse reste « à relire ».
+- Une réponse 401, 402, 403 ou 429 (`nonVerifiables`) veut dire que le site refuse les robots, pas que le document est
+  perdu. Aucune décision n'est demandée, mais ces adresses méritent un coup d'œil dans un navigateur.
+- Une page remplacée par une autre à la même adresse n'est pas repérée. On peut écrire `perdue` sans constat du robot ;
+  `check-data` rappellera alors que l'adresse répond.
+- Ne jamais modifier `data/francevote.json` : signaler l'adresse à France-Vote.
 
 ## Avertissement
 

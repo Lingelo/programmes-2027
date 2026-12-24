@@ -1,5 +1,7 @@
 // Construction des biographies à partir de Wikipédia (résumé) et Wikidata (faits structurés).
-// Utilisé par sync-wikipedia.mjs (robot quotidien). Aucune dépendance.
+// Utilisé par sync-wikipedia.mjs (robot quotidien) ; le filtre des notes de Wikipédia sert aussi à check-data.mjs.
+
+import { JSDOM } from 'jsdom';
 
 const UA = 'programmes-2027/1.0 (https://github.com/lingelo/programmes-2027)';
 const pause = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -16,12 +18,6 @@ async function json(url) {
   return null;
 }
 
-const ENTITES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', '#160': ' ', '#39': "'" };
-const decoder = (s) => s
-  .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n))
-  .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
-  .replace(/&([a-z]+);/gi, (m, n) => ENTITES[n] ?? m);
-
 async function texte(url) {
   for (let essai = 1; essai <= 4; essai++) {
     try {
@@ -34,19 +30,62 @@ async function texte(url) {
   return null;
 }
 
+// ---------- Bandeaux de maintenance et notes d'homonymie ----------
+// Wikipédia place en tête d'article des messages destinés à ses contributeurs ou à la navigation. Ils ne disent rien
+// du candidat : on les retire d'abord par la structure de la page, puis par leur texte (second filet).
+const HORS_TEXTE = '.bandeau-container, .homonymie, .hatnote, .infobox, .infobox_v3, .navbox, table, figure, sup, style, script';
+
+// Tournures propres à ces messages. Volontairement étroites : un paragraphe qui parle d'un « article », d'une « guerre »
+// ou d'un site qui « redirige » doit être gardé. (Apostrophes ramenées à « ' » avant comparaison.)
+const NOTES_WIKIPEDIA = [
+  /^«[^»]+» redirige(nt)? ici\b/,
+  /^Pour (les|l'|un) (articles? )?homonymes?\b/,
+  /^Ne doi(t|vent) pas être confondu/,
+  /^Cet article\b/,
+  /^L'article doit être (relu|recyclé|vérifié|actualisé|réécrit)\b/,
+  /^Les contributeurs sont tenus de\b/,
+  /\bsous peine de blocage\b/,
+  /\bconditions d'utilisation de Wikipédia\b/,
+  /\b(neutralité|ton|mise en forme|admissibilité) de cet(te)? (article|section|biographie|page)\b/i,
+  /\bmerci de compléter l'article\b/i,
+];
+
+/** Vrai si le texte est un bandeau de maintenance ou une note d'homonymie de Wikipédia. Aussi utilisé par check-data. */
+export function estNoteWikipedia(texte) {
+  const t = String(texte ?? '').replace(/[’ʼ]/g, "'").replace(/\s+/g, ' ').trim();
+  return NOTES_WIKIPEDIA.some((motif) => motif.test(t));
+}
+
+/** Paragraphes de l'introduction (section 0) d'un article, sans bandeau, note, encadré ni appel de note. */
+export function paragraphesIntro(html) {
+  const doc = new JSDOM(html.split(/<section data-mw-section-id="1"/)[0]).window.document;
+  doc.querySelectorAll(HORS_TEXTE).forEach((e) => e.remove());
+  return [...doc.querySelectorAll('p')]
+    .map((p) => p.textContent.replace(/\s+/g, ' ').replace(/\s+([,.;)])/g, '$1').trim())
+    .filter((t) => t.length > 60 && !/[{}]|<|wt":/.test(t) && !estNoteWikipedia(t));
+}
+
+/** Retire des biographies déjà enregistrées (tous les candidats, retirés compris) les notes de Wikipédia ; rend leur nombre. */
+export function nettoyerBiographies(candidats, journal = console.log) {
+  let retires = 0;
+  for (const c of candidats) {
+    if (!Array.isArray(c.biographie?.paragraphes)) continue;
+    c.biographie.paragraphes = c.biographie.paragraphes.filter((p) => {
+      if (!estNoteWikipedia(p)) return true;
+      retires++;
+      journal(`Biographie ${c.id} : note de Wikipédia retirée : « ${p} »`);
+      return false;
+    });
+  }
+  return retires;
+}
+
 // Introduction complète de l'article (section 0), nettoyée
 async function introWikipedia(titre) {
   for (const host of ['fr.wikipedia.org', 'fr.m.wikipedia.org']) {
     const html = await texte(`https://${host}/api/rest_v1/page/html/${encodeURIComponent(titre)}`);
     if (!html) continue;
-    const section0 = html.split(/<section data-mw-section-id="1"/)[0];
-    const paragraphes = [...section0.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/g)]
-      .map((m) => decoder(m[1]
-        .replace(/<sup[\s\S]*?<\/sup>/g, '')
-        .replace(/<style[\s\S]*?<\/style>/g, '')
-        .replace(/<[^>]+>/g, ''))
-        .replace(/\s+/g, ' ').replace(/\s+([,.;)])/g, '$1').trim())
-      .filter((t) => t.length > 60 && !/[{}]|<|wt":/.test(t) && !/^(Pour les articles homonymes|Ne doit pas être confondu|Cet article)/.test(t));
+    const paragraphes = paragraphesIntro(html);
     if (!paragraphes.length) continue;
     // On garde l'intro dans la limite d'environ 1 400 caractères (paragraphes entiers)
     const garde = [];
@@ -163,7 +202,7 @@ export async function construireBio(titre) {
   const faits = await faitsWikidata(titre);
   if (!intro && !resume && !faits) return null;
   return {
-    paragraphes: intro || (resume?.texte ? [resume.texte] : []),
+    paragraphes: intro || (resume?.texte && !estNoteWikipedia(resume.texte) ? [resume.texte] : []),
     wikipedia: resume?.url || `https://fr.wikipedia.org/wiki/${encodeURIComponent(titre)}`,
     ...(faits || {}),
     majLe: new Date().toISOString().slice(0, 10),

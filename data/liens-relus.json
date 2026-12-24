@@ -1,0 +1,130 @@
+{
+  "adresses": {
+    "https://fr.news.yahoo.com/sport/pr%C3%A9sidentielle-2027-quitte-course-marine-102114449.html": {
+      "decision": "perdue",
+      "reluLe": "2026-12-24",
+      "constat": "Erreur 404 à chaque essai du 24/12/2026. Titre et date de l'article non retrouvés.",
+      "citation": {
+        "titre": null,
+        "editeur": "Yahoo",
+        "date": null
+      }
+    },
+    "https://lcp.fr/actualites/presidentielle-bernard-cazeneuve-officialise-son-soutien-a-la-candidature-de-raphael": {
+      "decision": "verifiee",
+      "reluLe": "2026-12-24",
+      "constat": "Même article, titre et adresse modifiés : « Présidentielle 2027: Bernard Cazeneuve officialise son soutien à la candidature de Raphaël Glucksmann », 18 décembre 2026.",
+      "vers": "https://lcp.fr/actualites/presidentielle-2027-bernard-cazeneuve-officialise-son-soutien-a-la-candidature-de"
+    },
+    "https://marine-oceans.com/actualites/presidentielle-tondelier-presente-ses-mesures-pour-travailler-mieux/": {
+      "decision": "verifiee",
+      "reluLe": "2026-12-24",
+      "constat": "Même dépêche AFP du 4 novembre 2026 sur un autre sous-domaine du site ; l'expérimentation de la semaine de 4 jours dans 200 entreprises y figure.",
+      "vers": "https://wp.marine-oceans.com/actualites/presidentielle-tondelier-presente-ses-mesures-pour-travailler-mieux/"
+    },
+    "https://natachapolony2027.fr/natacha-polony/ma-vision": {
+      "decision": "verifiee",
+      "reluLe": "2026-12-24",
+      "constat": "Le site de campagne a changé d'adresse (npolony.fr). Même page « Ma vision » : puissance industrielle « dans dix ans », chantier contre la corruption, respect des référendums.",
+      "vers": "https://www.npolony.fr/natacha-polony/ma-vision"
+    },
+    "https://nouspresident.fr/face-a-la-crise-du-logement-faire-sauter-le-verrou/": {
+      "decision": "verifiee",
+      "reluLe": "2026-12-24",
+      "constat": "Même texte sur le logement, adresse raccourcie : prêt à taux zéro doublé, abattement sur les plus-values supprimé, 200 000 logements par an.",
+      "vers": "https://nouspresident.fr/face-a-la-crise-du-logement/"
+    },
+    "https://rassemblementnational.fr/22-mesures": {
+      "decision": "perdue",
+      "reluLe": "2026-12-23",
+      "constat": "Ouverte dans un navigateur automatisé : l'adresse renvoie à l'accueil du Rassemblement national. Pour un robot, elle répond par une redirection (307) sans destination lisible.",
+      "citation": {
+        "titre": "22 mesures pour 2022",
+        "editeur": "Rassemblement national",
+        "date": "2026-07-21"
+      }
+    },
+    "https://speakoutsocialists.org/?p=31844": {
+      "decision": "verifiee",
+      "reluLe": "2026-12-24",
+      "constat": "Adresse courte du même article : candidature de Selma Labib, 21 juin 2026.",
+      "vers": "https://speakoutsocialists.org/france-2027-presidential-election-selma-labib-a-working-class-and-revolutionary-candidate-supported-by-gael-quirante/"
+    },
+    "https://www.assemblee-nationale.fr/15/pdf/propositions/pion1558.pdf": {
+      "decision": "verifiee",
+      "reluLe": "2026-12-24",
+      "constat": "Nouvelle adresse du même document, en PDF : proposition de loi constitutionnelle n° 1558 sur les référendums d'initiative citoyenne, déposée le 8 janvier 2019.",
+      "vers": "https://www.assemblee-nationale.fr/dyn/15/textes/l15b1558_proposition-loi.pdf"
+    },
+    "https://www.banquedesterritoires.fr/alimentation-les-hauts-de-france-sajoutent-la-liste-des-collectivites-qui-entendent-boycotter-les": {
+      "decision": "verifiee",
+      "reluLe": "2026-12-24",
+      "constat": "Même article sur le site Localtis de l'éditeur, même titre, 2 mars 2026.",
+      "vers": "https://localtis.banquedesterritoires.fr/bibliotheque-des-actualites/alimentation-les-hauts-de-france-sajoutent-la-liste-des-collectivites-qui-entendent-boycotter-les"
+    },
+    "https://www.debout-la-france.fr/projet/immigration/": {
+      "decision": "verifiee",
+      "reluLe": "2026-12-24",
+      "constat": "Même rubrique du projet, renommée « Immigration et assimilation » ; la suppression du droit du sol y figure.",
+      "vers": "https://www.debout-la-france.fr/projet/immigration-et-assimilation/"
+    },
+    "https://www.moneyvox.fr/impot/actualites/110673/140-milliards-economies-ce-quil-faut-retenir-de-intervention-de-marine-le-pen": {
+      "decision": "verifiee",
+      "reluLe": "2026-12-24",
+      "constat": "Même article, fin de l'adresse complétée : les « 140 milliards d'euros » nets d'ici 2032, 6 octobre 2026.",
+      "vers": "https://www.moneyvox.fr/impot/actualites/110673/140-milliards-economies-ce-quil-faut-retenir-de-intervention-de-marine-le-pen-a-assemblee-nationale"
+    },
+    "https://www.pcf.fr/introduction_de_fabien_roussel_securite_sociale": {
+      "decision": "verifiee",
+      "reluLe": "2026-12-24",
+      "constat": "Même texte, même titre et même date (2 octobre 2025) sur le nouveau site du PCF.",
+      "vers": "https://www.pcf.fr/posts/2TNrbmx3qeU8AbhS2h2HpC/80-ans-de-la-securite-sociale-introduction-de-fabien-roussel"
+    },
+    "https://www.pcf.fr/journee_industrie_fr": {
+      "decision": "verifiee",
+      "reluLe": "2026-12-24",
+      "constat": "Même discours, même titre et même date (21 mai 2025) sur le nouveau site du PCF.",
+      "vers": "https://www.pcf.fr/posts/2pKh8HX7HHh3CGWqRo8W98/une-nouvelle-industrialisation-pour-la-france-discours-de-fabien-roussel"
+    },
+    "https://www.pcf.fr/l_otan_c_est_la_guerre_et_la_corruption": {
+      "decision": "verifiee",
+      "reluLe": "2026-12-24",
+      "constat": "Même texte, même titre, signé le 22 octobre 2025, sur le nouveau site du PCF ; la sortie du commandement intégré y figure.",
+      "vers": "https://www.pcf.fr/posts/5mSML0yc0E8p4Y5t4Lf3hM/l-otan-c-est-la-guerre-et-la-corruption"
+    },
+    "https://www.publicsenat.fr/actualites/non-classe/cannabis-70-personnalites-appellent-a-legaliser-au-nom-du-pragmatisme-142235": {
+      "decision": "verifiee",
+      "reluLe": "2026-12-24",
+      "constat": "Même article, seule la rubrique change dans l'adresse ; même titre, 19 juin 2019.",
+      "vers": "https://www.publicsenat.fr/actualites/politique/cannabis-70-personnalites-appellent-a-legaliser-au-nom-du-pragmatisme-142235"
+    },
+    "https://www.publicsenat.fr/actualites/non-classe/sur-l-europe-marine-le-pen-a-t-elle-vraiment-change-202482": {
+      "decision": "verifiee",
+      "reluLe": "2026-12-24",
+      "constat": "Même article, seule la rubrique change dans l'adresse ; même titre, 14 avril 2022.",
+      "vers": "https://www.publicsenat.fr/actualites/politique/sur-l-europe-marine-le-pen-a-t-elle-vraiment-change-202482"
+    },
+    "https://www.publicsenat.fr/actualites/politique/je-suis-pret-bruno-retailleau-se-declare-candidat-a-lelection-presidentielle-2027": {
+      "decision": "verifiee",
+      "reluLe": "2026-12-24",
+      "constat": "Même annonce de candidature de Bruno Retailleau, article retitré par Public Sénat, 12 février 2026.",
+      "vers": "https://www.publicsenat.fr/actualites/politique/https-www-publicsenat-fr-actualites-politique-je-serai-le-president-de-lordre-de-la-justice-et-de-la-fierte-francaise-bruno-retailleau-se-declare-candidat-a-la-presidentielle-de-2027"
+    },
+    "https://www.unenouvelleenergie.fr/questions/quel-candidat-propose-le-cheque-education/": {
+      "decision": "verifiee",
+      "reluLe": "2026-12-24",
+      "constat": "Même page de questions-réponses, mise à jour le 11 décembre 2026 : le « chèque éducation » s'y appelle désormais « crédit scolarité », un financement public équivalent dans le public et le privé.",
+      "vers": "https://www.unenouvelleenergie.fr/questions/quel-candidat-propose-le-credit-scolarite/"
+    },
+    "https://xn--ambitionsant2022-mqb.fhf.fr/medias/ez-programme-2022-final6-compressed-623218e2a2ef4036050815.pdf": {
+      "decision": "perdue",
+      "reluLe": "2026-12-24",
+      "constat": "Redirige vers l'accueil d'un autre site (pourunerepubliquedelasante.fr), en maintenance le 23/12/2026 ; le PDF n'est plus servi.",
+      "citation": {
+        "titre": "Pour que la France reste la France — Mon programme",
+        "editeur": "Reconquête (document de campagne, hébergé par la Fédération hospitalière de France)",
+        "date": "2022-03-16"
+      }
+    }
+  }
+}

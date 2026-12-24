@@ -1,138 +1,166 @@
-# Tâches : le calendrier suit les nouvelles dates (11 et 25 avril 2027)
+# Tâches : sources ouvrables, biographies propres, tableau sur mobile
 
 Spec : `SPEC.md` · Plan : `tasks/plan.md`
 
 Avant chaque commit : `node scripts/check-data.mjs` et `node --test tests/` verts.
 
-## Phase 1 : une seule source, sans changer les dates
+## Phase 1 : tableau et biographies
 
-- [x] **T1 : le site lit tout le calendrier dans `meta.election`** (M)
-  - Description : ajouter à `meta.election` `convocationAuPlusTard`, `clotureParrainages` et
-    `sourceCloture`. Mettre provisoirement l'ancienne clôture (`2027-03-12`) et `2027-02-07` pour le décret
-    (70 jours avant le 18 avril). Créer `scripts/lib-calendrier.mjs` avec `dateFr`. Remplacer les dates en
-    dur de `js/app.js` (366, 373, 1593, 1632, 1633 et le commentaire 363-364), `scripts/build-site.mjs`
-    (185) et `scripts/og-images.mjs` (70). Texte d'ouverture : choix 4 de la spec.
+- [ ] **T1 : le tableau des coordonnées défile dans son cadre** (S)
+  - Description : ajouter à `verifier-rendu.mjs` un contrôle qui ouvre `.bq__table` (choix 16), le voir échouer,
+    puis borner la colonne de la boussole (choix 15) et rendre le cadre accessible au clavier.
   - Acceptation :
-    - [x] Test rouge puis vert : avec d'autres dates dans `meta.election`, la frise, la page Signatures et
-      l'encart d'une fiche suivent (jsdom, `valeursCalculees`).
-    - [x] Plus aucun repli de date dans `js/app.js` ; `parrainages.calendrier` n'y est plus lu.
-    - [x] `og-images.mjs` corrigé mais non exécuté.
-  - Vérification : `node --test tests/`
+    - [ ] Contrôle rouge sur l'ancien CSS, vert ensuite, à 320, 375, 768 et 1280 px (C13). Sans navigateur en local
+      (risque 4 de la spec) : laisser cette case ouverte et l'écrire dans le compte rendu.
+    - [ ] Dernière colonne lisible après défilement, non recouverte par la colonne collante des noms.
+    - [ ] Boussole et liste des candidats inchangées à 1280 px.
+  - Vérification : `node scripts/verifier-rendu.mjs --rapide`
   - Dépendances : aucune
-  - Fichiers : `data/candidats.json`, `js/app.js`, `scripts/lib-calendrier.mjs`, `scripts/build-site.mjs`,
-    `scripts/og-images.mjs`, `tests/calendrier.test.mjs`
+  - Fichiers : `scripts/verifier-rendu.mjs`, `css/style.css`, `js/app.js`
 
-- [x] **T2 : le robot des parrainages écrit le calendrier de la source** (S)
-  - Description : `sync-parrainages.mjs` lit `meta.election` et écrit
-    `calendrier: { convocationAuPlusTard, cloture }` dans chaque sortie. Le statut `cloture` se calcule
-    avec cette date. Mettre à jour le commentaire d'en-tête (ligne 4) si besoin.
+- [x] **T2 : la synchro retire les bandeaux de Wikipédia** (M)
+  - Description : `paragraphesIntro(html)` avec jsdom, `estNoteWikipedia(texte)` en second filet, résumé de
+    secours filtré, toutes les biographies enregistrées nettoyées à chaque synchro, candidats retirés compris (choix 11 et 12).
   - Acceptation :
-    - [x] Tests rouges puis verts pour les quatre cas de C5, avec `--sortie` temporaire et sans réseau
-      externe.
-    - [x] Dans le cas « source indisponible », les chiffres du précédent sont conservés ; seul le
-      calendrier change.
-  - Vérification : `node --test tests/`
-  - Dépendances : T1
-  - Fichiers : `scripts/sync-parrainages.mjs`, `scripts/lib-calendrier.mjs`, `tests/calendrier.test.mjs`
+    - [x] Extraits réels des cinq articles : le premier paragraphe est celui de la personne (C11).
+    - [x] Ni « Écouter », ni appel de note dans le texte.
+    - [x] Faux positifs : un paragraphe qui parle d'un « article », d'une « guerre » ou d'une adresse qui
+      « redirige » est conservé.
+    - [x] Même HTML, ancien et nouveau code : biographies saines identiques.
+  - Vérification : `node --test tests/bio.test.mjs`
+  - Dépendances : aucune
+  - Fichiers : `scripts/lib-bio.mjs`, `scripts/sync-wikipedia.mjs`, `tests/bio.test.mjs`
 
-- [x] **T3 : README et CLAUDE.md renvoient à la source** (XS)
-  - Description : remplacer les dates recopiées par un renvoi à `data/candidats.json` → `meta.election`.
-    Ajouter au README la procédure « Changer une date du calendrier », et à CLAUDE.md une ligne qui
-    interdit d'écrire ces dates ailleurs.
+- [x] **T3 : `check-data` refuse un bandeau, les cinq biographies sont corrigées** (S)
+  - Description : appeler `estNoteWikipedia` dans `check-data` (choix 13), puis appliquer le filtre aux données
+    enregistrées, sans réseau (choix 14).
   - Acceptation :
-    - [x] Aucune date du calendrier dans ces deux fichiers.
-    - [x] La procédure cite les commandes exactes de la spec.
-  - Vérification : outil Grep sur les deux fichiers ; relecture
-  - Dépendances : T1
-  - Fichiers : `README.md`, `CLAUDE.md`
+    - [x] `check-data` échoue sur les données actuelles en nommant les cinq candidats, puis passe (C12).
+    - [x] Une biographie sale enregistrée, passée par la synchro sans réseau, ne bloque pas `check-data`.
+    - [x] `git diff data/candidats.json` : cinq paragraphes retirés, rien d'autre (C14).
+  - Vérification : `node scripts/check-data.mjs` ; `node --test tests/bio.test.mjs` ; `git diff data/candidats.json`
+  - Dépendances : T2
+  - Fichiers : `scripts/check-data.mjs`, `data/candidats.json`, `tests/bio.test.mjs`
 
 ### Point de contrôle : après T1 à T3
-- [x] `node scripts/check-data.mjs` et `node --test tests/` verts
-- [x] Aucune date du calendrier en dur dans `js/`, `scripts/`, `templates/` (outil Grep) ; les trois dates
-  de période de `sync-liste-officielle.mjs` restent
-- [x] Dates affichées inchangées, sauf le texte d'ouverture
+- [x] `check-data` et tests verts ; tableau et biographies livrables seuls
 
-## Phase 2 : bascule
+## Phase 2 : constater et afficher
 
-- [x] **T4 : nouvelles dates et pages régénérées** (S, plus les pages générées)
-  - Description : mettre dans `meta.election` les quatre dates de la spec. Lancer
-    `node scripts/sync-parrainages.mjs`, puis `node scripts/build-site.mjs`.
+- [x] **T4 : classer les réponses et inventorier les adresses** (M)
+  - Description : `scripts/lib-liens.mjs`, fonctions pures puis `controler(...)` (choix 2 et 3).
   - Acceptation :
-    - [x] C1 : les quatre dates et les deux sources lues dans `meta.election` (pas de test figé, choix 11).
-    - [x] C3 : aucune ancienne date dans les sources ni dans les pages.
-    - [x] C8 : « 31 janvier 2027 » sur `signatures/` ; aucun texte ne dit le décret publié.
-    - [x] `candidats.json` ne change que dans `meta.election` ; `liste-officielle.json` intact.
-  - Vérification : `node --test tests/` ; `node scripts/check-data.mjs` ; outil Grep ; `git diff --stat`
-  - Dépendances : T1, T2, T3
-  - Fichiers : `data/candidats.json`, `data/parrainages.json`, `tests/calendrier.test.mjs`, pages générées
+    - [x] Un test par ligne du tableau du choix 2 (C1), dont le 3xx sans destination, classé `redirection-illisible`.
+    - [x] Inventaire complet et sans doublon (C2).
+    - [x] Serveur local : espacement d'une seconde, User-Agent, second essai, délai, boucle de redirections (C3).
+  - Vérification : `node --test tests/liens.test.mjs`
+  - Dépendances : aucune
+  - Fichiers : `scripts/lib-liens.mjs`, `tests/liens.test.mjs`
 
-### Point de contrôle : après T4
-- [x] Le site donne les bonnes dates : livrable même sans la phase 3
-
-## Phase 3 : le garde-fou
-
-- [x] **T5 : `check-data` refuse une date divergente dans les données et les sources** (M)
-  - Description : ajouter `controlerCoherence`, `controlerCopies` et `controlerSources` (portée, formats
-    et exceptions : choix 6 de la spec), puis les appeler dans `check-data.mjs`.
+- [x] **T5 : la commande `controler-liens` et le premier constat** (S)
+  - Description : lire les données, contrôler, écrire `data/liens-controle.json` seulement si un constat change,
+    afficher un rapport lisible. Options `--sortie` et `--adresses` pour les tests.
   - Acceptation :
-    - [x] Tests rouges puis verts : chaque cas de C6 sauf la page générée ; message avec fichier, ligne et
-      action.
-    - [x] C9 : pas d'erreur pour « 1er tour du 18 avril 2025 », « mesuré le 12/01/2027 » ou
-      `MENTIONS_MAJ = '2027-02-10'` dans le code, ni pour une date dans une mesure.
-    - [x] Liste officielle publiée (sans `periode`) : pas d'erreur.
-  - Vérification : `node --test tests/` ; `node scripts/check-data.mjs`
+    - [x] C4 : second passage identique sans écriture ; réseau coupé sans écriture ni échec.
+    - [x] Passage réel terminé ; adresse du RN classée `redirection-illisible` (à vérifier), PDF `fhf.fr` classé `autre-domaine`.
+  - Vérification : `node --test tests/liens.test.mjs` ; `node scripts/controler-liens.mjs`
   - Dépendances : T4
-  - Fichiers : `scripts/lib-calendrier.mjs`, `scripts/check-data.mjs`, `tests/calendrier.test.mjs`
+  - Fichiers : `scripts/controler-liens.mjs`, `data/liens-controle.json`, `tests/liens.test.mjs`
 
-- [x] **T6 : `check-data` refuse une page générée périmée** (M)
-  - Description : ajouter `controlerPages` (zones obligatoires et facultatives du choix 6) et l'appeler
-    dans `check-data.mjs`. Partir des pages présentes sur le disque, pas de `candidats.json`.
+- [x] **T6 : une source perdue est citée sans lien (forme complète)** (M)
+  - Description : charger `liens-relus.json`, écrire `sourceHtml`, l'utiliser aux endroits « forme complète » du
+    plan. Créer le fichier avec les deux adresses de la demande.
   - Acceptation :
-    - [x] Un candidat ajouté sans page générée ne produit pas d'erreur de calendrier.
-    - [x] Tests rouges puis verts : ancienne date dans le bandeau, la frise, `startDate`, la FAQ, la
-      Clôture ; zone obligatoire absente.
-    - [x] États futurs sans faux positif : collecte ouverte, clôture passée, entre les deux tours, après
-      l'élection.
-    - [x] C10 : durée de `check-data` mesurée et notée ici.
-  - Vérification : `node --test tests/` ; `node scripts/check-data.mjs`
-  - Dépendances : T5
-  - Fichiers : `scripts/lib-calendrier.mjs`, `scripts/check-data.mjs`, `tests/calendrier.test.mjs`
+    - [x] Fiche et page thème : plus de lien vers l'adresse perdue ; titre, éditeur, date et mention visibles.
+    - [x] Source de `candidats.json` : citation prise dans `liens-relus.json` ; titre ou date `null` non affichés.
+    - [x] Fichier absent ou illisible : affichage actuel (C7).
+  - Vérification : `node --test tests/affichage-sources.test.mjs`
+  - Dépendances : aucune
+  - Fichiers : `js/app.js`, `css/style.css`, `data/liens-relus.json`, `tests/affichage-sources.test.mjs`
 
-### Point de contrôle : après T5 et T6
-- [x] `check-data` vert sur le dépôt ; chaque divergence de C6 détectée
-
-## Phase 4 : preuve et clôture
-
-- [x] **T7 : preuve « un seul endroit » et vérification finale** (S)
-  - Description : test de bout en bout dans une copie temporaire du dépôt : autre calendrier dans
-    `meta.election`, `check-data` rouge, puis synchro et build, puis `check-data` vert. Dérouler ensuite
-    C1 à C11.
+- [x] **T7 : la forme compacte dans le comparateur et « Qui pense quoi »** (M)
+  - Description : mention et numéro dans une case, numéro seul sous un visage ; mention et citation complètes une
+    fois par document sous le tableau ou la question (choix 6).
   - Acceptation :
-    - [x] C7 vert ; durée du test mesurée et notée ici.
-    - [x] C4 : absence de navigateur Playwright signalée ; contrôle de rendu **non exécuté** (voir relevé).
-    - [x] C11 : périmètre conforme, tests existants inchangés.
-    - [ ] Écart avec `origin/main` vérifié ; s'il a avancé, `main` intégré, synchro et build relancés.
-      Si `git fetch` est refusé, l'écrire dans le compte rendu.
-  - Vérification : les quatre commandes de la spec ; `git diff --stat main`
+    - [x] Aucun type de page ne contient de lien vers une adresse perdue ; autres liens inchangés (C6).
+    - [x] Visage sans lien dans l'axe statique ; citation complète dans le panneau de la scène animée.
+    - [x] Calculs identiques avec et sans le fichier (C8).
+  - Vérification : `node --test tests/affichage-sources.test.mjs` ; `node scripts/verifier-rendu.mjs --rapide`
   - Dépendances : T6
-  - Fichiers : `tests/calendrier.test.mjs`, `tasks/todo.md`
+  - Fichiers : `js/app.js`, `css/style.css`, `tests/affichage-sources.test.mjs`
 
-### Point de contrôle final
-- [x] C1 à C11 passés en revue ; tout critère non prouvé est écrit comme tel
-- [x] Prêt pour `/kaizen:review` (lancé par l'usine)
+### Point de contrôle : après T4 à T7
+- [x] Tests verts ; les deux adresses de la demande ne sont plus des liens
 
-## Relevé du 23/12/2026
+## Phase 3 : relire et garder
 
-| # | Résultat |
-|---|---|
-| C1 | Lu dans `meta.election` : 2027-04-11, 2027-04-25, 2027-03-05, 2027-01-31, et les deux sources |
-| C2 | 401 pages régénérées (52 s), `check-data` vert |
-| C3 | Trois « 18 avril » restants dans les pages, tous « 18 avril 2017 » : date d'un entretien de L'Étudiant, cité comme source (fiche Asselineau, thème Éducation) |
-| C4 | **Partiel.** Page d'accueil générée : frise, en-tête et bandeau donnent 109 jours et visent le 11 avril. `verifier-rendu` non exécuté : pas de Chromium pour Playwright ici, installation refusée. La CI de la PR l'exécute |
-| C5 | 5 tests verts (les quatre cas, plus le fichier passé sans précédent) |
-| C6, C7, C9 | Prouvés par le test de bout en bout (environ 10 s) et les tests unitaires. Sur les fichiers d'avant la bascule, `check-data` retrouve chaque date en dur signalée dans la demande |
-| C8 | « 31 janvier 2027 » dans la page Signatures et sa FAQ, avec « doit paraître » : rien ne dit le décret publié |
-| C10 | `check-data` : 1,35 s, contre 1,12 s avant |
-| C11 | Conforme par rapport à `origin/main` local (la branche `main` locale est plus ancienne) |
+- [x] **T8 : relire toutes les adresses à vérifier** (M, surtout de la lecture)
+  - Description : ouvrir chaque adresse de `aVerifier`, comparer le document obtenu à celui qui est cité, écrire
+    une décision avec sa preuve (choix 5 et 8). Pour le RN, citer le constat d'Angelo du 23/12/2026.
+  - Acceptation :
+    - [x] Chaque adresse a une décision, ou figure dans le compte rendu avec la raison (C9).
+    - [x] Même exigence de preuve pour tous les candidats ; aucun titre, éditeur ou date inventé.
+    - [x] Erreurs 404 et 5xx revérifiées à un autre moment avant d'écrire « perdue ».
+  - Vérification : relecture de `data/liens-relus.json` ligne à ligne ; `aRelire` vide hors liste du compte rendu
+  - Dépendances : T5, T6
+  - Fichiers : `data/liens-relus.json`
 
-Écart réel avec `main` distant **non vérifié** : `git fetch` refusé. La référence locale `origin/main` n'a pas avancé.
+- [x] **T9 : `check-data` contrôle les liens relus, pages régénérées** (M, plus les pages générées)
+  - Description : `controlerRelus` (choix 10), branché dans `check-data` avec les pages déjà lues pour le
+    calendrier, puis `build-site`.
+  - Acceptation :
+    - [x] Un test par ligne du tableau du choix 10, erreur ou avertissement.
+    - [x] Aucune erreur quel que soit `liens-controle.json` (absent, illisible, nouvelle redirection sur une adresse
+      `verifiee`), ni si France-Vote retire ou change une source (C5).
+    - [x] `check-data` sous 20 s, durée notée ici.
+  - Vérification : `node --test tests/liens.test.mjs` ; `node scripts/build-site.mjs` ; `node scripts/check-data.mjs`
+  - Dépendances : T7, T8
+  - Fichiers : `scripts/lib-liens.mjs`, `scripts/check-data.mjs`, `tests/liens.test.mjs`, pages générées
+
+- [ ] **T10 : le robot contrôle les adresses le lundi** (S)
+  - Description : une étape dans `sync.yml`, après les synchros et avant `check-data` (choix 4). Les déclencheurs sont figés
+    par les tests : le créneau se lit avec `github.event.schedule`, le jour dans le script avec `date -u +%u`.
+  - Acceptation :
+    - [ ] Test : `continue-on-error`, `timeout-minutes`, ordre des étapes, passage du lundi matin et manuel (C5).
+      Écart : le garde-fou Kaizen refuse `continue-on-error`. À la place, le script se termine sans erreur si le réseau
+      est coupé ou après 8 minutes (testé). Une exception imprévue du script arrêterait la synchro du lundi : à trancher.
+    - [x] Tests existants des workflows non modifiés et verts.
+  - Vérification : `node --test tests/workflows.test.mjs`
+  - Dépendances : T9
+  - Fichiers : `.github/workflows/sync.yml`, `tests/workflows.test.mjs`
+
+- [ ] **T11 : la règle est publiée et la relecture documentée** (M)
+  - Description : Méthodo `#sources` (choix 9), une phrase sur le nettoyage dans « Photo et biographie », README
+    (« Relire les adresses de sources »), table des fichiers de CLAUDE.md, une étape dans le skill `maj-programme`.
+  - Acceptation :
+    - [x] La Méthodo ne dit plus que les liens ne sont pas vérifiés ; elle donne la règle, la limite et la liste (C10).
+    - [x] La procédure dit qui relit, quand, et comment écrire une décision (README et CLAUDE.md).
+    - [ ] Étape ajoutée au skill `maj-programme` : écriture dans `.claude/skills/` refusée en mode headless, texte
+      donné dans le compte rendu.
+  - Vérification : `node --test tests/affichage-sources.test.mjs` ; `node scripts/build-site.mjs` ; relecture
+  - Dépendances : T9
+  - Fichiers : `js/app.js`, `README.md`, `CLAUDE.md`, `.claude/skills/maj-programme/SKILL.md`,
+    `tests/affichage-sources.test.mjs`
+
+- [ ] **T12 : vérification finale** (S, plus les pages générées)
+  - Description : régénérer les pages, passer C1 à C15 en revue, noter ici les mesures.
+  - Acceptation :
+    - [x] Tous les critères vérifiés un par un ; ce qui n'a pas pu l'être est écrit.
+    - [x] `git diff --stat main` conforme au périmètre (C14).
+    - [ ] Écart avec `origin/main` vérifié (`git fetch` refusé : comparé à la dernière copie locale, c3cd76286) ; s'il a avancé, `main` intégré, nettoyage et build relancés.
+  - Vérification : `node scripts/build-site.mjs` ; `node scripts/check-data.mjs` ; `node --test tests/` ;
+    `node scripts/verifier-rendu.mjs`
+  - Dépendances : T1 à T11
+  - Fichiers : pages générées, `tasks/todo.md`
+
+## Mesures
+
+- Durée de `check-data` : 1,5 s (limite 20 s)
+- Durée de `controler-liens` : 571 adresses, 70 s puis 111 s (pause comptée depuis la fin de la requête) ; constats identiques
+- Adresses non tranchées et raison : le direct du Monde du 13/12/2026 (Marine Tondelier, retirée, aucune page publiée) :
+  l'adresse mène à la suite du même direct (« du 13 au 17 décembre »), où le passage sur le vote des Écologistes n'a
+  pas été retrouvé. Lien conservé
+- Adresses 401/403 à ouvrir dans un navigateur : 18, liste `nonVerifiables` de `data/liens-controle.json` (europe1.fr 8,
+  legifrance.gouv.fr 3, lejdd.fr 3, melenchon.fr 2, liberation.fr 1, archives.anticor.org 1)
+- Tests : 159 verts, 25 s
+- T6 et T7 dans un seul commit : une moitié seule aurait laissé des liens trompeurs dans le comparateur

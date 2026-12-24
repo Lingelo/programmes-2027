@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 // Vérifie la cohérence de data/candidats.json (lancé en CI avant chaque déploiement).
 import { readFile, readdir } from 'node:fs/promises';
-import { controlerCoherence, controlerCopies, controlerPages, controlerSources } from './lib-calendrier.mjs';
+import { estNoteWikipedia } from './lib-bio.mjs';
+import { controlerCoherence,controlerCopies, controlerPages, controlerSources } from './lib-calendrier.mjs';
+import { controlerRelus, inventaire } from './lib-liens.mjs';
 
 /** Chemins (relatifs à la racine) des fichiers dont le nom correspond au motif, dans ces dossiers et leurs sous-dossiers. */
 const fichiersSous = async (dossiers, motif) => (await Promise.all(dossiers.map(async (dossier) =>
@@ -63,6 +65,10 @@ for (const c of d.candidats) {
   }
   if (c.programme && !STATUTS_PROGRAMME.includes(c.programme)) erreurs.push(`${qui} : statut de programme inconnu « ${c.programme} » (attendu : ${STATUTS_PROGRAMME.join(' / ')})`);
   if (c.phares !== undefined && !Array.isArray(c.phares)) erreurs.push(`${qui} : « phares » doit être une liste`);
+  // Même filtre que la synchro (scripts/lib-bio.mjs), qui l'applique avant ce contrôle : le robot ne peut pas se bloquer.
+  for (const p of c.biographie?.paragraphes || []) {
+    if (estNoteWikipedia(p)) erreurs.push(`${qui} : la biographie contient une note interne de Wikipédia : « ${p.slice(0, 80)}… » (retirer ce paragraphe de « biographie.paragraphes »)`);
+  }
 
   // Règles d'harmonisation des fiches (candidats actifs seulement ; un candidat retiré garde son historique)
   if (c.statut === 'retiré') continue;
@@ -324,6 +330,24 @@ try {
   }
 } catch (e) { if (e.code !== 'ENOENT') erreurs.push(`data/reference.json illisible : ${e.message}`); }
 
+// Pages présentes sur le disque, sans déduire leur liste des candidats : la CI et le robot lancent check-data
+// avant build-site, quand un nouveau candidat n'a pas encore de page.
+const lire = (chemin) => readFile(new URL(`../${chemin}`, import.meta.url), 'utf8');
+const cheminsPages = ['index.html', '404.html', ...await fichiersSous(['candidat', 'candidats', 'theme', 'themes', 'comparer', 'signatures', 'statistiques', 'methodo', 'mentions-legales'], /(^|[\\/])index\.html$/)];
+const pages = await Promise.all(cheminsPages.map(async (chemin) => ({ chemin, html: await lire(chemin) })));
+
+// Adresses de sources : décisions de relecture (data/liens-relus.json) et constats du robot (scripts/lib-liens.mjs)
+try {
+  const lireJson = async (p) => { try { return JSON.parse(await lire(p)); } catch { return null; } };
+  const r = controlerRelus({
+    relus: await lireJson('data/liens-relus.json'),
+    controle: await lireJson('data/liens-controle.json'),
+    inventaire: inventaire({ candidats: d, francevote: await lireJson('data/francevote.json'), complements: await lireJson('data/positions-complementaires.json'), reference: await lireJson('data/reference.json') }),
+    pages,
+  });
+  erreurs.push(...r.erreurs); avertissements.push(...r.avertissements);
+} catch (e) { erreurs.push(`adresses de sources impossibles à contrôler : ${e.message}`); }
+
 // Calendrier de l'élection : meta.election est la seule source (scripts/lib-calendrier.mjs). Les copies des robots,
 // le code, la documentation et les pages générées ne doivent pas en diverger.
 try {
@@ -335,13 +359,9 @@ try {
   // Source elle-même fausse : inutile de lui comparer le reste, les messages se noieraient.
   if (!coherence.erreurs.length) {
     noter(controlerCopies({ election, parrainages: await lireJson('data/parrainages.json'), listeOfficielle: await lireJson('data/liste-officielle.json') }));
-    const lire = (chemin) => readFile(new URL(`../${chemin}`, import.meta.url), 'utf8');
     const textes = [...await fichiersSous(['js', 'scripts', 'templates', '.claude/skills', '.claude/agents'], /\.(js|mjs|html|md|json)$/), 'README.md', 'CLAUDE.md'];
     noter(controlerSources({ election, fichiers: await Promise.all(textes.map(async (chemin) => ({ chemin, texte: await lire(chemin) }))) }));
-    // Pages présentes sur le disque, sans déduire leur liste des candidats : la CI et le robot lancent check-data
-    // avant build-site, quand un nouveau candidat n'a pas encore de page.
-    const pages = ['index.html', '404.html', ...await fichiersSous(['candidat', 'candidats', 'theme', 'themes', 'comparer', 'signatures', 'statistiques', 'methodo', 'mentions-legales'], /(^|[\\/])index\.html$/)];
-    noter(controlerPages({ election, pages: await Promise.all(pages.map(async (chemin) => ({ chemin, html: await lire(chemin) }))) }));
+    noter(controlerPages({ election, pages }));
   }
 } catch (e) { erreurs.push(`calendrier de l'élection impossible à contrôler : ${e.message}`); }
 
