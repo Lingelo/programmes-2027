@@ -101,8 +101,10 @@ for (const c of d.candidats) {
 
 // Date de chaque programme (scripts/lib-dates.mjs) : une mesure ou une position ne change pas sans elle, et elle
 // n'est jamais dans le futur. Candidats retirés compris.
+// --edition-en-cours (hook d'édition seulement) : la date en attente n'est qu'un avertissement, sinon il faudrait
+// relancer dater-programmes après chaque mesure. Le hook de commit et la CI n'utilisent pas cette option.
 {
-  const r = controlerDates(d.candidats, jourParis());
+  const r = controlerDates(d.candidats, jourParis(), { editionEnCours: process.argv.includes('--edition-en-cours') });
   erreurs.push(...r.erreurs); avertissements.push(...r.avertissements);
 }
 

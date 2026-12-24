@@ -328,6 +328,32 @@ describe('de bout en bout', { concurrency: 4 }, () => {
     assert.match(r.stderr, new RegExp(`^${b.id} : .*futur`));
   });
 
+  test('hooks : une date en attente ne bloque pas l\'édition, elle bloque le commit', async (t) => {
+    const dossier = await copieProjet(t);
+    const hook = (mode, tool_input) => node(dossier, 'hook-check-data.mjs', [mode], { entree: JSON.stringify({ tool_input }) });
+    const edition = () => hook('post', { file_path: cheminDonnees(dossier) });
+    const donnees = await lireDonnees(dossier);
+    const [a, b] = avecMesures(donnees);
+    premiere(a).pop();
+    await ecrireDonnees(dossier, donnees);
+
+    const post = await edition();
+    assert.deepEqual([post.code, post.stdout], [0, '']);
+    const pre = await hook('pre', { command: 'git commit -m "Mesures"' });
+    assert.equal(pre.code, 2);
+    assert.match(pre.stderr, new RegExp(`${a.id} : .*lancer node scripts/dater-programmes.mjs`));
+
+    // Les autres erreurs restent signalées dès l'édition
+    premiere(b)[0].source = 'https://exemple.fr/';
+    b.programmeModifieLe = jourParis(new Date(Date.now() + 2 * 86400000));
+    await ecrireDonnees(dossier, donnees);
+    const { decision, reason } = JSON.parse((await edition()).stdout);
+    assert.equal(decision, 'block');
+    assert.match(reason, new RegExp(`${b.id}.*source invalide`));
+    assert.match(reason, new RegExp(`${b.id} : .*futur`));
+    assert.doesNotMatch(reason, /sans nouvelle date/);
+  });
+
   test('une option inconnue est refusée, sans écriture', async (t) => {
     const dossier = await copieProjet(t);
     const donnees = await lireDonnees(dossier);
