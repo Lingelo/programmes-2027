@@ -196,7 +196,8 @@ export function controlerRelus({ relus, controle, inventaire: inv, pages }) {
     if (c.date && !dateCitation(c.date)) erreurs.push(`${qui} : « citation.date » invalide (AAAA, AAAA-MM ou AAAA-MM-JJ, ou null)`);
     const manque = d.citation ? ['titre', 'date'].filter((k) => !c[k]) : [];
     if (manque.length) avertissements.push(`${qui} : ${manque.join(' et ')} du document perdu à compléter si on les retrouve`);
-    if (constats && !constats.has(url)) avertissements.push(`${qui} : « perdue », mais l'adresse répond à nouveau : la rouvrir et revoir la décision`);
+    // Le robot ne demande que les adresses citées : pour les autres, l'absence de constat ne dit rien
+    if (constats && inv.has(url) && !constats.has(url)) avertissements.push(`${qui} : « perdue », mais l'adresse répond à nouveau : la rouvrir et revoir la décision`);
   }
 
   // Une page générée avant la décision garde le lien trompeur

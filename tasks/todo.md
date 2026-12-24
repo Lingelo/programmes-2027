@@ -31,19 +31,19 @@ Avant chaque commit : `node scripts/check-data.mjs` et `node --test tests/` vert
   - Dépendances : T1
   - Fichiers : `scripts/lib-liens.mjs`, `tests/liens.test.mjs`
 
-- [ ] **T3 : ne plus dire qu'une adresse non citée « répond à nouveau »** (XS)
+- [x] **T3 : ne plus dire qu'une adresse non citée « répond à nouveau »** (XS)
   - Description : dans `controlerRelus`, n'émettre ce message que pour une adresse de l'inventaire (choix 6).
   - Acceptation :
-    - [ ] `perdue` non citée et sans constat : un seul avertissement, « plus citée ». `perdue` citée sans constat : message
+    - [x] `perdue` non citée et sans constat : un seul avertissement, « plus citée ». `perdue` citée sans constat : message
       gardé (C6).
-    - [ ] `perdue` citée qui passe en 403 : aucun avertissement. Échec constaté en retirant `nonVerifiables` de l'ensemble
+    - [x] `perdue` citée qui passe en 403 : aucun avertissement. Échec constaté en retirant `nonVerifiables` de l'ensemble
       des constats, puis code remis (C6).
   - Vérification : `node --test tests/liens.test.mjs`
   - Dépendances : aucune (après T2, mêmes fichiers)
   - Fichiers : `scripts/lib-liens.mjs`, `tests/liens.test.mjs`
 
 ### Point de contrôle : après T1 à T3
-- [ ] `check-data` et tous les tests verts ; mêmes avertissements de `check-data` qu'au départ (Le Monde, Yahoo, deux
+- [x] `check-data` et tous les tests verts ; mêmes avertissements de `check-data` qu'au départ (Le Monde, Yahoo, deux
   références anciennes)
 
 ## Phase 2 : biographies et documentation
@@ -78,3 +78,6 @@ Avant chaque commit : `node scripts/check-data.mjs` et `node --test tests/` vert
   réelles). `injoignable`, 404 sans redirection et retour à la normale passaient déjà : tests de garde. Après : 282 verts.
 - **T2** : 2 tests vus rouges avant le correctif. Après : 284 verts. Hors de `lib-liens.mjs`, aucun code ne lit les types de
   constat (recherche dans `js/`, `templates/`, `scripts/`) : pas de page à régénérer.
+- **T3** : `perdue` non citée vue rouge avant le correctif (deux avertissements). `perdue` en 403 verte d'emblée ; elle
+  échoue quand on retire `nonVerifiables` de l'ensemble des constats (code remis). Après : 286 verts.
+- **Point de contrôle** : `check-data` donne les quatre avertissements du départ, aucun autre.

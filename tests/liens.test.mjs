@@ -383,6 +383,7 @@ for (const [nom, modifier, motif] of [
   ['contrôle mal formé', (c) => { c.controle = { aVerifier: 'x' }; }, /liens-controle\.json/],
   ['adresse qui n’est plus citée', (c) => { c.inventaire.delete(V); }, /renomme.*plus citée/],
   ['perdue qui répond à nouveau', (c) => { c.controle.aVerifier.shift(); }, /doc.*répond/],
+  ['perdue qui n’est plus citée : le robot ne l’a pas demandée, il ne sait pas si elle répond', (c) => { c.controle.aVerifier.shift(); c.inventaire.delete(P); }, /doc.*plus citée/],
   ['titre inconnu', (c) => { c.relus.adresses[P].citation.titre = null; }, /doc.*titre/],
   ['date inconnue', (c) => { c.relus.adresses[P].citation.date = null; }, /doc.*date/],
 ]) test(`relus, avertissement : ${nom}`, () => {
@@ -390,6 +391,13 @@ for (const [nom, modifier, motif] of [
   assert.deepEqual(erreurs, []);
   assert.equal(avertissements.length, 1, JSON.stringify(avertissements));
   assert.match(avertissements[0], motif);
+});
+
+test('relus : une perdue qui passe en 403 ne « répond » pas à nouveau', () => {
+  assert.deepEqual(controlerCas((c) => {
+    c.controle.aVerifier.shift();
+    c.controle.nonVerifiables.push({ url: P, code: 403, depuis: '2027-01-04' });
+  }), { erreurs: [], avertissements: [] });
 });
 
 test('relus : aucune erreur, quoi qu’écrive le robot dans liens-controle.json ou France-Vote (C5)', () => {
