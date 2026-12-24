@@ -219,3 +219,49 @@ test('C8 : liste officielle publiée : son effectif fait foi, même avec un offi
   assert.ok(bandeau.includes(`${enLice(donneesReelles).length} candidats déclarés`), bandeau);
   assert.ok(bandeau.includes('Liste officielle : 11 candidats'), bandeau);
 });
+
+// ---------- Contrôle de rendu (scripts/verifier-rendu.mjs) ----------
+// Le vrai navigateur ne tourne qu'en CI. Ici : la fonction de mesure du script, sur l'accueil réel, avec des positions
+// fournies par le test (le DOM simulé n'en calcule pas), et la présence du contrôle dans le script.
+
+const rendu = readFileSync(new URL('../scripts/verifier-rendu.mjs', import.meta.url), 'utf8');
+const mesure = rendu.match(/function etatPremierEcran\(\) \{[\s\S]*?\n\}/)[0];
+
+test('C9 : la mesure voit un nombre lisible, absent, masqué, coupé ou recouvert', async () => {
+  const { html } = await valeursCalculees({ extraction: "JSON.stringify({ html: (vueAccueil(), document.body.innerHTML) })" });
+  const mesurer = ({ haut = 400, bas = 425, droite = 300, largeur = 280, modifier = () => {}, dessus = null } = {}) => {
+    const w = new JSDOM(html, { runScripts: 'outside-only' }).window;
+    w.innerWidth = 375; w.innerHeight = 667;
+    const r = { top: haut, bottom: bas, left: 20, right: droite, width: largeur, height: bas - haut };
+    w.Element.prototype.getBoundingClientRect = () => r;
+    w.Element.prototype.getClientRects = () => [r];
+    let cible = null;
+    const chercher = w.document.querySelector.bind(w.document);
+    w.document.querySelector = (s) => { cible = chercher(s); return cible; };
+    w.document.elementFromPoint = () => dessus || cible;
+    modifier(w.document);
+    return w.eval(`(${mesure})()`);
+  };
+  assert.equal(mesurer().nombre, null);
+  assert.equal(mesurer({ modifier: (d) => d.querySelector('[data-en-lice]').remove() }).nombre, 'absent');
+  assert.equal(mesurer({ modifier: (d) => { d.querySelector('[data-en-lice]').style.visibility = 'hidden'; } }).nombre, 'invisible');
+  assert.equal(mesurer({ largeur: 0 }).nombre, 'invisible');
+  assert.match(mesurer({ haut: 650, bas: 675 }).nombre, /hors du premier écran \(de 650 à 675 px sur 667\)/);
+  assert.match(mesurer({ droite: 380 }).nombre, /hors du premier écran/);
+  assert.equal(mesurer({ dessus: new JSDOM('').window.document.body }).nombre, 'recouvert');
+  const { jour, duels } = mesurer();
+  assert.equal(jour, jourParis());
+  assert.equal(duels.length, Math.floor(avecDuel(donneesReelles).length / 2));
+});
+
+test('C5, C9 : le contrôle est branché, bloquant, et passe aussi en mode --rapide', () => {
+  const debut = rendu.indexOf('const PETIT_TELEPHONE');
+  const controle = rendu.slice(debut, rendu.indexOf('// Page thème sans animation', debut));
+  assert.match(controle, /width: 375, height: 667/);
+  assert.match(controle, /reducedMotion: 'reduce'/);
+  assert.match(controle, /javaScriptEnabled: false/);
+  assert.match(controle, /page\.evaluate\(etatPremierEcran\)/);
+  assert.match(controle, /if \(etat\.nombre\) problemes\.push/);
+  assert.match(controle, /avec\.jour === sans\.jour && .*problemes\.push/);
+  assert.doesNotMatch(controle, /rapide/);
+});

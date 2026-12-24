@@ -67,14 +67,14 @@ Avant chaque commit : `node scripts/check-data.mjs` et `node --test tests/` vert
 
 ## Phase 3 : livrer
 
-- [ ] **T5 : contrôler l'accueil dans un vrai navigateur** (S)
+- [x] **T5 : contrôler l'accueil dans un vrai navigateur** (S)
   - Description : dans `verifier-rendu.mjs`, aussi en mode `--rapide` : accueil à 375 × 667 px avec animations désactivées,
     et comparaison des duels avec et sans JavaScript.
   - Acceptation :
-    - [ ] Nombre en lice hors du premier écran, coupé ou absent : échec. « Aller aux candidats » hors de cet écran : simple
+    - [x] Nombre en lice hors du premier écran, coupé ou absent : échec. « Aller aux candidats » hors de cet écran : simple
       avertissement, faute de mesure de l'état actuel (C9).
-    - [ ] Même `data-jour` : duels identiques avec et sans JavaScript, sinon échec ; jours différents : pas de comparaison (C5).
-    - [ ] Aucun seuil existant modifié ; un test vérifie que le contrôle est bien branché.
+    - [x] Même `data-jour` : duels identiques avec et sans JavaScript, sinon échec ; jours différents : pas de comparaison (C5).
+    - [x] Aucun seuil existant modifié ; un test vérifie que le contrôle est bien branché.
   - Vérification : `node --test tests/accueil.test.mjs` ; exécution réelle par la CI sur la PR
   - Dépendances : T1, T2
   - Fichiers : `scripts/verifier-rendu.mjs`, `tests/accueil.test.mjs`
