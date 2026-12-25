@@ -282,6 +282,6 @@ node scripts/verifier-rendu.mjs --rapide        # rendu réel (Playwright : inst
 
 Aucune ne bloque la construction.
 
-1. **À partir du 1er janvier 2027**, une source de 2027 est-elle admise ? CLAUDE.md et les consignes des mises à jour disent
-   « 2025 ou 2026 ». Le site écrira « depuis 2025 » ; la règle elle-même est à trancher par Angelo.
+1. **À partir du 1er janvier 2027**, une source de 2027 est-elle admise ? **Oui**, comme celles de 2025 et 2026 : tranché par
+   Angelo le 25/12/2026. CLAUDE.md et la consigne du robot le disent ; restent à aligner l'agent et les deux skills de `.claude/`.
 2. **Pages de programme sans date** (choix 17) : le texte décrit les trois cas existants. À confirmer comme règle.

@@ -9,7 +9,7 @@ Langue : tout (code, commentaires, commits, PR, textes du site) est en **frança
 ## Règles de contenu (non négociables)
 
 1. **Uniquement la campagne 2027.** Une mesure, une position ou une case du tableau comparatif n'entre
-   dans le site que si une source **datée de 2025 ou 2026** l'attribue explicitement au candidat **pour 2027**.
+   dans le site que si une source **datée de 2025, 2026 ou 2027** l'attribue explicitement au candidat **pour 2027**.
    Jamais de programme 2012 / 2017 / 2022, ni du programme NFP 2024 non repris pour 2027.
    Les signatures (parrainages) antérieures au 1er décembre 2026 sont rejetées par le script.
    Seule exception : les positions reprises de France-Vote, qui choisit ses sources. Certaines datent d'avant 2025 ; elles

@@ -39,7 +39,7 @@ const aujourdhui = jourParis();
 const SYSTEM = `Tu tiens à jour un comparateur non partisan des programmes de l'élection présidentielle française de 2027.
 Règles :
 - Neutralité absolue : décris les mesures avec les mots du candidat, sans jugement ni adjectif évaluatif.
-- UNIQUEMENT la campagne présidentielle 2027 : n'ajoute une mesure ou une position que si une source datée de 2025 ou 2026 l'attribue explicitement au candidat pour 2027. Une proposition de 2017, 2022 ou d'une autre élection n'est PAS acceptable, même si le candidat la défend probablement encore.
+- UNIQUEMENT la campagne présidentielle 2027 : n'ajoute une mesure ou une position que si une source datée de 2025, 2026 ou 2027 l'attribue explicitement au candidat pour 2027. Une proposition de 2017, 2022 ou d'une autre élection n'est PAS acceptable, même si le candidat la défend probablement encore.
 - Mets l'URL exacte de la page (article, fiche), jamais la page d'accueil d'un site.
 - Si aucune source 2027 n'existe pour un enjeu, n'inclus pas cet enjeu dans « positions ».
 - Préfère, dans l'ordre : site officiel de campagne, presse nationale (Le Monde, Le Figaro, Libération, franceinfo, AFP, Les Échos...), puis les autres sites.
