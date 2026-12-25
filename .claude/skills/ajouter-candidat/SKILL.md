@@ -35,7 +35,7 @@ Insère l'objet dans `candidats`, à côté des candidats du même bord. Champs 
 
 ## 3. Positions sur les 40 propositions
 - Si le candidat est dans `data/francevote.json`, rien à faire (automatique).
-- Sinon, ajoute dans `data/positions-complementaires.json` uniquement les positions sourcées 2025-2026
+- Sinon, ajoute dans `data/positions-complementaires.json` uniquement les positions sourcées 2025-2027
   qui correspondent clairement au texte d'une proposition (id dans `data/francevote.json` → `propositions`).
 
 ## 4. Générer et vérifier

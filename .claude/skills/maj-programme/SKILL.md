@@ -14,7 +14,7 @@ Les Échos, Public Sénat, LCP…), puis sites de synthèse en dernier recours.
 
 ## 2. Vérifier (obligatoire)
 - Ouvre chaque page avec WebFetch et lis-la. Un résumé de moteur de recherche ne suffit jamais.
-- Contrôle : date 2025-2026, attribution explicite au candidat, pour 2027, citation fidèle.
+- Contrôle : date 2025-2027, attribution explicite au candidat, pour 2027, citation fidèle.
 - En cas de doute ou de sources contradictoires : n'ajoute pas, mentionne-le dans la PR.
 - Pour un lot important, confie la relecture au sous-agent `verificateur-sources`.
 
