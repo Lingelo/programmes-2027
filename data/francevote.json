@@ -3,7 +3,7 @@
  "licence": "CC BY 4.0",
  "page": "https://www.france-vote.fr/donnees",
  "avertissement": "Lecture éditoriale et indicative des positions connues de chaque mouvement. Les candidatures et les programmes de 2027 ne sont pas arrêtés.",
- "recupereLe": "2026-12-23",
+ "recupereLe": "2026-12-25",
  "echelle": {
   "0": "Position nuancée, non tranchée ou absente",
   "1": "Plutôt favorable",
@@ -2903,7 +2903,12 @@
      "editeur": "Avec Édouard 2027 (site officiel de campagne d’Édouard Philippe)",
      "date": "2026-11-18"
     },
-    "edu3": null,
+    "edu3": {
+     "url": "https://www.edouardphilippe.fr/questions-reponses/ecoles",
+     "titre": "L’école : vos questions, les réponses d’Édouard Philippe",
+     "editeur": "Avec Édouard 2027 (site officiel de campagne d’Édouard Philippe, réponses de la réunion d’appartement du 15 octobre 2026)",
+     "date": "2026-10-27"
+    },
     "edu4": {
      "url": "https://www.edouardphilippe.fr/programme/ecole",
      "titre": "Le programme — École",
