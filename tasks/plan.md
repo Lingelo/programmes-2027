@@ -1,76 +1,52 @@
-# Plan d'implémentation : un accueil qui ne met personne en avant, et des retraits documentés
+# Plan d'implémentation : une source relue dont la destination meurt est de nouveau signalée
 
-Spec source : `SPEC.md` (V1, `risk: routine`). Recherche sur les retraits : `tasks/retraits-recherche.md`. Le plan
-précédent (date de chaque programme) est livré par la PR #36, entièrement coché, et conservé dans git.
+Spec source : `SPEC.md` (V1, `risk: routine`). Le plan précédent (accueil équitable et retraits) est livré par la PR #37,
+entièrement coché, et conservé dans git.
 
 ## Vue d'ensemble
 
-Trois tranches indépendantes, chacune utile seule : les duels, le nombre en lice, les retraits. Puis le contrôle dans un
-vrai navigateur, la documentation et les pages.
-
-## Graphe de dépendances
+Un correctif dans `scripts/lib-liens.mjs`, trois fonctions touchées, puis un test manquant sur les biographies et une
+précision dans le README. Aucune donnée ni page générée ne change.
 
 ```
-T1 duels du jour + Méthodo ──────────┐
-T2 nombre en lice ───────────────────┼─► T5 contrôle de rendu ─► T6 docs, pages, vérification
-T3 règle des retraits + inventaire ──┤
- └─► T4 données + check-data + page ─┘
+controler ─► classer ─► construireControle ─► liens-controle.json ─► aRelire ─► controlerRelus ─► check-data
+              (T2)        (inchangé)                                  (T1)          (T3)
 ```
 
-T1, T2 et T3 ne dépendent pas l'une de l'autre, mais T1, T2 et T4 modifient toutes `js/app.js` : les faire à la suite.
+## Ordre
+
+T1, T2 et T3 modifient les mêmes fichiers : à faire à la suite. T1 d'abord, c'est le défaut signalé. T2 a besoin de T1 :
+sans lui, un `autre-format` avec destination ne serait pas signalé. T4 est indépendante. T5 en dernier.
 
 ## Décisions d'architecture
 
-- **La rotation est une fonction pure dans `js/app.js`**, `duelsDuJour(ids, jour)`. Le navigateur et `build-site.mjs`
-  exécutent déjà ce même fichier : une seule implémentation. Les tests la lisent par
-  `valeursCalculees({ extraction })`, comme les autres calculs.
-- **`jourParis()` existe déjà dans `scripts/lib-dates.mjs`**, mais `js/app.js` est chargé seul par le navigateur et ne
-  peut pas l'importer. Deux versions, et un test qui les compare sur les mêmes instants.
-- **La règle des retraits vit dans `scripts/lib-retraits.mjs`** (fonctions pures), comme `lib-dates` et `lib-liens`.
-  `check-data.mjs` ne fait que l'appeler.
-- **T4 en un seul commit** : le nouveau format casse l'ancien affichage, et le hook de commit lance `check-data`.
-- **`check-data` ne contrôle pas les duels des pages générées** : il tourne avant `build-site`, et la page de la veille
-  est normale. La comparaison page générée / navigateur se fait dans `verifier-rendu.mjs`, après la génération.
+- **`aRelire` : la règle porte sur le constat.** Les deux contrôles de destination restent en tête. Ensuite, un constat
+  hors de la liste des constats normaux (`accueil`, `autre-page`, `autre-domaine`) et postérieur à `reluLe` est signalé.
+- **`construireControle` ne change pas** : `depuis` repart déjà à la date du jour quand le constat, le code ou la
+  destination change. C'est l'invariant sur lequel repose la comparaison ; le test de chaîne complète (T1) le couvre.
+- **`classer` : l'extension est lue sur l'adresse finale** (`ailleurs || url`), avant la branche des redirections, en
+  gardant `vers`. Les codes d'erreur restent examinés avant.
+- **`controlerRelus` : une condition de plus**, l'adresse est dans l'inventaire.
+- **Signatures et formats de fichier inchangés** : `controler-liens.mjs` et `check-data.mjs` ne sont pas modifiés.
 
-## Interfaces
+## Pièges pour les tests
 
-```js
-// js/app.js
-jourParis(instant = new Date())   // « 2026-12-24 », fuseau Europe/Paris, quel que soit celui du visiteur
-duelsDuJour(ids, jour)            // [[idA, idB], …] ; ordre des « ids » reçus sans effet ; [] si moins de deux
-nbEnLice()                        // liste officielle publiée : son effectif ; sinon les candidats actifs
-blocDuelsDuJour(jour = jourParis())
-```
-
-Algorithme de `duelsDuJour` (tournoi toutes rondes, méthode du cercle), vérifié par prototype le 24/12/2026 :
-
-```
-l = ids triés par unités de code, + un repos (null) si leur nombre est impair ;  N = taille de l
-j = nombre de jours entre le 1er janvier 1970 et « jour » ;  r = 2j mod (N-1)
-paires = (l[r], l[N-1]), puis (l[r+i], l[r-i]) modulo N-1, pour i de 1 à N/2-1
-liste  = paires, en commençant par celle qui contient l[j mod N], sans celle du repos
-```
-
-Pourquoi `2j` et non `j` : avec `j`, la personne qui ouvre la liste tomberait toujours sur la même adversaire, `l[N-1]`.
-
-```js
-// scripts/lib-retraits.mjs
-controlerRetraits(retires, { candidats, jour })   // { erreurs, avertissements }
-```
-
-`sourceValide` est aujourd'hui interne à `check-data.mjs` : la passer en paramètre ou la déplacer, sans la recopier ni
-l'assouplir.
+- Données réelles (C4) : dater le constat après le plus grand `reluLe` du fichier, pas à une date fixe. En réponse
+  normale, simuler `application/pdf` pour une destination en `.pdf`, sinon T2 la classe `autre-format`, à raison.
+- `construireBio` : répondre 404 pour le HTML et Wikidata. Toute autre erreur déclenche quatre essais et de longues pauses.
+- `fetch` est global : le remettre en place dans un `finally`.
+- Un test qui passe d'emblée ne prouve rien seul : retirer la protection visée, voir l'échec, la remettre, et noter le
+  résultat dans `tasks/todo.md`.
 
 ## Risques
 
 | Risque | Impact | Parade |
 |---|---|---|
-| Playwright absent sur ce poste (constaté) : 375 px, contraste et hauteur non mesurés ici | Moyen | contrôle écrit en T5, exécuté par la CI sur la PR ; test jsdom de structure en local ; le compte rendu le dit |
-| Un article de source disparaît ou refuse les robots | Faible | sources des retraits dans l'inventaire du lundi (T3) |
-| Le soutien change après la recherche | Moyen | relire chaque source en T4 avant d'écrire ; avertissement si la personne soutenue n'est plus candidate |
-| `check-data` refuse un exemple de date écrit près de « 1er tour » dans README ou CLAUDE.md | Faible | dates d'exemple loin de ces mots ; lancer `check-data` après la rédaction |
-| Écriture refusée dans `.claude/skills/` (constaté à la livraison précédente) | Faible | README, CLAUDE.md et message de `check-data` portent le format ; texte exact dans le compte rendu |
+| Un retour à la normale signalé à tort, si la règle ne regarde que la date | Moyen | cas dédié en T1 (200 récent, même destination) |
+| Un constat existant change de type avec T2 | Faible | règle limitée à l'adresse finale ; cas « `.pdf` vers page ordinaire » en T2 |
+| Un avertissement devenu erreur bloquerait la synchro | Fort | test existant « aucune erreur, quoi qu'écrive le robot » gardé tel quel |
+| `check-data` refuse une date d'exemple dans le README | Faible | le lancer après la rédaction |
 
 ## Questions ouvertes
 
-Voir « Questions ouvertes » de la spec. Aucune ne bloque la construction.
+Aucune.

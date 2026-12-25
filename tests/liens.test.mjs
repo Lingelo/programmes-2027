@@ -50,6 +50,20 @@ test('C1 : un .pdf qui rend une page HTML = autre-format ; un vrai PDF ne donne 
   assert.equal(classer({ url, code: 200, vers: url, type: '' }), null);
 });
 
+test('après une redirection, c’est l’extension de l’adresse finale qui dit si un PDF est devenu une page', () => {
+  const ancien = 'https://exemple.fr/programme.pdf';
+  for (const url of [U, ancien]) for (const vers of ['https://exemple.fr/docs/programme-2027.PDF', 'https://autre.fr/programme-2027.pdf?v=2']) {
+    const normal = vers.includes('autre.fr') ? 'autre-domaine' : 'autre-page';
+    assert.deepEqual(classer({ url, code: 200, vers, type: HTML }), { constat: 'autre-format', code: 200, vers });
+    for (const type of ['application/pdf', '']) assert.equal(classer({ url, code: 200, vers, type }).constat, normal, `${vers}, type « ${type} »`);
+    assert.equal(classer({ url, code: 404, vers, type: HTML }).constat, 'erreur', 'une page d’erreur reste une erreur');
+  }
+  // Un PDF devenu légitimement une page web : le constat ne change pas
+  for (const [vers, attendu] of [['https://exemple.fr/programme', 'autre-page'], ['https://autre.fr/programme', 'autre-domaine'], ['https://exemple.fr/', 'accueil']]) {
+    assert.equal(classer({ url: ancien, code: 200, vers, type: HTML }).constat, attendu);
+  }
+});
+
 test('la destination n’est notée que si elle diffère de l’adresse demandée', () => {
   assert.deepEqual(classer({ url: U, code: 404, vers: U }), { constat: 'erreur', code: 404, vers: null });
   assert.deepEqual(classer({ url: U, code: 200, vers: 'https://exemple.fr/' }), { constat: 'accueil', code: 200, vers: 'https://exemple.fr/' });
@@ -245,6 +259,84 @@ test('aRelire : sans décision, destination changée ou absente, constat plus r�
   for (const casse of [null, {}, { aVerifier: 'x' }, { aVerifier: [null, 3, {}] }]) assert.deepEqual(aRelire(casse, null), []);
 });
 
+// Une adresse relue redirige toujours vers la même page : c'est la réponse de cette page qui compte
+const DEST = 'https://exemple.fr/nouvelle';
+const VERIFIEE = { decision: 'verifiee', reluLe: '2026-12-24', vers: DEST };
+const signaler = (constat, depuis = '2027-01-04', decision = VERIFIEE) => aRelire({ aVerifier: [{ url: U, ...constat, depuis }] }, { adresses: { [U]: decision } });
+
+for (const [cas, reponse, quoi] of [
+  ['404', { code: 404, vers: DEST, type: HTML }, `erreur (404) vers ${DEST}`],
+  ['500', { code: 500, vers: DEST, type: HTML }, `erreur (500) vers ${DEST}`],
+  ['boucle de redirections', { code: 302, vers: DEST, erreur: 'boucle' }, `erreur (302) vers ${DEST}`],
+  ['redirection illisible', { code: 307, vers: DEST, type: HTML }, `redirection-illisible (307) vers ${DEST}`],
+  ['404 sans redirection', { code: 404, vers: U, type: HTML }, 'erreur (404)'],
+  ['injoignable', { erreur: 'ENOTFOUND' }, 'injoignable'],
+]) test(`aRelire, adresse déjà relue : ${cas} après la relecture → signalé ; le jour même ou avant → déjà vu`, () => {
+  const constat = classer({ url: U, ...reponse });
+  assert.deepEqual(signaler(constat), [{ url: U, raison: `${quoi}, constaté le 2027-01-04, après la relecture du 2026-12-24` }]);
+  for (const depuis of ['2026-12-24', '2026-12-21']) assert.deepEqual(signaler(constat, depuis), [], depuis);
+});
+
+test('aRelire, adresse déjà relue : autre format ou constat inconnu → signalé, avec ou sans destination', () => {
+  for (const constat of ['autre-format', 'constat-ajouté-plus-tard']) {
+    for (const vers of [DEST, null]) assert.equal(signaler({ constat, code: 200, vers }).length, 1, `${constat}, vers ${vers}`);
+  }
+});
+
+test('aRelire, adresse déjà relue : la même page répond de nouveau après une panne → rien, même si le constat est récent', () => {
+  for (const [vers, attendu] of [[DEST, 'autre-page'], ['https://autre.fr/article', 'autre-domaine'], ['https://exemple.fr/', 'accueil']]) {
+    const constat = classer({ url: U, code: 200, vers, type: HTML });
+    assert.equal(constat.constat, attendu);
+    assert.deepEqual(signaler(constat, '2027-01-04', { ...VERIFIEE, vers }), [], attendu);
+  }
+});
+
+test('aRelire, adresse déjà relue : le PDF relu est remplacé par une page → signalé', () => {
+  const vers = 'https://exemple.fr/programme-2027.pdf', decision = { ...VERIFIEE, vers };
+  assert.match(signaler(classer({ url: U, code: 200, vers, type: HTML }), '2027-01-04', decision)[0]?.raison ?? '', /^autre-format \(200\) vers .*programme-2027\.pdf, constaté le 2027-01-04/);
+  assert.deepEqual(signaler(classer({ url: U, code: 200, vers, type: 'application/pdf' }), '2027-01-04', decision), []);
+});
+
+test('chaîne complète : la page relue meurt, elle est signalée ; relue ou rétablie, elle ne l’est plus', async () => {
+  let code = 200;
+  const s = await serveur((req, res) => (req.url === '/ancienne' ? res.writeHead(301, { Location: '/nouvelle' }).end() : res.writeHead(code, { 'Content-Type': 'text/html' }).end()));
+  const url = `${s.base}/ancienne`, vers = `${s.base}/nouvelle`;
+  const passage = async (precedent, date) => construireControle({ constats: await controler([url], rapide), inventaire: new Map([[url, ['a/imm1']]]), precedent, date });
+  const relus = (reluLe) => ({ adresses: { [url]: { decision: 'verifiee', reluLe, vers } } });
+  try {
+    const un = await passage(null, '2026-12-21');
+    assert.equal(un.aVerifier[0].constat, 'autre-page');
+    assert.deepEqual(aRelire(un, relus('2026-12-24')), []);
+    code = 404;
+    const deux = await passage(un, '2026-12-28');
+    assert.deepEqual(aRelire(deux, relus('2026-12-24')), [{ url, raison: `erreur (404) vers ${vers}, constaté le 2026-12-28, après la relecture du 2026-12-24` }]);
+    const trois = await passage(deux, '2027-01-04');
+    assert.equal(aRelire(trois, relus('2026-12-24')).length, 1, 'toujours signalée la semaine suivante');
+    assert.deepEqual(aRelire(trois, relus('2026-12-29')), [], 'relue depuis');
+    code = 200;
+    const quatre = await passage(trois, '2027-01-11');
+    assert.equal(quatre.aVerifier[0].depuis, '2027-01-11');
+    assert.deepEqual(aRelire(quatre, relus('2026-12-24')), [], 'rétablie');
+  } finally { await s.fermer(); }
+});
+
+test('données réelles : toute décision « verifiee » dont la page meurt est signalée ; aucune si la page répond', () => {
+  const relus = lireJson('data/liens-relus.json');
+  const verifiees = Object.entries(relus.adresses).filter(([, d]) => d.decision === 'verifiee');
+  assert.ok(verifiees.length > 0);
+  // Constat postérieur à toutes les relectures, quelle que soit la date de la dernière
+  const depuis = `${Math.max(...verifiees.map(([, d]) => Number(d.reluLe.slice(0, 4)))) + 1}-01-01`;
+  const signalees = (code) => {
+    const constats = verifiees.map(([url, d]) => {
+      const vers = d.vers ?? url;
+      return { url, ...classer({ url, code, vers, type: /\.pdf$/i.test(new URL(vers).pathname) ? 'application/pdf' : HTML }), depuis };
+    });
+    return aRelire({ aVerifier: constats.filter((c) => c.constat) }, relus).map((x) => x.url);
+  };
+  for (const code of [404, 500, 307]) assert.deepEqual(signalees(code), verifiees.map(([url]) => url), `code ${code}`);
+  assert.deepEqual(signalees(200), []);
+});
+
 // ── check-data : décisions relues et pages générées (choix 10) ─────────────────────────────────
 
 const P = 'https://exemple.fr/doc?a=1&b=l\'"x"'; // esc() et le navigateur ne codent pas « & », « ' » et « " » pareil
@@ -291,6 +383,7 @@ for (const [nom, modifier, motif] of [
   ['contrôle mal formé', (c) => { c.controle = { aVerifier: 'x' }; }, /liens-controle\.json/],
   ['adresse qui n’est plus citée', (c) => { c.inventaire.delete(V); }, /renomme.*plus citée/],
   ['perdue qui répond à nouveau', (c) => { c.controle.aVerifier.shift(); }, /doc.*répond/],
+  ['perdue qui n’est plus citée : le robot ne l’a pas demandée, il ne sait pas si elle répond', (c) => { c.controle.aVerifier.shift(); c.inventaire.delete(P); }, /doc.*plus citée/],
   ['titre inconnu', (c) => { c.relus.adresses[P].citation.titre = null; }, /doc.*titre/],
   ['date inconnue', (c) => { c.relus.adresses[P].citation.date = null; }, /doc.*date/],
 ]) test(`relus, avertissement : ${nom}`, () => {
@@ -298,6 +391,13 @@ for (const [nom, modifier, motif] of [
   assert.deepEqual(erreurs, []);
   assert.equal(avertissements.length, 1, JSON.stringify(avertissements));
   assert.match(avertissements[0], motif);
+});
+
+test('relus : une perdue qui passe en 403 ne « répond » pas à nouveau', () => {
+  assert.deepEqual(controlerCas((c) => {
+    c.controle.aVerifier.shift();
+    c.controle.nonVerifiables.push({ url: P, code: 403, depuis: '2027-01-04' });
+  }), { erreurs: [], avertissements: [] });
 });
 
 test('relus : aucune erreur, quoi qu’écrive le robot dans liens-controle.json ou France-Vote (C5)', () => {

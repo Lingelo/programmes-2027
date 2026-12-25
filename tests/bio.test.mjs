@@ -9,7 +9,7 @@ import { promisify } from 'node:util';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { estNoteWikipedia, nettoyerBiographies, paragraphesIntro } from '../scripts/lib-bio.mjs';
+import { construireBio, estNoteWikipedia, nettoyerBiographies, paragraphesIntro } from '../scripts/lib-bio.mjs';
 
 const RACINE = fileURLToPath(new URL('../', import.meta.url));
 const executer = promisify(execFile);
@@ -82,6 +82,25 @@ test('estNoteWikipedia garde les vrais paragraphes', () => {
     '« La France humaniste » est le nom du parti qu’il fonde ; il redirige ses soutiens vers ce mouvement.',
     '',
   ]) assert.equal(estNoteWikipedia(t), false, t);
+});
+
+// Résumé de secours : utilisé seulement quand l'introduction de l'article manque. Réseau simulé : 404 pour tout ce qui
+// n'est pas prévu (toute autre erreur déclencherait de nouveaux essais et de longues pauses).
+const VRAI_RESUME = 'David Lisnard, né le 2 février 1969 à Limoges, est un homme politique français.';
+for (const [cas, { intro, resume }, attendu] of [
+  ['sans introduction, un vrai résumé sert de biographie', { resume: VRAI_RESUME }, [VRAI_RESUME]],
+  ['sans introduction, une note d’homonymie n’est pas gardée', { resume: 'Pour les articles homonymes, voir Lisnard.' }, []],
+  ['sans introduction, un bandeau de maintenance n’est pas gardé', { resume: 'Les contributeurs sont tenus de ne pas participer à une guerre d’édition sous peine de blocage.' }, []],
+  ['avec une introduction, le résumé ne sert pas', { intro: `<p>${VRAI_RESUME}</p>`, resume: 'Un autre résumé, plus court.' }, [VRAI_RESUME]],
+]) test(`construireBio : ${cas}`, async (t) => {
+  t.mock.method(globalThis, 'fetch', async (url) => {
+    if (intro && url.includes('/page/html/')) return new Response(article(intro));
+    if (url.includes('/page/summary/')) return Response.json({ extract: resume, content_urls: { desktop: { page: 'https://fr.wikipedia.org/wiki/David_Lisnard' } } });
+    return new Response(null, { status: 404 });
+  });
+  const bio = await construireBio('David Lisnard');
+  assert.deepEqual(bio.paragraphes, attendu);
+  assert.equal(bio.wikipedia, 'https://fr.wikipedia.org/wiki/David_Lisnard', 'l’article reste cité');
 });
 
 test('C12 : le nettoyage couvre toutes les biographies enregistrées, retirés et sans article compris', () => {
