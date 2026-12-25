@@ -125,13 +125,30 @@ const ordreBord = (c) => state.data.bords.findIndex((b) => b.id === c.bord);
 // Candidats « principaux » : ceux qui ont au moins 3 mesures sourcées (pages duel générées pour eux)
 const estPrincipal = (c) => nbProps(c) >= 3;
 const principaux = () => candidatsTries().filter(estPrincipal);
-// Ordre canonique d'un duel : de la gauche vers la droite (puis ordre du fichier)
-function duelIds(a, b) {
-  const rang = (c) => ordreBord(c) * 1000 + state.data.candidats.indexOf(c);
-  return rang(a) <= rang(b) ? [a.id, b.id] : [b.id, a.id];
+// Ordre du site : une seule règle, pour tous et partout. L'ordre du fichier de données n'intervient jamais, égalités
+// comprises. scripts/build-site.mjs lit cet ordre ici (scripts/lib-calculs.mjs), il n'en garde pas de copie.
+const REGLE_ORDRE = 'De la gauche vers la droite\u00a0; dans un même bord, par ordre alphabétique du nom.';
+// Le nom tel qu'il s'affiche, particule comprise (« de … » est à D, « Le … » à L), sans accents ni majuscules ; trait
+// d'union et apostrophe valent une espace. Comparaison par unités de code : le résultat ne dépend pas du navigateur.
+const cleNom = (s) => norm(s).replace(/[-'’\s]+/g, ' ');
+const comparerTextes = (a, b) => { const [x, y] = [cleNom(a), cleNom(b)]; return x < y ? -1 : x > y ? 1 : 0; };
+const comparerCandidats = (a, b) => ordreBord(a) - ordreBord(b) || comparerTextes(a.nom, b.nom) || comparerTextes(a.prenom, b.prenom) || (a.id < b.id ? -1 : 1);
+// Trié une fois par chargement (presque toutes les vues et tous les calculs partent d'ici) ; chacun reçoit sa copie.
+let tri = { source: null, liste: [] };
+function candidatsTries() {
+  const source = state.data.candidats;
+  if (tri.source !== source) tri = { source, liste: [...source].sort(comparerCandidats) };
+  return [...tri.liste];
 }
+// Personnes sans fiche (anciens prétendants, pressentis) : un seul champ « Prénom Nom », même ordre alphabétique du nom
+const comparerNomsComplets = (a, b) => { const nom = (s) => s.slice(s.indexOf(' ') + 1); return comparerTextes(nom(a), nom(b)) || comparerTextes(a, b); };
+// Ordre canonique d'un duel : l'ordre du site
+const duelIds = (a, b) => [a, b].sort(comparerCandidats).map((c) => c.id);
 const lienDuel = (a, b) => URLS.duel(...duelIds(a, b));
-const candidatsTries = () => [...state.data.candidats].sort((a, b) => ordreBord(a) - ordreBord(b));
+// Candidats du comparateur, dans l'ordre du site : un même choix donne la même page à tout le monde. state.compare garde
+// l'ordre des clics, qui ne sert qu'à basculerCompare (quand le comparateur est plein, le premier choisi sort).
+const choisisTries = () => state.compare.map(parId).filter(Boolean).sort(comparerCandidats);
+const lienChoisis = () => URLS.comparer(choisisTries().map((c) => c.id));
 
 // ---------- Photos (Wikipédia / Wikimedia Commons) ----------
 const PHOTO_TTL = 7 * 86400000;
@@ -387,6 +404,7 @@ function vueAccueil() {
         <div class="spectre__barre"></div>
         <div class="spectre__labels"><span>Gauche</span><span>Centre</span><span>Droite</span></div>
       </div>
+      <p class="small regle-ordre">${LO() ? 'Les candidats de la liste officielle d\'abord. ' : ''}${REGLE_ORDRE}</p>
       <div class="filtres" role="group" aria-label="Filtrer par bord politique" id="filtres"></div>
       <div class="recherche">
         <input type="search" id="q" placeholder="Nom, parti…" aria-label="Rechercher un candidat" value="${esc(state.recherche)}">
@@ -534,7 +552,7 @@ function blocBlocs() {
       <p class="blocs__sens mono" aria-hidden="true"><span>← Gauche</span><span>Droite →</span></p>
       <ol class="blocs__axe" style="--nb:${axe.length}">${axe.map((g) => bloc(g)).join('')}</ol>
       ${hors.length ? `<ul class="blocs__hors">${hors.map((g) => bloc(g, ' bloc--hors')).join('')}</ul>` : ''}
-      <p class="mono small credit">Bords de la gauche vers la droite. Ni sondage ni classement&nbsp;: un candidat, une pastille. ${aideTexte('neutralite', 'Pourquoi cet ordre ?')}</p>
+      <p class="mono small credit">${REGLE_ORDRE} Ni sondage ni classement&nbsp;: un candidat, une pastille. ${aideTexte('neutralite', 'Pourquoi cet ordre ?')}</p>
     </section>`;
 }
 
@@ -894,7 +912,7 @@ function blocBoussoleFiche(c) {
   // Proximités : indépendantes de la boussole (au moins MIN_COMMUNES positions sourcées en commun).
   // Les plus éloignés ne reprennent jamais un des plus proches (liste courte quand peu de proximités sont calculables).
   const autres = f ? parProximite(c) : [];
-  const lienAvec = (x) => (estPrincipal(c) && estPrincipal(x) ? lienDuel(c, x) : URLS.comparer([c.id, x.id]));
+  const lienAvec = (x) => (estPrincipal(c) && estPrincipal(x) ? lienDuel(c, x) : URLS.comparer(duelIds(c, x)));
   const ligneProche = ({ x, p }) => `<a class="proche" href="${lienAvec(x)}" style="${styleCouleur(x)}" data-proche="${x.id}" data-p="${p}">${avatar(x, 'sm')}<span>${esc(x.prenom)} ${esc(x.nom)}</span><b>${p}&nbsp;%</b></a>`;
   const eloignes = autres.slice(Math.max(NB_VOISINS, autres.length - 3)).reverse();
   // Peu de proximités calculables (moins de 4 + 3) : « les plus proches » serait trompeur (un candidat à 30 % y figurerait).
@@ -981,7 +999,7 @@ function celluleEnjeu(c, e, notes) {
   const src = f.sources?.[pid];
   // Lecture indicative de France-Vote (sans source publiée) : affichée telle quelle, mais grisée et nommée comme telle
   if (!estSourcee(f, pid)) return `<span class="indicatif">${chip(v)}<br><span class="small" title="${esc(prop.texte)}">${esc(prop.court)}</span> <span class="mono small">(France-Vote, lecture indicative sans source)</span></span>`;
-  return `${chip(v)}<br><span class="small" title="${esc(prop.texte)}">${esc(prop.court)}</span> <span class="mono small">(${f.origine === 'francevote' ? 'France-Vote' : 'relevé'}, ${sourceHtml(src.url, 'source', { src, notes })})</span>`;
+  return `${chip(v)}<br><span class="small" title="${esc(prop.texte)}">${esc(prop.court)}</span> <span class="mono small">(${f.origine === 'francevote' ? 'France-Vote' : 'relevé'}, ${sourceEtAnnee(src, 'source', { notes })})</span>`;
 }
 
 // ---------- Positions sourcées : la seule base des calculs ----------
@@ -1046,6 +1064,39 @@ function positionsDe(c) {
   const axes = boussoleDe(positions);
   const boussole = nbSourcees >= SEUIL_BOUSSOLE && axes.eco != null && axes.soc != null ? { eco: axes.eco, soc: axes.soc } : null;
   return { ...base, positions, nbSourcees, axes, boussole };
+}
+// Âge des sources. ANNEE_CAMPAGNE : première année des sources de la campagne 2027 (même année que PREMIER_JOUR dans
+// scripts/lib-retraits.mjs : un test les compare). France-Vote choisit ses sources, dont certaines sont plus anciennes.
+const ANNEE_CAMPAGNE = 2025;
+// Année de la source d'une position : « 2022 », ou « sans date » si elle manque ou ne se lit pas. À ne pas appeler pour un
+// résumé ou une mesure du site : seule l'adresse y est enregistrée, la source a peut-être une date.
+const SANS_DATE = 'sans date';
+const anneeSource = (src) => /^((?:19|20)\d{2})(-(0[1-9]|1[0-2])(-(0[1-9]|[12]\d|3[01]))?)?$/.exec(String(src?.date ?? ''))?.[1] ?? SANS_DATE;
+const estAncienne = (src) => Number(anneeSource(src)) < ANNEE_CAMPAGNE; // « sans date » : faux
+// Date complète, ou « sans date » : une date illisible n'est pas recopiée
+const dateSource = (src) => (anneeSource(src) === SANS_DATE ? SANS_DATE : dateFr(String(src.date)));
+// Case d'un tableau : le lien et l'année de la source, avec la même présentation quel que soit son âge. L'année est hors
+// du lien : elle reste quand le document est perdu, avant la mention, qui se termine par le numéro de la note.
+function sourceEtAnnee(src, contenu, options) {
+  const annee = `<span class="annee">${anneeSource(src)}</span>`, source = sourceHtml(src.url, contenu, { ...options, src });
+  return estPerdue(src.url) ? `${annee} ${source}` : `<span class="source-annee">${source} ${annee}</span>`;
+}
+// Positions sourcées des candidats en lice, par provenance et par âge de source. Affichées dans la Méthodo, et recomptées
+// à part par scripts/lib-periodes.mjs (check-data).
+function periodesSources() {
+  const vide = () => ({ total: 0, recentes: 0, anciennes: 0, sansDate: 0, plusAncienne: null });
+  const r = { francevote: vide(), relevees: vide() };
+  for (const c of state.data.candidats) {
+    const f = fvDe(c);
+    for (const pid of Object.keys(f?.positions || {})) {
+      const k = f.origine === 'francevote' ? r.francevote : r.relevees, a = anneeSource(f.sources[pid]);
+      k.total++;
+      if (a === SANS_DATE) k.sansDate++;
+      else if (estAncienne(f.sources[pid])) { k.anciennes++; if (!k.plusAncienne || a < k.plusAncienne) k.plusAncienne = a; }
+      else k.recentes++;
+    }
+  }
+  return r;
 }
 const nbPropsGrille = () => FV()?.propositions?.length || 40;
 // « 14 positions sourcées sur 40 », « 1 position sourcée sur 40 »
@@ -1145,10 +1196,10 @@ const lesPlusRassembleuses = (rep, n = 5) => [...rep].sort((a, b) => b.memeSens 
 const lesPlusDivisees = (rep, n = 5) => [...rep].sort((a, b) => b.partage - a.partage || Math.abs(a.pour - a.contre) - Math.abs(b.pour - b.contre)).slice(0, n);
 
 // ---------- Boussole (composant partagé : accueil, fiche, comparateur, candidatures, statistiques) ----------
-// Géométrie en unités du viewBox (300 × 336). Quand des points se chevauchent, leur DESSIN est
+// Géométrie en unités du viewBox (300 × 342). Quand des points se chevauchent, leur DESSIN est
 // légèrement écarté (calcul déterministe, identique à la génération et dans le navigateur), avec un
 // trait vers la vraie position. Tout ce qui se lit (infobulle, panneau, liste, tableau) donne la vraie coordonnée.
-const BQ = { W: 300, H: 336, M: 26, HAUT: 30, P: 13 };
+const BQ = { W: 300, H: 342, M: 26, HAUT: 30, P: 13 };
 BQ.L = BQ.W - 2 * BQ.M;
 const avecBoussole = () => candidatsTries().filter((c) => fvDe(c)?.boussole?.eco != null);
 const sansBoussole = () => candidatsTries().filter((c) => fvDe(c)?.boussole?.eco == null);
@@ -1187,65 +1238,123 @@ function etalerPoints(pts) {
   return p;
 }
 
+// ---------- Noms sur la boussole : tous, ou aucun ----------
+// Afficher une partie des noms favoriserait ceux qui restent. Le calcul rend donc un emplacement pour CHAQUE candidat
+// demandé, ou une liste vide. Il est limité par un nombre d'essais, pas par une durée : la page générée et le navigateur
+// donnent le même dessin.
+// Tailles en unités du viewBox (300 de large) : « tous » fait 12 px sur un dessin de 430 px, « avant » 12 px sur 246 px
+// (téléphone de 320 px). Mêmes valeurs dans style.css.
+const TAILLE_NOM = { tous: 8.4, avant: 14.6 };
+const DISTANCES_NOM = [0, 6, 12, 20, 32, 46, 64, 86]; // du bord du point au nom ; au-delà de 0, un trait les relie
+const ESSAIS_NOMS = 3000;
+// fixes : noms déjà placés (rendus par un appel précédent sur les mêmes points), que rien ne déplace ; le résultat les contient.
+function placerNoms(points, { nommes, taille, fixes = [], essaisMax = ESSAIS_NOMS }) {
+  const ids = new Set(nommes);
+  const cadre = { l: BQ.M + 2, r: BQ.W - BQ.M - 2, t: BQ.HAUT + 2, b: BQ.HAUT + BQ.L - 2 };
+  const autour = (x, y, m) => ({ l: x - m, r: x + m, t: y - m, b: y + m });
+  const touche = (a, b, m = 0) => a.l < b.r + m && b.l < a.r + m && a.t < b.b + m && b.t < a.b + m;
+  // Segments : se croisent, traversent un rectangle, passent près d'un point
+  const cote = (s, x, y) => (s.x2 - s.x1) * (y - s.y1) - (s.y2 - s.y1) * (x - s.x1);
+  const croise = (a, b) => cote(a, b.x1, b.y1) * cote(a, b.x2, b.y2) <= 0 && cote(b, a.x1, a.y1) * cote(b, a.x2, a.y2) <= 0;
+  const traverse = (s, z) => touche({ l: Math.min(s.x1, s.x2), r: Math.max(s.x1, s.x2), t: Math.min(s.y1, s.y2), b: Math.max(s.y1, s.y2) }, z)
+    && (croise(s, { x1: z.l, y1: z.t, x2: z.r, y2: z.b }) || croise(s, { x1: z.l, y1: z.b, x2: z.r, y2: z.t }) || (s.x1 > z.l && s.x1 < z.r && s.y1 > z.t && s.y1 < z.b));
+  const distance = (s, x, y) => {
+    const dx = s.x2 - s.x1, dy = s.y2 - s.y1, k = Math.max(0, Math.min(1, ((x - s.x1) * dx + (y - s.y1) * dy) / (dx * dx + dy * dy || 1)));
+    return Math.hypot(s.x1 + k * dx - x, s.y1 + k * dy - y);
+  };
+  const r1 = (n) => Math.round(n * 10) / 10;
+  // Traits des points écartés vers leur vraie position : aucun nom dessus
+  const rappels = points.filter((o) => Math.hypot(o.x - o.tx, o.y - o.ty) > 1.5).map((o) => ({ x1: o.x, y1: o.y, x2: o.tx, y2: o.ty }));
+
+  function emplacements(o) {
+    const larg = o.nom.length * taille * 0.68, haut = taille * 1.3; // largeur prudente : le texte réel est plus court
+    const out = [];
+    for (const d of DISTANCES_NOM) for (let k = 0; k < 16; k++) {
+      const cos = Math.cos((k * Math.PI) / 8), sin = Math.sin((k * Math.PI) / 8), e = o.r + 4 + d;
+      const ancre = cos > 0.3 ? 'start' : cos < -0.3 ? 'end' : 'middle';
+      const x = o.x + cos * e, l = ancre === 'start' ? x : ancre === 'end' ? x - larg : x - larg / 2;
+      const t = o.y + sin * e - haut / 2 + (sin * haut) / 2;
+      const z = { l, r: l + larg, t, b: t + haut };
+      if (z.l < cadre.l || z.r > cadre.r || z.t < cadre.t || z.b > cadre.b) continue;
+      // Hors de tout point. Plus près d'un autre point que du sien, un nom sans trait serait trompeur : marge de 5
+      if (points.some((p) => touche(z, autour(p.x, p.y, p.r + (p === o ? 1.5 : d ? 2.5 : 5))))) continue;
+      if (rappels.some((s) => traverse(s, z) || touche(z, autour(s.x2, s.y2, 2.5)))) continue;
+      let trait = null;
+      if (d) {
+        const cx = Math.max(z.l, Math.min(o.x, z.r)), cy = Math.max(z.t, Math.min(o.y, z.b)), h = Math.hypot(cx - o.x, cy - o.y);
+        trait = { x1: r1(o.x + ((cx - o.x) / h) * o.r), y1: r1(o.y + ((cy - o.y) / h) * o.r), x2: r1(cx), y2: r1(cy) };
+        if (points.some((p) => p !== o && distance(trait, p.x, p.y) < p.r + 2)) continue;
+      }
+      out.push({ id: o.id, x: r1(x), y: r1(t + taille * 1.0), ancre, trait, z });
+    }
+    return out; // du plus proche au plus éloigné
+  }
+  const incompatibles = (a, b) => touche(a.z, b.z, 1.5) || (a.trait && traverse(a.trait, b.z)) || (b.trait && traverse(b.trait, a.z)) || (a.trait && b.trait && croise(a.trait, b.trait));
+
+  const listes = points.filter((o) => ids.has(o.id)).map(emplacements).sort((a, b) => a.length - b.length);
+  if (!listes.length || !listes[0].length) return [];
+  // Le candidat qui a le moins d'emplacements d'abord ; impasse : retour au précédent
+  const choix = [];
+  const libres = listes.map((l) => l.filter((e) => !fixes.some((f) => incompatibles(f, e))));
+  let essais = 0;
+  const chercher = (i) => {
+    if (i === libres.length) return true;
+    for (const e of libres[i]) {
+      if (choix.some((c) => incompatibles(c, e))) continue;
+      if (++essais > essaisMax) return false;
+      choix.push(e);
+      if (chercher(i + 1)) return true;
+      choix.pop();
+      if (essais > essaisMax) return false;
+    }
+    return false;
+  };
+  if (!chercher(0)) return [];
+  // Une place s'est peut-être libérée plus près : deux passes suffisent
+  for (let passe = 0; passe < 2; passe++) libres.forEach((l, i) => { choix[i] = l.find((e) => e === choix[i] || !choix.some((c, j) => j !== i && incompatibles(c, e))); });
+  return [...fixes, ...choix];
+}
+
 // Loupe : une fenêtre carrée de la boussole { e0, s0, cote } (en unités −100…+100) agrandie à la taille du cadre.
 const VUE_ENTIERE = { e0: -100, s0: -100, cote: 200 };
-function svgBoussole({ focus = [], etiquettes = false, fenetre = null, estomper = focus.length > 0 && !fenetre } = {}, sortie = {}) {
+// focus : candidats dont parle la page (points plus grands) ; choisi : celui que le lecteur a touché. Le choisir ne change
+// qu'un contour : aucun point ni aucun nom ne se déplace.
+function svgBoussole({ focus = [], choisi = null, etiquettes = false, fenetre = null } = {}, sortie = {}) {
   const { W, H, M, HAUT, L, P } = BQ;
   const f0 = fenetre || VUE_ENTIERE;
   const X = (v) => M + P + ((v - f0.e0) / f0.cote) * (L - 2 * P);
   const Y = (v) => HAUT + P + ((f0.s0 + f0.cote - v) / f0.cote) * (L - 2 * P);
   const visible = (b) => b.eco >= f0.e0 - 1 && b.eco <= f0.e0 + f0.cote + 1 && b.soc >= f0.s0 - 1 && b.soc <= f0.s0 + f0.cote + 1;
-  const enAvant = new Set(focus.filter((id) => fvDe(parId(id) || {})?.boussole?.eco != null));
+  const enAvant = new Set([...focus, choisi].filter((id) => fvDe(parId(id) || {})?.boussole?.eco != null));
   const estFocus = (c) => enAvant.has(c.id);
-  const rayon = (c) => (estFocus(c) ? (enAvant.size === 1 ? 10 : 8) : 6);
+  const estomper = enAvant.size > 0 && !fenetre;
+  const rayon = (c) => (focus.includes(c.id) ? (focus.length === 1 ? 10 : 8) : 6);
   const pts = etalerPoints(avecBoussole().filter((c) => visible(fvDe(c).boussole)).map((c) => {
     const b = fvDe(c).boussole;
-    return { c, tx: X(b.eco), ty: Y(b.soc), r: rayon(c) };
+    return { c, id: c.id, nom: c.nom, tx: X(b.eco), ty: Y(b.soc), r: rayon(c) };
   }));
   sortie.pts = pts;
   const ou = new Map(pts.map((o) => [o.c.id, o]));
 
-  // Placement des noms sans chevauchement : 8 positions candidates autour de chaque point (dessiné) ;
-  // un nom n'est retenu que s'il ne touche aucun point, aucun autre nom, et reste dans le cadre.
-  // (Largeur estimée d'après la police ; marge de sécurité incluse.)
-  const obstacles = pts.map((o) => { const r = o.r + 2.5; return { l: o.x - r, r: o.x + r, t: o.y - r, b: o.y + r }; });
-  const places = [];
-  const touche = (a, b) => a.l < b.r && b.l < a.r && a.t < b.b && b.t < a.b;
-  const dansCadre = (z) => z.l >= M + 2 && z.r <= W - M - 2 && z.t >= HAUT + 2 && z.b <= HAUT + L - 2;
-  function placer(c) {
-    const f = estFocus(c), o = ou.get(c.id), px = o.x, py = o.y;
-    const larg = c.nom.length * (f ? 8.2 : 6.6) + 4, haut = f ? 16 : 12;
-    // Anneaux de positions : au contact du point, puis plus loin (avec trait de rappel) pour le candidat mis en avant
-    const large = f || !!fenetre;
-    const anneaux = large ? [0, 16, 32, 52, 76] : [0];
-    const essais = [];
-    for (const d of anneaux) {
-      const e = rayon(c) + 4 + d;
-      essais.push(
-        [px + e, py - haut / 2], [px - e - larg, py - haut / 2],
-        [px + e - 2, py - e - haut], [px + e - 2, py + e],
-        [px - e - larg + 2, py - e - haut], [px - e - larg + 2, py + e],
-        [px - larg / 2, py - e - haut - 2], [px - larg / 2, py + e + 2],
-      );
-    }
-    // Noms secondaires : uniquement juste à droite ou à gauche du point (jamais en diagonale, pour éviter toute ambiguïté)
-    const zones = (large ? essais : essais.slice(0, 2)).map(([l, t]) => ({ l, t, r: l + larg, b: t + haut }));
-    // Entre deux noms, marge supplémentaire : la largeur réelle du texte dépasse parfois l'estimation
-    const eloigne = (p) => ({ l: p.l - 4, r: p.r + 4, t: p.t - 2, b: p.b + 2 });
-    const libres = zones.filter((z) => dansCadre(z) && !places.some((p) => touche(z, eloigne(p))) && !obstacles.some((o) => touche(z, o)));
-    let z = libres[0];
-    if (!z && large) z = zones.filter(dansCadre).sort((a, b2) => obstacles.filter((o) => touche(a, o)).length - obstacles.filter((o) => touche(b2, o)).length)[0];
-    if (!z) return '';
-    places.push(z);
-    // Trait de rappel si le nom est éloigné de son point
-    const cx = Math.max(z.l, Math.min(px, z.r)), cy = Math.max(z.t, Math.min(py, z.b));
-    const loin = Math.hypot(cx - px, cy - py) > rayon(c) + 8;
-    const trait = loin ? `<line x1="${px}" y1="${py}" x2="${cx}" y2="${cy}" class="bp__trait"/>` : '';
-    return `${trait}<text x="${z.l + 2}" y="${z.b - (f ? 3 : 2.5)}" class="bp__nom${f ? ' bp__nom--focus' : ''}${estomper && !f ? ' bp__nom--estompe' : ''}">${esc(c.nom)}</text>`;
+  // Noms : deux dessins possibles, le CSS choisit selon la largeur réelle (style.css, .bp__noms)
+  //  - « tous » : chaque candidat, à une taille lisible sur un grand dessin seulement ;
+  //  - « avant » : les candidats de la page et celui que le lecteur a choisi, ou toute la fenêtre de la loupe, à une taille
+  //    lisible dès 320 px.
+  const nommer = (ids, taille) => placerNoms(pts, { nommes: ids, taille });
+  const tous = etiquettes && !fenetre ? nommer(pts.map((o) => o.id), TAILLE_NOM.tous) : [];
+  const voulus = fenetre ? pts.map((o) => o.id) : [...enAvant];
+  // Les candidats de la page d'abord (dans la loupe : tous ceux qu'elle montre), tous ou aucun ; puis le candidat choisi, là où il reste de la place. Le choisir n'enlève
+  // et ne déplace donc aucun nom déjà écrit. S'il ne tient pas, la page le dit (phraseNoms).
+  const page = focus.filter((id) => ou.has(id));
+  let avant = nommer(fenetre ? voulus : page, TAILLE_NOM.avant);
+  if (fenetre && !avant.length) avant = nommer(page, TAILLE_NOM.avant);
+  if (ou.has(choisi) && !avant.some((n) => n.id === choisi)) {
+    const avecChoisi = placerNoms(pts, { nommes: [choisi], taille: TAILLE_NOM.avant, fixes: avant });
+    if (avecChoisi.length) avant = avecChoisi;
   }
+  Object.assign(sortie, { tous: tous.length > 0, nommes: avant.length, absents: voulus.filter((id) => !avant.some((n) => n.id === id)) });
+  const groupe = (nom, places) => (places.length ? `<g class="bp__noms bp__noms--${nom}" aria-hidden="true">${places.map((n) => `<g data-bp-nom="${n.id}">${n.trait ? `<line x1="${n.trait.x1}" y1="${n.trait.y1}" x2="${n.trait.x2}" y2="${n.trait.y2}" class="bp__trait"/>` : ''}<text x="${n.x}" y="${n.y}" text-anchor="${n.ancre}" class="bp__nom${n.id === choisi ? ' bp__nom--choisi' : ''}">${esc(ou.get(n.id).c.nom)}</text></g>`).join('')}</g>` : '');
   const lesFocus = pts.filter((o) => estFocus(o.c)).map((o) => o.c);
-  const aEtiqueter = [...lesFocus, ...(etiquettes || fenetre ? pts.filter((o) => !estFocus(o.c)).map((o) => o.c) : [])];
-  const textes = aEtiqueter.map(placer).join('');
 
   const r2 = (n) => Math.round(n * 10) / 10;
   const classe = (c) => `${estFocus(c) ? ' bp--focus' : ''}${estomper && !estFocus(c) ? ' bp--estompe' : ''}`;
@@ -1271,13 +1380,12 @@ function svgBoussole({ focus = [], etiquettes = false, fenetre = null, estomper 
     <rect x="${M}" y="${HAUT}" width="${L}" height="${L}" class="boussole__fond"/>
     ${axes}
     <text x="${W / 2}" y="${HAUT - 10}" text-anchor="middle" class="boussole__lib">↑ Société conservatrice</text>
-    <text x="${M}" y="${bas + 18}" class="boussole__lib">← Interventionniste</text>
-    <text x="${W - M}" y="${bas + 18}" text-anchor="end" class="boussole__lib">Libérale →</text>
-    <text x="${W / 2}" y="${bas + 36}" text-anchor="middle" class="boussole__lib">↓ Société progressiste</text>
-    ${fenetre ? `<text x="${M + 8}" y="${HAUT + 14}" class="boussole__loupe">Loupe ×${Math.round((200 / f0.cote) * 10) / 10}</text>` : ''}
+    <text x="6" y="${bas + 18}" class="boussole__lib">← Interventionniste</text>
+    <text x="${W - 6}" y="${bas + 18}" text-anchor="end" class="boussole__lib">Libérale →</text>
+    <text x="${W / 2}" y="${bas + 41}" text-anchor="middle" class="boussole__lib">↓ Société progressiste</text>
     <g class="bp__rappels" aria-hidden="true">${liens}</g>
     ${ordre.map(point).join('')}
-    <g class="bp__noms" aria-hidden="true">${textes}</g>
+    ${groupe('tous', tous)}${groupe('avant', avant)}
     <g class="bp__bulle" aria-hidden="true"></g>
   </svg>`;
 }
@@ -1327,7 +1435,8 @@ function blocBoussole(id, { focus = [], contexte = null, etiquettes = false, lis
       <div class="bq__info" aria-live="polite">${infoBoussole(cfg)}</div>
       ${liste !== 'aucune' ? `
       <details class="bq__liste"${liste === 'ouverte' ? ' open' : ''}>
-        <summary>Les ${places.length} candidats placés, de la gauche à la droite <span class="small">(économie · société · positions sourcées)</span></summary>
+        <summary>Les ${places.length} candidats placés <span class="small">(économie · société · positions sourcées)</span></summary>
+        <p class="small regle-ordre">${REGLE_ORDRE}</p>
         <ul>${places.map((c) => { const b = fvDe(c).boussole; return `<li><button type="button" data-bq-sel="${c.id}" aria-pressed="false"><span class="pastille" style="background:${c.couleur}"></span><span class="bq__nom">${esc(c.prenom)} ${esc(c.nom)}</span><span class="mono small" title="${esc(texteSourcees(nbSourceesDe(c)))}">${coord(b.eco)} · ${coord(b.soc)} <span class="bq__nb">${nbSourceesDe(c)}/${nbPropsGrille()}</span></span></button></li>`; }).join('')}</ul>
       </details>` : ''}
     </div>
@@ -1343,12 +1452,31 @@ function blocBoussole(id, { focus = [], contexte = null, etiquettes = false, lis
   </div>`;
 }
 
+// Des noms manquent dans le dessin : le dire, juste dessous. data-sans-nom : candidats mis en avant mais pas nommés
+function phraseNoms(cfg, { absents, nommes }) {
+  const paragraphe = (texte, ids = []) => `<p class="small bq__sans-noms"${ids.length ? ` data-sans-nom="${esc(ids.join(' '))}"` : ''}>${texte}</p>`;
+  const avant = cfg.loupe ? absents.filter((id) => id === cfg.sel || cfg.focus.includes(id)) : absents;
+  // « Faute de place, le nom de Philippot n'est pas écrit dans le dessin : son point est entouré. »
+  const noms = avant.map((id) => esc(de(parId(id).nom)));
+  const pasEcrits = noms.length > 1
+    ? `Faute de place, les noms ${noms.slice(0, -1).join(', ')} et ${noms.at(-1)} ne sont pas écrits dans le dessin&nbsp;: leurs points sont entourés.`
+    : noms.length ? `Faute de place, le nom ${noms[0]} n'est pas écrit dans le dessin&nbsp;: son point est entouré.` : '';
+  // Fiche, comparateur : seuls les candidats mis en avant sont annoncés
+  if (!cfg.loupe && !cfg.etiquettes) return avant.length ? paragraphe(pasEcrits, avant) : '';
+  if (cfg.loupe && !absents.length) return '';
+  // Tous les candidats : la phrase n'apparaît que si le dessin est trop petit pour leurs noms (style.css)
+  const suite = cfg.loupe || cfg.liste === 'aucune' ? 'Touchez un point.' : `Touchez un point, ou ${cfg.liste === 'ouverte' ? 'un nom dans' : 'ouvrez'} la liste des ${avecBoussole().length} candidats placés.`;
+  return paragraphe(`${nommes ? 'Autres noms masqués' : 'Noms masqués pour tous'}, faute de place. ${suite}${pasEcrits && ` ${pasEcrits}`}`, avant);
+}
+
 function dessinBoussole(cfg) {
-  const focus = [...new Set([...cfg.focus, ...(cfg.sel ? [cfg.sel] : [])])];
   const sortie = {};
-  const html = svgBoussole({ focus, etiquettes: cfg.etiquettes, fenetre: cfg.loupe?.fenetre || null }, sortie);
+  const svg = svgBoussole({ focus: cfg.focus, choisi: cfg.sel, etiquettes: cfg.etiquettes, fenetre: cfg.loupe?.fenetre || null }, sortie);
   cfg.pts = sortie.pts;
-  return html;
+  const phrase = phraseNoms(cfg, sortie);
+  // Comparateur : les noms, avec la couleur du point, même quand le dessin n'a pas la place de les écrire
+  const compares = cfg.focus.length > 1 ? `<ul class="bq__legende">${cfg.focus.map(parId).map((c) => `<li><span class="pastille" style="background:${c.couleur}"></span>${esc(c.nom)}</li>`).join('')}</ul>` : '';
+  return `<div class="bq__cadre${sortie.tous ? ' bq__cadre--noms' : ''}">${svg}${phrase}${compares}</div>`;
 }
 
 // Barre de la loupe : boutons des zones serrées (accès clavier), ou retour à la vue entière
@@ -1356,7 +1484,7 @@ function outilsBoussole(cfg) {
   if (cfg.loupe) {
     const f = cfg.loupe.fenetre;
     return `<button type="button" class="bq__retour" data-bq-loupe="sortir">← Revenir à la boussole entière</button>
-      <span class="mono small">Économie ${coord(Math.round(f.e0))} à ${coord(Math.round(f.e0 + f.cote))} · société ${coord(Math.round(f.s0))} à ${coord(Math.round(f.s0 + f.cote))}</span>`;
+      <span class="mono small">Loupe ×${String(Math.round((200 / f.cote) * 10) / 10).replace('.', ',')} · économie ${coord(Math.round(f.e0))} à ${coord(Math.round(f.e0 + f.cote))} · société ${coord(Math.round(f.s0))} à ${coord(Math.round(f.s0 + f.cote))}</span>`;
   }
   return '';
 }
@@ -1384,7 +1512,7 @@ function infoBoussole(cfg) {
   const voisins = avecBoussole().filter((x) => x.id !== c.id && Math.hypot(fvDe(x).boussole.eco - b.eco, fvDe(x).boussole.soc - b.soc) <= VOISINAGE);
   const ctx = cfg.contexte && cfg.contexte !== c.id ? parId(cfg.contexte) : null;
   const px = ctx ? proximite(ctx, c) : null;
-  const lienCmp = ctx && (estPrincipal(ctx) && estPrincipal(c) ? lienDuel(ctx, c) : URLS.comparer([ctx.id, c.id]));
+  const lienCmp = ctx && (estPrincipal(ctx) && estPrincipal(c) ? lienDuel(ctx, c) : URLS.comparer(duelIds(ctx, c)));
   return `<p class="bq__titre"><span class="pastille" style="background:${c.couleur}"></span><b>${esc(c.prenom)} ${esc(c.nom)}</b> ${pastilleParti(c)}</p>
     <p class="small">${lireBoussole(b)}</p>
     <p class="small">Calculée sur ${texteSourcees(nbSourceesDe(c))}.</p>
@@ -1481,8 +1609,11 @@ function activerBoussoles(root = app) {
       bulle.innerHTML = `<rect class="bp__bulle-fond" rx="5" height="18"/><text class="bp__bulle-texte">${esc(o.c.nom)} ${coord(b.eco)} · ${coord(b.soc)} · ${nbSourceesDe(o.c)}/${nbPropsGrille()}</text>`;
       const t = bulle.querySelector('text'), rect = bulle.querySelector('rect');
       const larg = (typeof t.getComputedTextLength === 'function' ? t.getComputedTextLength() : 80) + 10;
-      const gauche = o.x + o.r + 6 + larg > BQ.W - 2 ? o.x - o.r - 6 - larg : o.x + o.r + 6;
-      const haut = Math.max(2, o.y - 9);
+      // À droite du point, sinon à gauche, sinon au-dessus ou en dessous : jamais coupée ni sur le point
+      const droite = o.x + o.r + 6, aGauche = droite - 2 * o.r - 12 - larg;
+      const aCote = droite + larg <= BQ.W - 2 ? droite : aGauche >= 2 ? aGauche : null;
+      const gauche = aCote ?? Math.max(2, Math.min(BQ.W - 2 - larg, o.x - larg / 2));
+      const haut = aCote != null ? Math.max(2, o.y - 9) : o.y - o.r - 24 > 2 ? o.y - o.r - 24 : o.y + o.r + 6;
       rect.setAttribute('x', gauche); rect.setAttribute('y', haut); rect.setAttribute('width', larg);
       t.setAttribute('x', gauche + 5); t.setAttribute('y', haut + 13);
     };
@@ -1505,7 +1636,7 @@ function lignePosition(p, f) {
   const sourcee = estSourcee(f, p.id);
   return `<div class="pos${sourcee ? '' : ' pos--indicatif'}" data-pos="${p.id}"${sourcee ? '' : ' data-indicatif=""'}>
     <div class="pos__texte"><strong>${esc(p.court)}</strong><span>${esc(p.texte)}</span>
-      ${sourcee ? sourceHtml(src.url, `source : ${esc(src.editeur || new URL(src.url).hostname)}${src.date ? `, ${esc(dateFr(src.date))}` : ''} ↗`, { src }) : '<span class="pos__indicatif">lecture indicative, sans source publiée</span>'}</div>
+      ${sourcee ? sourceHtml(src.url, `source : ${esc(src.editeur || new URL(src.url).hostname)}, ${esc(dateSource(src))} ↗`, { src }) + (estPerdue(src.url) && dateSource(src) === SANS_DATE ? ` <span class="annee">(${SANS_DATE})</span>` : '') : '<span class="pos__indicatif">lecture indicative, sans source publiée</span>'}</div>
     ${chip(v)}
   </div>`;
 }
@@ -1564,12 +1695,12 @@ function blocPositionsComparees(choisis) {
     const f = fvDe(c), v = f?.brutes?.[p.id];
     if (typeof v !== 'number') return `<td>${chip(undefined)}</td>`;
     if (!estSourcee(f, p.id)) return `<td class="case-indicative" data-indicatif=""><span class="indicatif" title="Lecture indicative de France-Vote, sans source publiée : hors calculs">${chip(v)}</span><span class="vh"> (lecture indicative, sans source)</span></td>`;
-    return `<td>${chip(v)} ${sourceHtml(f.sources[p.id].url, '↗', { src: f.sources[p.id], attrs: ' aria-label="source"', notes })}</td>`;
+    return `<td>${chip(v)} ${sourceEtAnnee(f.sources[p.id], '↗', { attrs: ' aria-label="source"', notes })}</td>`;
   };
   // Les propositions où au moins un des candidats choisis a une position sourcée d'abord ;
   // celles où aucun n'en a sont regroupées dans un bloc replié (lectures indicatives seulement, ou rien).
   const auMoinsUne = (p) => choisis.some((c) => estSourcee(fvDe(c), p.id));
-  const tete = `<thead><tr><th scope="col">Proposition</th>${choisis.map((c) => `<th scope="col"><span class="th-cand">${avatar(c, 'sm')}${esc(c.nom)}</span><span class="th-nb small">${nbSourceesDe(c)}/${nb} sourcées</span></th>`).join('')}</tr></thead>`;
+  const tableau = () => debutTableau(choisis, 'Proposition', { classe: 'matrice--pos', sous: (c) => `<span class="th-nb small">${nbSourceesDe(c)}/${nb} sourcées</span>` });
   const corps = (filtre) => Object.entries(FV().themes).map(([tid, tlib]) => {
     const ps = FV().propositions.filter((p) => p.theme === tid && filtre(p));
     if (!ps.length) return '';
@@ -1585,11 +1716,10 @@ function blocPositionsComparees(choisis) {
     <section class="section">
       <h2 class="section-titre">Les ${nb} propositions face à face ${aide('grille', 'D\'où viennent ces positions ?')}${proxi?.p != null ? ` · proximité ${proxi.p}&nbsp;% ${aide('proximite', 'Comment est calculée la proximité ?')}` : ''}</h2>
       ${legendeNiveaux()}
-      <p class="small" style="margin:0 0 10px">Positions sourcées en clair, avec leur source (↗). <span class="indicatif-cle">Grisé, en pointillés</span>&nbsp;: lecture indicative de France-Vote, sans source publiée, qui n'entre dans aucun calcul. ${choisis.length === 2 ? (proxi.p != null ? `Proximité calculée sur ${plur(proxi.n, 'proposition')} où les deux ont une position sourcée.` : `Proximité non calculée&nbsp;: ${plur(proxi.n, 'proposition')} avec une position sourcée des deux côtés (il en faut ${MIN_COMMUNES}).`) : ''}</p>
+      <p class="small" style="margin:0 0 10px">Positions sourcées en clair, avec leur source (↗) et l'année de cette source. <span class="indicatif-cle">Grisé, en pointillés</span>&nbsp;: lecture indicative de France-Vote, sans source publiée, qui n'entre dans aucun calcul. ${choisis.length === 2 ? (proxi.p != null ? `Proximité calculée sur ${plur(proxi.n, 'proposition')} où les deux ont une position sourcée.` : `Proximité non calculée&nbsp;: ${plur(proxi.n, 'proposition')} avec une position sourcée des deux côtés (il en faut ${MIN_COMMUNES}).`) : ''}</p>
       ${nbPrincipal ? `
-      <div class="matrice-wrap">
-        <table class="matrice matrice--pos">
-          ${tete}
+      ${glisser(choisis.length)}<div class="matrice-wrap">
+        ${tableau()}
           <tbody>${corps(auMoinsUne)}
           </tbody>
         </table>
@@ -1598,9 +1728,8 @@ function blocPositionsComparees(choisis) {
       <details class="theme-bloc bloc-indicatif">
         <summary>${resteIndicatif ? titreIndicatives(nbReste) : `Propositions sans position sourcée (${nbReste})`}</summary>
         ${resteIndicatif ? noteIndicatives() : ''}
-        <div class="matrice-wrap">
-          <table class="matrice matrice--pos">
-            ${tete}
+        ${glisser(choisis.length)}<div class="matrice-wrap">
+          ${tableau()}
             <tbody>${corps((p) => !auMoinsUne(p))}
             </tbody>
           </table>
@@ -1730,12 +1859,12 @@ function vueParrainages() {
 
   const lignes = Object.entries(p.candidats).map(([id, f]) => ({ c: parId(id), f }))
     .concat(Object.entries(p.nonRattaches || {}).map(([nom, f]) => ({ c: null, nom, f })))
-    .sort((a, b) => b.f.total - a.f.total);
+    .sort((a, b) => b.f.total - a.f.total || (a.c && b.c ? comparerCandidats(a.c, b.c) : (a.c ? 0 : 1) - (b.c ? 0 : 1) || comparerTextes(a.nom, b.nom)));
   const qualifies = lignes.filter((l) => l.f.seuilAtteint).length;
   // Les candidats suivis par le site restent toujours dans la liste principale
   const principales = lignes.filter((l) => l.c || l.f.total >= 50);
   const petites = lignes.filter((l) => !l.c && l.f.total < 50);
-  const sansParrain = d.candidats.filter((c) => !p.candidats[c.id]);
+  const sansParrain = candidatsTries().filter((c) => !p.candidats[c.id]);
 
   app.innerHTML = intro + `
     <section class="section">
@@ -1839,13 +1968,13 @@ function blocRetires() {
     <section class="section carte carte--creme">
       ${d.retires?.length ? `
       <h2 class="section-titre">Ils ne sont plus en lice</h2>
-      <ul class="liste-simple retires">${d.retires.map((r) => `<li><strong>${esc(r.nom)}</strong> <span class="small">(${esc(r.parti)})</span>
+      <ul class="liste-simple retires">${[...d.retires].sort((a, b) => comparerNomsComplets(a.nom, b.nom)).map((r) => `<li><strong>${esc(r.nom)}</strong> <span class="small">(${esc(r.parti)})</span>
         <span class="retires__fait">${finDeCandidature(r)} ${sourcesRetrait(r.sources)}</span>
         <span class="retires__fait">${r.ralliement ? `soutient ${esc(r.ralliement.a)} ${sourcesRetrait([r.ralliement.source])}` : 'aucun ralliement annoncé à notre connaissance'}</span></li>`).join('')}</ul>
-      <p class="small retires__recherche">Dernière recherche&nbsp;: ${esc(jourFr(d.retires.map((r) => r.verifieLe).sort()[0]))}. ${aideTexte('retraits', 'Ce qui compte comme un ralliement')}</p>` : ''}
+      <p class="small retires__recherche">Par ordre alphabétique du nom. Dernière recherche&nbsp;: ${esc(jourFr(d.retires.map((r) => r.verifieLe).sort()[0]))}. ${aideTexte('retraits', 'Ce qui compte comme un ralliement')}</p>` : ''}
       ${d.pressentis?.length ? `
       <h2 class="section-titre" style="margin-top:18px">Pourraient se déclarer</h2>
-      <p class="small" style="margin:0">${d.pressentis.map(esc).join(' · ')}</p>` : ''}
+      <p class="small" style="margin:0">${[...d.pressentis].sort(comparerNomsComplets).map(esc).join(' · ')}</p>` : ''}
     </section>`;
 }
 
@@ -1861,13 +1990,22 @@ function prop(p, c = null) {
   </div>`;
 }
 
+// Téléphone : une seule colonne tient à côté des libellés, rien ne montrerait qu'il y en a d'autres
+// Affichée seulement si le tableau de n candidats est plus large que son cadre (style.css, .glisser)
+const glisser = (n) => `<p class="mono small glisser glisser--${n}"><span>← faites glisser pour voir tous les candidats →</span></p>`;
+// Début d'un tableau du comparateur : la même largeur pour chaque candidat, quel que soit son contenu. Seule la colonne
+// des libellés a une largeur (css, .matrice--egale) ; les autres se partagent le reste. À fermer par </table>.
+const debutTableau = (choisis, coin, { classe = '', sous = () => '' } = {}) => `<table class="matrice matrice--egale${classe && ` ${classe}`}" style="--n:${choisis.length}">
+          <colgroup><col class="col-libelle">${'<col>'.repeat(choisis.length)}</colgroup>
+          <thead><tr><th scope="col">${coin}</th>${choisis.map((c) => `<th scope="col"><span class="th-cand">${avatar(c, 'sm')}<span>${esc(c.nom)}</span></span>${sous(c)}</th>`).join('')}</tr></thead>`;
+
 function vueComparer(param) {
   const d = state.data;
   if (param) {
     const ids = param.split(',').filter(parId).slice(0, MAX_COMPARE);
     if (ids.length) { state.compare = ids; ecrireCompare(); }
   }
-  const choisis = state.compare.map(parId).filter(Boolean);
+  const choisis = choisisTries();
   const themesDispo = d.themes.filter((t) => choisis.some((c) => c.propositions?.[t.id]?.length));
   if (!themesDispo.find((t) => t.id === state.themeCompare)) state.themeCompare = themesDispo[0]?.id || null;
   const notes = notesPerdues();
@@ -1881,7 +2019,8 @@ function vueComparer(param) {
       <p class="chapo">Touchez les visages pour ajouter ou retirer des candidats (4 maximum).</p>
     </section>
 
-    <section class="section">
+    <section class="section" id="choix-candidats">
+      <p class="small regle-ordre">${REGLE_ORDRE}</p>
       <div class="selecteur" role="group" aria-label="Choisir les candidats">
         ${candidatsTries().map((c) => `
           <button type="button" class="sel" data-sel="${c.id}" aria-pressed="${state.compare.includes(c.id)}">
@@ -1895,9 +2034,8 @@ function vueComparer(param) {
 
     <section class="section">
       <h2 class="section-titre">En un coup d'œil ${aide('coup-d-oeil', 'D\'où viennent les résumés « en un coup d\'œil » ?')}</h2>
-      <div class="matrice-wrap">
-        <table class="matrice">
-          <thead><tr><th scope="col">Enjeu</th>${choisis.map((c) => `<th scope="col"><span class="th-cand">${avatar(c, 'sm')}${esc(c.nom)}</span></th>`).join('')}</tr></thead>
+      ${glisser(choisis.length)}<div class="matrice-wrap">
+        ${debutTableau(choisis, 'Enjeu')}
           <tbody>
             ${d.enjeux.map((e) => { const t = themeDEnjeu(e.id); return `<tr><th scope="row"${t ? ` class="th-theme" style="${styleTheme(t)}"` : ''}>${t ? picto(t) : ''}${esc(e.label)}${refEnTete(e.id)}</th>${choisis.map((c) => `<td>${celluleEnjeu(c, e, notes)}</td>`).join('')}</tr>`; }).join('')}
           </tbody>
@@ -1925,7 +2063,7 @@ function vueComparer(param) {
 
   app.querySelectorAll('[data-sel]').forEach((b) => b.addEventListener('click', () => {
     basculerCompare(b.dataset.sel);
-    history.replaceState(null, '', URLS.comparer(state.compare));
+    history.replaceState(null, '', lienChoisis());
     vueComparer();
   }));
   app.querySelectorAll('[data-theme]').forEach((b) => b.addEventListener('click', () => {
@@ -1951,9 +2089,8 @@ function blocChiffresCompare(choisis) {
   return `
     <section class="section">
       <h2 class="section-titre">En chiffres ${aide('statistiques', 'Comment sont calculées ces statistiques ?')}</h2>
-      <div class="matrice-wrap">
-        <table class="matrice matrice--chiffres">
-          <thead><tr><th scope="col">Statistique</th>${choisis.map((c) => `<th scope="col"><span class="th-cand">${avatar(c, 'sm')}${esc(c.nom)}</span></th>`).join('')}</tr></thead>
+      ${glisser(choisis.length)}<div class="matrice-wrap">
+        ${debutTableau(choisis, 'Statistique', { classe: 'matrice--chiffres' })}
           <tbody>
             ${ligne('Programme', 'statut-programme', 'Que veut dire le statut du programme ?', (s, c) => tagProgramme(c))}
             ${ligne('Mesures relevées', 'stat-mesures', 'Que comptent les mesures relevées ?', (s) => `<b>${s.mesures}</b> <span class="small">sur ${plur(s.themes, 'thème')}</span>`)}
@@ -1988,8 +2125,8 @@ function renderColonnes(choisis) {
 }
 
 async function partager() {
-  const url = new URL(URLS.comparer(state.compare), location.origin).href;
-  const noms = state.compare.map(parId).map((c) => c.nom).join(' vs ');
+  const url = new URL(lienChoisis(), location.origin).href;
+  const noms = choisisTries().map((c) => c.nom).join(' vs ');
   try {
     if (navigator.share) await navigator.share({ title: `${noms} — Programmes 2027`, url });
     else { await navigator.clipboard.writeText(url); alert('Lien copié !'); }
@@ -2027,7 +2164,7 @@ function vueTheme(id) {
       <span class="theme-entete__picto">${picto(t)}</span>
       <span class="pill">Thème</span>
       <h1>${esc(t.label)}</h1>
-      <p class="chapo">Que proposent les candidats à la présidentielle 2027 sur ce sujet&nbsp;? Classés de la gauche vers la droite, chaque mesure avec sa source.</p>
+      <p class="chapo">Que proposent les candidats à la présidentielle 2027 sur ce sujet&nbsp;? Chaque mesure avec sa source. ${REGLE_ORDRE}</p>
       <p class="theme-entete__raccourcis">${qpq ? '<a href="#qui-pense-quoi">Qui pense quoi ↓</a> ' : ''}<a href="#mesures">Les mesures ↓</a></p>
     </section>
 
@@ -2125,7 +2262,7 @@ const sourcePosition = (c, pid) => { const f = fvDe(c); return estSourcee(f, pid
 function libelleSource(s) {
   let hote = '';
   try { hote = new URL(s.url).hostname.replace(/^www\./, ''); } catch { /* adresse invalide : rien */ }
-  return `${s.editeur || hote}${s.date ? `, ${dateFr(s.date)}` : ''}`;
+  return `${s.editeur || hote}, ${dateSource(s)}`;
 }
 function repartitionQuestion(p, cands) {
   const v = (c) => fvDe(c)?.positions?.[p.id];
@@ -2166,7 +2303,7 @@ function blocQuiPenseQuoi(t) {
     if (estPerdue(s.url)) return `<span class="qpq__item" title="${esc(`${c.prenom} ${c.nom} : ${NIVEAUX[v]}. Source : ${citation(s.url, s)} — ${MENTION_PERDUE}`)}">${contenu}${notes.appel(s.url, s)}</span>`;
     return `<a class="qpq__item" href="${esc(s.url)}" target="_blank" rel="noopener" title="${esc(`${c.prenom} ${c.nom} : ${NIVEAUX[v]}. Source : ${libelleSource(s)}`)}">${contenu}<span class="vh"> (source : ${esc(libelleSource(s))})</span></a>`;
   };
-  const place = (c, p, v, notes) => `<li>${lienSource(c, p, v, `${visage(c)}<span class="qpq__nom">${esc(c.nom)}</span>`, notes)}</li>`;
+  const place = (c, p, v, notes) => `<li>${lienSource(c, p, v, `${visage(c)}<span class="qpq__nom">${esc(c.nom)}</span> <span class="annee">${anneeSource(sourcePosition(c, p.id))}</span> `, notes)}</li>`;
   const etape = (r, i, _, notes = notesPerdues()) => `
         <li class="qpq__etape" data-prop="${r.p.id}">
           <p class="qpq__num">${n > 1 ? `Question ${i + 1} sur ${n} · ` : ''}${esc(r.p.court)} · ${texteNbSourcees(r.nb)}</p>
@@ -2181,7 +2318,7 @@ function blocQuiPenseQuoi(t) {
   const autre = (r, i, _, notes = notesPerdues()) => `
           <li class="qpq__autre" data-prop="${r.p.id}">
             <p class="qpq__autre-q"><strong>${esc(r.p.court)}</strong> · ${esc(r.p.texte)} <span class="qpq__autre-nb">(${texteNbSourcees(r.nb)})</span></p>
-            ${r.nb ? `<ul class="qpq__autre-pos">${r.groupes.filter((g) => g.cs.length).map((g) => `<li>${chip(g.v)} ${g.cs.map((c) => lienSource(c, r.p, g.v, esc(`${c.prenom} ${c.nom}`), notes)).join(', ')}</li>`).join('')}</ul>${notes.bloc()}` : ''}
+            ${r.nb ? `<ul class="qpq__autre-pos">${r.groupes.filter((g) => g.cs.length).map((g) => `<li>${chip(g.v)} ${g.cs.map((c) => lienSource(c, r.p, g.v, `${esc(`${c.prenom} ${c.nom}`)} <span class="annee">(${anneeSource(sourcePosition(c, r.p.id))})</span>`, notes)).join(', ')}</li>`).join('')}</ul>${notes.bloc()}` : ''}
           </li>`;
   const intro = repli
     ? `<strong>Peu de positions sourcées sur ce thème</strong>&nbsp;: aucune question n'en réunit ${SEUIL_QPQ}. ${n > 1 ? `Voici les ${n} questions les plus renseignées` : 'Voici la question la plus renseignée'} de la grille des ${nbPropsGrille()} propositions&nbsp;: une lecture très partielle (nombre de positions sourcées indiqué pour chaque question).`
@@ -2190,6 +2327,7 @@ function blocQuiPenseQuoi(t) {
     <section class="section carte qpq" id="qui-pense-quoi" style="${styleTheme(t)}" data-theme="${t.id}" data-repli="${repli}" aria-labelledby="titre-qpq">
       <h2 class="section-titre" id="titre-qpq">${picto(t)}Qui pense quoi ${aide('grille', 'D\'où viennent ces positions ?')}</h2>
       <p class="qpq__intro">${intro} Chaque visage suit la position <strong>sourcée</strong> du candidat. Un visage par candidat, même taille pour tous, sans classement. ${aideTexte('qui-pense-quoi', 'Pourquoi ces questions ?')}</p>
+      <p class="small qpq__cle-annee">Sous chaque nom&nbsp;: l'année de la source.</p>
       <ol class="qpq__etapes">${axe.map(etape).join('')}</ol>
       ${ecartees.length ? `
       <details class="qpq__autres">
@@ -2240,17 +2378,34 @@ function activerQuiPenseQuoi() {
         </div>
         <details class="qpq__sans"><summary></summary><ul class="qpq__visages qpq__visages--gris"></ul></details>
         <div class="qpq__info" aria-live="polite"></div>
+        <p class="qpq__anciennes"></p>
       </div>`;
   statique.hidden = true;
   statique.after(piste);
   sec.classList.add('qpq--anime');
   const el = (s) => piste.querySelector(s);
   const sceneEl = el('.qpq__scene'), plateau = el('.qpq__plateau'), question = el('.qpq__question'), info = el('.qpq__info');
-  const sansEl = el('.qpq__sans');
+  const sansEl = el('.qpq__sans'), anciennes = el('.qpq__anciennes');
   const faces = new Map([...piste.querySelectorAll('.qpq__v')].map((b) => [b.dataset.id, b]));
   const etat = { i: -1, sel: null, pas: 300, pos: [], taille: '' };
   const aideInfo = '<p class="qpq__aide">Touchez ou survolez un visage&nbsp;: nom, position et source.</p>';
   info.innerHTML = aideInfo;
+
+  // Pas de place pour une année sous chaque visage : une ligne nomme les sources anciennes, même règle pour tous
+  function texteAnciennes(r) {
+    const cs = r.groupes.flatMap((g) => g.cs).map((c) => ({ nom: c.nom, src: sourcePosition(c, r.p.id) }));
+    const vieilles = cs.filter((x) => estAncienne(x.src)), sansDate = cs.filter((x) => anneeSource(x.src) === SANS_DATE);
+    return `${vieilles.length ? `Sources d'avant ${ANNEE_CAMPAGNE}\u00a0: ${vieilles.map((x) => `${x.nom}\u00a0${anneeSource(x.src)}`).join(', ')}.` : `Aucune source datée d'avant ${ANNEE_CAMPAGNE}.`}${sansDate.length ? ` Sans date\u00a0: ${sansDate.map((x) => x.nom).join(', ')}.` : ''}`;
+  }
+  // Hauteur d'un texte réservée pour la plus longue des questions : la scène ne saute pas de l'une à l'autre
+  function reserver(e, texteDe) {
+    e.style.minHeight = '';
+    const avant = e.textContent;
+    let h = 0;
+    for (const r of reps) { e.textContent = texteDe(r); h = Math.max(h, e.offsetHeight); }
+    e.textContent = avant;
+    e.style.minHeight = `${h}px`;
+  }
 
   // Mise en page : taille des visages (une seule pour tout le thème, d'après le groupe le plus chargé de toutes ses
   // questions), places de chaque visage pour chaque question, hauteur de la piste. Lectures d'abord, écritures ensuite.
@@ -2260,13 +2415,9 @@ function activerQuiPenseQuoi() {
     const tray = document.getElementById('tray');
     const bas = tray && !tray.hidden ? tray.offsetHeight + 16 : 0;
     const haut = parseFloat(getComputedStyle(sceneEl).top) || 0;
-    // Libellé de la question : hauteur réservée = la plus longue des questions (la scène ne saute pas)
-    question.style.minHeight = '';
-    const avant = question.textContent;
-    let hq = 0;
-    for (const r of reps) { question.textContent = r.p.texte; hq = Math.max(hq, question.offsetHeight); }
-    question.textContent = avant;
-    question.style.minHeight = `${hq}px`;
+    // Avant de mesurer la place prise hors du plateau (horsPlateau)
+    reserver(question, (r) => r.p.texte);
+    reserver(anciennes, texteAnciennes);
     const entete = Math.max(...[...piste.querySelectorAll('.qpq__entete')].map((e) => e.offsetHeight)) + 8;
     // Hors plateau : tout le reste de la scène, compteur des candidats sans position compté fermé (l'ouvrir ne doit
     // pas rapetisser les visages)
@@ -2364,6 +2515,7 @@ function activerQuiPenseQuoi() {
     sansEl.querySelector('ul').innerHTML = r.sans.map((c) => `<li><span class="qpq__item">${visage(c)}<span class="qpq__nom">${esc(c.nom)}</span></span></li>`).join('');
     if (sansEl.open) ajusterPiste();
     question.textContent = r.p.texte;
+    anciennes.textContent = texteAnciennes(r);
     if (change && !immediat) { question.classList.remove('qpq__question--entre'); void question.offsetWidth; question.classList.add('qpq__question--entre'); }
     piste.querySelectorAll('.qpq__point').forEach((b, k) => b.setAttribute('aria-current', k === i ? 'step' : 'false'));
     piste.querySelector('[data-pas="-1"]').disabled = i === 0;
@@ -2417,7 +2569,7 @@ function activerQuiPenseQuoi() {
 
 function vueCandidatures() {
   const d = state.data;
-  const parDate = [...d.candidats].sort((a, b) => (b.declaration || '0').localeCompare(a.declaration || '0'));
+  const parDate = candidatsTries().sort((a, b) => (b.declaration || '0').localeCompare(a.declaration || '0'));
   const lo = LO();
   app.innerHTML = `
     <section class="hero">
@@ -2513,7 +2665,7 @@ function vueStatistiques() {
 
     <section class="section" id="tableau">
       <h2 class="section-titre">Candidat par candidat ${aide('statistiques', 'Comment sont calculées ces statistiques ?')}</h2>
-      <p class="small" style="margin:0 0 10px">Classés de la gauche vers la droite, comme partout sur le site. Grille, boussole, proximités et désaccords&nbsp;: positions sourcées uniquement. Touchez un titre de colonne pour trier vous-même. <button type="button" class="lien-bouton" id="tri-reset"${triStats.col ? '' : ' hidden'}>Revenir à l'ordre du site</button></p>
+      <p class="small" style="margin:0 0 10px">${REGLE_ORDRE} C'est l'ordre de tout le site. Grille, boussole, proximités et désaccords&nbsp;: positions sourcées uniquement. Touchez un titre de colonne pour trier vous-même. <button type="button" class="lien-bouton" id="tri-reset"${triStats.col ? '' : ' hidden'}>Revenir à l'ordre du site</button></p>
       <div class="matrice-wrap">
         <table class="matrice matrice--stats">
           <caption class="vh">Statistiques descriptives par candidat</caption>
@@ -2628,9 +2780,11 @@ function renderTableauStats() {
 // ⚠ ANCRES STABLES — les id des sections (inclusion, sources, campagne-2027, fiche, grille,
 // mise-a-jour, corrections, neutralite, avertissement, statistiques) et des sous-parties citées par les
 // liens « ? » du site (phares, coup-d-oeil, statut-programme, echelle, boussole, proximite, stat-mesures,
-// stat-grille, stat-desaccords, stat-consensus, stat-limites, chiffres-reference, lectures-indicatives, date-programme, duels, retraits) ne doivent JAMAIS changer ni disparaître :
+// stat-grille, stat-desaccords, stat-consensus, stat-limites, chiffres-reference, lectures-indicatives, date-programme, duels, retraits, dates-sources) ne doivent JAMAIS changer ni disparaître :
 // des liens envoyés aux campagnes et les liens contextuels du site en dépendent. On peut en ajouter, pas en renommer.
 // scripts/build-site.mjs échoue si l'une d'elles manque dans la page générée.
+// Date des sources : elle dépend de la provenance. Toute phrase qui en parle porte data-periode, chaque nombre data-fait,
+// et tout texte recopié (France-Vote, titres de documents) data-externe : scripts/lib-periodes.mjs les vérifie.
 // Chaque affirmation de cette page décrit le fonctionnement réel du code (scripts/, .github/workflows/) :
 // si ce fonctionnement change, mettre la page à jour dans la même pull request.
 const DEPOT = 'https://github.com/Lingelo/programmes-2027';
@@ -2662,6 +2816,23 @@ function vueMethodo() {
   const g = (s) => `«&nbsp;${s}&nbsp;»`;
   const titre = (id, texte) => `<h2 id="titre-${id}">${texte}</h2>`;
   const section = (id, contenu) => `<section class="section carte prose methodo-bloc" id="${id}" aria-labelledby="titre-${id}">${contenu}</section>`;
+  // Texte recopié de France-Vote : le robot peut le changer, le contrôle du texte de la page l'ignore
+  const externe = (s) => `<span data-externe>${esc(s)}</span>`;
+  const ages = periodesSources();
+  const fait = (nom) => { const [origine, cle] = nom.split('.'); return `<span data-fait="${nom}">${ages[origine][cle]}</span>`; };
+  const { francevote: af, relevees: ar } = ages;
+  const agesFV = !af.total ? `${fait('francevote.total')} position sourcée aujourd'hui.`
+    : `${af.anciennes ? 'France-Vote choisit ses sources, et certaines sont plus anciennes.' : 'France-Vote choisit ses sources.'} Sur ${fait('francevote.total')} position${af.total > 1 ? 's' : ''} sourcée${af.total > 1 ? 's' : ''}, ${[
+      `${fait('francevote.recentes')} ${af.recentes > 1 ? 'ont' : 'a'} une source datée de ${ANNEE_CAMPAGNE} ou après`,
+      af.anciennes ? `${fait('francevote.anciennes')} une source antérieure, ${af.anciennes > 1 ? 'la plus ancienne ' : ''}de ${fait('francevote.plusAncienne')}` : '',
+      af.sansDate ? `${fait('francevote.sansDate')} une source sans date` : '',
+    ].filter(Boolean).join(', ')}. Le site les reprend telles quelles, et elles comptent dans les calculs.${af.anciennes ? ' Une source ancienne montre ce qui était défendu à sa date\u00a0; elle ne prouve pas que le candidat le propose pour 2027.' : ''}`;
+  const agesReleves = !ar.total ? `${fait('relevees.total')} aujourd'hui.`
+    : `${fait('relevees.total')}, dont ${[
+      `${fait('relevees.recentes')} avec une source datée de ${ANNEE_CAMPAGNE} ou après`,
+      ar.anciennes ? `${fait('relevees.anciennes')} avec une source antérieure (de ${fait('relevees.plusAncienne')} au plus tôt)` : '',
+      ar.sansDate ? `${fait('relevees.sansDate')} tirée${ar.sansDate > 1 ? 's' : ''} d'une page de programme sans date de publication` : '',
+    ].filter(Boolean).join(' et ')}.`;
 
   app.innerHTML = `
     <section class="hero">
@@ -2711,15 +2882,23 @@ function vueMethodo() {
         <li>en dernier recours, des sites de synthèse.</li>
       </ol>
       <h3>Une mesure, une source</h3>
-      <p>Chaque mesure porte un lien ${g('source')} vers la page précise qui l'annonce&nbsp;: un article, une fiche, une page du programme. Jamais la page d'accueil d'un site. Un contrôle automatique refuse les pages d'accueil et les adresses liées à une élection passée (2012, 2017, 2022). Avant publication, chaque source est ouverte et lue, pas seulement résumée par un moteur de recherche.</p>
+      <p>Chaque mesure porte un lien ${g('source')} vers la page précise qui l'annonce&nbsp;: un article, une fiche, une page du programme. Jamais la page d'accueil d'un site. Pour les mesures, les résumés et les positions relevées par le site, un contrôle automatique refuse les pages d'accueil et les adresses liées à une élection passée (2012, 2017, 2022). Il ne porte pas sur les sources choisies par France-Vote. Avant publication, chaque source choisie par le site est ouverte et lue, pas seulement résumée par un moteur de recherche.</p>
       <h3 id="campagne-2027">Uniquement la campagne 2027</h3>
-      <p>${esc(d.meta.regle || '')} La source doit attribuer explicitement la mesure au candidat, pour l'élection de 2027. Une position défendue en 2017 ou en 2022, ou dans le programme du Nouveau Front populaire de 2024, n'est reprise que si une source de la campagne 2027 la confirme.</p>
+      <p>${esc(d.meta.regle || '')} Une mesure défendue en 2017 ou en 2022, ou dans le programme du Nouveau Front populaire de 2024, n'est reprise que si une source de la campagne 2027 la confirme. Les positions reprises de France-Vote ne suivent pas cette règle&nbsp;: voir ci-dessous.</p>
+      <h3 id="dates-sources">De quand datent les sources</h3>
+      <p>Cela dépend de qui les a choisies&nbsp;:</p>
+      <ul>
+        <li data-periode="mesures"><strong>Mesures et résumés ${g('en un coup d\'œil')}</strong>&nbsp;: relevés par le site, d'après une source qui les attribue au candidat pour 2027&nbsp;: publiée depuis ${ANNEE_CAMPAGNE}, ou page de son programme 2027 sans date de publication. Ce point est vérifié à la lecture&nbsp;; le site n'enregistre que l'adresse. Dans le comparateur, un résumé manquant est remplacé par la position correspondante de la grille, de France-Vote ou relevée par le site&nbsp;; sa source peut être plus ancienne, ou ne pas être publiée.</li>
+        <li data-periode="francevote"><strong>Positions reprises de France-Vote</strong>&nbsp;: ${agesFV}</li>
+        <li data-periode="relevees"><strong>Positions relevées par le site</strong>&nbsp;: ${agesReleves}</li>
+      </ul>
+      <p>L'année de la source est écrite à côté de chaque position sourcée, sur les fiches, dans le comparateur et sur les pages thème. Dans la version animée de ${g('Qui pense quoi')}, une ligne sous les visages nomme les sources les plus anciennes et celles sans date&nbsp;; les autres dates s'affichent quand on touche un visage. Une lecture indicative n'a pas d'année, puisque sa source n'est pas publiée. Pour France-Vote, c'est la date que France-Vote publie, sans correction. ${g('Sans date')} veut dire qu'aucune date n'est connue. Un résumé du site n'a pas d'année, puisque sa date n'est pas enregistrée.</p>
       <h3>Source sans date, ou document plus en ligne</h3>
-      <p>Une source sans date n'est pas acceptée.</p>
+      <p>Pour ce que relève le site, une page sans date n'est acceptée que si elle présente le programme 2027 du candidat.</p>
       <p>Chaque lundi, un robot demande toutes les adresses citées, celles de France-Vote comme celles du site. Il relève celles qui répondent par une erreur ou qui mènent à une autre page. Chaque cas est ensuite relu&nbsp;; en attendant, le lien reste. Le robot ne retire jamais un lien lui-même.</p>
       <p>Quand le document n'est plus à l'adresse citée, la source reste citée avec son titre, son éditeur et sa date s'ils sont connus. La mention ${g(MENTION_PERDUE)} remplace le lien, qui mènerait ailleurs. La position reste affichée et compte toujours dans les calculs. La règle est la même pour tous les candidats et ne dit rien des raisons de la disparition.</p>
       <p>Ce contrôle a des limites. Certains sites refusent les robots&nbsp;: leurs liens sont gardés, sans vérification automatique. Une page dont le contenu a été remplacé à la même adresse n'est pas repérée. Si un lien ne mène pas au bon document, <a href="#corrections">signalez-le</a>.</p>
-      ${documentsPerdus()}
+      <div data-externe>${documentsPerdus()}</div>
       <h3>${g('Non précisé')} et ${g('non évalué')}</h3>
       <p>${g('Non précisé')} signifie qu'aucune source 2027 n'a encore été trouvée sur ce sujet. Cela ne veut pas dire que le candidat n'a pas d'avis. ${g('Non évalué')} a le même sens dans la grille des ${nbProp} propositions. Le site ne déduit jamais une position de l'histoire d'un parti.</p>`)}
 
@@ -2757,7 +2936,7 @@ function vueMethodo() {
     ${section('grille', `
       ${titre('grille', `Les ${nbProp} propositions et la boussole`)}
       <h3>D'où viennent les positions</h3>
-      <p>Pour les candidats qu'il couvre, le site reprend les ${ext('https://www.france-vote.fr/donnees', 'données ouvertes de France-Vote')}, publiées sous licence ${esc(fv?.licence || 'CC BY 4.0')}. Elles sont <strong>copiées sans modification</strong>&nbsp;: le site ne change aucune position.${fv?.avertissement ? ` France-Vote précise&nbsp;: ${g(esc(fv.avertissement))}` : ''} Quand France-Vote ne publie pas de source pour une position, le site l'indique&nbsp;: ${g('lecture indicative, sans source publiée')}.</p>
+      <p>Pour les candidats qu'il couvre, le site reprend les ${ext('https://www.france-vote.fr/donnees', 'données ouvertes de France-Vote')}, publiées sous licence ${externe(fv?.licence || 'CC BY 4.0')}. Elles sont <strong>copiées sans modification</strong>&nbsp;: le site ne change aucune position.${fv?.avertissement ? ` France-Vote précise&nbsp;: ${g(externe(fv.avertissement))}` : ''} Leurs sources n'ont pas toutes le même âge&nbsp;: voir <a href="#dates-sources">de quand elles datent</a>. Quand France-Vote ne publie pas de source pour une position, le site l'indique&nbsp;: ${g('lecture indicative, sans source publiée')}.</p>
       <h3 id="lectures-indicatives">Seules les positions sourcées comptent</h3>
       <p>La boussole, les proximités et toutes les statistiques sont calculées sur les seules <strong>positions sourcées</strong>&nbsp;:</p>
       <ul>
@@ -2768,17 +2947,18 @@ function vueMethodo() {
       <p>Pourquoi&nbsp;? Les règles du site sont ${g('une mesure, une source')} et ${g('jamais déduit de la ligne du parti')}. Une lecture sans source peut refléter l'histoire d'un mouvement plutôt qu'une prise de position pour 2027&nbsp;: la faire entrer dans un calcul reviendrait à placer un candidat sur ce que le site ne peut pas vérifier. Un contrôle automatique vérifie, avant chaque publication, que modifier toutes les lectures indicatives ne change aucun calcul.</p>
       <h3 id="echelle">L'échelle</h3>
       <ul class="echelle">
-        ${[-2, -1, 0, 1, 2].map((v) => `<li>${chip(v)}${v === 0 ? `<span class="small">${esc(fv?.echelle?.['0'] || 'Position nuancée, non tranchée ou absente')} (définition de France-Vote)</span>` : ''}</li>`).join('')}
+        ${[-2, -1, 0, 1, 2].map((v) => `<li>${chip(v)}${v === 0 ? `<span class="small">${externe(fv?.echelle?.['0'] || 'Position nuancée, non tranchée ou absente')} (définition de France-Vote)</span>` : ''}</li>`).join('')}
         <li>${chip(undefined)}<span class="small">aucune position connue</span></li>
       </ul>
       <h3>Candidats que France-Vote ne couvre pas</h3>
-      <p>Pour eux${nbComplements ? ` (${plur(nbComplements, 'candidat')} aujourd'hui)` : ''}, le site relève lui-même des positions sur les mêmes propositions, lors des mises à jour des programmes. Une position n'est notée que si le candidat a pris publiquement position pour 2027, avec une source datée qui correspond clairement au texte de la proposition. Les autres propositions restent ${g('non évaluées')}. Ces positions portent la mention ${g('relevé')} et chacune a sa source. Elles suivent les mêmes règles de calcul que les positions sourcées de France-Vote&nbsp;: boussole à partir de ${SEUIL_BOUSSOLE} positions, proximités, statistiques. Dès que France-Vote couvre un candidat, ses données remplacent celles du site.</p>
+      <p>Pour eux${nbComplements ? ` (${plur(nbComplements, 'candidat')} aujourd'hui)` : ''}, le site relève lui-même des positions sur les mêmes propositions, lors des mises à jour des programmes. Une position n'est notée que si le candidat a pris publiquement position pour 2027, dans une source qui correspond clairement au texte de la proposition&nbsp;: un document daté, ou la page de son programme 2027. Les autres propositions restent ${g('non évaluées')}. Ces positions portent la mention ${g('relevé')} et chacune a sa source. Elles suivent les mêmes règles de calcul que les positions sourcées de France-Vote&nbsp;: boussole à partir de ${SEUIL_BOUSSOLE} positions, proximités, statistiques. Dès que France-Vote couvre un candidat, ses données remplacent celles du site.</p>
       <h3 id="boussole">La boussole</h3>
       <p>Deux axes, de −100 à +100&nbsp;: l'économie (de interventionniste à libérale) et la société (de progressiste à conservatrice). Pour chaque proposition, France-Vote indique combien elle compte sur chaque axe et dans quel sens&nbsp;: c'est son ${g('poids')}. Le site calcule la position de chaque candidat avec la méthode de France-Vote, sur ses seules positions sourcées&nbsp;:</p>
       <p class="formule">score d'un axe = 100 × somme(position × poids) ÷ somme(2 × poids sans signe), sur les positions sourcées</p>
       <p>Seules les propositions où le candidat a une position sourcée comptent (le niveau 0 compris). Entre −15 et +15, le site écrit ${g('au centre')} (économie) ou ${g('modérée')} (société).</p>
       <p><strong>Seuil&nbsp;: ${SEUIL_BOUSSOLE} positions sourcées sur ${nbProp}.</strong> En dessous, le candidat n'a pas de point sur la boussole&nbsp;: sa fiche indique ${g(`Pas encore de boussole : X positions sourcées sur ${nbProp} (il en faut ${SEUIL_BOUSSOLE})`)}. Avec trop peu de positions, un score bascule à −100 ou +100 sur une ou deux propositions. Il faut aussi au moins une position sourcée sur chacun des deux axes. Le nombre de positions sourcées est affiché à côté de chaque boussole (fiche, comparateur, liste des noms, tableau des coordonnées, page Statistiques). Ce seuil ne garantit pas que chaque axe repose sur beaucoup de propositions&nbsp;: la fiche donne le détail par axe.</p>
-      <p>Quand des points se touchent sur le dessin, ils sont un peu écartés les uns des autres, avec un trait vers leur vraie position (petit point noir). Ce déplacement est seulement visuel&nbsp;: l'infobulle, le panneau de détail, la liste des noms et le tableau des coordonnées donnent toujours la vraie position. Toucher ou cliquer une zone serrée l'agrandit à la loupe, avec le nom de chaque candidat. Sous la boussole, un bouton par zone serrée ouvre la même loupe, y compris au clavier. Dans la loupe aussi, les coordonnées lues sont les vraies.</p>
+      <p>Quand des points se touchent sur le dessin, ils sont un peu écartés les uns des autres, avec un trait vers leur vraie position (petit point noir). Ce déplacement est seulement visuel&nbsp;: l'infobulle, le panneau de détail, la liste des noms et le tableau des coordonnées donnent toujours la vraie position. Toucher ou cliquer une zone serrée l'agrandit à la loupe, avec le nom de chaque candidat qui s'y trouve. Sous la boussole, un bouton par zone serrée ouvre la même loupe, y compris au clavier. Dans la loupe aussi, les coordonnées lues sont les vraies.</p>
+      <p>Les noms sont écrits sur le dessin pour tous les candidats placés, ou pour aucun&nbsp;: en montrer une partie favoriserait ceux qui restent. Sur un petit écran, ils ne tiennent pas à une taille lisible. Ils sont alors masqués pour tous, la page le dit, et la liste des noms reste sous le dessin. Une fiche nomme son candidat, le comparateur ceux que vous comparez.</p>
       <h3 id="proximite">La proximité entre deux candidats</h3>
       <p>Le pourcentage compare deux candidats proposition par proposition, sur les seules propositions où les deux ont une position <strong>sourcée</strong>. Une proposition n'est pas comparée quand les deux candidats y sont au niveau 0&nbsp;: France-Vote définit ce niveau comme ${g('nuancée, non tranchée ou absente')}, et deux absences ne font pas un accord. Quand un seul des deux est au niveau 0, la proposition est comparée. L'écart entre deux positions va de 0 à 4 crans sur l'échelle ci-dessus.</p>
       <p class="formule">propositions comparées = propositions où les deux ont une position sourcée, sauf celles où les deux sont au niveau 0<br>proximité = 100 − (écart moyen sur les propositions comparées × 25)</p>
@@ -2805,7 +2985,7 @@ function vueMethodo() {
         <li>Positions ${g('relevées')} par le site&nbsp;: une position n'est notée qu'avec sa source. Elles sont donc toutes sourcées.</li>
       </ul>
       <h3 id="stat-proche">Le plus proche</h3>
-      <p>Le candidat avec la plus forte <a href="#proximite">proximité</a>, la première de la liste de la fiche. À égalité, l'ordre du site départage. Comme pour la proximité, seules les positions sourcées comptent, et les propositions où les deux candidats sont au niveau 0 ne sont pas comparées.</p>
+      <p>Le candidat avec la plus forte <a href="#proximite">proximité</a>, la première de la liste de la fiche. À égalité, l'<a href="#neutralite">ordre du site</a> départage. Comme pour la proximité, seules les positions sourcées comptent, et les propositions où les deux candidats sont au niveau 0 ne sont pas comparées.</p>
       <h3 id="stat-desaccords">Désaccords avec ses plus proches</h3>
       <p>Les propositions où le candidat est pour (ou contre), alors qu'au moins 3 de ses 4 candidats les plus proches sont dans le sens inverse.</p>
       <p class="formule">pour = soutien net ou plutôt favorable&nbsp;; contre = opposition nette ou plutôt opposé<br>désaccord = le candidat est pour (ou contre) et au moins 3 de ses 4 plus proches sont contre (ou pour)</p>
@@ -2889,15 +3069,16 @@ function vueMethodo() {
       <ul>
         <li>le nom du candidat et l'élément concerné (l'adresse de la page du site)&nbsp;;</li>
         <li>ce qui est faux ou manquant&nbsp;;</li>
-        <li><strong>un lien vers une source publique et datée</strong> (2025 ou 2026) qui attribue la mesure ou la position au candidat pour 2027. Pour une nouvelle candidature ou un retrait, la source qui l'annonce.</li>
+        <li data-periode="demande"><strong>un lien vers une source publique</strong> qui attribue la mesure ou la position au candidat pour 2027&nbsp;: publiée depuis ${ANNEE_CAMPAGNE}, ou page de son programme 2027 si elle n'a pas de date. Pour une nouvelle candidature ou un retrait, la source qui l'annonce.</li>
       </ul>
       <p>Une demande sans source publique ne peut pas être prise en compte. Les mêmes règles s'appliquent à toutes les campagnes.</p>`)}
 
     ${section('neutralite', `
       ${titre('neutralite', 'Neutralité')}
       <h3>L'ordre d'affichage</h3>
-      <p>Les candidats sont classés de la gauche vers la droite, par bord politique, dans cet ordre&nbsp;: ${d.bords.map((b) => esc(b.label)).join(', ')}. Dans un même bord, l'ordre est celui du fichier de données. Le site n'utilise aucun sondage.</p>
-      <p>Autres classements, tous automatiques&nbsp;:</p>
+      <p>${REGLE_ORDRE} Les bords se suivent ainsi&nbsp;: ${d.bords.map((b) => esc(b.label)).join(', ')}. Le site n'utilise aucun sondage.</p>
+      <p>Le nom est pris tel qu'il s'affiche, sans tenir compte des accents ni des majuscules. La particule compte&nbsp;: un nom qui commence par ${g('de')} est à la lettre D, un nom qui commence par ${g('Le')} à la lettre L. À nom égal, le prénom départage. La règle est la même pour tous et partout&nbsp;: listes, tableaux, comparateur, pages de duel.</p>
+      <p>Autres classements, tous automatiques. À égalité, l'ordre ci-dessus départage&nbsp;:</p>
       <ul>
         <li>la <a href="${URLS.candidats()}">liste complète des candidatures</a> est classée par date d'annonce, de la plus récente à la plus ancienne&nbsp;;</li>
         <li>le <a href="${URLS.signatures()}">compteur des parrainages</a> est classé par nombre de signatures&nbsp;;</li>
@@ -2999,10 +3180,10 @@ function vue404() {
 function majTray() {
   const tray = document.getElementById('tray');
   const route = routeCourante().route;
-  const choisis = state.compare.map(parId).filter(Boolean);
+  const choisis = choisisTries();
   if (!choisis.length || route === 'comparer') { tray.hidden = true; return; }
   tray.hidden = false;
-  tray.innerHTML = `<a class="btn btn--rouge" href="${URLS.comparer(choisis.map((c) => c.id))}">
+  tray.innerHTML = `<a class="btn btn--rouge" href="${lienChoisis()}">
     <span class="tray__avatars">${choisis.map((c) => avatar(c, 'sm')).join('')}</span>
     <span>COMPARER ! <small>${choisis.length}/${MAX_COMPARE}</small></span>
   </a>`;

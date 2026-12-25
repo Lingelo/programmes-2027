@@ -294,6 +294,9 @@ main { display: block; max-width: 1100px; margin: 0 auto; padding: 22px 16px 120
 .source-perdue, .pos__texte .source-perdue { font-family: var(--mono); font-size: .75rem; font-weight: 400; line-height: 1.4; color: var(--gris); text-transform: none; letter-spacing: 0; overflow-wrap: anywhere; }
 .panneau .source-perdue { color: #c9b77a; }
 .prop > .source-perdue { display: block; margin-top: 4px; }
+/* Année de la source d'une position : une seule présentation, quel que soit son âge (une couleur serait un jugement) */
+.annee { font-family: var(--mono); font-size: .75rem; font-weight: 400; white-space: nowrap; }
+.source-annee { white-space: nowrap; }
 .appel-note { position: relative; font-family: var(--mono); font-size: .7rem; font-weight: 700; line-height: 1; margin-left: 2px; }
 .notes-perdues { margin: 10px 0 0; padding-left: 1.7em; font-family: var(--mono); font-size: .75rem; color: var(--gris); }
 .notes-perdues li + li { margin-top: 4px; }
@@ -331,6 +334,36 @@ main { display: block; max-width: 1100px; margin: 0 auto; padding: 22px 16px 120
 .matrice thead th:first-child { position: sticky; left: 0; z-index: 2; border-right: 2px solid var(--encre); }
 .matrice tr:last-child td, .matrice tr:last-child th { border-bottom: 0; }
 .th-cand { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+/* Comparateur : même largeur pour chaque candidat. Disposition fixe : le contenu ne compte plus, les colonnes sans largeur
+   se partagent le reste à parts égales. Le minimum se pose sur le tableau (sans effet sur une case) : au-delà de l'écran, il
+   défile dans son cadre. --n : nombre de candidats (js/app.js).
+   --mini : « Opposition nette ↗ 2022 » sur une ligne ; sur téléphone, une colonne entière à côté des libellés dès 320 px,
+   l'année passe alors sous la pastille. */
+.matrice--egale { --libelle: 146px; --mini: 206px; table-layout: fixed; min-width: calc(var(--libelle) + var(--n) * var(--mini)); }
+@media (max-width: 719px) { .matrice--egale { --libelle: 122px; --mini: 160px; } }
+/* Invitation à faire glisser : seulement quand le tableau dépasse son cadre. Seuil = --libelle + n × --mini + 6 px de
+   bordures (.matrice--egale, ci-dessus) : à changer avec ces largeurs ; verifier-rendu le contrôle. */
+.glisser { container-type: inline-size; margin: 0; }
+.bloc-indicatif .glisser { margin: 10px 10px 0; }
+.glisser span { display: none; padding-bottom: 8px; }
+@media (max-width: 719px) {
+  @container (max-width: 447.9px) { .glisser--2 span { display: block; } }
+  @container (max-width: 607.9px) { .glisser--3 span { display: block; } }
+  @container (max-width: 767.9px) { .glisser--4 span { display: block; } }
+}
+@media (min-width: 720px) {
+  @container (max-width: 563.9px) { .glisser--2 span { display: block; } }
+  @container (max-width: 769.9px) { .glisser--3 span { display: block; } }
+  @container (max-width: 975.9px) { .glisser--4 span { display: block; } }
+}
+@supports not (container-type: inline-size) { @media (max-width: 719px) { .glisser span { display: block; } } }
+.matrice--egale .col-libelle { width: var(--libelle); }
+.matrice--egale th, .matrice--egale td, .matrice--egale tbody th { min-width: 0; max-width: none; overflow-wrap: break-word; }
+.matrice--egale .th-cand, .matrice--egale .ref__source { white-space: normal; }
+.matrice--egale .th-cand > span:last-child { min-width: 0; }
+@media (max-width: 719px) {
+  .matrice--egale th, .matrice--egale td { padding-inline: 9px 8px; }
+}
 .inconnu { color: #aaa; font-family: var(--mono); }
 
 /* ---------- Thèmes ---------- */
@@ -449,6 +482,7 @@ a.theme-pastille:hover { box-shadow: var(--ombre-sm); transform: translate(-1px,
 .bio-texte p { margin: 0 0 10px; }
 .suite summary { cursor: pointer; font-weight: 700; text-decoration: underline; margin-bottom: 10px; }
 .credit { color: var(--gris); margin: 14px 0 0; }
+.regle-ordre { margin: 0 0 12px; }
 .programme-date { margin: 0 0 14px; }
 .liste-simple { margin: 0; padding-left: 18px; }
 .liste-simple li { margin: 4px 0; }
@@ -579,18 +613,36 @@ body:has(> .tray:not([hidden])) .footer { padding-bottom: 110px; }
 .boussole { width: 100%; max-width: 460px; height: auto; display: block; }
 .boussole__fond { fill: var(--creme); stroke: var(--encre); stroke-width: 3; rx: 14; }
 .boussole__axe { stroke: var(--encre); stroke-width: 1.5; stroke-dasharray: 5 5; opacity: .5; }
-.boussole__lib { font-family: var(--mono); font-size: 10px; font-weight: 700; fill: var(--encre); }
+/* Tailles en unités du dessin (300 de large) : 13,6 fait 11 px sur le plus petit dessin (246 px, téléphone de 320 px). */
+.boussole__lib { font-family: var(--mono); font-size: 13.6px; font-weight: 700; fill: var(--encre); }
 .bp__cible { fill: transparent; }
 .bp__point { stroke: #fff; stroke-width: 2; }
 .bp--focus .bp__point { stroke: var(--encre); stroke-width: 3; }
 .bp:hover .bp__point, .bp:focus .bp__point { stroke: var(--encre); stroke-width: 3; }
-.bp__nom { font-family: var(--sans); font-size: 10.5px; font-weight: 700; fill: var(--encre); paint-order: stroke; stroke: var(--creme); stroke-width: 3px; }
-.bp__nom--focus { font-size: 13px; }
+.bp__nom { font-family: var(--sans); font-size: 14.6px; font-weight: 700; fill: var(--encre); paint-order: stroke; stroke: var(--creme); stroke-width: 3px; }
 .bp__noms { pointer-events: none; }
+/* Noms : tous les candidats, ou aucun, selon la largeur RÉELLE du dessin (js/app.js, placerNoms). Sous 430 px, ils ne tiennent
+   pas à une taille lisible : seuls sont écrits les candidats de la page et celui que le lecteur a choisi. À partir de 430 px,
+   8,4 unités font 12 px. Un navigateur sans @container garde les noms masqués pour tous, jamais une partie. */
+.bq__dessin { container-type: inline-size; }
+.bp__noms--tous { display: none; }
+.bp__noms--tous .bp__nom { font-size: 8.4px; stroke-width: 2px; }
+.bp__noms--tous .bp__nom--choisi { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 1.5px; text-decoration-skip-ink: none; }
+.bq__sans-noms { margin: 8px 0 0; }
+.bq__legende { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: .88rem; font-weight: 700; }
+.bq__legende li { display: flex; align-items: center; gap: 6px; }
+@container (min-width: 300px) { .bp__noms--avant .bp__nom { font-size: 13px; } .boussole__lib { font-size: 11.4px; } }
+@container (min-width: 360px) { .bp__noms--avant .bp__nom { font-size: 11px; } .boussole__lib { font-size: 10px; } }
+@container (min-width: 430px) {
+  .bp__noms--avant .bp__nom { font-size: 10px; }
+  .bq__cadre--noms .bp__noms--tous { display: inline; }
+  .bq__cadre--noms .bp__noms--avant, .bq__cadre--noms .bq__sans-noms { display: none; } /* déjà nommés parmi tous */
+}
 .proches { display: grid; gap: 8px; }
 .proche { display: flex; align-items: center; gap: 10px; text-decoration: none; background: var(--blanc); border: 2.5px solid var(--encre); border-radius: var(--radius-sm); padding: 6px 10px; }
 .proche b { margin-left: auto; font-family: var(--mono); }
 .matrice--pos tbody th { text-transform: none; font-family: var(--sans); font-size: .85rem; letter-spacing: 0; font-weight: 700; }
+@media (max-width: 719px) { .matrice--pos tbody th { font-size: .78rem; } } /* « désendettement » sans coupure */
 .matrice--pos .ligne-theme th { background: var(--encre); color: var(--jaune); font-family: var(--mono); font-size: .72rem; text-transform: uppercase; letter-spacing: .1em; position: static; }
 .niveau--ne { background: transparent; border-style: dashed; color: var(--gris); }
 .bp__trait { stroke: var(--encre); stroke-width: 1.5; }
@@ -864,7 +916,6 @@ body:has(> .tray:not([hidden])) .footer { padding-bottom: 110px; }
 .bq__zone:hover { background: var(--creme); }
 .bq__retour { min-height: 40px; padding: 6px 14px; border: 2.5px solid var(--encre); border-radius: 12px; background: var(--encre); color: var(--jaune); font-weight: 700; box-shadow: var(--ombre-sm); }
 .boussole--loupe .boussole__fond { fill: var(--blanc); stroke-width: 4; }
-.boussole__loupe { font-family: var(--mono); font-size: 10px; font-weight: 700; fill: var(--gris); }
 @media (min-width: 720px) {
   .bq--large { grid-template-columns: minmax(280px, 460px) minmax(0, 1fr); align-items: start; gap: 18px; }
   .bq--large .bq__table { grid-column: 1 / -1; }
@@ -893,7 +944,7 @@ body:has(> .tray:not([hidden])) .footer { padding-bottom: 110px; }
 .bq__table th, .bq__table td { min-width: 0; }
 .bq__table tbody th { text-transform: none; font-family: var(--sans); font-size: .88rem; letter-spacing: 0; max-width: none; }
 .bp { cursor: pointer; }
-.bp--estompe, .bp__nom--estompe { opacity: .32; }
+.bp--estompe { opacity: .32; }
 .bp__rappel line { stroke: var(--encre); stroke-width: 1; opacity: .75; }
 .bp__rappel circle { fill: var(--encre); }
 .bp__rappel.bp--estompe { opacity: .25; }
@@ -902,7 +953,8 @@ body:has(> .tray:not([hidden])) .footer { padding-bottom: 110px; }
 .bp__rappel.bp--survol line { stroke-width: 2; opacity: 1; }
 .bp__bulle { pointer-events: none; }
 .bp__bulle-fond { fill: var(--encre); }
-.bp__bulle-texte { fill: var(--jaune); font-family: var(--mono); font-size: 10px; font-weight: 700; }
+.bp__bulle-texte { fill: var(--jaune); font-family: var(--mono); font-size: 12px; font-weight: 700; }
+@container (min-width: 430px) { .bp__bulle-texte { font-size: 9px; } }
 .coords { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .coords > div { display: flex; flex-direction: column; background: var(--creme); border: 2.5px solid var(--encre); border-radius: var(--radius-sm); padding: 8px 12px; }
 .coords span { font-family: var(--mono); font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
@@ -1009,6 +1061,9 @@ th[aria-sort] .tri { text-decoration: underline; }
 .qpq__item .visage { --f: 32px; }
 a.qpq__item:hover .visage { box-shadow: 0 0 0 3px var(--encre); }
 .qpq__nom { white-space: nowrap; }
+.qpq__cle-annee { margin: 0 0 14px; }
+.qpq--anime .qpq__cle-annee { display: none; } /* la scène animée a sa propre ligne : .qpq__anciennes */
+.qpq__anciennes { margin: 6px 0 0; font-family: var(--mono); font-size: .75rem; line-height: 1.3; }
 .qpq__vide { align-self: center; font-family: var(--mono); font-size: .74rem; color: #4a4a4a; }
 /* Candidats sans position sourcée : un compteur repliable (fermé : une ligne), visages gris dedans */
 .qpq__sans { margin-top: 8px; }

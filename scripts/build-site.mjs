@@ -38,8 +38,9 @@ const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<
 const couper = (s, n) => (s.length <= n ? s : s.slice(0, s.lastIndexOf(' ', n - 1)).replace(/[,;:.\s]+$/, '') + '…');
 const nbProps = (c) => Object.values(c.propositions || {}).reduce((n, l) => n + l.length, 0);
 const bordDe = (c) => data.bords.find((b) => b.id === c.bord);
-const ordre = (c) => data.bords.findIndex((b) => b.id === c.bord) * 1000 + data.candidats.indexOf(c);
-const tries = [...data.candidats].sort((a, b) => ordre(a) - ordre(b));
+// Ordre du site : celui de js/app.js (candidatsTries), lu dans ses calculs. Aucune copie de la règle ici.
+const parId = new Map(data.candidats.map((c) => [c.id, c]));
+const tries = Object.keys(calculs.candidats).map((id) => parId.get(id));
 const principaux = tries.filter((c) => nbProps(c) >= 3);
 const nomComplet = (c) => `${c.prenom} ${c.nom}`;
 // Élision : « d'Édouard Philippe », « de Marine Le Pen »
@@ -76,7 +77,7 @@ ajouter({
   }],
 });
 
-for (const c of data.candidats) {
+for (const c of tries) {
   const b = c.biographie || {};
   const phares = (c.phares || []).join(' ; ');
   const n = nbProps(c);
@@ -117,7 +118,7 @@ ajouter({
   jsonld: [
     {
       '@type': 'ItemList', name: 'Candidatures à l\'élection présidentielle 2027', numberOfItems: data.candidats.length,
-      itemListElement: [...data.candidats].sort((a, b) => (b.declaration || '0').localeCompare(a.declaration || '0'))
+      itemListElement: [...tries].sort((a, b) => (b.declaration || '0').localeCompare(a.declaration || '0'))
         .map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: nomComplet(c), url: absolu(`candidat/${c.id}/`) })),
     },
     {
@@ -164,6 +165,9 @@ for (let i = 0; i < principaux.length; i++) {
     const [a, b] = [principaux[i], principaux[j]];
     ajouter({
       chemin: `comparer/${a.id}-vs-${b.id}/`,
+      // Même bord : l'ordre des deux noms suivait l'ancien ordre du fichier. L'adresse inversée reste valable, avec la même
+      // page (donc le même « canonical ») ; elle n'est pas dans le plan du site.
+      alias: a.bord === b.bord ? `comparer/${b.id}-vs-${a.id}/` : null,
       titre: `${a.nom} ou ${b.nom} : comparatif des programmes 2027`,
       description: couper(`${nomComplet(a)} (${a.partiCourt}) ou ${nomComplet(b)} (${b.partiCourt}) : retraite, SMIC, impôts, nucléaire, immigration, Europe. Les programmes pour la présidentielle 2027 face à face, avec les sources.`, 158),
       priorite: '0.7', frequence: 'weekly',
@@ -333,7 +337,9 @@ const ANCRES_METHODO = ['inclusion', 'sources', 'campagne-2027', 'fiche', 'grill
   // Ajoutée avec les duels du jour de l'accueil (lien « Comment ça marche ? ») :
   'duels',
   // Ajoutée avec les retraits sourcés (lien sous « Ils ne sont plus en lice ») :
-  'retraits'];
+  'retraits',
+  // Ajoutée avec l'âge des sources (règle vérifiée par scripts/lib-periodes.mjs) :
+  'dates-sources'];
 
 for (const p of pages) {
   const html = await rendre(p);
@@ -345,9 +351,11 @@ for (const p of pages) {
     p.lastmod = html.match(p.lastmodDepuisPage)?.[1];
     if (!p.lastmod) throw new Error(`/${p.chemin} : date de mise à jour introuvable dans la page générée (route absente de js/app.js ?)`);
   }
-  const dest = p.chemin ? `${p.chemin}index.html` : 'index.html';
-  await mkdir(new URL('.', fichier(dest)), { recursive: true });
-  await writeFile(fichier(dest), html);
+  for (const chemin of [p.chemin, p.alias].filter((x) => x != null)) {
+    const dest = `${chemin}index.html`;
+    await mkdir(new URL('.', fichier(dest)), { recursive: true });
+    await writeFile(fichier(dest), html);
+  }
 }
 
 // Page 404 (GitHub Pages la sert pour toute adresse inconnue)
@@ -367,4 +375,4 @@ await writeFile(fichier('manifest.webmanifest'), JSON.stringify({
   icons: [{ src: `${BASE}img/icone-192.png`, sizes: '192x192', type: 'image/png' }, { src: `${BASE}img/icone-512.png`, sizes: '512x512', type: 'image/png' }],
 }, null, 2) + '\n');
 
-console.log(`${pages.length} pages générées (dont ${principaux.length * (principaux.length - 1) / 2} duels), sitemap.xml, robots.txt, 404.html.`);
+console.log(`${pages.length} pages générées (dont ${principaux.length * (principaux.length - 1) / 2} duels) et ${pages.filter((p) => p.alias).length} aux anciennes adresses de duel, sitemap.xml, robots.txt, 404.html.`);

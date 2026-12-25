@@ -12,6 +12,8 @@ Langue : tout (code, commentaires, commits, PR, textes du site) est en **frança
    dans le site que si une source **datée de 2025 ou 2026** l'attribue explicitement au candidat **pour 2027**.
    Jamais de programme 2012 / 2017 / 2022, ni du programme NFP 2024 non repris pour 2027.
    Les signatures (parrainages) antérieures au 1er décembre 2026 sont rejetées par le script.
+   Seule exception : les positions reprises de France-Vote, qui choisit ses sources. Certaines datent d'avant 2025 ; elles
+   restent telles quelles, avec leur année affichée. Ne jamais s'en servir pour écrire une mesure ou une position du site.
 2. **Une source précise par élément** : URL d'un article ou d'une fiche, jamais une page d'accueil
    (`scripts/check-data.mjs` le refuse, comme les URL d'élections passées).
 3. **Vérifier en lisant la source** (WebFetch), pas seulement un résumé de recherche. Les sites de synthèse
@@ -41,6 +43,14 @@ Langue : tout (code, commentaires, commits, PR, textes du site) est en **frança
     d'un parti ou d'une primaire. Même définition du ralliement pour tous : README, « Documenter un retrait ».
 13. **Duels de l'accueil** : une place égale pour chacun, selon la date seule (`duelsDuJour`). Aucun critère politique, de
     popularité ou de volume.
+14. **Ordre des candidats** : de la gauche vers la droite, puis alphabétique dans un même bord. Une seule implémentation,
+    `comparerCandidats` et `candidatsTries()` dans `js/app.js` ; ne jamais lire l'ordre du fichier de données pour afficher
+    une liste. Seule phrase affichée : `REGLE_ORDRE`.
+15. **Même présentation pour tous** : sur la boussole, tous les noms ou aucun (`placerNoms`) ; dans le comparateur, des
+    colonnes de même largeur (`.matrice--egale`) ; l'année de la source à côté de chaque position sourcée, sans couleur ni alerte
+    (scène animée : une ligne nomme les sources anciennes ou sans date).
+16. **Date des sources dans la Méthodo** : `check-data` compare le texte aux données (README, « Dire de quand datent les
+    sources »). Ne jamais y écrire un nombre de positions à la main, ni une période sans dire pour quelle provenance.
 
 ## Fichiers
 
@@ -62,7 +72,8 @@ Langue : tout (code, commentaires, commits, PR, textes du site) est en **frança
 npm install                          # une fois (jsdom pour la génération)
 node scripts/check-data.mjs          # valide les données — obligatoire avant tout commit (un hook le fait)
 node scripts/dater-programmes.mjs    # date les programmes modifiés — après toute modification de mesures ou de positions
-node scripts/build-site.mjs          # régénère toutes les pages statiques (401 au 16/12/2026)
+node scripts/build-site.mjs          # régénère toutes les pages statiques (374 au 24/12/2026, et 36 anciennes adresses de duel)
+node --test tests/                   # tests (1 à 2 min) ; la CI ne les lance pas
 node scripts/verifier-rendu.mjs      # contrôle de rendu (chevauchements, débordements, erreurs JS) ; --rapide
 node scripts/controler-liens.mjs     # adresses des sources : écrit data/liens-controle.json (1 à 2 min, réseau)
 node scripts/og-images.mjs           # images de partage et icônes (Playwright), après ajout de candidat
@@ -80,6 +91,7 @@ Les PR de la tâche hebdomadaire (programmes) attendent la relecture du proprié
 
 - Depuis l'environnement Claude Code distant, `fr.wikipedia.org` et Wikimedia renvoient souvent 429 ;
   `fr.m.wikipedia.org`, `en.wikipedia.org` et `www.wikidata.org` passent mieux. Les robots GitHub n'ont pas ce problème.
+- `verifier-rendu` a besoin de Playwright : `npm install --no-save playwright`, puis `npx playwright install chromium`.
 - Un remplacement de texte qui ne trouve pas sa cible échoue en silence : vérifier avec `assert` / relire.
 - Un bug JavaScript empêche la génération (le script échoue) : c'est voulu, ne pas le contourner.
 - Les robots GitHub programmés ne tournent que sur la branche par défaut (`main`) et peuvent avoir des heures de retard.

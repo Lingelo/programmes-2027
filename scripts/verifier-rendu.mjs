@@ -8,7 +8,10 @@
 //  - les pastilles de position qui passent sur deux lignes ;
 //  - le tableau des coordonnées qui, une fois ouvert, élargit la page ou garde sa dernière colonne cachée ;
 //  - à 375 px, le nombre de candidats en lice hors du premier écran de l'accueil ;
-//  - des duels du jour différents entre la page générée et le navigateur.
+//  - des duels du jour différents entre la page générée et le navigateur ;
+//  - « Qui pense quoi » : une source ancienne que la scène animée ne nomme pas, ou une scène qui saute d'une question à l'autre ;
+//  - comparateur : des colonnes de candidats de largeurs différentes, ou un contenu hors de sa case ;
+//  - boussole : une partie seulement des noms visible, un nom de moins de 12 px, un libellé d'axe de moins de 11 px.
 //
 // Usage :
 //   node scripts/verifier-rendu.mjs            (toutes les fiches, un duel sur six, pages principales, 4 largeurs)
@@ -20,6 +23,8 @@ import { readFile, readdir } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { mesurerColonnes, mesurerInvitation, mesurerNoms } from './lib-rendu.mjs';
+import { PREMIER_JOUR } from './lib-retraits.mjs';
 
 const RACINE = fileURLToPath(new URL('../', import.meta.url));
 const rapide = process.argv.includes('--rapide');
@@ -245,7 +250,7 @@ async function controlerAccueil(page, w) {
 // sort du plateau, chaque groupe est dans sa colonne. Axe statique (sans animation, sans JavaScript) : aucun visage
 // sur un autre. Longueurs (scène plus haute que l'écran, page très longue) : avertissements seulement.
 const MAX_ECRANS_THEME = 9; // hauteur de page, en écrans, au-delà de laquelle on avertit (mesuré : 7,4 au plus, déc. 2026)
-function etatQpq() {
+function etatQpq(annee) {
   const out = [];
   const inter = (a, b) => a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1;
   const piste = document.querySelector('.qpq__piste');
@@ -279,6 +284,16 @@ function etatQpq() {
     const cx = (f.r.left + f.r.right) / 2;
     if (!col || cx < col.left || cx > col.right) out.push(`visage « ${f.id} » (${lib}) hors de sa colonne`);
   });
+  // Sources anciennes : la ligne sous les visages nomme les mêmes que l'axe statique (masqué, mais présent dans la page)
+  const ligne = piste.querySelector('.qpq__anciennes');
+  const lue = ligne?.textContent.replace(/\s+/g, ' ') || '';
+  if (!ligne?.getBoundingClientRect().height || !lue) out.push('ligne des sources anciennes absente ou invisible');
+  else for (const x of document.querySelectorAll('.qpq__etapes > .qpq__etape')[+piste.dataset.etape].querySelectorAll('.qpq__niveaux .qpq__item')) {
+    const nom = x.querySelector('.qpq__nom').textContent, a = x.querySelector('.annee').textContent;
+    if (Number(a) < annee && !lue.includes(`${nom} ${a}`)) out.push(`source ancienne non nommée : « ${nom} ${a} »`);
+  }
+  // Sur un petit écran, la scène peut dépasser : la ligne passe après le panneau (nom, position, source), sans le pousser
+  if (ligne && ligne.getBoundingClientRect().top < piste.querySelector('.qpq__info').getBoundingClientRect().bottom - 1) out.push('la ligne des sources anciennes pousse le panneau d\'information vers le bas');
   const scene = piste.querySelector('.qpq__scene').getBoundingClientRect();
   if (scene.height > innerHeight + 1) out.push(`ALERTE : scène plus haute que l'écran (${Math.round(scene.height)} px)`);
   return out;
@@ -304,6 +319,7 @@ async function controlerTheme(page) {
   if (ecrans > MAX_ECRANS_THEME) out.push(`${ALERTE}page thème longue de ${ecrans.toFixed(1)} écrans (au-delà de ${MAX_ECRANS_THEME})`);
   const n = await page.evaluate(() => +(document.querySelector('.qpq__piste')?.dataset.n || 0));
   if (!n) return out;
+  const hauteurs = new Set(); // de la ligne des sources anciennes : réservée, donc la même à chaque question
   for (let i = 0; i < n; i++) {
     // Défilement jusqu'au milieu de l'étape i, puis attente de la fin du glissement
     await page.evaluate((k) => {
@@ -316,8 +332,10 @@ async function controlerTheme(page) {
     await attendreAnimations(page);
     const etape = await page.evaluate(() => +document.querySelector('.qpq__piste').dataset.etape);
     if (etape !== i) out.push(`qui pense quoi : étape ${etape + 1} affichée au lieu de ${i + 1}`);
-    out.push(...(await page.evaluate(etatQpq)).map((x) => (x.startsWith(ALERTE) ? x.replace(ALERTE, `${ALERTE}qui pense quoi, question ${i + 1} : `) : `qui pense quoi, question ${i + 1} : ${x}`)));
+    out.push(...(await page.evaluate(etatQpq, +PREMIER_JOUR.slice(0, 4))).map((x) => (x.startsWith(ALERTE) ? x.replace(ALERTE, `${ALERTE}qui pense quoi, question ${i + 1} : `) : `qui pense quoi, question ${i + 1} : ${x}`)));
+    hauteurs.add(await page.evaluate(() => document.querySelector('.qpq__anciennes')?.offsetHeight));
   }
+  if (hauteurs.size > 1) out.push(`qui pense quoi : la ligne des sources anciennes change de hauteur (${[...hauteurs].join(', ')} px)`);
   await page.evaluate(() => scrollTo(0, 0));
   return out;
 }
@@ -349,7 +367,8 @@ for (const w of largeurs) {
         if (nav.scrollWidth > nav.clientWidth + 1 || cachees.length) out.push(`menu : rubrique(s) cachée(s) : ${cachees.join(', ') || '(défilement)'}`);
       }
       document.querySelectorAll('svg.boussole').forEach((svg, k) => {
-        const textes = [...svg.querySelectorAll('text')].map((t) => ({ t: t.textContent, r: t.getBoundingClientRect() }));
+        const textes = [...svg.querySelectorAll('text')].map((t) => ({ t: t.textContent, r: t.getBoundingClientRect() }))
+          .filter(({ r }) => r.width); // noms masqués par le CSS : comptés à part (mesurerNoms)
         const points = [...svg.querySelectorAll('.bp__point')].map((c) => c.getBoundingClientRect());
         for (let i = 0; i < textes.length; i++) for (let j = i + 1; j < textes.length; j++)
           if (inter(textes[i].r, textes[j].r)) out.push(`boussole ${k} : « ${textes[i].t} » chevauche « ${textes[j].t} »`);
@@ -432,6 +451,85 @@ for (const w of LARGEURS_TABLEAU) {
     for (const x of new Set(await page.evaluate(etatTableau))) problemes.push(`${etiquette} ${x}`);
   }
   await page.close();
+}
+
+// Boussole : tous les noms ou aucun, aussi en mode --rapide. Sans action du lecteur, avec et sans JavaScript ; puis chaque
+// candidat choisi et chaque loupe ouverte, au plus petit et au plus grand écran ; enfin deux fiches et deux comparateurs, où
+// choisir un candidat ne doit retirer aucun nom déjà écrit.
+const LARGEURS_NOMS = [320, 375, 768, 1280];
+const fichesNoms = fichesTableau.map((f) => f.split('/')[1]);
+// Cas trouvé en revue : choisir Philippot effaçait les deux noms. Écarté si l'un des deux n'est plus candidat
+const pairesNoms = [fichesNoms, ['melenchon', 'philippe']].filter((p) => p.every((id) => data.candidats.some((c) => c.id === id)));
+for (const w of LARGEURS_NOMS) {
+  for (const js of [true, false]) {
+    const ctx = await navigateur.newContext({ viewport: { width: w, height: 900 }, javaScriptEnabled: js });
+    const page = await ctx.newPage();
+    const ouvrir = async (u) => {
+      await page.goto(ORIGINE + u, { waitUntil: js ? 'networkidle' : 'load' });
+      if (js) await page.waitForFunction(() => document.documentElement.dataset.rendu, null, { timeout: 5000 }).catch(() => problemes.push(`${w} /${u} rendu jamais terminé`));
+      await page.evaluate(() => document.fonts.ready);
+    };
+    const cliquer = (selecteur) => page.evaluate((s) => document.querySelector(s).click(), selecteur);
+    const noter = (u, quoi, r) => { for (const x of new Set(r.problemes)) problemes.push(`${String(w).padEnd(5)} /${u} boussole${js ? '' : ' sans JavaScript'}${quoi} : ${x}`); };
+    for (const u of ['', 'candidats/', 'statistiques/']) {
+      await ouvrir(u);
+      const r = await page.evaluate(mesurerNoms, { attendu: 'tous-ou-aucun' });
+      noter(u, '', r);
+      if (w >= 768 && !r.visibles) avertissements.push(`${String(w).padEnd(5)} /${u} boussole : plus aucun nom sur grand écran (${r.places} candidats placés, dessin trop dense ?)`);
+      if (u || !js || ![320, 1280].includes(w)) continue;
+      for (const id of await page.evaluate(() => [...document.querySelectorAll('.bq__liste [data-bq-sel]')].map((b) => b.dataset.bqSel))) {
+        await cliquer(`.bq__liste [data-bq-sel="${id}"]`);
+        noter(u, `, « ${id} » choisi`, await page.evaluate(mesurerNoms, { attendu: 'choisi', id }));
+        await cliquer(`.bq__liste [data-bq-sel="${id}"]`); // second clic : désélection
+      }
+      for (const z of await page.evaluate(() => [...document.querySelectorAll('.bq__zones [data-bq-loupe]')].map((b) => b.dataset.bqLoupe))) {
+        await cliquer(`[data-bq-loupe="${z}"]`);
+        noter(u, `, loupe ${z}`, await page.evaluate(mesurerNoms, { attendu: 'tous-ou-aucun' }));
+        await cliquer('[data-bq-loupe="sortir"]');
+      }
+    }
+    if (js) for (const u of [...fichesTableau, ...pairesNoms.map((p) => `comparer/?c=${p.join(',')}`)]) {
+      await ouvrir(u);
+      const seul = await page.evaluate(mesurerNoms, { attendu: 'page' });
+      noter(u, '', seul);
+      if (!seul.visibles) avertissements.push(`${String(w).padEnd(5)} /${u} boussole : les candidats de la page ne sont pas nommés dans le dessin, faute de place (la page le dit)`);
+      if (![320, 1280].includes(w)) continue;
+      const autres = await page.evaluate(() => [...document.querySelectorAll('.bq__liste [data-bq-sel]')].map((b) => b.dataset.bqSel).filter((id) => !document.querySelector(`[data-bp="${id}"].bp--focus`)));
+      for (const id of autres) {
+        await cliquer(`.bq__liste [data-bq-sel="${id}"]`);
+        const r = await page.evaluate(mesurerNoms, { attendu: 'page', id });
+        if (r.visibles < seul.visibles) r.problemes.push(`${seul.visibles} noms avant le choix, ${r.visibles} après`);
+        noter(u, `, « ${id} » choisi`, r);
+        await cliquer(`.bq__liste [data-bq-sel="${id}"]`);
+      }
+    }
+    await ctx.close();
+  }
+}
+
+// Comparateur : colonnes égales à 2, 3 et 4 candidats, aussi en mode --rapide. Contenus inégaux exprès : les noms les plus
+// longs parmi les candidats couverts par France-Vote, et des candidats sans aucune position.
+// 600, 700 et 900 px : là où le tableau défile ou non selon le nombre de candidats.
+const LARGEURS_COMPARATEUR = [320, 375, 600, 700, 768, 900, 1280];
+{
+  const couvertsFV = JSON.parse(await readFile(join(RACINE, 'data/francevote.json'), 'utf8')).candidats;
+  const longs = data.candidats.filter((c) => couvertsFV[c.id]).sort((a, b) => b.nom.length - a.nom.length);
+  const vides = data.candidats.filter((c) => !couvertsFV[c.id]).sort((a, b) => b.nom.length - a.nom.length);
+  const choix = [longs[0], vides[0], longs[1], vides[1]].filter(Boolean).map((c) => c.id);
+  if (choix.length < 4) problemes.push('comparateur : moins de quatre candidats à comparer, contrôle incomplet');
+  for (const w of LARGEURS_COMPARATEUR) {
+    const page = await navigateur.newPage({ viewport: { width: w, height: 900 } });
+    for (const n of [2, 3, 4]) {
+      const u = `comparer/?c=${choix.slice(0, n).join(',')}`;
+      const etiquette = `${String(w).padEnd(5)} /${u} :`;
+      await page.goto(ORIGINE + u, { waitUntil: 'networkidle' });
+      await page.waitForFunction(() => document.documentElement.dataset.rendu, null, { timeout: 5000 }).catch(() => problemes.push(`${etiquette} rendu jamais terminé`));
+      await page.evaluate(() => document.fonts.ready);
+      for (const x of new Set(await page.evaluate(mesurerColonnes, n))) problemes.push(`${etiquette} ${x}`);
+      for (const x of new Set(await page.evaluate(mesurerInvitation))) problemes.push(`${etiquette} ${x}`);
+    }
+    await page.close();
+  }
 }
 
 // Accueil sans animation (prefers-reduced-motion) et sans JavaScript : la frise doit être entièrement dessinée

@@ -8,9 +8,10 @@ Site non partisan pour comparer les programmes des candidats à l'élection pré
 - **Mobile first**, thème jaune / noir inspiré de taxe-au-giga.fr
 - Fiches candidats : photo, **biographie** (naissance, formation, métiers, parcours, intro Wikipédia), parti et couleur, bord politique, slogan, mesures phares, **programme détaillé par thème** avec la source de chaque mesure
 - **Boussole politique et positions sur 40 propositions** (données ouvertes [France-Vote](https://www.france-vote.fr/donnees), CC BY 4.0), candidats les plus proches et les plus éloignés
-- **Comparateur** jusqu'à 4 candidats : tableau « en un coup d'œil » + colonnes thème par thème (lien partageable)
+- **Comparateur** jusqu'à 4 candidats : tableau « en un coup d'œil » + colonnes thème par thème (lien partageable), avec la même largeur de colonne pour chacun
 - **Compteur des parrainages** (500 signatures) : jauge par candidat, nombre de départements, courbe d'évolution, classement — d'après les données ouvertes du Conseil constitutionnel
-- Vue **par thème** : tous les candidats sur un même sujet, de la gauche à la droite
+- Vue **par thème** : tous les candidats sur un même sujet
+- **Un seul ordre partout** : de la gauche vers la droite, puis alphabétique dans un même bord (voir « Ordre des candidats »)
 - **Duels du jour** sur l'accueil : chaque personne ayant une page de duel y figure une fois par jour, selon une rotation calculée sur la date (à Paris), sans autre critère (`duelsDuJour` dans `js/app.js`)
 - Aucune dépendance côté site : HTML + CSS + JS, données dans `data/candidats.json`
 
@@ -35,10 +36,11 @@ cd .. && python3 -m http.server 8080
 - Sous-agent `.claude/agents/verificateur-sources` : relit les sources d'un lot de modifications (lecture seule).
 - Hooks `.claude/settings.json` : `check-data` après chaque modification de `data/*.json` et avant tout `git commit` (bloquant).
 - `scripts/verifier-rendu.mjs` : contrôle de rendu dans un vrai navigateur, aussi lancé par le robot GitHub sur chaque PR.
+  Sur place : `npm install --no-save playwright`, puis `npx playwright install chromium`.
 
 ## Référencement (SEO)
 
-- Une page statique par contenu : 31 fiches, 10 thèmes, 66 duels (« X ou Y : comparatif des programmes 2027 »), signatures, méthodo
+- Une page statique par contenu : 31 fiches, 10 thèmes, 325 duels au 24/12/2026 (« X ou Y : comparatif des programmes 2027 »), signatures, méthodo
 - Titre, description, adresse canonique, Open Graph et Twitter propres à chaque page, image de partage par candidat
 - Données structurées schema.org : `WebSite`, `ProfilePage`/`Person`, `Event` (l'élection), `BreadcrumbList`, `FAQPage`
 - `sitemap.xml`, `robots.txt`, `manifest.webmanifest`, liens internes (duels, pied de page)
@@ -198,6 +200,31 @@ simple souhait de victoire. Dans le doute : `null`. Le site écrit alors « aucu
 - `check-data` refuse un ralliement ou un retrait sans source précise et datée, un champ inconnu (il n'y a pas de note
   libre), une date future, un ralliement antérieur au retrait, une personne encore en lice dans `candidats` et un doublon.
   Règle : `scripts/lib-retraits.mjs`.
+
+### Ordre des candidats
+
+De la gauche vers la droite par bord politique, puis, dans un même bord, par ordre alphabétique du nom tel qu'il s'affiche,
+sans tenir compte des accents ni des majuscules (« de Villepin » est à D, « Le Pen » à L). À nom égal, le prénom départage.
+La place d'un candidat dans `data/candidats.json` ne compte pas : l'ajouter à la fin suffit.
+
+- Règle : `comparerCandidats` dans `js/app.js`, que `build-site.mjs` lit aussi. Elle départage toutes les égalités.
+- L'adresse d'un duel suit cet ordre. Pour deux candidats d'un même bord, l'adresse inverse existe aussi, avec le même
+  contenu et un `canonical` vers la bonne : les liens déjà partagés restent valables.
+- Changer le bord ou le nom d'un candidat change donc l'adresse de ses duels.
+
+### Dire de quand datent les sources
+
+La Méthodo (« De quand datent les sources ») distingue trois provenances : ce que le site relève, les positions reprises de
+France-Vote, dont certaines sources sont anciennes, et les positions relevées par le site. Les nombres sont calculés au rendu.
+`check-data` les recompte à part (`scripts/lib-periodes.mjs`) et échoue si :
+
+- un nombre ou une année ne correspond pas aux données ;
+- une période de sources (« depuis 2025 », « 2025 ou 2026 »…) est écrite sans dire pour quelle provenance ;
+- une position relevée par le site a une source d'avant 2025.
+
+Pour parler d'une période dans la Méthodo : placer la phrase dans un élément `data-periode="…"`, et chaque nombre tiré des
+données dans `data-fait="…"`. Un texte recopié de France-Vote porte `data-externe` : il n'est pas contrôlé, sinon une
+mise à jour bloquerait le robot.
 
 ### Changer une date du calendrier
 
