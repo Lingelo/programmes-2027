@@ -59,11 +59,12 @@ export function classer({ url, code = null, vers = null, type = '', erreur = nul
   if ([401, 402, 403, 429].includes(code)) return rendre('non-verifiable');
   if (code >= 300 && code < 400) return rendre('redirection-illisible');
   if (code >= 400) return rendre('erreur');
+  // L'extension de l'adresse finale : un .pdf qui redirige vers une page ordinaire a pu devenir une page web
+  if (/\.pdf$/i.test(enUrl(ailleurs || url).pathname) && /^text\/html\b/i.test(type || '')) return rendre('autre-format');
   if (ailleurs) {
     if (siteDe(url) !== siteDe(ailleurs)) return rendre('autre-domaine');
     return rendre(estAccueil(ailleurs) ? 'accueil' : 'autre-page');
   }
-  if (/\.pdf$/i.test(enUrl(url).pathname) && /^text\/html\b/i.test(type || '')) return rendre('autre-format');
   return null;
 }
 
@@ -145,6 +146,9 @@ export function construireControle({ constats, inventaire: inv, precedent, date 
 }
 
 // ---------- Relecture humaine (data/liens-relus.json) ----------
+// Constats où la redirection aboutit à une page qui répond. Tout autre constat, même ajouté plus tard, est à signaler.
+const PAGE_ATTEINTE = new Set(['accueil', 'autre-page', 'autre-domaine']);
+
 /** Adresses à vérifier qui attendent une décision humaine : [{ url, raison }]. */
 export function aRelire(controle, relus) {
   const out = [];
@@ -155,8 +159,8 @@ export function aRelire(controle, relus) {
     else if (d.decision !== 'verifiee') continue;
     else if (vers && !d.vers) out.push({ url, raison: `${quoi}, alors que la décision « verifiee » n'a pas de « vers »` });
     else if (vers && !memeDocument(vers, d.vers)) out.push({ url, raison: `${quoi} : la destination a changé depuis la relecture (${d.vers})` });
-    // Sans destination (404, panne, protection…) : un constat plus récent que la relecture n'a pas encore été vu
-    else if (!vers && depuis > d.reluLe) out.push({ url, raison: `${quoi}, constaté le ${depuis}, après la relecture du ${d.reluLe}` });
+    // La destination relue peut mourir sans changer d'adresse : un constat plus récent que la relecture n'a pas été vu
+    else if (!PAGE_ATTEINTE.has(constat) && depuis > d.reluLe)out.push({ url, raison: `${quoi}, constaté le ${depuis}, après la relecture du ${d.reluLe}` });
   }
   return out;
 }
@@ -192,7 +196,8 @@ export function controlerRelus({ relus, controle, inventaire: inv, pages }) {
     if (c.date && !dateCitation(c.date)) erreurs.push(`${qui} : « citation.date » invalide (AAAA, AAAA-MM ou AAAA-MM-JJ, ou null)`);
     const manque = d.citation ? ['titre', 'date'].filter((k) => !c[k]) : [];
     if (manque.length) avertissements.push(`${qui} : ${manque.join(' et ')} du document perdu à compléter si on les retrouve`);
-    if (constats && !constats.has(url)) avertissements.push(`${qui} : « perdue », mais l'adresse répond à nouveau : la rouvrir et revoir la décision`);
+    // Le robot ne demande que les adresses citées : pour les autres, l'absence de constat ne dit rien
+    if (constats && inv.has(url) && !constats.has(url)) avertissements.push(`${qui} : « perdue », mais l'adresse répond à nouveau : la rouvrir et revoir la décision`);
   }
 
   // Une page générée avant la décision garde le lien trompeur
