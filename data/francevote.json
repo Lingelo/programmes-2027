@@ -3,7 +3,7 @@
  "licence": "CC BY 4.0",
  "page": "https://www.france-vote.fr/donnees",
  "avertissement": "Lecture éditoriale et indicative des positions connues de chaque mouvement. Les candidatures et les programmes de 2027 ne sont pas arrêtés.",
- "recupereLe": "2026-12-25",
+ "recupereLe": "2026-12-26",
  "echelle": {
   "0": "Position nuancée, non tranchée ou absente",
   "1": "Plutôt favorable",
@@ -3629,10 +3629,10 @@
      "date": "2018-06-21"
     },
     "soc3": {
-     "url": "https://www.senat.fr/scrutin-public/2023/scr2023-29.html",
-     "titre": "Scrutin nº 29 sur l’ensemble du texte élaboré par la commission mixte paritaire sur le projet de loi pour le plein emploi",
-     "editeur": "Sénat",
-     "date": "2023-11-09"
+     "url": "https://www.publicsenat.fr/actualites/politique/la-fete-est-finie-bruno-retailleau-veut-supprimer-les-35-heures-inciter-a-la-reprise-dactivite-et-plafonner-les-aides-sociales-pour-relancer-lemploi",
+     "titre": "« La fête est finie » : Bruno Retailleau veut supprimer les 35 heures, inciter à la reprise d’activité et plafonner les aides sociales pour relancer l’emploi",
+     "editeur": "Public Sénat",
+     "date": "2026-01-07"
     },
     "soc4": {
      "url": "https://www.publicsenat.fr/actualites/politique/la-fete-est-finie-bruno-retailleau-veut-supprimer-les-35-heures-inciter-a-la-reprise-dactivite-et-plafonner-les-aides-sociales-pour-relancer-lemploi",
