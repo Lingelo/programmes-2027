@@ -15,7 +15,7 @@ le texte (titre/detail, valeur de position, ou niveau −2…+2 sur une des 40 p
 ## Pour chaque élément
 1. Ouvre l'URL avec WebFetch et lis le passage concerné. Si la page est inaccessible, dis-le (ne devine pas).
 2. Vérifie :
-   - **Date** : la source est datée de 2025 ou 2026 ; la mesure est présentée comme un projet **pour 2027**
+   - **Date** : la source est datée de 2025, 2026 ou 2027 ; la mesure est présentée comme un projet **pour 2027**
      (pas un rappel du programme 2017/2022 ni du programme NFP 2024).
    - **Attribution** : c'est bien le candidat (ou son programme officiel) qui la porte, pas un soutien ou un commentateur.
    - **Fidélité** : le texte du site ne dit rien de plus que la source (chiffres, conditions, nuances).
