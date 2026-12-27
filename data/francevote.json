@@ -3,7 +3,7 @@
  "licence": "CC BY 4.0",
  "page": "https://www.france-vote.fr/donnees",
  "avertissement": "Lecture éditoriale et indicative des positions connues de chaque mouvement. Les candidatures et les programmes de 2027 ne sont pas arrêtés.",
- "recupereLe": "2026-12-26",
+ "recupereLe": "2026-12-27",
  "echelle": {
   "0": "Position nuancée, non tranchée ou absente",
   "1": "Plutôt favorable",
@@ -2637,10 +2637,10 @@
      "date": "2023-10-11"
     },
     "edu4": {
-     "url": "https://attalpresident.fr/programme/mesures/remplacement-enseignants-absents",
-     "titre": "Garantir le remplacement des enseignants absents",
-     "editeur": "Attal Président (site officiel de campagne)",
-     "date": "2026-09-01"
+     "url": "https://doc.attal.app/programme.pdf",
+     "titre": "Prenons un temps d’avance. Ma vision pour la France",
+     "editeur": "Gabriel Attal (programme présidentiel)",
+     "date": "2026-12-10"
     }
    },
    "boussole": {
