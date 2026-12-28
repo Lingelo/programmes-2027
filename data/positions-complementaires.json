@@ -85,6 +85,19 @@
         }
       }
     },
+    "egger": {
+      "positions": {
+        "ins1": 2
+      },
+      "sources": {
+        "ins1": {
+          "url": "https://solutiondemocratique.fr/wp-content/uploads/2026/11/Programme-de-Solution-Democratique-a-lelection-presidentielle-2027.pdf",
+          "titre": "« Les citoyens peuvent prendre eux-mêmes toutes les décisions qu'ils souhaitent, sans passer par leurs représentants. Ce principe s'incarne dans le référendum d'initiative citoyenne constituant »",
+          "editeur": "Solution démocratique",
+          "date": "2026-11-05"
+        }
+      }
+    },
     "mikolajczak": {
       "positions": {
         "eco1": 2,

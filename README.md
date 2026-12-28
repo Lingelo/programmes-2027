@@ -163,9 +163,13 @@ Cas particuliers :
 Une personne qui ne figure plus ni parmi les « candidats déclarés » de Wikipédia, ni sur France-Vote, n'a plus de fiche
 (Méthodo, « Qui a une fiche ? »). Ce n'est pas un retrait : ne pas utiliser `retiré`, `retires` ni `pressentis`.
 
-1. Supprimer son entrée dans `data/candidats.json`, `data/positions-complementaires.json` et `data/reference.json`, et ses
-   images dans `img/candidats/` et `img/og/`. Un commit par personne, sans les pages : la fiche revient en annulant ce commit.
-2. Lancer `og-images.mjs`, puis `build-site.mjs`.
+1. Lire les deux listes le jour même. Pour France-Vote, c'est la page https://www.france-vote.fr/candidats (statut
+   « Candidature déclarée »), celle que lit `scripts/veille-francevote.mjs`. Une absence de `data/francevote.json` ou des
+   données ouvertes de France-Vote ne prouve rien : elles ne couvrent que les candidats évalués sur les 40 propositions.
+2. Supprimer son entrée dans `data/candidats.json`, `data/positions-complementaires.json` et `data/reference.json`, et ses
+   images dans `img/candidats/` et `img/og/` ; chercher son identifiant dans `scripts/` et `tests/`. Un commit par personne,
+   sans les pages : la fiche revient en annulant ce commit.
+3. Lancer `og-images.mjs`, puis `build-site.mjs`.
 
 Aucun robot ne détecte ces sorties : comparer les fiches aux deux listes à la main, à la tâche du lundi. Un retour n'est
 signalé par la veille que si la personne est sur France-Vote ou a un article Wikipédia.
