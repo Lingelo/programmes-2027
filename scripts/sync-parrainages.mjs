@@ -5,9 +5,9 @@
 //
 // Usage : node scripts/sync-parrainages.mjs [--url <fichier json|csv>] [--sortie <chemin>]
 // Sans --url, on essaie les adresses officielles prévues pour 2027, puis les jeux du Conseil sur data.gouv.fr. La
-// première source qui a la forme d'une liste de parrainages est retenue (scripts/lib-parrainages.mjs) ; les autres sont
-// refusées, avec la raison dans le journal. --url sert aux essais : la forme est contrôlée, mais check-data refusera
-// de publier une source non officielle.
+// première source qui a la forme d'une liste de parrainages (scripts/lib-parrainages.mjs), et n'est pas plus ancienne que
+// les chiffres affichés, est retenue ; les autres sont refusées, avec la raison dans le journal. --url sert aux essais :
+// les mêmes contrôles s'appliquent, mais check-data refusera de publier une source non officielle.
 
 import { readFile, writeFile } from 'node:fs/promises';
 import { calendrierParrainages } from './lib-calendrier.mjs';
@@ -60,15 +60,16 @@ const aujourdhui = jourParis(); // le Conseil date ses publications à l'heure d
 // Recopié de meta.election à chaque écriture, en entier : une date du fichier précédent ne survit jamais.
 const calendrier = calendrierParrainages(data.meta.election);
 
-/**
- * Aucune signature 2027 à lire : on garde les derniers chiffres connus, avec le calendrier à jour. Seulement s'ils sont
- * sains : le statut « en-cours » ne le prouve pas, un fichier étranger lu une fois resterait affiché.
- */
+// Les chiffres déjà affichés ne comptent que s'ils sont sains : le statut « en-cours » ne le prouve pas, un fichier
+// étranger lu une fois resterait affiché, ou ferait écarter les vrais fichiers.
+const ouverte = ['en-cours', 'cloture'].includes(precedent?.statut);
+const constats = ouverte ? incoherences(precedent, aujourdhui) : [];
+const precedentSain = ouverte && !constats.length;
+
+/** Aucune signature 2027 à lire : on garde les derniers chiffres connus, s'ils sont sains, avec le calendrier à jour. */
 async function conserver(message) {
-  const ouverte = ['en-cours', 'cloture'].includes(precedent?.statut);
-  const constats = ouverte ? incoherences(precedent, aujourdhui) : [];
   if (constats.length) signaler(`État précédent abandonné : ${constats.join(' ; ')}`);
-  const sortie = ouverte && !constats.length
+  const sortie = precedentSain
     ? { ...precedent, verifieLe: aujourdhui, calendrier, sourceIndisponible: true }
     : {
         statut: 'pas-ouverte',
@@ -84,15 +85,25 @@ async function conserver(message) {
 
 // ---------- Récupération ----------
 let refusees = 0;
-/** Première source lisible : { url, organisation, parrainages }, ou null. */
+/**
+ * Raison d'écarter une liste valable mais en retard sur les chiffres affichés, ou null. La copie de data.gouv.fr peut
+ * être en retard sur le site du Conseil. On compare les dates, pas les totaux : un total en baisse peut être une correction.
+ */
+function retard(dernierePublication) {
+  if (!precedentSain || dernierePublication >= precedent.dernierePublication) return null;
+  return `dernière publication le ${dernierePublication}, plus ancienne que celle des chiffres affichés (${precedent.dernierePublication})`;
+}
+/** Première source lisible et à jour : { url, organisation, parrainages, dernierePublication }, ou null. */
 async function premiereLisible(sources) {
   for (const { url, organisation } of sources) {
     const txt = await telecharger(url);
     if (txt === null) continue;
     const { refus, parrainages } = lireParrainages(txt, { aujourdhui, depuis: DEBUT_2027 });
-    if (!refus) return { url, organisation, parrainages };
+    const dernierePublication = parrainages?.map((p) => p.DatePublication).sort().at(-1);
+    const raison = refus || retard(dernierePublication);
+    if (!raison) return { url, organisation, parrainages, dernierePublication };
     refusees++;
-    signaler(`Source refusée : ${url} : ${refus}`);
+    signaler(`Source refusée : ${url} : ${raison}`);
   }
   return null;
 }
@@ -101,10 +112,10 @@ const retenue = args.url
   : await premiereLisible(SOURCES_OFFICIELLES.map((url) => ({ url }))) || await premiereLisible(await chercherDataGouv());
 
 if (!retenue) {
-  await conserver(refusees ? 'Aucune liste de parrainages lisible' : 'Aucune publication officielle trouvée');
+  await conserver(refusees ? 'Aucune liste de parrainages lisible et à jour' : 'Aucune publication officielle trouvée');
   process.exit(0);
 }
-const { parrainages } = retenue;
+const { parrainages, dernierePublication } = retenue;
 
 // ---------- Agrégation ----------
 // Un candidat retiré n'a plus de fiche (js/app.js) : ses parrainages restent dans nonRattaches, sous leur nom officiel.
@@ -148,11 +159,10 @@ for (const [nomCC, a] of parCand) {
   if (id) candidats[id] = fiche; else nonRattaches[nomCC] = fiche;
 }
 
-const dates = parrainages.map((p) => p.DatePublication).sort();
 const sortie = {
   statut: aujourdhui > calendrier.cloture ? 'cloture' : 'en-cours',
   verifieLe: aujourdhui,
-  dernierePublication: dates.at(-1),
+  dernierePublication,
   total: parrainages.length,
   regles: { seuil: SEUIL, minDepartements: MIN_DEPARTEMENTS, maxParDepartement: MAX_PAR_DEPARTEMENT },
   calendrier,

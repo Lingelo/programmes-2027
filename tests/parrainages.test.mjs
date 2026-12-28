@@ -22,6 +22,7 @@ const SITE_CC = 'https://presidentielle2027.conseil-constitutionnel.fr/telecharg
 const API = 'https://www.data.gouv.fr/api/1/datasets/';
 const FICHIER = 'https://static.data.gouv.fr/resources/jeu/parrainages';
 const PUBLIE = '2026-12-08'; // après le 1er décembre 2026, et déjà passé quand ces tests ont été écrits
+const RECENTE = '2026-12-22'; // publication suivante, passée elle aussi
 const DEMAIN = jourParis(new Date(Date.now() + 36 * 3600000));
 
 // Même format que les fichiers de 2022 du Conseil constitutionnel (en-têtes, guillemets, dates), noms fictifs.
@@ -94,6 +95,17 @@ test('data.gouv.fr : jeu du Conseil constitutionnel accepté, même derrière ce
   assert.equal(s.organisation, CC);
 });
 
+for (const [format, ecrire] of [['json', JSON_CC], ['csv', CSV]]) {
+  test(`data.gouv.fr : plusieurs fichiers ${format}, le premier est lu (le plus récent, comme en 2022)`, () => {
+    const s = robot({ reponses: {
+      [API]: { data: [jeu(CC, 'Conseil constitutionnel', ['recent', 'ancien'].map((nom) => ({ format, url: `${FICHIER}-${nom}.${format}` })))] },
+      [`${FICHIER}-recent`]: ecrire([...REELLES, ['INCONNUE Zoé', RECENTE]]), [`${FICHIER}-ancien`]: ecrire(REELLES),
+    } });
+    assert.equal(s.source, `${FICHIER}-recent.${format}`);
+    assert.equal(s.total, 4);
+  });
+}
+
 test('data.gouv.fr : réponse illisible ou sans la forme attendue = pas de plantage', () => {
   for (const reponse of ['<html>panne</html>', 'null', { data: 'x' }, { data: [null, { title: null }, { ...jeu(CC, '', null) }] }]) pasOuverte(robot({ reponses: { [API]: reponse } }));
 });
@@ -145,6 +157,16 @@ test('JSON officiel illisible : le CSV officiel est lu à la place', () => {
   assert.equal(s.source, `${SITE_CC}.csv`);
 });
 
+test('publication datée du jour (passage du soir) : lue, puis gardée en cas de panne', () => {
+  const jourMeme = jourParis();
+  for (const [ext, ecrire] of [['json', JSON_CC], ['csv', CSV]]) {
+    const s = robot({ reponses: { [`${SITE_CC}.${ext}`]: ecrire([...REELLES, ['INCONNUE Zoé', jourMeme]]) } });
+    assert.equal(s.total, 4);
+    assert.equal(s.dernierePublication, jourMeme);
+  }
+  assert.equal(robot({ precedent: { ...REEL, dernierePublication: jourMeme } }).total, 12);
+});
+
 test('--url : même contrôle de forme', () => {
   pasOuverte(robot({ reponses: { 'https://exemple.test/': CALENDRIER_TIERS }, args: ['--url', 'https://exemple.test/x.csv'] }));
 });
@@ -172,6 +194,39 @@ test('panne : des chiffres réels sont gardés (site du Conseil, copie sur data.
     assert.equal(sourceIndisponible, true);
     assert.equal(verifieLe, jourParis());
   }
+});
+
+// La copie du Conseil sur data.gouv.fr peut avoir une publication de retard sur son site.
+const AVANCE = { ...REEL, dernierePublication: RECENTE, total: 400, candidats: { [suivi.id]: { ...FICHE, total: 400, historique: [{ date: PUBLIE, cumul: 12 }, { date: RECENTE, cumul: 400 }] } } };
+const copieDataGouv = (lignes) => ({ [API]: { data: [jeu(CC, 'Conseil constitutionnel', [{ format: 'json', url: `${FICHIER}.json` }])] }, [FICHIER]: JSON_CC(lignes) });
+
+for (const [cas, site, copie] of [
+  ['fichier du site refusé', { [`${SITE_CC}.json`]: JSON_CC([[nomOfficiel(suivi), RECENTE], [null, RECENTE]]) }, [[nomOfficiel(suivi)]]],
+  ['site en panne', {}, [[nomOfficiel(suivi)], [nomOfficiel(suivi), PUBLIE, 'Ain']]],
+]) {
+  test(`${cas}, copie data.gouv.fr plus ancienne : écartée avec un message, chiffres récents gardés`, () => {
+    const s = robot({ precedent: AVANCE, reponses: { ...site, ...copieDataGouv(copie) } });
+    assert.equal(s.total, 400);
+    assert.equal(s.dernierePublication, RECENTE);
+    assert.deepEqual(s.candidats, AVANCE.candidats);
+    assert.equal(s.source, AVANCE.source);
+    assert.equal(s.sourceIndisponible, true);
+    assert.match(s.journal, /Source refusée : .*parrainages\.json : .*2026-12-08.*plus ancienne.*2026-12-22/);
+  });
+}
+
+test('source plus ancienne que les chiffres affichés : la suivante est essayée', () => {
+  const s = robot({ precedent: AVANCE, reponses: { [`${SITE_CC}.json`]: JSON_CC(REELLES), [`${SITE_CC}.csv`]: CSV([...REELLES, ['INCONNUE Zoé', RECENTE]]) } });
+  assert.equal(s.source, `${SITE_CC}.csv`);
+  assert.equal(s.total, 4);
+  assert.equal(s.sourceIndisponible, undefined);
+});
+
+test('même date de publication, total corrigé à la baisse par le Conseil : accepté', () => {
+  const s = robot({ precedent: AVANCE, reponses: { [`${SITE_CC}.json`]: JSON_CC([...REELLES, [nomOfficiel(suivi), RECENTE]]) } });
+  assert.equal(s.total, 4);
+  assert.equal(s.dernierePublication, RECENTE);
+  assert.equal(s.sourceIndisponible, undefined);
 });
 
 // ---------- 5. Vrais formats de 2022 ----------
@@ -228,7 +283,7 @@ test('check-data refuse un data/parrainages.json incohérent, et accepte les ét
     return { ok: r.status === 0, sortie: r.stdout + r.stderr };
   };
   const PAS_OUVERTE = { statut: 'pas-ouverte', source: 'https://www.conseil-constitutionnel.fr', candidats: {} };
-  for (const p of [PAS_OUVERTE, REEL, { ...REEL, source: `${FICHIER}.json`, organisation: CC }, { ...REEL, candidats: {}, nonRattaches: { 'INCONNUE Zoé': FICHE } }]) {
+  for (const p of [PAS_OUVERTE, REEL, { ...REEL, dernierePublication: jourParis() }, { ...REEL, source: `${FICHIER}.json`, organisation: CC }, { ...REEL, candidats: {}, nonRattaches: { 'INCONNUE Zoé': FICHE } }]) {
     const r = controler(p);
     assert.ok(r.ok, r.sortie);
   }

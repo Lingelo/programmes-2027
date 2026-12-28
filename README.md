@@ -270,6 +270,9 @@ L'image de partage de l'accueil affiche aussi le 1er tour : la régénérer avec
   ou un titre ressemblant ne suffit pas. L'identifiant est noté dans le champ `organisation` de `data/parrainages.json`.
 - **Forme** : colonnes candidat, département et date de publication ; un candidat et une date réelle, passée, à chaque
   ligne. Une seule ligne fausse fait refuser le fichier entier, plutôt que d'afficher un total amputé.
+- **Date** : une liste dont la dernière publication est plus ancienne que celle des chiffres affichés est refusée, et la
+  source suivante essayée (la copie de data.gouv.fr peut être en retard sur le site). À date égale, un total en baisse est accepté :
+  ce peut être une correction. Si le Conseil retire sa dernière publication, supprimer `data/parrainages.json` et relancer le robot.
 - **Refus ou panne** : les derniers chiffres officiels restent affichés ; sans eux, la page revient à « pas encore
   ouverte ». La raison du refus est un avertissement dans le journal du robot.
 
