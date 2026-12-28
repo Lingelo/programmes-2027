@@ -233,7 +233,7 @@ test('check-data refuse un data/parrainages.json incohérent, et accepte les ét
     assert.ok(r.ok, r.sortie);
   }
   for (const [p, ...motifs] of [
-    [EMPOISONNE, /aucun candidat/, /futur/, /source/],
+    [{ ...EMPOISONNE, dernierePublication: DEMAIN }, /aucun candidat/, /futur/, /source/],
     [{ ...REEL, candidats: {} }, /aucun candidat/],
     [{ ...PAS_OUVERTE, total: 10 }, /aucun candidat/],
     [{ ...REEL, dernierePublication: DEMAIN }, /futur/],
