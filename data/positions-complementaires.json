@@ -1,7 +1,7 @@
 {
   "auteur": "Programmes 2027",
   "note": "Positions relevées par Programmes 2027, sur les mêmes 40 propositions que France-Vote, pour les candidats que France-Vote n'évalue pas encore. Seules les prises de position publiques et sourcées pour 2027 sont notées ; les autres propositions restent « non évaluées ».",
-  "majLe": "2026-12-08",
+  "majLe": "2026-12-28",
   "candidats": {
     "platret": {
       "positions": {
@@ -156,6 +156,19 @@
           "titre": "Programme — Francis Lalanne 2027",
           "editeur": "Site de campagne de Francis Lalanne",
           "date": null
+        }
+      }
+    },
+    "riner": {
+      "positions": {
+        "eco2": 2
+      },
+      "sources": {
+        "eco2": {
+          "url": "https://rci.fm/guadeloupe/infos/Politique/Presidentielle-2027-Teddy-Riner-en-Guadeloupe-ses-propositions-et-le-deroule-de-sa",
+          "titre": "« Il va y avoir aussi moins d'impôts de production. On va réduire les charges patronales et salariales. » (pacte jeunesse-industrie)",
+          "editeur": "RCI",
+          "date": "2026-12-26"
         }
       }
     }

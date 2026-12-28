@@ -234,7 +234,8 @@ test('C7 : un même choix donne la même page, quel que soit l’ordre des clics
   const doc = document(a);
   assert.deepEqual([...doc.querySelectorAll('#compare-cols .col__tete a')].map((x) => x.getAttribute('href').match(/candidat\/(.+)\/$/)[1]), ordre);
   for (const table of doc.querySelectorAll('table.matrice')) if (table.querySelector('.th-cand')) {
-    assert.deepEqual([...table.querySelectorAll('thead .th-cand')].map((x) => compact(x.textContent)), ordre.map((id) => actifs.find((c) => c.id === id).nom));
+    // Le nom seul : sans photo, l'avatar contient aussi les initiales
+    assert.deepEqual([...table.querySelectorAll('thead .th-cand > span:not(.avatar)')].map((x) => compact(x.textContent)), ordre.map((id) => actifs.find((c) => c.id === id).nom));
   }
   assert.match(panier, new RegExp(`comparer/\\?c=${ordre.join(',')}"`));
   assert.equal(ajout, `?c=${ordre.slice(1).join(',')}`, 'adresse après un clic');
