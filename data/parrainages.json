@@ -1,8 +1,6 @@
 {
-  "statut": "en-cours",
-  "verifieLe": "2026-12-27",
-  "dernierePublication": "2027-04-25",
-  "total": 10,
+  "statut": "pas-ouverte",
+  "verifieLe": "2026-12-28",
   "regles": {
     "seuil": 500,
     "minDepartements": 30,
@@ -12,7 +10,6 @@
     "convocationAuPlusTard": "2027-01-31",
     "cloture": "2027-03-05"
   },
-  "source": "https://static.data.gouv.fr/resources/calendrier-de-lelection-presidentielle-2027-dates-du-premier-tour-du-second-tour-inscriptions-procurations-et-parrainages/08b36b6d-18fd-4929-bb7d-704af75e2bb1/20261225-171637/calendrier-presidentielle-2027.csv",
-  "candidats": {},
-  "nonRattaches": {}
+  "source": "https://www.conseil-constitutionnel.fr",
+  "candidats": {}
 }

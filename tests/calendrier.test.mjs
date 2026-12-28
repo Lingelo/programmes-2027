@@ -72,6 +72,7 @@ test('fiche d’un candidat : l’encart Parrainages suit meta.election', async 
 // ---------- Robot des parrainages : il recopie meta.election, il n'écrit jamais ses propres dates ----------
 
 const INJOIGNABLE = 'http://127.0.0.1:1/'; // port fermé : aucun réseau externe dans les tests
+const PUBLIE = '2026-12-08'; // acceptée (après le 1er décembre 2026) et déjà passée : une date future est refusée
 const CALENDRIER_PERIME = { ouverture: 'texte périmé', cloture: '2041-01-15' };
 
 /** Lance le vrai script vers un fichier temporaire et rend le JSON écrit. */
@@ -100,7 +101,7 @@ test('robot, source absente : calendrier de meta.election', () => {
 });
 
 test('robot, source indisponible pendant la collecte : chiffres conservés, calendrier corrigé', () => {
-  const precedent = { statut: 'en-cours', total: 12, dernierePublication: '2027-02-09', calendrier: CALENDRIER_PERIME, candidats: { x: { total: 12 } } };
+  const precedent = { statut: 'en-cours', total: 12, dernierePublication: PUBLIE, source: 'https://presidentielle2027.conseil-constitutionnel.fr/telechargement/parrainagestotal.json', calendrier: CALENDRIER_PERIME, candidats: { x: { total: 12 } } };
   const s = synchroniser({ precedent });
   assert.deepEqual(s.calendrier, calendrierAttendu());
   assert.equal(s.statut, 'en-cours');
@@ -110,7 +111,7 @@ test('robot, source indisponible pendant la collecte : chiffres conservés, cale
 });
 
 test('robot, parrainages reçus : calendrier et statut suivent meta.election', () => {
-  const s = synchroniser({ url: fichierParrainages('2027-02-09'), precedent: { statut: 'pas-ouverte', calendrier: CALENDRIER_PERIME } });
+  const s = synchroniser({ url: fichierParrainages(PUBLIE), precedent: { statut: 'pas-ouverte', calendrier: CALENDRIER_PERIME } });
   assert.equal(s.total, 1);
   assert.deepEqual(s.calendrier, calendrierAttendu());
   assert.equal(s.statut, s.verifieLe > s.calendrier.cloture ? 'cloture' : 'en-cours');
