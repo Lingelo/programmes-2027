@@ -158,6 +158,18 @@ Cas particuliers :
   l'historique donne le jour de la fusion, la commande celui de la modification.
 - **Limite** : une date changée à la main sans changement de contenu n'est pas détectée. Elle se voit dans la pull request.
 
+### Ne plus publier une fiche sans retrait de candidature
+
+Une personne qui ne figure plus ni parmi les « candidats déclarés » de Wikipédia, ni sur France-Vote, n'a plus de fiche
+(Méthodo, « Qui a une fiche ? »). Ce n'est pas un retrait : ne pas utiliser `retiré`, `retires` ni `pressentis`.
+
+1. Supprimer son entrée dans `data/candidats.json`, `data/positions-complementaires.json` et `data/reference.json`, et ses
+   images dans `img/candidats/` et `img/og/`. Un commit par personne, sans les pages : la fiche revient en annulant ce commit.
+2. Lancer `og-images.mjs`, puis `build-site.mjs`.
+
+Aucun robot ne détecte ces sorties : comparer les fiches aux deux listes à la main, à la tâche du lundi. Un retour n'est
+signalé par la veille que si la personne est sur France-Vote ou a un article Wikipédia.
+
 ### Documenter un retrait
 
 Quand un candidat quitte la course : passer son `statut` à « retiré », puis l'ajouter à la liste `retires` de
