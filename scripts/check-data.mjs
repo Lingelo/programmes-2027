@@ -5,6 +5,7 @@ import { estNoteWikipedia } from './lib-bio.mjs';
 import { controlerCoherence,controlerCopies, controlerPages, controlerSources } from './lib-calendrier.mjs';
 import { controlerDates, jourParis } from './lib-dates.mjs';
 import { controlerRelus, inventaire } from './lib-liens.mjs';
+import { controlerParrainages } from './lib-parrainages.mjs';
 import { controlerPeriodes } from './lib-periodes.mjs';
 import { controlerRetraits } from './lib-retraits.mjs';
 
@@ -394,6 +395,13 @@ try {
     noter(controlerPages({ election, pages }));
   }
 } catch (e) { erreurs.push(`calendrier de l'élection impossible à contrôler : ${e.message}`); }
+
+// Parrainages : source officielle, au moins un candidat, aucune date future (mêmes règles que le robot,
+// scripts/lib-parrainages.mjs).
+try {
+  const etat = JSON.parse(await readFile(new URL('../data/parrainages.json', import.meta.url), 'utf8').catch(() => 'null'));
+  erreurs.push(...controlerParrainages(etat, jourParis()).erreurs);
+} catch (e) { erreurs.push(`data/parrainages.json impossible à contrôler : ${e.message}`); }
 
 if (avertissements.length) console.log(`Avertissements (non bloquants) :\n- ${avertissements.join('\n- ')}\n`);
 if (erreurs.length) { console.error(erreurs.join('\n')); process.exit(1); }

@@ -261,6 +261,24 @@ node scripts/check-data.mjs           # refuse toute date qui diverge de meta.el
 
 L'image de partage de l'accueil affiche aussi le 1er tour : la régénérer avec `npm run og`.
 
+### Quelles listes de parrainages le robot accepte
+
+`sync-parrainages.mjs` essaie le site du Conseil constitutionnel (JSON, puis CSV), puis data.gouv.fr. Les règles sont dans
+`scripts/lib-parrainages.mjs`, partagées avec `check-data` :
+
+- **Producteur** : sur data.gouv.fr, seulement l'organisation `540f9a01a3a72928898af4a3` (Conseil constitutionnel). Un nom
+  ou un titre ressemblant ne suffit pas. L'identifiant est noté dans le champ `organisation` de `data/parrainages.json`.
+- **Forme** : colonnes candidat, département et date de publication ; un candidat et une date réelle, passée, à chaque
+  ligne. Une seule ligne fausse fait refuser le fichier entier, plutôt que d'afficher un total amputé.
+- **Date** : une liste dont la dernière publication est plus ancienne que celle des chiffres affichés est refusée, et la
+  source suivante essayée (la copie de data.gouv.fr peut être en retard sur le site). À date égale, un total en baisse est accepté :
+  ce peut être une correction. Si le Conseil retire sa dernière publication, supprimer `data/parrainages.json` et relancer le robot.
+- **Refus ou panne** : les derniers chiffres officiels restent affichés ; sans eux, la page revient à « pas encore
+  ouverte ». La raison du refus est un avertissement dans le journal du robot.
+
+Si un vrai fichier du Conseil est refusé (nouveau format, ligne vide), le compteur ne bouge plus : lire l'avertissement,
+puis adapter `lireParrainages`. `--url` permet d'essayer un fichier, avec `--sortie` pour ne pas toucher aux données.
+
 ### Relire les adresses de sources
 
 Le robot **constate**, un humain **décide**, et seule la décision change le site.
