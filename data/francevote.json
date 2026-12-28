@@ -3,7 +3,7 @@
  "licence": "CC BY 4.0",
  "page": "https://www.france-vote.fr/donnees",
  "avertissement": "Lecture éditoriale et indicative des positions connues de chaque mouvement. Les candidatures et les programmes de 2027 ne sont pas arrêtés.",
- "recupereLe": "2026-12-27",
+ "recupereLe": "2026-12-28",
  "echelle": {
   "0": "Position nuancée, non tranchée ou absente",
   "1": "Plutôt favorable",
@@ -1951,7 +1951,12 @@
      "editeur": "Public Sénat",
      "date": "2024-05-15"
     },
-    "eur2": null,
+    "eur2": {
+     "url": "https://legrandcontinent.eu/fr/2026/12/18/comment-raphael-glucksmann-veut-presider-la-france-entretien-exclusif/",
+     "titre": "Comment Raphaël Glucksmann veut présider la France. Entretien exclusif",
+     "editeur": "Le Grand Continent (entretien avec un constitutionnaliste de Paris II Assas)",
+     "date": "2026-12-18"
+    },
     "eur3": {
      "url": "https://lcp.fr/actualites/presidentielle-raphael-glucksmann-devoile-les-premieres-lignes-de-son-possible-programme",
      "titre": "Présidentielle : Raphaël Glucksmann dévoile les premières lignes de son possible programme",
@@ -2817,10 +2822,10 @@
      "date": "2026-06-18"
     },
     "eur2": {
-     "url": "https://lcp.fr/actualites/edouard-philippe-veut-diviser-par-deux-l-immigration-legale-et-propose-un-moratoire-sur",
-     "titre": "Édouard Philippe veut « diviser par deux » l’immigration légale et propose un moratoire sur le regroupement familial",
-     "editeur": "LCP",
-     "date": "2026-10-09"
+     "url": "https://legrandcontinent.eu/fr/2026/12/11/edouard-philippe-veut-presider-la-france-entretien-exclusif/",
+     "titre": "Comment Édouard Philippe veut présider la France. Entretien exclusif",
+     "editeur": "Le Grand Continent (entretien avec un constitutionnaliste de Paris II Assas)",
+     "date": "2026-12-11"
     },
     "eur3": {
      "url": "https://www.edouardphilippe.fr/programme/entreprises",
@@ -3436,10 +3441,10 @@
      "date": "2026-06-17"
     },
     "eur2": {
-     "url": "https://www.unenouvelleenergie.fr/notre-programme/immigration/",
-     "titre": "Immigration : le projet de David Lisnard",
-     "editeur": "Nouvelle Énergie",
-     "date": "2026"
+     "url": "https://legrandcontinent.eu/fr/2026/12/28/comment-david-lisnard-veut-presider-la-france-entretien-exclusif/",
+     "titre": "Comment David Lisnard veut présider la France. Entretien exclusif",
+     "editeur": "Le Grand Continent (entretien avec un constitutionnaliste de Paris II Assas)",
+     "date": "2026-12-28"
     },
     "eur3": {
      "url": "https://nouvelle-energie-media-prod.s3.fr-par.scw.cloud/media/legacy/2026/06/Discours-de-David-Lisnard-a-Bayeux-17062026.pdf",
@@ -4546,10 +4551,10 @@
      "date": "2022-04-14"
     },
     "eur2": {
-     "url": "https://www.assemblee-nationale.fr/dyn/16/textes/l16b2120_proposition-loi.pdf",
-     "titre": "Proposition de loi constitutionnelle Citoyenneté-Identité-Immigration (nº 2120)",
-     "editeur": "Assemblée nationale (16e législature)",
-     "date": "2024-01-25"
+     "url": "https://legrandcontinent.eu/fr/2026/12/09/comment-marine-le-pen-veut-presider-la-france-entretien-exclusif/",
+     "titre": "Comment Marine Le Pen veut présider la France. Entretien exclusif",
+     "editeur": "Le Grand Continent (entretien avec un constitutionnaliste de Paris II Assas)",
+     "date": "2026-12-09"
     },
     "eur3": {
      "url": "https://www.publicsenat.fr/actualites/non-classe/sur-l-europe-marine-le-pen-a-t-elle-vraiment-change-202482",

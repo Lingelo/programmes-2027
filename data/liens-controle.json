@@ -1,5 +1,5 @@
 {
-  "modifieLe": "2026-12-23",
+  "modifieLe": "2026-12-28",
   "aVerifier": [
     {
       "url": "https://fr.news.yahoo.com/sport/pr%C3%A9sidentielle-2027-quitte-course-marine-102114449.html",
@@ -20,6 +20,19 @@
       "depuis": "2026-12-23",
       "citePar": [
         "cazeneuve/sources"
+      ]
+    },
+    {
+      "url": "https://lcp.fr/actualites/primaire-socialiste-raphael-glucksmann-qui-l-emporte-des-le-1er-tour-designe-candidat-de",
+      "constat": "autre-page",
+      "code": 200,
+      "vers": "https://lcp.fr/actualites/primaire-socialiste-vainqueur-des-le-1er-tour-raphael-glucksmann-sera-le-candidat-de-la",
+      "depuis": "2026-12-28",
+      "citePar": [
+        "retrait/Emmanuel Maurel",
+        "retrait/Jérôme Guedj",
+        "retrait/Olivier Faure",
+        "retrait/Ségolène Royal"
       ]
     },
     {
@@ -108,6 +121,16 @@
       "depuis": "2026-12-23",
       "citePar": [
         "dupont-aignan/imm2"
+      ]
+    },
+    {
+      "url": "https://www.europe1.fr/politique/budget-2027-marine-le-pen-promet-140-milliards-deuros-nets-deconomies-dici-2032-pour-eviter-a-la-france-le-defaut-de-paiement-1126400",
+      "constat": "autre-page",
+      "code": 200,
+      "vers": "https://www.europe1.fr/politique/140-milliards-deuros-deconomies-deficit-public-sous-les-3-ce-quil-faut-retenir-du-discours-de-marine-le-pen-qui-a-presente-le-contre-budget-2027-du-rn-1126400",
+      "depuis": "2026-12-28",
+      "citePar": [
+        "le-pen/sources"
       ]
     },
     {
@@ -237,44 +260,49 @@
       "depuis": "2026-12-23"
     },
     {
-      "url": "https://www.europe1.fr/politique/budget-2027-marine-le-pen-promet-140-milliards-deuros-nets-deconomies-dici-2032-pour-eviter-a-la-france-le-defaut-de-paiement-1126400",
-      "code": 403,
-      "depuis": "2026-12-23"
-    },
-    {
-      "url": "https://www.europe1.fr/politique/en-direct-immigration-pouvoir-dachat-narcotrafic-ce-quil-faut-retenir-de-linterview-deric-zemmour-dans-la-france-en-face-936419",
-      "code": 403,
-      "depuis": "2026-12-23"
-    },
-    {
       "url": "https://www.europe1.fr/politique/je-trace-ma-route-candidat-a-la-presidentielle-2027-bruno-retailleau-devoile-les-grandes-lignes-de-son-programme-895492",
       "code": 403,
       "depuis": "2026-12-23"
     },
     {
-      "url": "https://www.europe1.fr/politique/le-projet-dune-generation-gabriel-attal-appelle-a-creer-les-etats-unis-deurope-1085021",
+      "url": "https://www.france24.com/fr/france/20260827-premier-d%C3%A9bat-de-la-pr%C3%A9sidentielle-2027-les-principales-propositions-des-candidats",
       "code": 403,
-      "depuis": "2026-12-23"
+      "depuis": "2026-12-28"
     },
     {
-      "url": "https://www.europe1.fr/politique/peine-automatique-pour-les-agresseurs-de-policiers-critique-bertrand-persiste-et-signe-4039922",
+      "url": "https://www.france24.com/fr/france/20261109-le-champion-olympique-de-judo-teddy-riner-annonce-sa-candidature-%C3%A0-l-%C3%A9lection-pr%C3%A9sidentielle",
       "code": 403,
-      "depuis": "2026-12-23"
+      "depuis": "2026-12-28"
     },
     {
-      "url": "https://www.europe1.fr/politique/presidentielle-2022-xavier-bertrand-plaide-pour-une-societe-du-travail-4069450",
+      "url": "https://www.france24.com/fr/france/20261213-pr%C3%A9sidentielle-2027-les-%C3%A9cologistes-choisissent-67-soutenir-jean-luc-m%C3%A9lenchon-abandon-marine-tondelier",
       "code": 403,
-      "depuis": "2026-12-23"
+      "depuis": "2026-12-28"
     },
     {
-      "url": "https://www.europe1.fr/politique/xavier-bertrand-devoile-ses-propositions-pour-reprendre-le-controle-de-limmigration-4075260",
+      "url": "https://www.france24.com/fr/info-en-continu/20260417-pr%C3%A9sidentielle-tondelier-propose-un-socle-programmatique-aux-autres-partis-de-gauche",
       "code": 403,
-      "depuis": "2026-12-23"
+      "depuis": "2026-12-28"
     },
     {
-      "url": "https://www.europe1.fr/societe/aujourdhui-on-ne-choisit-pas-notre-immigration-estime-gabriel-attal-928691",
+      "url": "https://www.france24.com/fr/info-en-continu/20260713-2027-les-ecologistes-veulent-instaurer-la-premi%C3%A8re-r%C3%A9publique-%C3%A9cologique-et-citoyenne",
       "code": 403,
-      "depuis": "2026-12-23"
+      "depuis": "2026-12-28"
+    },
+    {
+      "url": "https://www.france24.com/fr/info-en-continu/20261121-zemmour-se-pose-en-candidat-de-la-libert%C3%A9-de-parler-face-au-totalitarisme-d-atmosph%C3%A8re",
+      "code": 403,
+      "depuis": "2026-12-28"
+    },
+    {
+      "url": "https://www.france24.com/fr/info-en-continu/20261209-pr%C3%A9sidentielle-%C3%A9douard-philippe-le-pari-de-la-v%C3%A9rit%C3%A9-pour-rebondir",
+      "code": 403,
+      "depuis": "2026-12-28"
+    },
+    {
+      "url": "https://www.la-convention.fr/lettre",
+      "code": 403,
+      "depuis": "2026-12-28"
     },
     {
       "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000053280889",
@@ -292,19 +320,14 @@
       "depuis": "2026-12-23"
     },
     {
-      "url": "https://www.lejdd.fr/International/le-directeur-de-focus-2030-laide-au-developpement-rassemble-tous-les-candidats-a-la-presidentielle-4096279",
-      "code": 403,
-      "depuis": "2026-12-23"
-    },
-    {
-      "url": "https://www.lejdd.fr/politique/nucleaire-que-proposent-les-candidats-a-la-presidentielle-190899",
-      "code": 403,
-      "depuis": "2026-12-23"
-    },
-    {
       "url": "https://www.lejdd.fr/politique/presidentielle-le-programme-de-natacha-polony-entre-gaullisme-et-social-democratie-danoise-191043",
       "code": 403,
       "depuis": "2026-12-23"
+    },
+    {
+      "url": "https://www.leparisien.fr/politique/mercosur-retailleau-menace-macron-dune-censure-du-gouvernement-lecornu-sil-vote-laccord-commercial-07-01-2026-JPSGF6AVLFFKTAE2FPTD64APKU.php",
+      "code": 403,
+      "depuis": "2026-12-28"
     },
     {
       "url": "https://www.liberation.fr/idees-et-debats/tribunes/union-europeenne-laccord-mercosur-doit-tomber-20241122_E5K32QJ5O5CXFBL7SMRL2PZ6GM/",
