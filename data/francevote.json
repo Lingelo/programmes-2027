@@ -3,7 +3,7 @@
  "licence": "CC BY 4.0",
  "page": "https://www.france-vote.fr/donnees",
  "avertissement": "Lecture éditoriale et indicative des positions connues de chaque mouvement. Les candidatures et les programmes de 2027 ne sont pas arrêtés.",
- "recupereLe": "2026-12-28",
+ "recupereLe": "2026-12-29",
  "echelle": {
   "0": "Position nuancée, non tranchée ou absente",
   "1": "Plutôt favorable",
@@ -593,7 +593,12 @@
      "editeur": "Révolution Permanente",
      "date": "2025-12-16"
     },
-    "soc1": null,
+    "soc1": {
+     "url": "https://anasse2027.fr/programme",
+     "titre": "Programme — Anasse Kazib 2027",
+     "editeur": "Anasse Kazib 2027 (site officiel de campagne)",
+     "date": "2026"
+    },
     "soc2": null,
     "soc3": null,
     "soc4": {
@@ -995,10 +1000,10 @@
     "eco3": null,
     "eco4": null,
     "soc1": {
-     "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/2257",
-     "titre": "Analyse du scrutin public n° 2257 sur la proposition de résolution visant à abroger la loi du 14 avril 2023 dite réforme des retraites",
-     "editeur": "Assemblée nationale",
-     "date": "2025-06-05"
+     "url": "https://www.cnews.fr/france/2026-10-02/presidentielle-2027-depart-60-ans-hausse-des-petites-pensions-penibilite-quelles",
+     "titre": "Présidentielle 2027 : départ à 60 ans, hausse des petites pensions, pénibilité... Quelles sont les propositions des candidats de gauche sur les retraites ?",
+     "editeur": "CNews",
+     "date": "2026-10-02"
     },
     "soc2": {
      "url": "https://www.assemblee-nationale.fr/dyn/16/scrutins/43",
@@ -1182,7 +1187,12 @@
      "editeur": "PCF",
      "date": "2025-05-21"
     },
-    "soc1": null,
+    "soc1": {
+     "url": "https://www.cnews.fr/france/2026-10-02/presidentielle-2027-depart-60-ans-hausse-des-petites-pensions-penibilite-quelles",
+     "titre": "Présidentielle 2027 : départ à 60 ans, hausse des petites pensions, pénibilité... Quelles sont les propositions des candidats de gauche sur les retraites ?",
+     "editeur": "CNews",
+     "date": "2026-10-02"
+    },
     "soc2": {
      "url": "https://www.franceinfo.fr/politique/parti-communiste-francais/video-il-faut-un-travail-pour-tous-et-un-smic-a-1800euros-reclame-fabien-roussel-secretaire-national-du-pcf_4767839.html",
      "titre": "VIDEO. « Il faut un travail pour tous et un Smic à 1 800 euros », réclame Fabien Roussel, secrétaire national du PCF",
@@ -1554,10 +1564,10 @@
     "eco3": null,
     "eco4": null,
     "soc1": {
-     "url": "https://www.lopinion.fr/economie/smic-a-2-000-euros-taxe-zucman-retraite-a-60-ans-tout-savoir-du-programme-economique-des-ecologistes",
-     "titre": "Smic à 2 000 euros, taxe Zucman, retraite à 62 ans… Tout savoir du programme économique des Écologistes",
-     "editeur": "L’Opinion",
-     "date": "2026-07-13"
+     "url": "https://www.franceinfo.fr/economie/retraite/reforme-des-retraites/changement-de-systeme-passage-a-60-ou-a-65-ans-capitalisation-que-proposent-les-principaux-candidats-a-l-election-presidentielle-pour-les-retraites_8215784.html",
+     "titre": "Changement de système, passage à 60 ou à 65 ans, capitalisation... Que proposent les principaux candidats à l'élection présidentielle pour les retraites ?",
+     "editeur": "franceinfo",
+     "date": "2026-09-30"
     },
     "soc2": {
      "url": "https://www.lopinion.fr/economie/smic-a-2-000-euros-taxe-zucman-retraite-a-60-ans-tout-savoir-du-programme-economique-des-ecologistes",
@@ -2471,7 +2481,12 @@
      "editeur": "Europe 1",
      "date": "2026-09-17"
     },
-    "soc1": null,
+    "soc1": {
+     "url": "https://doc.attal.app/programme.pdf",
+     "titre": "Prenons un temps d’avance — Le programme de Gabriel Attal",
+     "editeur": "Gabriel Attal (site de campagne)",
+     "date": "2026-12-10"
+    },
     "soc2": null,
     "soc3": {
      "url": "https://lcp.fr/actualites/desmicardiser-debureaucratiser-deverrouiller-les-principales-annonces-de-gabriel-attal-a",
@@ -2987,7 +3002,12 @@
      "date": "2026-08-28"
     },
     "eco4": null,
-    "soc1": null,
+    "soc1": {
+     "url": "https://lafrancehumaniste.fr/questions-frequentes.html",
+     "titre": "Questions fréquentes — « Que propose Dominique de Villepin pour les retraites ? »",
+     "editeur": "La France humaniste (site de campagne de Dominique de Villepin)",
+     "date": "2026-11-23"
+    },
     "soc2": null,
     "soc3": null,
     "soc4": null,
@@ -3368,7 +3388,12 @@
      "editeur": "Nouvelle Énergie",
      "date": "2026-10-16"
     },
-    "soc1": null,
+    "soc1": {
+     "url": "https://www.unenouvelleenergie.fr/questions/quel-age-de-depart-a-la-retraite-david-lisnard-defend-il/",
+     "titre": "Quel âge de départ à la retraite David Lisnard défend-il ?",
+     "editeur": "Nouvelle Énergie (mouvement de David Lisnard)",
+     "date": "2026-12-17"
+    },
     "soc2": {
      "url": "https://www.unenouvelleenergie.fr/questions/comment-david-lisnard-veut-il-augmenter-les-salaires-sans-augmenter-le-cout-du-travail/",
      "titre": "Comment David Lisnard veut-il augmenter les salaires sans augmenter le coût du travail ?",
@@ -3622,10 +3647,10 @@
      "date": "2026-07-07"
     },
     "soc1": {
-     "url": "https://www.publicsenat.fr/actualites/politique/reforme-des-retraites-a-matignon-retailleau-defend-la-ligne-des-senateurs",
-     "titre": "Réforme des retraites : à Matignon, Retailleau défend la ligne des sénateurs républicains",
-     "editeur": "Public Sénat",
-     "date": "2022-12-14"
+     "url": "https://lcp.fr/actualites/retraites-bruno-retailleau-veut-un-age-minimal-de-depart-a-63-ans-et-un-taux-plein-a-65",
+     "titre": "Retraites: Bruno Retailleau veut un âge minimal de départ à 63 ans et un taux plein à 65 ans",
+     "editeur": "LCP",
+     "date": "2026-09-23"
     },
     "soc2": {
      "url": "https://www.publicsenat.fr/actualites/politique/pecresse-lr-en-faveur-d-une-augmentation-du-smic-net-de-20-87354",
@@ -3874,7 +3899,12 @@
     "eco2": null,
     "eco3": null,
     "eco4": null,
-    "soc1": null,
+    "soc1": {
+     "url": "https://www.debout-la-france.fr/projet/retraites/",
+     "titre": "Notre projet — Retraites",
+     "editeur": "Debout la France (site officiel du parti)",
+     "date": "2024-02-05"
+    },
     "soc2": null,
     "soc3": null,
     "soc4": null,
@@ -4265,7 +4295,12 @@
      "editeur": "Les Patriotes",
      "date": "2026"
     },
-    "soc1": null,
+    "soc1": {
+     "url": "https://les-patriotes.fr/wp-content/uploads/2026/09/Projet-pour-la-France-2026-v2.pdf",
+     "titre": "Grandes orientations pour un projet patriote (édition 2026-2027)",
+     "editeur": "Les Patriotes",
+     "date": "2026"
+    },
     "soc2": null,
     "soc3": null,
     "soc4": null,
@@ -4449,10 +4484,10 @@
      "date": "2017-04-13"
     },
     "soc1": {
-     "url": "https://www.assemblee-nationale.fr/dyn/17/scrutins/2257",
-     "titre": "Analyse du scrutin public n° 2257 sur la proposition de résolution visant à abroger la loi du 14 avril 2023 dite réforme des retraites",
-     "editeur": "Assemblée nationale",
-     "date": "2025-06-05"
+     "url": "https://lcp.fr/actualites/reforme-des-retraites-pourquoi-le-rn-veut-supprimer-les-criteres-de-penibilite-du",
+     "titre": "Réforme des retraites: pourquoi le RN veut supprimer les critères de pénibilité du travail",
+     "editeur": "LCP",
+     "date": "2026-11-17"
     },
     "soc2": {
      "url": "https://www.assemblee-nationale.fr/dyn/16/scrutins/43",
@@ -4731,7 +4766,12 @@
      "date": "2022-03-23"
     },
     "eco4": null,
-    "soc1": null,
+    "soc1": {
+     "url": "https://www.franceinfo.fr/economie/retraite/reforme-des-retraites/changement-de-systeme-passage-a-60-ou-a-65-ans-capitalisation-que-proposent-les-principaux-candidats-a-l-election-presidentielle-pour-les-retraites_8215784.html",
+     "titre": "Changement de système, passage à 60 ou à 65 ans, capitalisation... Que proposent les principaux candidats à l'élection présidentielle pour les retraites ?",
+     "editeur": "franceinfo",
+     "date": "2026-09-30"
+    },
     "soc2": {
      "url": "https://www.publicsenat.fr/actualites/politique/presidentielle-2022-eric-zemmour-detaille-son-programme-et-assume-le-terme",
      "titre": "Présidentielle 2022 : Éric Zemmour détaille son programme et assume le terme « remigration »",
