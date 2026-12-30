@@ -3,7 +3,7 @@
  "licence": "CC BY 4.0",
  "page": "https://www.france-vote.fr/donnees",
  "avertissement": "Lecture éditoriale et indicative des positions connues de chaque mouvement. Les candidatures et les programmes de 2027 ne sont pas arrêtés.",
- "recupereLe": "2026-12-29",
+ "recupereLe": "2026-12-30",
  "echelle": {
   "0": "Position nuancée, non tranchée ou absente",
   "1": "Plutôt favorable",
@@ -1995,10 +1995,10 @@
      "date": "2025"
     },
     "ins2": {
-     "url": "https://www.franceinfo.fr/politique/proportionnelle-aux-elections-legislatives-qu-en-pensent-les-differents-partis-politiques_7271859.html",
-     "titre": "Proportionnelle aux élections législatives : qu’en pensent les différents partis politiques ?",
-     "editeur": "franceinfo",
-     "date": "2025-05-26"
+     "url": "https://legrandcontinent.eu/fr/2026/12/18/comment-raphael-glucksmann-veut-presider-la-france-entretien-exclusif/",
+     "titre": "Comment Raphaël Glucksmann veut présider la France. Entretien exclusif",
+     "editeur": "Le Grand Continent",
+     "date": "2026-12-18"
     },
     "ins3": null,
     "ins4": {
@@ -3508,7 +3508,12 @@
      "editeur": "Nouvelle Énergie (parti de David Lisnard)",
      "date": "2026-10-16"
     },
-    "ins2": null,
+    "ins2": {
+     "url": "https://www.unenouvelleenergie.fr/legitimite-legale-legitimite-politique-la-difficile-equation-presidentielle/",
+     "titre": "Légitimité légale, légitimité politique : la difficile équation présidentielle",
+     "editeur": "Nouvelle Énergie (parti de David Lisnard), chronique de David Lisnard pour L’Opinion",
+     "date": "2025-10-09"
+    },
     "ins3": {
      "url": "https://nouvelle-energie-media-prod.s3.fr-par.scw.cloud/media/legacy/2026/06/Discours-de-David-Lisnard-a-Bayeux-17062026.pdf",
      "titre": "Discours de David Lisnard à Bayeux",
