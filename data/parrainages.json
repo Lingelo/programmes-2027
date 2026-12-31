@@ -1,6 +1,6 @@
 {
   "statut": "pas-ouverte",
-  "verifieLe": "2026-12-31",
+  "verifieLe": "2027-01-01",
   "regles": {
     "seuil": 500,
     "minDepartements": 30,
