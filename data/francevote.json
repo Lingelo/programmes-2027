@@ -3,7 +3,7 @@
  "licence": "CC BY 4.0",
  "page": "https://www.france-vote.fr/donnees",
  "avertissement": "Lecture éditoriale et indicative des positions connues de chaque mouvement. Les candidatures et les programmes de 2027 ne sont pas arrêtés.",
- "recupereLe": "2026-12-30",
+ "recupereLe": "2026-12-31",
  "echelle": {
   "0": "Position nuancée, non tranchée ou absente",
   "1": "Plutôt favorable",
@@ -2518,7 +2518,12 @@
      "editeur": "CNews",
      "date": "2023-02-01"
     },
-    "imm4": null,
+    "imm4": {
+     "url": "https://doc.attal.app/programme.pdf",
+     "titre": "Prenons un temps d’avance — Le programme de Gabriel Attal",
+     "editeur": "Gabriel Attal (site de campagne)",
+     "date": "2026-12-10"
+    },
     "sec1": {
      "url": "https://attalpresident.fr/programme/mesures/supprimer-juge-application-peines",
      "titre": "Supprimer les remises de peine et les aménagements des multirécidivistes",
@@ -3424,7 +3429,7 @@
      "url": "https://www.unenouvelleenergie.fr/notre-programme/immigration/",
      "titre": "Immigration : le projet de David Lisnard",
      "editeur": "Nouvelle Énergie",
-     "date": "2026"
+     "date": "2026-11-17"
     },
     "sec1": {
      "url": "https://www.unenouvelleenergie.fr/questions/quelles-sont-les-propositions-de-david-lisnard-sur-la-securite/",
@@ -3689,10 +3694,10 @@
     },
     "imm3": null,
     "imm4": {
-     "url": "https://www.senat.fr/leg/ppl22-677.html",
-     "titre": "Proposition de loi pour reprendre le contrôle de la politique d’immigration, d’intégration et d’asile (nº 677 rect., 2022-2023)",
-     "editeur": "Sénat",
-     "date": "2023-06-01"
+     "url": "https://www.franceinfo.fr/elections/presidentielle/presidentielle-2027-creation-d-un-revenu-familial-prolongation-du-conge-naissance-bruno-retailleau-promet-de-sortir-la-france-de-l-hiver-demographique_7973942.html",
+     "titre": "Présidentielle 2027 : création d'un revenu familial, prolongation du congé de naissance... Bruno Retailleau promet de sortir la France de « l'hiver démographique »",
+     "editeur": "franceinfo (avec l’AFP)",
+     "date": "2026-04-30"
     },
     "sec1": {
      "url": "https://republicains.fr/actualites/2026/05/31/ma-candidature-ira-jusquau-bout/",
@@ -4531,10 +4536,10 @@
      "date": "2023-02-01"
     },
     "imm4": {
-     "url": "https://rassemblementnational.fr/22-mesures",
-     "titre": "22 mesures pour 2022",
-     "editeur": "Rassemblement national",
-     "date": "2026-07-21"
+     "url": "https://legrandcontinent.eu/fr/2026/12/09/comment-marine-le-pen-veut-presider-la-france-entretien-exclusif/",
+     "titre": "Comment Marine Le Pen veut présider la France. Entretien exclusif",
+     "editeur": "Le Grand Continent (entretien avec un constitutionnaliste de Paris II Assas)",
+     "date": "2026-12-09"
     },
     "sec1": {
      "url": "https://www.assemblee-nationale.fr/dyn/17/textes/l17b0262_proposition-loi.pdf",
