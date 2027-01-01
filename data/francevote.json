@@ -3,7 +3,7 @@
  "licence": "CC BY 4.0",
  "page": "https://www.france-vote.fr/donnees",
  "avertissement": "Lecture éditoriale et indicative des positions connues de chaque mouvement. Les candidatures et les programmes de 2027 ne sont pas arrêtés.",
- "recupereLe": "2026-12-31",
+ "recupereLe": "2027-01-01",
  "echelle": {
   "0": "Position nuancée, non tranchée ou absente",
   "1": "Plutôt favorable",
@@ -2454,7 +2454,7 @@
     "int1": 2,
     "int2": -2,
     "int3": 1,
-    "int4": 1
+    "int4": 2
    },
    "sources": {
     "eco1": {
@@ -2599,7 +2599,12 @@
      "editeur": "Attal Président (site officiel de campagne)",
      "date": "2026-07-03"
     },
-    "int4": null,
+    "int4": {
+     "url": "https://attalpresident.fr/programme/mesures/aide-au-developpement-conditionnee-aux-retours",
+     "titre": "Conditionner l'aide au développement aux retours",
+     "editeur": "Gabriel Attal (site de campagne)",
+     "date": "2026-12-02"
+    },
     "ins1": {
      "url": "https://attalpresident.fr/programme/mesures/journee-referendaire-annuelle",
      "titre": "Instaurer une journée référendaire par an pour que les Français tranchent les grandes orientations du pays",
@@ -2670,7 +2675,7 @@
    },
    "boussole": {
     "eco": 79,
-    "soc": -7
+    "soc": -5
    }
   },
   "philippe": {
@@ -3505,7 +3510,7 @@
      "url": "https://www.unenouvelleenergie.fr/notre-programme/immigration/",
      "titre": "Immigration : le projet de David Lisnard",
      "editeur": "Nouvelle Énergie",
-     "date": "2026"
+     "date": "2026-11-17"
     },
     "ins1": {
      "url": "https://www.unenouvelleenergie.fr/questions/quel-candidat-propose-des-referendums/",
