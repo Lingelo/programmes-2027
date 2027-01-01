@@ -73,7 +73,7 @@ npm install                          # une fois (jsdom pour la génération)
 node scripts/check-data.mjs          # valide les données — obligatoire avant tout commit (un hook le fait)
 node scripts/dater-programmes.mjs    # date les programmes modifiés — après toute modification de mesures ou de positions
 node scripts/build-site.mjs          # régénère toutes les pages statiques (374 au 24/12/2026, et 36 anciennes adresses de duel)
-node --test tests/                   # tests (1 à 2 min) ; la CI ne les lance pas
+node --test tests/                   # tests (1 à 2 min) ; la CI les lance sur chaque PR, pas sur `main`
 node scripts/verifier-rendu.mjs      # contrôle de rendu (chevauchements, débordements, erreurs JS) ; --rapide
 node scripts/controler-liens.mjs     # adresses des sources : écrit data/liens-controle.json (1 à 2 min, réseau)
 node scripts/og-images.mjs           # images de partage et icônes (Playwright), après ajout de candidat
