@@ -54,6 +54,10 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - name: Vérifier les données
         run: node scripts/check-data.mjs
+      # Sur une PR seulement : un test rouge bloque la fusion, jamais la publication des données sur main.
+      - name: Lancer les tests
+        if: github.event_name == 'pull_request'
+        run: node --test 'tests/*.test.mjs'
       - name: Générer les pages
         run: node scripts/build-site.mjs
       - name: Installer le navigateur de contrôle (Playwright)
