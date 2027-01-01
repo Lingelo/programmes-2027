@@ -41,8 +41,9 @@ Pour un candidat **absent** de `data/francevote.json`, `data/positions-complemen
 position correspond clairement au texte de la proposition. Ne jamais éditer `data/francevote.json`.
 
 ## 5. Terminer
+`dater-programmes` passe en dernier, après toute modification de mesures ou de positions, et de nouveau après une retouche.
 ```bash
-node scripts/check-data.mjs && node scripts/build-site.mjs && node scripts/verifier-rendu.mjs --rapide
+node scripts/dater-programmes.mjs && node scripts/check-data.mjs && node scripts/build-site.mjs && node scripts/verifier-rendu.mjs --rapide
 ```
 Branche `maj-programmes-AAAA-MM-JJ` → PR (liste par candidat des ajouts / modifications / retraits avec sources,
 terminée par « À relire avant fusion : vérifiez chaque source. »). Ne fusionne pas une PR de contenu sans relecture humaine.

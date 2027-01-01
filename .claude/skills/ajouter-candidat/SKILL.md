@@ -40,6 +40,7 @@ Insère l'objet dans `candidats`, à côté des candidats du même bord. Champs 
 
 ## 4. Générer et vérifier
 ```bash
+node scripts/dater-programmes.mjs # date le programme (jamais à la main)
 node scripts/check-data.mjs
 node scripts/og-images.mjs        # image de partage img/og/<id>.png
 node scripts/build-site.mjs       # crée candidat/<id>/ et les duels
